@@ -92,7 +92,7 @@ public sealed class CloudRenderService
     public bool PersonalBuild => _o.PersonalBuild();
 
     /// <summary>The monthly cap: the shared budget when there is one, else none.</summary>
-    private double MonthCap() => _o.Budget is { } b ? (double)b.MonthlyCap : 0;
+    private double MonthCap() => _o.Budget is { } b ? (b.MonthlyCap <= 0 ? 0.0000001 : (double)b.MonthlyCap) : 0; // a cap of zero pauses, it never switches the cap off
 
     /// <summary>Everything spent this month: the shared ledger when there is one, else this ledger's own month.</summary>
     private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() : _spend.SpentThisMonth();
@@ -346,14 +346,23 @@ public sealed class CloudRenderService
         }
 
         var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
-        var runId = _spend.BeginRun();
+        var runId = _spend.BeginRun(jobCap);
         var started = _o.Time.GetUtcNow();
         var cost = 0.0;
         string? remote = null;
         var finished = false;
         try
         {
+            // Check again with every other run's reserved cost counted (check and reserve are one step under the store's lock).
+            var othersAtStart = _spend.InFlightTotal(runId);
+            if (othersAtStart > 0 && (_spend.SpentToday() + othersAtStart + jobCap > s.MaxDayUsd ||
+                                      (MonthCap() > 0 && MonthSpent() + othersAtStart + jobCap > MonthCap())))
+            {
+                throw new CloudProviderException(CloudFailureReasons.Cap, "Other cloud jobs in progress use up the day or month cap. This job was not sent.");
+            }
+
             remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+            _spend.MarkPending(remote); // written before anything else can fail: a crash leaves it to be treated as unresolved
             var lastChange = started;
             var lastRaw = "";
             while (true)
@@ -426,14 +435,53 @@ public sealed class CloudRenderService
         }
         catch (CloudProviderException ex)
         {
+            // A failed status call or any other provider error while the job may still run: cancel it, or flag it.
+            if (remote is not null && !finished && ex.Reason != CloudFailureReasons.CancelFailed)
+            {
+                finished = true;
+                try
+                {
+                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                }
+                catch (CloudProviderException cancelFailed)
+                {
+                    NoteFailure(cancelFailed);
+                    throw;
+                }
+            }
+
             NoteFailure(ex);
+            throw;
+        }
+        catch (Exception) when (remote is not null && !finished)
+        {
+            finished = true;
+            await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
             throw;
         }
         finally
         {
-            _spend.Add(cost);
-            _o.Budget?.Record(CloudBackendIds.GpuVideoLedger, (decimal)cost);
-            _spend.EndRun(runId);
+            try
+            {
+                _spend.Add(cost);
+                try
+                {
+                    _o.Budget?.Record(CloudBackendIds.GpuVideoLedger, (decimal)cost);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+                {
+                    _o.Log?.Invoke("Cloud spend could not be written to the monthly ledger: " + ex.GetType().Name);
+                }
+            }
+            finally
+            {
+                if (remote is not null && finished)
+                {
+                    _spend.ClearPending(remote);
+                }
+
+                _spend.EndRun(runId);
+            }
         }
     }
 
@@ -459,8 +507,9 @@ public sealed class CloudRenderService
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
             await provider.CancelAsync(remote, cts.Token).ConfigureAwait(false);
+            _spend.ClearPending(remote);
         }
-        catch (Exception ex) when (ex is CloudProviderException or OperationCanceledException or HttpRequestException)
+        catch (Exception ex)
         {
             _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
             _spend.AddUnresolvedCancel(remote);

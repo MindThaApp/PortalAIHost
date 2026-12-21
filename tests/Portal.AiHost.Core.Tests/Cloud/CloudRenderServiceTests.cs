@@ -310,7 +310,7 @@ public sealed class CloudRenderServiceTests
     }
 
     [Fact]
-    public async Task A_running_job_is_cancelled_when_other_runs_in_progress_use_up_the_day_cap()
+    public async Task A_job_is_not_sent_when_other_runs_in_progress_use_up_the_day_cap()
     {
         using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
         var other = rig.Spend.BeginRun();
@@ -319,7 +319,7 @@ public sealed class CloudRenderServiceTests
         rig.Handler.FinalStatus = "IN_PROGRESS";
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.Equal(0, rig.Handler.CallsTo("/run"));
         rig.Spend.EndRun(other);
     }
 
@@ -421,5 +421,58 @@ public sealed class CloudRenderServiceTests
         rig.Budget.Spent = 7; // spent elsewhere in the cloud this month
         Assert.Throws<ApiException>(() => rig.Service.CheckCaps(4, null));
         rig.Service.CheckCaps(2.5, null);
+    }
+
+    [Fact]
+    public async Task A_failed_status_call_cancels_the_provider_job_instead_of_leaving_it_running()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.StatusStatus = HttpStatusCode.InternalServerError;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.Contains(rig.Handler.Calls, c => c.Path.Contains("/cancel/", StringComparison.Ordinal));
+        Assert.Empty(rig.Spend.UnresolvedCancels());
+        Assert.Empty(new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels());
+    }
+
+    [Fact]
+    public async Task A_failed_status_call_and_a_failed_cancel_hold_new_cloud_jobs()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.StatusStatus = HttpStatusCode.InternalServerError;
+        rig.Handler.CancelStatus = HttpStatusCode.BadGateway;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.CancelFailed, ex.Reason);
+        Assert.Equal(new[] { "job-1" }, rig.Spend.UnresolvedCancels());
+        Assert.Equal(CloudBackendState.CancelFailed, rig.Service.State().State);
+    }
+
+    [Fact]
+    public void A_job_that_was_submitted_and_never_seen_finishing_is_held_after_a_crash()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-9"); // the process died right after the submit
+
+        var restarted = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.Equal(new[] { "job-9" }, restarted.UnresolvedCancels());
+        Assert.Equal(new[] { "job-9" }, new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels()); // and it stays until the owner checks
+    }
+
+    [Fact]
+    public async Task Another_run_reserving_the_cap_stops_a_second_job_before_it_is_sent()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 6; s.MaxDayUsd = 10; });
+        var other = rig.Spend.BeginRun(6);
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.DoesNotContain(rig.Handler.Calls, c => c.Path.EndsWith("/run", StringComparison.Ordinal));
+        rig.Spend.EndRun(other);
     }
 }

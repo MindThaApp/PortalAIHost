@@ -553,6 +553,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                 { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
             }
 
+            cloud.RequireReady();
             cloud.CheckCaps(now, job.CloudMaxCostUsd);
             if (cloud.ActiveId != backendNow || cloud.ActiveProviderPrice() != priceNow || cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd) != capNow)
             {

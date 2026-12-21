@@ -92,7 +92,7 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
             "CANCELLED" => CloudJobState.Cancelled,
             "TIMED_OUT" => CloudJobState.TimedOut,
             "FAILED" => CloudJobState.Failed,
-            _ => CloudJobState.Failed,
+            _ => CloudJobState.Running, // an unknown state is never read as "finished": the job may still run and bill
         };
         string? error = null;
         if (state == CloudJobState.Failed)

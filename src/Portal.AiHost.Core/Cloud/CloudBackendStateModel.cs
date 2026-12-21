@@ -83,6 +83,15 @@ public static class CloudBackendStateModel
         }
 
         const string needOn = "Turn cloud rendering on first.";
+        var ackKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
+        var ackEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
+        if (f.UnresolvedCancels > 0)
+        {
+            return View(CloudBackendState.CancelFailed,
+                $"Cancelling {(f.UnresolvedCancels == 1 ? "a cloud job" : f.UnresolvedCancels.ToString(CultureInfo.InvariantCulture) + " cloud jobs")} at the provider failed or was never confirmed. It may still be running and billing: check the provider's dashboard, then confirm here. New cloud jobs wait until you do.",
+                CloudPrimaryAction.AcknowledgeCancel, "I checked the provider", false, "cancel_failed", CloudControl.On, ackKey, ackEndpoint, CloudControl.On, CloudControl.On);
+        }
+
         var key = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
         var endpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
 
@@ -104,12 +113,6 @@ public static class CloudBackendStateModel
                 "Enter endpoint", false, "no_endpoint", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.Off("Save an endpoint id first."));
         }
 
-        if (f.UnresolvedCancels > 0)
-        {
-            return View(CloudBackendState.CancelFailed,
-                $"Cancelling {(f.UnresolvedCancels == 1 ? "a cloud job" : f.UnresolvedCancels.ToString(CultureInfo.InvariantCulture) + " cloud jobs")} at the provider failed. It may still be running and billing: check the provider's dashboard, then confirm here. New cloud jobs wait until you do.",
-                CloudPrimaryAction.AcknowledgeCancel, "I checked the provider", false, "cancel_failed", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
-        }
 
         if (f.SpentTodayUsd >= f.MaxDayUsd)
         {

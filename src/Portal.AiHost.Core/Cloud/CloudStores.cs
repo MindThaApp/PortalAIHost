@@ -110,6 +110,9 @@ public sealed class CloudSpendData
 
     /// <summary>Provider job ids whose cancel call failed: they may still run and bill. Kept until the owner has checked the provider.</summary>
     public List<string> UnresolvedCancels { get; set; } = new();
+
+    /// <summary>Provider job ids that were submitted and not yet seen in a final state or cancelled. A crash leaves them here; the next start treats them as unresolved.</summary>
+    public List<string> PendingJobs { get; set; } = new();
 }
 
 /// <summary>The per-day spend ledger (<c>cloud-spend.json</c>): atomic writes, the last 40 days kept.</summary>
@@ -128,27 +131,75 @@ public sealed class CloudSpendStore
             CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData());
         _data = _file.Load();
         _data.Days ??= new();
+        _data.PendingJobs ??= new();
+        if (_data.PendingJobs.Count > 0)
+        {
+            // The last run ended without seeing these jobs finish (crash, kill, power loss): they may still run and bill.
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Concat(_data.PendingJobs).Distinct().ToList(),
+            };
+            SaveQuietly(next);
+            _data = next;
+        }
+    }
+
+    /// <summary>Written right after a job is submitted, before anything else can fail.</summary>
+    public void MarkPending(string remoteId)
+    {
+        lock (_gate)
+        {
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).Append(remoteId).Distinct().ToList(),
+            };
+            SaveQuietly(next);
+            _data = next;
+        }
+    }
+
+    /// <summary>The job reached a final state at the provider, or its cancel was confirmed.</summary>
+    public void ClearPending(string remoteId)
+    {
+        lock (_gate)
+        {
+            if (!(_data.PendingJobs ?? new()).Contains(remoteId)) return;
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
+                PendingJobs = _data.PendingJobs!.Where(i => i != remoteId).ToList(),
+            };
+            SaveQuietly(next);
+            _data = next;
+        }
     }
 
     private readonly Dictionary<Guid, double> _inFlight = new();
 
     /// <summary>Registers a cloud run that is starting: its cost so far counts against the caps of every other run.</summary>
-    public Guid BeginRun()
+    public Guid BeginRun(double reserveUsd = 0)
     {
         var id = Guid.NewGuid();
         lock (_gate)
         {
-            _inFlight[id] = 0;
+            _inFlight[id] = reserveUsd;
+            _reserved[id] = reserveUsd;
         }
 
         return id;
     }
 
+    private readonly Dictionary<Guid, double> _reserved = new();
+
     public void Progress(Guid run, double costUsd)
     {
         lock (_gate)
         {
-            if (_inFlight.ContainsKey(run)) _inFlight[run] = costUsd;
+            if (_inFlight.ContainsKey(run)) _inFlight[run] = Math.Max(costUsd, _reserved.GetValueOrDefault(run));
         }
     }
 
@@ -157,6 +208,7 @@ public sealed class CloudSpendStore
         lock (_gate)
         {
             _inFlight.Remove(run);
+            _reserved.Remove(run);
         }
     }
 
@@ -182,7 +234,12 @@ public sealed class CloudSpendStore
     {
         lock (_gate)
         {
-            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Append(remoteId).Distinct().ToList() };
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Append(remoteId).Distinct().ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).Where(i => i != remoteId).ToList(),
+            };
             SaveQuietly(next);
             _data = next;
         }
@@ -192,7 +249,7 @@ public sealed class CloudSpendStore
     {
         lock (_gate)
         {
-            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days) };
+            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), PendingJobs = (_data.PendingJobs ?? new()).ToList() };
             SaveQuietly(next);
             _data = next;
         }
