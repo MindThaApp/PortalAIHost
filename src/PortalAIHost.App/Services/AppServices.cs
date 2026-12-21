@@ -7,6 +7,7 @@ using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Settings;
 using Portal.AiHost.CrashReports;
 using Portal.AppDirectory;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -445,16 +446,15 @@ public sealed partial class WinUiDialogService : IDialogService
         buttons.Children.Add(new Button { Content = _s.Get("Vm_CloudConfirmDecline") });
         buttons.Children.Add(new Button { Content = _s.Get("Vm_Later") });
         content.Children.Add(buttons);
-        return new Border
+        return ThemeBrush.Bind(new Border
         {
             Width = 520,
             Padding = new Thickness(24),
             RequestedTheme = theme,
-            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(theme == ElementTheme.Dark ? Windows.UI.Color.FromArgb(255, 43, 43, 43) : Windows.UI.Color.FromArgb(255, 243, 243, 243)),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             Child = content,
-        };
+        }, Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
     }
 
     public Task<bool?> ShowCloudConfirmAsync(CloudConfirmRequest r) =>

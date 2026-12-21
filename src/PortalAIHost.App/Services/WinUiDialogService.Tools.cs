@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Portal.AiHost.Contracts;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -54,16 +55,15 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         {
             Padding = new Thickness(12),
             CornerRadius = new CornerRadius(6),
-            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
             BorderThickness = new Thickness(1),
             Child = summary,
         };
-        var problem = new TextBlock
+        ThemeBrush.Bind(summaryCard, Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
+        ThemeBrush.Bind(summaryCard, Border.BorderBrushProperty, "CardStrokeColorDefaultBrush");
+        var problem = ThemeBrush.Bind(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
-        };
+        }, TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
 
         var panel = new StackPanel { Spacing = 12, FlowDirection = UiDirection.Current };
         foreach (var child in new UIElement[] { name, scopes, rate, concurrent, days, never, summaryCard, problem })
@@ -158,11 +158,10 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         AutomationProperties.SetAutomationId(box, "ToolTokenOnceBox");
         AutomationProperties.SetName(box, _s.Get("Vm_ToolTokenBoxName"));
 
-        var copied = new TextBlock
+        var copied = ThemeBrush.Bind(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["SystemFillColorSuccessBrush"],
-        };
+        }, TextBlock.ForegroundProperty, "SystemFillColorSuccessBrush");
         AutomationProperties.SetAutomationId(copied, "ToolTokenCopiedStatus");
         AutomationProperties.SetLiveSetting(copied, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
 
@@ -191,7 +190,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
                 OnPrimaryAsync = async () =>
                 {
                     var ok = await SafeClipboard.TrySetSecretTextAsync(box.Text);
-                    copied.Foreground = (Brush)Application.Current.Resources[ok ? "SystemFillColorSuccessBrush" : "SystemFillColorCriticalBrush"];
+                    ThemeBrush.Bind(copied, TextBlock.ForegroundProperty, ok ? "SystemFillColorSuccessBrush" : "SystemFillColorCriticalBrush");
                     copied.Text = ok ? _s.Get("Vm_ToolTokenCopied") : _s.Get("Vm_ToolTokenCopyFailed");
                     return false; // stays open until explicitly dismissed
                 },

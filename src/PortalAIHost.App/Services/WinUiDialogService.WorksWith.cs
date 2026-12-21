@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -47,17 +48,15 @@ public sealed partial class WinUiDialogService : IBackendDialogs
         AutomationProperties.SetHelpText(key, _s.Get("Vm_WwKeyHelp"));
         ToolTipService.SetToolTip(key, _s.Get("Vm_WwKeyHelp"));
 
-        var note = new TextBlock
+        var note = ThemeBrush.Bind(new TextBlock
         {
             Text = _s.Get("Vm_WwAddPrivacy"),
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
-        };
-        var problem = new TextBlock
+        }, TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
+        var problem = ThemeBrush.Bind(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
-        };
+        }, TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
         AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
         AutomationProperties.SetName(problem, _s.Get("Vm_WwProblemName"));
 
@@ -172,11 +171,10 @@ public sealed partial class WinUiDialogService : IBackendDialogs
         AutomationProperties.SetAutomationId(name, "PeerNameBox");
         AutomationProperties.SetName(name, _s.Get("Vm_WwPeerFieldName"));
 
-        var problem = new TextBlock
+        var problem = ThemeBrush.Bind(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
-        };
+        }, TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
         AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
         AutomationProperties.SetName(problem, _s.Get("Vm_WwProblemName"));
 

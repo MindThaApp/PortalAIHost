@@ -49,5 +49,6 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\DialogQueueGuards.cs" Link="App\Services\DialogQueueGuards.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\SafeClipboardPolicy.cs" Link="App\Services\SafeClipboardPolicy.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\SystemDriveSpaceProbe.cs" Link="App\Services\SystemDriveSpaceProbe.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Controls\ThemeBrushPolicy.cs" Link="App\Controls\ThemeBrushPolicy.cs" />
   </ItemGroup>
 </Project>

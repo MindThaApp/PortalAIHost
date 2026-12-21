@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Portal.Shell.Flyouts;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 using Windows.Graphics;
@@ -140,9 +141,15 @@ public sealed partial class TrayPopupWindow : LightDismissWindow
             SystemBackdrop = new DesktopAcrylicBackdrop();
         }
 
-        Root.Background = plain
-            ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]
-            : null;
+        if (plain)
+        {
+            ThemeBrush.Bind(Root, Microsoft.UI.Xaml.Controls.Panel.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+        }
+        else
+        {
+            ThemeBrush.Unbind(Root, Microsoft.UI.Xaml.Controls.Panel.BackgroundProperty);
+            Root.Background = null;
+        }
     }
 
     public TrayPopupViewModel ViewModel { get; }

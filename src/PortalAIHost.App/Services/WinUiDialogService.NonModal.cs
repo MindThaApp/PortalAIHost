@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
+using PortalAIHost.App.Controls;
 
 namespace PortalAIHost.App.Services;
 
@@ -168,13 +169,13 @@ public sealed partial class WinUiDialogService
             {
                 FlowDirection = UiDirection.Current,
                 RequestedTheme = ThemeOf(liveRoot),
-                Background = (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"],
-                BorderBrush = (Brush)Application.Current.Resources["AppCardStrokeBrush"],
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(8),
                 Padding = new Thickness(16),
                 Child = buildContent(tcs),
             };
+            ThemeBrush.Bind(card, Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+            ThemeBrush.Bind(card, Border.BorderBrushProperty, "AppCardStrokeBrush");
             var popup = new Popup
             {
                 XamlRoot = liveRoot,
@@ -263,13 +264,13 @@ public sealed partial class WinUiDialogService
             {
                 FlowDirection = UiDirection.Current,
                 RequestedTheme = ThemeOf(liveRoot),
-                Background = (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"],
-                BorderBrush = (Brush)Application.Current.Resources["AppCardStrokeBrush"],
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(8),
                 Padding = new Thickness(16),
                 Child = layout,
             };
+            ThemeBrush.Bind(card, Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+            ThemeBrush.Bind(card, Border.BorderBrushProperty, "AppCardStrokeBrush");
             var popup = new Popup
             {
                 XamlRoot = liveRoot,

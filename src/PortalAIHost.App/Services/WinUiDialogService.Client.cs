@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -49,11 +50,10 @@ public sealed partial class WinUiDialogService
         progress.Children.Add(ring);
         progress.Children.Add(new TextBlock { Text = _s.Get("Vm_PairWorking"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
 
-        var error = new TextBlock
+        var error = ThemeBrush.Bind(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
-        };
+        }, TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
         AutomationProperties.SetLiveSetting(error, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
 
         var panel = new StackPanel { Spacing = 12, FlowDirection = UiDirection.Current };

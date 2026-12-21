@@ -231,8 +231,17 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         SystemBackdrop = plain ? null : prefs.Material == MaterialChoice.Acrylic
             ? new Microsoft.UI.Xaml.Media.DesktopAcrylicBackdrop()
             : new Microsoft.UI.Xaml.Media.MicaBackdrop();
-        Root.Background = plain ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
-        PaletteCard.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush"];
+        if (plain)
+        {
+            ThemeBrush.Bind(Root, Panel.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+        }
+        else
+        {
+            ThemeBrush.Unbind(Root, Panel.BackgroundProperty);
+            Root.Background = null;
+        }
+        ThemeBrush.Bind(PaletteCard, Border.BackgroundProperty,
+            plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush");
         AppearanceMetrics.Instance.Set(prefs);
         DensityPreference.Set(prefs.Density);
         ContentFrame.FontSize = AppearanceMath.BodyFontSize(prefs.TextStep);

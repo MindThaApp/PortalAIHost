@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Shapes;
 using Portal.Shell.Flyouts;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 using WinRT.Interop;
@@ -55,17 +56,14 @@ public sealed partial class WelcomeWindow : Window
         _panels = [Panel0, Panel1, Panel2];
         Title = AppServices.Strings.Get("Vm_WelcomeTitle");
 
-        Root.RequestedTheme = _prefs.Theme switch
+        ApplyAppearance();
+        try
         {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
-        var plain = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast || _prefs.Material == MaterialChoice.Solid;
-        SystemBackdrop = plain ? null : _prefs.Material == MaterialChoice.Acrylic
-            ? new DesktopAcrylicBackdrop()
-            : new MicaBackdrop();
-        Root.Background = plain ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+            _uiSettings.ColorValuesChanged += OnColorValuesChanged;
+        }
+        catch (COMException)
+        {
+        }
         ApplyTextScale(AppOptions.TextScale ?? AppearanceMath.BodyFontSize(_prefs.TextStep) / 14.0);
         PlaceWindow();
 
@@ -312,9 +310,53 @@ public sealed partial class WelcomeWindow : Window
     private async void OnCrashClicked(object sender, RoutedEventArgs e) =>
         await ViewModel.SetSendCrashReportsAsync(CrashCheck.IsChecked == true);
 
+    private void OnColorValuesChanged(Windows.UI.ViewManagement.UISettings sender, object args)
+    {
+        if (_closed) return;
+        AppServices.Ui.Post(() =>
+        {
+            if (!_closed)
+            {
+                ApplyAppearance();
+                ApplyTitleBarColours();
+            }
+        });
+    }
+
+    private void ApplyAppearance()
+    {
+        if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
+        Root.RequestedTheme = _prefs.Theme switch
+        {
+            ThemeChoice.Light => ElementTheme.Light,
+            ThemeChoice.Dark => ElementTheme.Dark,
+            _ => ElementTheme.Default,
+        };
+        var plain = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast || _prefs.Material == MaterialChoice.Solid;
+        SystemBackdrop = plain ? null : _prefs.Material == MaterialChoice.Acrylic
+            ? new DesktopAcrylicBackdrop()
+            : new MicaBackdrop();
+        if (plain)
+        {
+            ThemeBrush.Bind(Root, Panel.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
+        }
+        else
+        {
+            ThemeBrush.Unbind(Root, Panel.BackgroundProperty);
+            Root.Background = null;
+        }
+    }
+
     private void OnClosed(object sender, WindowEventArgs args)
     {
         _closed = true;
+        try
+        {
+            _uiSettings.ColorValuesChanged -= OnColorValuesChanged;
+        }
+        catch (COMException)
+        {
+        }
         FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd, StopArriveAnimation);
         _lifecycle?.Dispose();
         _lifecycle = null;

@@ -924,6 +924,19 @@ public static class ListWrapNavigation
     {
         try
         {
+            if (new AccessibilitySettings().HighContrast)
+            {
+                return UiSettings.UIElementColor(UIElementType.Highlight);
+            }
+
+            return UiSettings.GetColorValue(UIColorType.Accent);
+        }
+        catch
+        {
+        }
+
+        try
+        {
             if (Application.Current?.Resources.TryGetValue("SystemAccentColor", out var value) == true
                 && value is Color accent)
             {
