@@ -2332,4 +2332,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已檢查服務商</value></data>
+  <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新檢查</value></data>
 </root>

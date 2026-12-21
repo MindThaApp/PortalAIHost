@@ -2332,4 +2332,5 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Saya sudah memeriksa penyedia</value></data>
+  <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Periksa lagi</value></data>
 </root>

@@ -68,6 +68,9 @@ internal sealed class RoutingStateFile
     [JsonPropertyName("monthly_cap")] public decimal MonthlyCap { get; set; } = SpendCapMath.DefaultMonthlyCap;
     /// <summary>month ("yyyy-MM") -> provider id -> amount.</summary>
     [JsonPropertyName("spend")] public Dictionary<string, Dictionary<string, decimal>> Spend { get; set; } = new(StringComparer.Ordinal);
+
+    /// <summary>Fields this version does not know: kept and written back unchanged.</summary>
+    [JsonExtensionData] public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
 }
 
 [JsonSourceGenerationOptions(WriteIndented = true)]

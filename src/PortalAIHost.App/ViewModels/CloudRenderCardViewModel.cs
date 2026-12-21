@@ -86,6 +86,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
         CloudPrimaryAction.RaiseCap => _s.Get("Vm_CloudPrimaryRaiseCap"),
         CloudPrimaryAction.TestConnection => _s.Get("Vm_CloudPrimaryTest"),
         CloudPrimaryAction.AcknowledgeCancel => _s.Get("Vm_CloudPrimaryAck"),
+        CloudPrimaryAction.RecheckLedger => _s.Get("Vm_CloudPrimaryRecheck"),
         _ => Card.PrimaryLabel,
     };
 
@@ -218,6 +219,9 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
                 break;
             case CloudPrimaryAction.TestConnection:
                 await TestAsync().ConfigureAwait(false);
+                break;
+            case CloudPrimaryAction.RecheckLedger:
+                await SaveAsync(new CloudSettingsSaveCommand { RecheckLedger = true }).ConfigureAwait(false);
                 break;
             case CloudPrimaryAction.AcknowledgeCancel:
                 await SaveAsync(new CloudSettingsSaveCommand { AcknowledgeCancelFailures = true }).ConfigureAwait(false);

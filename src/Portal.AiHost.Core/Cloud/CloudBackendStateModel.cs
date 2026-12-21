@@ -10,6 +10,7 @@ public enum CloudBackendState
     NoKey,
     NoEndpoint,
     CapReached,
+    LedgerUnavailable,
     CancelFailed,
     ProviderFailing,
     Ready,
@@ -25,6 +26,7 @@ public enum CloudPrimaryAction
     RaiseCap,
     TestConnection,
     AcknowledgeCancel,
+    RecheckLedger,
 }
 
 /// <summary>What the model needs to know. No secrets: only whether a key exists.</summary>
@@ -40,7 +42,8 @@ public sealed record CloudBackendFacts(
     string? LastFailure,
     double SpentMonthUsd = 0,
     double MaxMonthUsd = 0,
-    int UnresolvedCancels = 0);
+    int UnresolvedCancels = 0,
+    bool LedgerUsable = true);
 
 /// <summary>One control of the Settings card: on or off, and why when off (it becomes the tooltip).</summary>
 public sealed record CloudControl(bool Enabled, string? DisabledReason)
@@ -83,6 +86,15 @@ public static class CloudBackendStateModel
         }
 
         const string needOn = "Turn cloud rendering on first.";
+        if (!f.LedgerUsable)
+        {
+            var ledgerKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
+            var ledgerEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
+            return View(CloudBackendState.LedgerUnavailable,
+                "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced. Cloud jobs wait until it can: close any program that has the Host's data folder open, or update the Host.",
+                CloudPrimaryAction.RecheckLedger, "Check again", false, "ledger_unavailable", CloudControl.On, ledgerKey, ledgerEndpoint, CloudControl.On, CloudControl.On);
+        }
+
         var ackKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
         var ackEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
         if (f.UnresolvedCancels > 0)

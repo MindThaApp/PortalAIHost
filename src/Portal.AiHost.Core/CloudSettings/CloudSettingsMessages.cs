@@ -45,6 +45,9 @@ public sealed class CloudSettingsSaveCommand
 
     /// <summary>The owner checked the provider after a failed cancel: new cloud jobs may run again.</summary>
     public bool? AcknowledgeCancelFailures { get; init; }
+
+    /// <summary>Read the spend record again after the owner fixed what blocked it.</summary>
+    public bool? RecheckLedger { get; init; }
     public int? IdleCancelSeconds { get; init; }
 }
 
@@ -120,6 +123,11 @@ public static class CloudSettingsApi
             if (cmd.MaxDayUsd is { } day) s.MaxDayUsd = day;
             if (cmd.IdleCancelSeconds is { } idle) s.IdleCancelSeconds = idle;
         });
+        if (cmd.RecheckLedger == true)
+        {
+            service.RecheckLedger();
+        }
+
         if (cmd.AcknowledgeCancelFailures == true)
         {
             service.AcknowledgeCancelFailures();

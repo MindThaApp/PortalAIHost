@@ -1,7 +1,9 @@
 using System.Net;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Backends;
 using Portal.AiHost.Core.Cloud;
+using Portal.AiHost.Core.Tests.Backends;
 using Xunit;
 
 namespace Portal.AiHost.Core.Tests.Cloud;
@@ -310,13 +312,10 @@ public sealed class CloudRenderServiceTests
     }
 
     [Fact]
-    public async Task A_job_is_not_sent_when_other_runs_in_progress_use_up_the_day_cap()
+    public async Task A_second_cloud_job_is_not_sent_while_another_one_is_running()
     {
-        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
-        var other = rig.Spend.BeginRun();
-        rig.Spend.Progress(other, 9.95);
-        rig.Handler.ExecutionMsPerStatus = 1000;
-        rig.Handler.FinalStatus = "IN_PROGRESS";
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.MaxJobUsd = 5; });
+        var other = rig.Spend.BeginRun(); // a job is running: cloud jobs run one at a time, so no cap can be passed together
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
         Assert.Equal(0, rig.Handler.CallsTo("/run"));
@@ -464,19 +463,6 @@ public sealed class CloudRenderServiceTests
     }
 
     [Fact]
-    public async Task Another_run_reserving_the_cap_stops_a_second_job_before_it_is_sent()
-    {
-        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 6; s.MaxDayUsd = 10; });
-        var other = rig.Spend.BeginRun(6);
-
-        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
-
-        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.DoesNotContain(rig.Handler.Calls, c => c.Path.EndsWith("/run", StringComparison.Ordinal));
-        rig.Spend.EndRun(other);
-    }
-
-    [Fact]
     public void Adding_spend_never_drops_the_ids_of_jobs_still_pending_or_flagged()
     {
         using var rig = new CloudRig();
@@ -514,5 +500,54 @@ public sealed class CloudRenderServiceTests
 
         Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
         Assert.Empty(rig.Spend.UnresolvedCancels());
+    }
+
+    [Fact]
+    public void A_spend_record_that_cannot_be_read_or_saved_refuses_cloud_jobs_until_it_can()
+    {
+        using var rig = new CloudRig();
+        File.WriteAllText(Path.Combine(rig.Root, CloudSpendStore.FileName), """{"schema_version":99,"settings":{}}""");
+        var bad = new CloudSpendStore(rig.Root, rig.Time);
+        Assert.False(bad.LedgerUsable);
+        var service = new CloudRenderService(rig.Store, bad, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
+            new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1) });
+
+        var view = service.State();
+
+        Assert.Equal(CloudBackendState.LedgerUnavailable, view.State);
+        Assert.Equal(CloudPrimaryAction.RecheckLedger, view.PrimaryAction);
+        Assert.False(view.Available);
+        Assert.Throws<ApiException>(() => service.RequireReady());
+
+        File.Delete(Path.Combine(rig.Root, CloudSpendStore.FileName));
+        service.RecheckLedger();
+        Assert.True(bad.LedgerUsable);
+        Assert.NotEqual(CloudBackendState.LedgerUnavailable, service.State().State);
+    }
+
+    [Fact]
+    public void The_cloud_scheduler_slot_is_one_and_runs_never_overlap()
+    {
+        // Guard: the day and month caps are enforced per run because only one cloud job runs at a time.
+        Assert.Equal(1, new Portal.AiHost.Core.Scheduling.FairSchedulerOptions().DefaultSlots);
+        using var rig = new CloudRig();
+        var first = rig.Spend.TryBeginExclusiveRun(1);
+        Assert.NotNull(first);
+        Assert.Null(rig.Spend.TryBeginExclusiveRun(1));
+        rig.Spend.EndRun(first!.Value);
+        Assert.NotNull(rig.Spend.TryBeginExclusiveRun(1));
+    }
+
+    [Fact]
+    public void An_unusable_shared_budget_refuses_cloud_jobs_with_the_same_state()
+    {
+        using var rig = new CloudRig();
+        rig.Budget.LedgerUsable = false;
+
+        var view = rig.Service.State();
+
+        Assert.Equal(CloudBackendState.LedgerUnavailable, view.State);
+        Assert.False(view.Available);
+        Assert.Throws<ApiException>(() => rig.Service.RequireReady());
     }
 }

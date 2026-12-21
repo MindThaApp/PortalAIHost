@@ -2332,4 +2332,5 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Ich habe den Anbieter geprüft</value></data>
+  <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Erneut prüfen</value></data>
 </root>

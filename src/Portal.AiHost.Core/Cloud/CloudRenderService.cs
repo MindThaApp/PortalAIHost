@@ -42,6 +42,12 @@ public interface IMonthlyCloudBudget
     /// <summary>The monthly cap in US dollars; zero or less means paused.</summary>
     decimal MonthlyCap { get; }
 
+    /// <summary>False when the budget's record cannot be read or saved (locked, newer version, damaged): no cloud job may be sent then.</summary>
+    bool LedgerUsable { get; }
+
+    /// <summary>Reads the record again after the owner fixed what blocked it.</summary>
+    void Reload();
+
     /// <summary>Everything spent in the cloud this UTC month, all providers together.</summary>
     decimal SpentThisMonth();
 
@@ -104,7 +110,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count);
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true));
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -346,21 +352,15 @@ public sealed class CloudRenderService
         }
 
         var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
-        var runId = _spend.BeginRun(jobCap);
+        // Cloud jobs run one at a time: the check and the start are one step, so two jobs can never pass the caps together.
+        var runId = _spend.TryBeginExclusiveRun(jobCap) ??
+            throw new CloudProviderException(CloudFailureReasons.Cap, "Another cloud job is still running. Cloud jobs run one at a time.");
         var started = _o.Time.GetUtcNow();
         var cost = 0.0;
         string? remote = null;
         var finished = false;
         try
         {
-            // Check again with every other run's reserved cost counted (check and reserve are one step under the store's lock).
-            var othersAtStart = _spend.InFlightTotal(runId);
-            if (othersAtStart > 0 && (_spend.SpentToday() + othersAtStart + jobCap > s.MaxDayUsd ||
-                                      (MonthCap() > 0 && MonthSpent() + othersAtStart + jobCap > MonthCap())))
-            {
-                throw new CloudProviderException(CloudFailureReasons.Cap, "Other cloud jobs in progress use up the day or month cap. This job was not sent.");
-            }
-
             if (_spend.UnresolvedCancels().Count > 0)
             {
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed, "A cloud job's cancel failed meanwhile. New cloud jobs wait until you have checked the provider.");
@@ -539,4 +539,11 @@ public sealed class CloudRenderService
 
     /// <summary>The owner checked the provider: new cloud jobs may run again.</summary>
     public void AcknowledgeCancelFailures() => _spend.ClearUnresolvedCancels();
+
+    /// <summary>The owner fixed what blocked the spend record: read it again.</summary>
+    public void RecheckLedger()
+    {
+        _spend.Reload();
+        _o.Budget?.Reload();
+    }
 }

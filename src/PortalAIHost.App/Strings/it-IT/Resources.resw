@@ -2332,4 +2332,5 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Ho controllato il fornitore</value></data>
+  <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Controlla di nuovo</value></data>
 </root>

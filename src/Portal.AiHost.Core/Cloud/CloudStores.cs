@@ -132,7 +132,36 @@ public sealed class CloudSpendStore
         _data = _file.Load();
         _data.Days ??= new();
         _data.PendingJobs ??= new();
-        if (_data.PendingJobs.Count > 0)
+        MigratePending();
+    }
+
+    /// <summary>
+    /// False when the spend record could not be read (locked) or was written by a newer version: saving is refused then, so
+    /// the day cap and the pending ids cannot be kept and no cloud job may be sent.
+    /// </summary>
+    public bool LedgerUsable
+    {
+        get { lock (_gate) return _file.LoadState is not (SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema); }
+    }
+
+    /// <summary>Reads the file again (the owner closed what locked it). Ids held in memory are kept.</summary>
+    public void Reload()
+    {
+        lock (_gate)
+        {
+            var memory = (_data.UnresolvedCancels ?? new()).Concat(_data.PendingJobs ?? new()).ToList();
+            var loaded = _file.Load();
+            loaded.Days ??= new();
+            loaded.PendingJobs ??= new();
+            loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
+            _data = loaded;
+            MigratePending();
+        }
+    }
+
+    private void MigratePending()
+    {
+        if (_data.PendingJobs!.Count > 0)
         {
             // The last run ended without seeing these jobs finish (crash, kill, power loss): they may still run and bill.
             var next = new CloudSpendData
@@ -181,6 +210,19 @@ public sealed class CloudSpendStore
     private readonly Dictionary<Guid, double> _inFlight = new();
 
     /// <summary>Registers a cloud run that is starting: its cost so far counts against the caps of every other run.</summary>
+    /// <summary>Starts a run only when no other cloud run is in progress (one check and one insert under the lock); null otherwise.</summary>
+    public Guid? TryBeginExclusiveRun(double reserveUsd)
+    {
+        lock (_gate)
+        {
+            if (_inFlight.Count > 0) return null;
+            var id = Guid.NewGuid();
+            _inFlight[id] = reserveUsd;
+            _reserved[id] = reserveUsd;
+            return id;
+        }
+    }
+
     public Guid BeginRun(double reserveUsd = 0)
     {
         var id = Guid.NewGuid();

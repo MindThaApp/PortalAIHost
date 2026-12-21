@@ -27,6 +27,23 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         _state = Load(_path);
     }
 
+    /// <summary>Why the file could not be used (locked, newer version, damaged), or null when it is in use. While set, nothing is ever written to the file.</summary>
+    public string? UnusableReason { get; private set; }
+
+    /// <summary>False while the policy, cap and spend record cannot be trusted: cloud sends must be refused then.</summary>
+    public bool LedgerUsable => UnusableReason is null;
+
+    /// <summary>Reads the file again (the owner closed what locked it, or restored it).</summary>
+    public void Reload()
+    {
+        lock (_gate)
+        {
+            _state = Load(_path);
+        }
+
+        Changed?.Invoke();
+    }
+
     public event Action? Changed;
 
     public RoutingPolicy Policy
@@ -121,6 +138,7 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
 
     private void Save()
     {
+        if (UnusableReason is not null) return; // the file on disk is never overwritten while it cannot be understood
         try
         {
             var bytes = JsonSerializer.SerializeToUtf8Bytes(_state, RoutingJsonContext.Default.RoutingStateFile);
@@ -132,20 +150,44 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         }
     }
 
-    private static RoutingStateFile Load(string path)
+    private RoutingStateFile Load(string path)
     {
+        UnusableReason = null;
         try
         {
             var info = new FileInfo(path);
-            if (!info.Exists || info.Length > 256 * 1024) return new RoutingStateFile();
+            if (!info.Exists) return new RoutingStateFile();
+            if (info.Length > 256 * 1024) return Unusable(path, "too large");
             var s = JsonSerializer.Deserialize(File.ReadAllBytes(path), RoutingJsonContext.Default.RoutingStateFile);
-            if (s is null || s.MonthlyCap <= 0m) return new RoutingStateFile();
+            if (s is null || s.MonthlyCap <= 0m || s.SchemaVersion < 1) return Unusable(path, "damaged");
+            if (s.SchemaVersion > 1) return Unusable(path, "newer version");
             s.Spend ??= new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
             return s;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (JsonException)
         {
+            return Unusable(path, "damaged");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            UnusableReason = "locked";
             return new RoutingStateFile();
         }
+    }
+
+    /// <summary>The file exists but cannot be understood: keep a timestamped copy, run on defaults in memory, never write over it.</summary>
+    private RoutingStateFile Unusable(string path, string reason)
+    {
+        try
+        {
+            AtomicFile.CopyToUniqueBackup(path, Path.GetFileNameWithoutExtension(path) + ".unreadable.bak");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // The original stays untouched either way.
+        }
+
+        UnusableReason = reason;
+        return new RoutingStateFile();
     }
 }

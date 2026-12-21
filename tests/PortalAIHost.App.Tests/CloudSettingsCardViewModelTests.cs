@@ -23,8 +23,8 @@ public class CloudSettingsCardViewModelTests
     };
 
     private static CloudBackendFacts Facts(bool personal = true, bool enabled = true, bool fake = false, bool key = true, bool endpoint = true,
-        double spent = 0, double maxDay = 10, int failures = 0, string? last = null, int unresolved = 0) =>
-        new(personal, enabled, fake, key, endpoint, spent, maxDay, failures, last, 0, 0, unresolved);
+        double spent = 0, double maxDay = 10, int failures = 0, string? last = null, int unresolved = 0, bool ledger = true) =>
+        new(personal, enabled, fake, key, endpoint, spent, maxDay, failures, last, 0, 0, unresolved, ledger);
 
     private static CloudSettingsCardModel Card(CloudSettingsAnswer a, CloudCardDraft? draft = null) =>
         CloudSettingsCardModel.From(a, draft ?? CloudCardDraft.Of(a));
@@ -38,6 +38,7 @@ public class CloudSettingsCardViewModelTests
         CloudBackendState.CapReached,
         CloudBackendState.ProviderFailing,
         CloudBackendState.CancelFailed,
+        CloudBackendState.LedgerUnavailable,
         CloudBackendState.Ready,
     };
 
@@ -50,6 +51,7 @@ public class CloudSettingsCardViewModelTests
         CloudBackendState.CapReached => Answer(Facts(spent: 10)),
         CloudBackendState.ProviderFailing => Answer(Facts(failures: 3, last: "The provider refused the key.")),
         CloudBackendState.CancelFailed => Answer(Facts(unresolved: 1)),
+        CloudBackendState.LedgerUnavailable => Answer(Facts(ledger: false)),
         _ => Answer(Facts()),
     };
 
@@ -65,11 +67,11 @@ public class CloudSettingsCardViewModelTests
     }
 
     [Fact]
-    public void The_eight_states_have_eight_different_status_lines()
+    public void The_nine_states_have_nine_different_status_lines()
     {
         var lines = Enum.GetValues<CloudBackendState>().Select(s => Card(ForState(s)).StatusLine).ToList();
-        Assert.Equal(8, lines.Count);
-        Assert.Equal(8, lines.Distinct().Count());
+        Assert.Equal(9, lines.Count);
+        Assert.Equal(9, lines.Distinct().Count());
     }
 
     [Theory]
@@ -80,6 +82,7 @@ public class CloudSettingsCardViewModelTests
     [InlineData(CloudBackendState.CapReached, CloudPrimaryAction.RaiseCap)]
     [InlineData(CloudBackendState.ProviderFailing, CloudPrimaryAction.TestConnection)]
     [InlineData(CloudBackendState.CancelFailed, CloudPrimaryAction.AcknowledgeCancel)]
+    [InlineData(CloudBackendState.LedgerUnavailable, CloudPrimaryAction.RecheckLedger)]
     [InlineData(CloudBackendState.Ready, CloudPrimaryAction.TestConnection)]
     public void Every_state_has_one_primary_action(CloudBackendState state, CloudPrimaryAction action)
     {

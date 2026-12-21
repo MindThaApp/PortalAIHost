@@ -93,6 +93,8 @@ internal sealed class AutoAdvanceTime : TimeProvider
 internal sealed class TestBudget : IMonthlyCloudBudget
 {
     public decimal MonthlyCap { get; set; } = 1_000_000m;
+    public bool LedgerUsable { get; set; } = true;
+    public void Reload() { }
     public decimal Spent { get; set; }
     public List<(string Provider, decimal Usd)> Recorded { get; } = [];
     public decimal SpentThisMonth() => Spent + Recorded.Sum(r => r.Usd);
