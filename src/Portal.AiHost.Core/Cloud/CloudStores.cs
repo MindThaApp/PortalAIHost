@@ -141,6 +141,7 @@ public sealed class CloudSpendStore
         _data = _file.Load();
         _data.Days ??= new();
         _data.PendingJobs ??= new();
+        Sanitize(_data);
         MigratePending();
     }
 
@@ -197,10 +198,19 @@ public sealed class CloudSpendStore
             var loaded = _file.Load();
             loaded.Days ??= new();
             loaded.PendingJobs ??= new();
+            Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
             _data = loaded;
             MigratePending();
         }
+    }
+
+    /// <summary>A damaged file cannot make the owed amount or an estimate negative, not-a-number or too large to count.</summary>
+    private static void Sanitize(CloudSpendData d)
+    {
+        static double Clean(double v) => double.IsNaN(v) || v < 0 ? 0 : Math.Min(v, 1_000_000);
+        d.OwedToMonthUsd = Clean(d.OwedToMonthUsd);
+        d.PendingEstimates = (d.PendingEstimates ?? new()).ToDictionary(e => e.Key, e => Clean(e.Value));
     }
 
     /// <summary>Every rebuild of the record keeps the estimates of jobs still pending and what is owed to the monthly budget.</summary>
@@ -483,6 +493,7 @@ public sealed class CloudSpendStore
             };
             Carry(next);
             next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
+            next.OwedToMonthUsd += usd; // the service passes it on to the monthly budget and clears it
             foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
             {
                 next.Days.Remove(old);

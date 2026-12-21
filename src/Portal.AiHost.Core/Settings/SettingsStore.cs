@@ -165,8 +165,15 @@ public sealed class SettingsStore<T>
             catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
             {
                 // Keep the unreadable file as a backup before anything can later replace it.
-                LastBackupPath = AtomicFile.CopyToUniqueBackupOnce(_path,
-                    Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak", raw);
+                try
+                {
+                    LastBackupPath = AtomicFile.CopyToUniqueBackupOnce(_path,
+                        Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak", raw);
+                }
+                catch (Exception copyFailed) when (copyFailed is IOException or UnauthorizedAccessException)
+                {
+                    LastBackupPath = null; // no copy could be made: the file stays as it is and is still never written over
+                }
                 LoadState = SettingsLoadState.Corrupt;
                 _current = _defaults();
                 return _current;

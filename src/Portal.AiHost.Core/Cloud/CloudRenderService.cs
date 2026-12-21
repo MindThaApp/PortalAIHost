@@ -105,7 +105,7 @@ public sealed class CloudRenderService
             budget.Record(CloudBackendIds.GpuVideoLedger, (decimal)owed);
             _spend.SettledToMonth(owed); // told first, cleared second: a crash between counts it twice, never zero times
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or OverflowException)
         {
             _o.Log?.Invoke("Cloud spend could not be passed to the monthly budget: " + ex.GetType().Name);
         }
@@ -380,6 +380,7 @@ public sealed class CloudRenderService
         var cost = 0.0;
         string? remote = null;
         var finished = false;
+        var costRecorded = false;
         try
         {
             if (_spend.UnresolvedCancels().Count > 0)
@@ -446,6 +447,8 @@ public sealed class CloudRenderService
                 {
                     case CloudJobState.Completed when st.Output is { } output:
                         finished = true; // the provider is done: a failed download must not trigger a cancel
+                        RecordCost(cost); // counted BEFORE the pending entry goes: a kill during the download must not leave the job uncounted
+                        costRecorded = true;
                         _spend.ClearPending(remote);
                         var file = await provider.FetchOutputAsync(output, ct).ConfigureAwait(false);
                         NoteSuccess();
@@ -522,8 +525,7 @@ public sealed class CloudRenderService
             {
                 try
                 {
-                    _spend.Add(cost);
-                    _o.Budget?.Record(CloudBackendIds.GpuVideoLedger, (decimal)cost);
+                    if (!costRecorded) RecordCost(cost);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
                 {
@@ -540,6 +542,13 @@ public sealed class CloudRenderService
                 _spend.EndRun(runId);
             }
         }
+    }
+
+    /// <summary>The day ledger counts the cost, then the shared monthly budget is told (through what the day ledger owes it).</summary>
+    private void RecordCost(double cost)
+    {
+        _spend.Add(cost);
+        SettleOwedToMonth();
     }
 
     private const string UnknownSubmitId = "unknown job (submit unanswered)";

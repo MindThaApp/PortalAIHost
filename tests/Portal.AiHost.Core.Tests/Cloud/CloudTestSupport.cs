@@ -14,6 +14,10 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
     public string FinalStatus { get; set; } = "COMPLETED";
     public double ExecutionMsPerStatus { get; set; } = 1000;
     public string? OutputJson { get; set; }
+    /// <summary>Called when the result file is downloaded (a request to a host other than the API).</summary>
+    public Action? OnDownload { get; set; }
+    /// <summary>Called when a cancel request arrives, before it is answered.</summary>
+    public Action? OnCancel { get; set; }
     public HttpStatusCode RunStatus { get; set; } = HttpStatusCode.OK;
     public HttpStatusCode StatusStatus { get; set; } = HttpStatusCode.OK;
     public HttpStatusCode CancelStatus { get; set; } = HttpStatusCode.OK;
@@ -29,6 +33,14 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
         }
 
         var path = request.RequestUri!.AbsolutePath;
+        if (request.RequestUri.Host.EndsWith("amazonaws.com", StringComparison.Ordinal))
+        {
+            OnDownload?.Invoke();
+            var mp4 = new byte[64];
+            Encoding.ASCII.GetBytes("ftypisom").CopyTo(mp4, 4);
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(mp4) };
+        }
+
         if (path.EndsWith("/run", StringComparison.Ordinal))
         {
             return Json(RunStatus, """{"id":"job-1","status":"IN_QUEUE"}""");
@@ -36,6 +48,7 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
 
         if (path.Contains("/cancel/", StringComparison.Ordinal))
         {
+            OnCancel?.Invoke();
             return Json(CancelStatus, CancelStatus == HttpStatusCode.OK ? """{"id":"job-1","status":"CANCELLED"}""" : "{}");
         }
 

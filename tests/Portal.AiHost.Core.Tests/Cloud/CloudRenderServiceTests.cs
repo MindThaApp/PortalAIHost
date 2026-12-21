@@ -778,4 +778,67 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(7, rig.Spend.SpentToday(), 3);
         Assert.Equal(7, rig.Spend.OwedToMonth(), 3);
     }
+
+    [Fact]
+    public async Task A_finished_job_is_counted_before_the_download_so_a_kill_during_it_loses_nothing()
+    {
+        using var rig = new CloudRig();
+        var counted = -1.0;
+        rig.Handler.OutputJson = """{"video":"https://bucket.s3.amazonaws.com/out.mp4"}""";
+        rig.Handler.OnDownload = () => counted = new CloudSpendStore(rig.Root, rig.Time).SpentToday();
+
+        await rig.Service.RunAsync(Input(), Ignore, CancellationToken.None);
+
+        Assert.True(counted > 0, "the cost must be on disk before the output is fetched");
+        Assert.Equal(counted, rig.Spend.SpentToday(), 6); // and counted once, not again at the end
+    }
+
+    [Fact]
+    public void A_damaged_owed_or_estimate_cannot_make_the_cap_negative_or_crash_the_start()
+    {
+        using var rig = new CloudRig();
+        File.WriteAllText(Path.Combine(rig.Root, CloudSpendStore.FileName),
+            """{"schema_version":1,"settings":{"days":{},"owed_to_month_usd":-50,"pending_estimates":{"x":1e300},"pending_jobs":["x"]}}""");
+
+        var store = new CloudSpendStore(rig.Root, rig.Time);
+        var service = Restart(rig);
+
+        Assert.True(store.OwedToMonth() >= 0);
+        Assert.True(service.State() is not null);
+    }
+
+    [Fact]
+    public async Task A_kill_while_the_cancel_is_in_flight_still_counts_the_ceiling_after_the_restart()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.StatusStatus = HttpStatusCode.InternalServerError;
+        rig.Handler.CancelStatus = HttpStatusCode.BadGateway;
+        var jobCap = rig.Store.Snapshot().MaxJobUsd;
+        var afterKill = -1.0;
+        IReadOnlyList<string>? held = null;
+        rig.Handler.OnCancel = () =>
+        {
+            var restarted = new CloudSpendStore(rig.Root, rig.Time); // what the next start would see if the Host died right now
+            afterKill = restarted.SpentToday();
+            held = restarted.UnresolvedCancels();
+        };
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(jobCap, afterKill, 3); // the job may run to its ceiling: counted
+        Assert.Contains("job-1", held!);   // and held
+    }
+
+    [Fact]
+    public void A_kill_between_counting_the_cost_and_clearing_the_pending_entry_never_counts_less_than_the_cost()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-1", 5);
+        rig.Spend.Add(1.25); // the cost was counted, then the Host died before the pending entry was cleared
+
+        var restarted = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.True(restarted.SpentToday() >= 1.25); // the safe direction: at least the cost, plus the ceiling of the unseen job
+        Assert.Contains("job-1", restarted.UnresolvedCancels());
+    }
 }
