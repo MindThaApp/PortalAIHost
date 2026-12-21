@@ -23,6 +23,8 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
     public HttpStatusCode StatusStatus { get; set; } = HttpStatusCode.OK;
     public HttpStatusCode CancelStatus { get; set; } = HttpStatusCode.OK;
     public List<(HttpMethod Method, string Path, string Body, string? Auth)> Calls { get; } = [];
+    public List<Uri> RequestUris { get; } = [];
+    public Queue<HttpResponseMessage> DownloadResponses { get; } = new();
     private int _polls;
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
@@ -31,12 +33,18 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
         lock (Calls)
         {
             Calls.Add((request.Method, request.RequestUri!.AbsolutePath, body, request.Headers.Authorization?.ToString()));
+            RequestUris.Add(request.RequestUri!);
         }
 
         var path = request.RequestUri!.AbsolutePath;
-        if (request.RequestUri.Host.EndsWith("amazonaws.com", StringComparison.Ordinal))
+        if (!string.Equals(request.RequestUri.Host, RunPodServerlessProvider.ApiHost, StringComparison.OrdinalIgnoreCase))
         {
             OnDownload?.Invoke();
+            if (DownloadResponses.TryDequeue(out var scripted))
+            {
+                return scripted;
+            }
+
             var mp4 = new byte[64];
             Encoding.ASCII.GetBytes("ftypisom").CopyTo(mp4, 4);
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(mp4) };
@@ -94,6 +102,8 @@ internal sealed class ScriptedReplicate : HttpMessageHandler
     public string DownloadContentType { get; set; } = "video/mp4";
     public string PredictionId { get; set; } = "pred-1";
     public List<(HttpMethod Method, string Path, string Body, string? Auth)> Calls { get; } = [];
+    public List<Uri> RequestUris { get; } = [];
+    public Queue<HttpResponseMessage> DownloadResponses { get; } = new();
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
@@ -101,15 +111,26 @@ internal sealed class ScriptedReplicate : HttpMessageHandler
         lock (Calls)
         {
             Calls.Add((request.Method, request.RequestUri!.AbsolutePath, body, request.Headers.Authorization?.ToString()));
+            RequestUris.Add(request.RequestUri!);
         }
 
         var host = request.RequestUri!.Host;
         var path = request.RequestUri.AbsolutePath;
 
+        if (request.Method == HttpMethod.Get && !path.StartsWith("/v1/predictions", StringComparison.Ordinal))
+        {
+            if (DownloadResponses.TryDequeue(out var scripted))
+            {
+                OnDownload?.Invoke();
+                return scripted;
+            }
+        }
+
         if (string.Equals(host, "replicate.delivery", StringComparison.OrdinalIgnoreCase) ||
             host.EndsWith(".replicate.delivery", StringComparison.OrdinalIgnoreCase))
         {
             OnDownload?.Invoke();
+
             var payload = DownloadBytes;
             if (payload is null)
             {

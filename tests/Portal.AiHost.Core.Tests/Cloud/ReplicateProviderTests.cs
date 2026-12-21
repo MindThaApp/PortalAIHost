@@ -378,6 +378,83 @@ public sealed class ReplicateProviderTests
             provider.SubmitAsync(CloudRig.Request(), cts.Token));
     }
 
+    [Fact]
+    public async Task Fetch_output_follows_up_to_three_allowed_redirects()
+    {
+        var (p, h) = Make();
+        var mp4 = new byte[64];
+        Encoding.ASCII.GetBytes("ftypisom").CopyTo(mp4, 4);
+        h.DownloadBytes = mp4;
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://pbxt.replicate.delivery/hop1/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.TemporaryRedirect, "https://cdn.replicate.delivery/hop2/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.PermanentRedirect, "/hop3/clip.mp4"));
+
+        var file = await p.FetchOutputAsync(new CloudOutput(null, "https://replicate.delivery/pbxt/abc/clip.mp4", ".mp4"), CancellationToken.None);
+
+        Assert.Equal(mp4, file.Bytes);
+        Assert.Equal(4, h.RequestUris.Count);
+        Assert.Equal("https://cdn.replicate.delivery/hop3/clip.mp4", h.RequestUris[3].AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task Fetch_output_refuses_fourth_redirect_hop_without_extra_request()
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://pbxt.replicate.delivery/hop1/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn.replicate.delivery/hop2/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://api.replicate.com/v1/files/hop3/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://replicate.delivery/hop4/clip.mp4"));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://replicate.delivery/pbxt/abc/clip.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.Contains("too many", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(4, h.RequestUris.Count);
+    }
+
+    [Theory]
+    [InlineData("https://evil.example.com/clip.mp4")]
+    [InlineData("https://bucket.s3.amazonaws.com/clip.mp4")]
+    [InlineData("https://replicate.delivery.evil.com/clip.mp4")]
+    [InlineData("https://127.0.0.1/clip.mp4")]
+    [InlineData("https://169.254.169.254/latest")]
+    [InlineData("http://replicate.delivery/clip.mp4")]
+    [InlineData("https://replicate.delivery:8443/clip.mp4")]
+    [InlineData("//evil.example.com/clip.mp4")]
+    public async Task Fetch_output_refuses_redirect_to_disallowed_target_with_zero_requests_to_it(string target)
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, target));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://replicate.delivery/pbxt/abc/clip.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.DoesNotContain("HTTP 302", ex.Message, StringComparison.Ordinal);
+        var only = Assert.Single(h.RequestUris);
+        Assert.Equal("replicate.delivery", only.Host);
+    }
+
+    [Fact]
+    public async Task Fetch_output_refuses_second_hop_redirect_to_disallowed_host_without_requesting_it()
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://pbxt.replicate.delivery/hop1/clip.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.TemporaryRedirect, "https://evil.example.com/clip.mp4"));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://replicate.delivery/pbxt/abc/clip.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.DoesNotContain("HTTP 307", ex.Message, StringComparison.Ordinal);
+        Assert.Equal(2, h.RequestUris.Count);
+        Assert.DoesNotContain(h.RequestUris, u => u.Host.Equals("evil.example.com", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static HttpResponseMessage Redirect(HttpStatusCode status, string location) =>
+        new(status) { Headers = { Location = new Uri(location, UriKind.RelativeOrAbsolute) } };
+
     private sealed class SlowBodyHandler(bool bareOperationCanceled) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>

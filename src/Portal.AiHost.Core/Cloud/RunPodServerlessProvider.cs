@@ -125,42 +125,10 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
 
     public async Task<ComfyUiOutputFile> FetchOutputAsync(CloudOutput output, CancellationToken ct)
     {
-        if (output.Bytes is { } inline)
-        {
-            return new ComfyUiOutputFile(inline, output.Extension, ContentTypeOf(output.Extension));
-        }
+        var bytes = output.Bytes
+            ?? await CloudGuard.DownloadBytesAsync(_http, output.Url, MaxOutputBytes, ct).ConfigureAwait(false);
 
-        var uri = CloudGuard.ParseDownload(output.Url, out var error)
-            ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, error ?? "The result address is not valid.");
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        cts.CancelAfter(TimeSpan.FromMinutes(10));
-        using var resp = await _http.SendAsync(new HttpRequestMessage(HttpMethod.Get, uri), HttpCompletionOption.ResponseHeadersRead,
-            cts.Token).ConfigureAwait(false);
-        if (!resp.IsSuccessStatusCode)
-        {
-            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, $"The result could not be downloaded (HTTP {(int)resp.StatusCode}).");
-        }
-
-        if (resp.Content.Headers.ContentLength is > MaxOutputBytes)
-        {
-            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
-        }
-
-        await using var stream = await resp.Content.ReadAsStreamAsync(cts.Token).ConfigureAwait(false);
-        using var ms = new MemoryStream();
-        var buffer = new byte[81920];
-        int read;
-        while ((read = await stream.ReadAsync(buffer, cts.Token).ConfigureAwait(false)) > 0)
-        {
-            if (ms.Length + read > MaxOutputBytes)
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
-            }
-
-            ms.Write(buffer, 0, read);
-        }
-
-        return new ComfyUiOutputFile(ms.ToArray(), output.Extension, ContentTypeOf(output.Extension));
+        return new ComfyUiOutputFile(bytes, output.Extension, ContentTypeOf(output.Extension));
     }
 
     private async Task<JsonDocument> SendAsync(HttpMethod method, string path, string? json, CancellationToken ct)

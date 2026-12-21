@@ -194,64 +194,14 @@ public sealed class ReplicateProvider : ICloudRenderProvider
 
     public async Task<ComfyUiOutputFile> FetchOutputAsync(CloudOutput output, CancellationToken ct)
     {
-        byte[] bytes;
-        if (output.Bytes is { } inline)
-        {
-            bytes = inline;
-        }
-        else
-        {
-            var uri = CloudGuard.ParseDownload(output.Url, out var error)
-                ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, error ?? "The result address is not valid.");
-            if (!IsAllowedDownloadHost(uri.IdnHost))
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result host is not allowed.");
-            }
-
-            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            cts.CancelAfter(TimeSpan.FromMinutes(10));
-            using var resp = await _http.SendAsync(new HttpRequestMessage(HttpMethod.Get, uri), HttpCompletionOption.ResponseHeadersRead,
-                cts.Token).ConfigureAwait(false);
-
-            if (resp.RequestMessage?.RequestUri is { } finalUri &&
-                (CloudGuard.ParseDownload(finalUri.AbsoluteUri, out _) is null || !IsAllowedDownloadHost(finalUri.IdnHost)))
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result host is not allowed.");
-            }
-
-            if (!resp.IsSuccessStatusCode)
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed,
-                    $"The result could not be downloaded (HTTP {(int)resp.StatusCode}).");
-            }
-
-            if (resp.Content.Headers.ContentType?.MediaType is { Length: > 0 } mediaType &&
-                !IsAllowedVideoContentType(mediaType))
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is not a video file.");
-            }
-
-            if (resp.Content.Headers.ContentLength is > MaxOutputBytes)
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
-            }
-
-            await using var stream = await resp.Content.ReadAsStreamAsync(cts.Token).ConfigureAwait(false);
-            using var ms = new MemoryStream();
-            var buffer = new byte[81920];
-            int read;
-            while ((read = await stream.ReadAsync(buffer, cts.Token).ConfigureAwait(false)) > 0)
-            {
-                if (ms.Length + read > MaxOutputBytes)
-                {
-                    throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
-                }
-
-                ms.Write(buffer, 0, read);
-            }
-
-            bytes = ms.ToArray();
-        }
+        var bytes = output.Bytes
+            ?? await CloudGuard.DownloadBytesAsync(
+                _http,
+                output.Url,
+                MaxOutputBytes,
+                ct,
+                IsAllowedDownloadHost,
+                IsAllowedVideoContentType).ConfigureAwait(false);
 
         var sniffed = SniffVideoExtension(bytes)
             ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is not a video file.");

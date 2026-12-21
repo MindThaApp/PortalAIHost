@@ -1,4 +1,5 @@
 using System.Net;
+using Portal.AiHost.Contracts;
 
 namespace Portal.AiHost.Core.Cloud;
 
@@ -56,6 +57,122 @@ public static class CloudGuard
 
         return uri;
     }
+
+    internal const int MaxDownloadRedirects = 3;
+
+    /// <summary>
+    /// Downloads result bytes from <paramref name="url"/> without following redirects automatically.
+    /// Each redirect hop is checked with <see cref="ParseDownload"/> and <paramref name="isAllowedHost"/> before the next request is sent.
+    /// </summary>
+    internal static async Task<byte[]> DownloadBytesAsync(
+        HttpClient http,
+        string? url,
+        int maxBytes,
+        CancellationToken ct,
+        Func<string, bool>? isAllowedHost = null,
+        Func<string, bool>? isAllowedContentType = null)
+    {
+        var currentUri = ValidateDownloadUri(url, isAllowedHost);
+
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(TimeSpan.FromMinutes(10));
+
+        for (var redirects = 0; ; redirects++)
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Get, currentUri);
+            using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cts.Token).ConfigureAwait(false);
+
+            if (resp.RequestMessage?.RequestUri is { } actualUri &&
+                actualUri != currentUri &&
+                (ParseDownload(actualUri.AbsoluteUri, out _) is null || (isAllowedHost is not null && !isAllowedHost(actualUri.IdnHost))))
+            {
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result host is not allowed.");
+            }
+
+            if (IsRedirectStatus(resp.StatusCode))
+            {
+                if (redirects >= MaxDownloadRedirects)
+                {
+                    throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result redirected too many times.");
+                }
+
+                currentUri = ResolveRedirectTarget(currentUri, resp, isAllowedHost);
+                continue;
+            }
+
+            if (!resp.IsSuccessStatusCode)
+            {
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed,
+                    $"The result could not be downloaded (HTTP {(int)resp.StatusCode}).");
+            }
+
+            if (isAllowedContentType is not null &&
+                resp.Content.Headers.ContentType?.MediaType is { Length: > 0 } mediaType &&
+                !isAllowedContentType(mediaType))
+            {
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is not a video file.");
+            }
+
+            if (resp.Content.Headers.ContentLength is > 0 && resp.Content.Headers.ContentLength > maxBytes)
+            {
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
+            }
+
+            await using var stream = await resp.Content.ReadAsStreamAsync(cts.Token).ConfigureAwait(false);
+            using var ms = new MemoryStream();
+            var buffer = new byte[81920];
+            int read;
+            while ((read = await stream.ReadAsync(buffer, cts.Token).ConfigureAwait(false)) > 0)
+            {
+                if (ms.Length + read > maxBytes)
+                {
+                    throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result is too large.");
+                }
+
+                ms.Write(buffer, 0, read);
+            }
+
+            return ms.ToArray();
+        }
+    }
+
+    private static Uri ValidateDownloadUri(string? url, Func<string, bool>? isAllowedHost)
+    {
+        var uri = ParseDownload(url, out var error)
+            ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, error ?? "The result address is not valid.");
+        if (isAllowedHost is not null && !isAllowedHost(uri.IdnHost))
+        {
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result host is not allowed.");
+        }
+
+        return uri;
+    }
+
+    private static Uri ResolveRedirectTarget(Uri currentUri, HttpResponseMessage resp, Func<string, bool>? isAllowedHost)
+    {
+        var location = resp.Headers.Location
+            ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed,
+                $"The result could not be downloaded (HTTP {(int)resp.StatusCode}).");
+
+        if (location.IsAbsoluteUri)
+        {
+            return ValidateDownloadUri(location.AbsoluteUri, isAllowedHost);
+        }
+
+        if (!Uri.TryCreate(currentUri, location, out var resolved))
+        {
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The result address is not valid.");
+        }
+
+        return ValidateDownloadUri(resolved.AbsoluteUri, isAllowedHost);
+    }
+
+    private static bool IsRedirectStatus(HttpStatusCode statusCode) => statusCode is
+        HttpStatusCode.MovedPermanently or
+        HttpStatusCode.Found or
+        HttpStatusCode.SeeOther or
+        HttpStatusCode.TemporaryRedirect or
+        HttpStatusCode.PermanentRedirect;
 
     private static bool TryParse(string? address, out Uri? uri, out string? error)
     {

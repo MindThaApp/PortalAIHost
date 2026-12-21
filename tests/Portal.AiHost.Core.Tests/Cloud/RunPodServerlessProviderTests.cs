@@ -166,4 +166,78 @@ public sealed class RunPodServerlessProviderTests
         Assert.Empty(h.Calls);
         Assert.False(RunPodServerlessProvider.IsValidEndpointId(endpoint));
     }
+
+    [Fact]
+    public async Task Fetch_output_follows_up_to_three_public_https_redirects()
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn1.example.com/hop1/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.TemporaryRedirect, "https://cdn2.example.com/hop2/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.PermanentRedirect, "/hop3/out.mp4"));
+
+        var file = await p.FetchOutputAsync(new CloudOutput(null, "https://bucket.s3.amazonaws.com/out.mp4", ".mp4"), CancellationToken.None);
+
+        Assert.Equal(64, file.Bytes.Length);
+        Assert.Equal(4, h.RequestUris.Count);
+        Assert.Equal("https://cdn2.example.com/hop3/out.mp4", h.RequestUris[3].AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task Fetch_output_refuses_fourth_redirect_hop_without_extra_request()
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn1.example.com/hop1/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn2.example.com/hop2/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn3.example.com/hop3/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn4.example.com/hop4/out.mp4"));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://bucket.s3.amazonaws.com/out.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.Contains("too many", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(4, h.RequestUris.Count);
+    }
+
+    [Theory]
+    [InlineData("https://127.0.0.1/x.mp4")]
+    [InlineData("https://192.168.1.5/x.mp4")]
+    [InlineData("https://169.254.169.254/latest")]
+    [InlineData("https://localhost/x.mp4")]
+    [InlineData("https://printer.local/x.mp4")]
+    [InlineData("http://bucket.s3.amazonaws.com/x.mp4")]
+    [InlineData("https://bucket.s3.amazonaws.com:8443/x.mp4")]
+    [InlineData("//127.0.0.1/x.mp4")]
+    public async Task Fetch_output_refuses_redirect_to_private_or_non_https_target_with_zero_requests_to_it(string target)
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, target));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://bucket.s3.amazonaws.com/out.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.DoesNotContain("HTTP 302", ex.Message, StringComparison.Ordinal);
+        var only = Assert.Single(h.RequestUris);
+        Assert.Equal("bucket.s3.amazonaws.com", only.Host);
+    }
+
+    [Fact]
+    public async Task Fetch_output_refuses_second_hop_redirect_to_lan_host_without_requesting_it()
+    {
+        var (p, h) = Make();
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.Found, "https://cdn1.example.com/hop1/out.mp4"));
+        h.DownloadResponses.Enqueue(Redirect(HttpStatusCode.TemporaryRedirect, "https://10.0.0.5/out.mp4"));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            p.FetchOutputAsync(new CloudOutput(null, "https://bucket.s3.amazonaws.com/out.mp4", ".mp4"), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.DoesNotContain("HTTP 307", ex.Message, StringComparison.Ordinal);
+        Assert.Equal(2, h.RequestUris.Count);
+        Assert.DoesNotContain(h.RequestUris, u => u.Host == "10.0.0.5");
+    }
+
+    private static HttpResponseMessage Redirect(HttpStatusCode status, string location) =>
+        new(status) { Headers = { Location = new Uri(location, UriKind.RelativeOrAbsolute) } };
 }
