@@ -119,7 +119,10 @@ public sealed class PackagingContractTests : IDisposable
         return (proc.ExitCode, stdout + err.Result);
     }
 
-    private static (int Code, string Output) RunDotnet(string workingDir, params string[] args)
+    private static (int Code, string Output) RunDotnet(string workingDir, params string[] args) =>
+        RunDotnet(workingDir, 300_000, args);
+
+    private static (int Code, string Output) RunDotnet(string workingDir, int timeoutMs, params string[] args)
     {
         var psi = new ProcessStartInfo("dotnet")
         {
@@ -137,7 +140,7 @@ public sealed class PackagingContractTests : IDisposable
         using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start dotnet.");
         var err = proc.StandardError.ReadToEndAsync();
         var stdout = proc.StandardOutput.ReadToEnd();
-        Assert.True(proc.WaitForExit(180_000), $"dotnet {string.Join(' ', args)} timed out.");
+        Assert.True(proc.WaitForExit(timeoutMs), $"dotnet {string.Join(' ', args)} timed out.");
         return (proc.ExitCode, stdout + err.Result);
     }
 
@@ -330,6 +333,12 @@ public sealed class PackagingContractTests : IDisposable
         foreach (var token in new[]
         {
             "_RepoRootDir",
+            "_RepoRootTail",
+            "_RepoRootTailLower",
+            "_RepoDriveUpper",
+            "_RepoDriveLower",
+            "_RepoRootCasings",
+            "_PathMapRepo",
             @"C:\Dev\=/_d/",
             @"c:\dev\=/_d/",
             "USERPROFILE",
@@ -359,6 +368,18 @@ public sealed class PackagingContractTests : IDisposable
         Assert.Contains("NeutralEditorConfigDirBegin", targetNames);
         Assert.Contains("_ScrubSentryProjectDirectoryAttribute", targetNames);
         Assert.Contains("_StripReleaseOutputSymbols", targetNames);
+        Assert.Contains("_AiHostPathMapOnDiskCasing", targetNames);
+
+        var usingTasks = doc.Descendants("UsingTask")
+            .Select(t => t.Attribute("TaskName")?.Value)
+            .Where(n => n is not null)
+            .ToHashSet(StringComparer.Ordinal);
+        Assert.Contains("AiHostCanonicalCasePath", usingTasks);
+
+        var casingTarget = doc.Descendants("Target")
+            .Single(t => t.Attribute("Name")?.Value == "_AiHostPathMapOnDiskCasing");
+        Assert.Equal("CoreCompile", casingTarget.Attribute("BeforeTargets")?.Value);
+        Assert.Contains("_RepoRootTail", casingTarget.Attribute("Condition")?.Value, StringComparison.Ordinal);
 
         var scrubTarget = doc.Descendants("Target")
             .Single(t => t.Attribute("Name")?.Value == "_ScrubSentryProjectDirectoryAttribute");
@@ -794,6 +815,108 @@ public sealed class PackagingContractTests : IDisposable
         {
             Assert.Equal("/_/", dir);
         }
+    }
+
+    [Fact]
+    public void Scratch_Release_Publish_App_Has_Zero_Leaks_When_Repo_Path_Casing_Changes_Between_Builds()
+    {
+        var root = RepoRoot();
+        var variants = IsUnderDevRoot(root)
+            ? new[] { @"C:\DEV\", @"C:\dev\", "all-lowercase", @"C:\Dev\" }
+            : new[] { "all-lowercase", "exact" };
+
+        var problems = new List<string>();
+        var first = true;
+        foreach (var variant in variants)
+        {
+            var spelled = RespellRoot(root, variant);
+            Assert.True(Directory.Exists(spelled), $"Respelled root does not exist: {spelled}");
+            var hits = RunScratchAppReleasePublishLeakScan(spelled, rebuild: first);
+            first = false;
+            if (hits.Count > 0)
+            {
+                problems.Add($"[{variant}] {string.Join(" | ", hits.Take(3))}");
+            }
+        }
+
+        Assert.True(problems.Count == 0, "Release App publish leak(s): " + string.Join(" || ", problems));
+    }
+
+    private static bool IsUnderDevRoot(string root)
+    {
+        const string devMarker = @"\Dev\";
+        return root.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase) == 2;
+    }
+
+    private static string RespellRoot(string root, string variant)
+    {
+        if (variant == "exact")
+        {
+            return root;
+        }
+
+        if (variant == "all-lowercase")
+        {
+            return root.ToLowerInvariant();
+        }
+
+        const string devMarker = @"\Dev\";
+        var idx = root.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase);
+        Assert.True(idx == 2, $"Repo root is not under <drive>:\\Dev\\: {root}");
+        var rest = root[(idx + devMarker.Length)..];
+        return variant switch
+        {
+            @"C:\Dev\" => @"C:\Dev\" + rest,
+            @"C:\dev\" => @"C:\dev\" + rest,
+            @"C:\DEV\" => @"C:\DEV\" + rest,
+            _ => throw new ArgumentOutOfRangeException(nameof(variant), variant, null),
+        };
+    }
+
+    private List<string> RunScratchAppReleasePublishLeakScan(string root, bool rebuild)
+    {
+        var scratch = Path.Combine(_tempDir, "app-rel-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(scratch);
+
+        var appCsproj = Path.Combine(root, "src", "PortalAIHost.App", "PortalAIHost.App.csproj");
+        var args = !rebuild
+            ? new[]
+            {
+                "publish",
+                appCsproj,
+                "-c", "Release",
+                "-r", "win-x64",
+                "-p:Platform=x64",
+                "-p:NoPdb=true",
+                "-p:Deterministic=true",
+                "-o", scratch,
+                "-m:1",
+                "-nr:false",
+                "-v", "q",
+                "--nologo",
+            }
+            : new[]
+            {
+                "msbuild",
+                appCsproj,
+                "-restore",
+                "-t:Rebuild;Publish",
+                "-p:Configuration=Release",
+                "-p:RuntimeIdentifier=win-x64",
+                "-p:_IsPublishing=true",
+                "-p:Platform=x64",
+                "-p:NoPdb=true",
+                "-p:Deterministic=true",
+                $"-p:PublishDir={scratch}\\",
+                "-m:1",
+                "-nr:false",
+                "-v", "q",
+                "-nologo",
+            };
+
+        var (code, output) = RunDotnet(root, args);
+        Assert.True(code == 0, $"Release App publish failed ({root}, code {code}): {output}");
+        return ScanDirectoryForLeaks(scratch, root, allowPdb: false);
     }
 
     [Fact]
