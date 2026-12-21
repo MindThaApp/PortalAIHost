@@ -2163,6 +2163,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     private int _cloudIdle = 600;
 
     public bool CloudPersonalBuild { get; set; } = true;
+
+    /// <summary>Harness only (this scripted host never runs in a shipped build): shows the card as if the spend record could not be written. Set with PORTALAIHOST_FAKE_CLOUD_LEDGER_NOT_SAVED=1; "Save again" clears it.</summary>
+    public bool CloudLedgerSaveFailed { get; set; } = Environment.GetEnvironmentVariable("PORTALAIHOST_FAKE_CLOUD_LEDGER_NOT_SAVED") == "1";
     public bool CloudUsesFake { get; set; }
     public double CloudSpentTodayUsd { get; set; }
     public int CloudRecentFailures { get; set; }
@@ -2173,7 +2176,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     {
         View = Portal.AiHost.Core.Cloud.CloudBackendStateModel.From(new Portal.AiHost.Core.Cloud.CloudBackendFacts(
             CloudPersonalBuild, _cloudEnabled, CloudUsesFake, _cloudHasKey, _cloudEndpoint.Length > 0, CloudSpentTodayUsd, _cloudMaxDay,
-            CloudRecentFailures, CloudLastFailure)),
+            CloudRecentFailures, CloudLastFailure, LedgerSaveFailed: CloudLedgerSaveFailed)),
         Enabled = _cloudEnabled,
         HasKey = _cloudHasKey,
         EndpointId = _cloudEndpoint,
@@ -2197,6 +2200,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate)
         {
             if (!CloudPersonalBuild) throw new HostRequestException(ErrorCodes.FeatureDisabled, CloudNow().View.StatusLine);
+            if (command.RetryLedgerSave == true) CloudLedgerSaveFailed = false;
             if (command.Enabled is { } on) _cloudEnabled = on;
             if (command.EndpointId is { } endpoint) _cloudEndpoint = endpoint.Trim();
             if (command.MaxJobUsd is { } job) _cloudMaxJob = job;

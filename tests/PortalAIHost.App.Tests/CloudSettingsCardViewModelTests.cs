@@ -514,4 +514,16 @@ public class CloudSettingsCardViewModelTests
         var other = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxDay = "20" });
         Assert.True(other.CanSaveCaps); // the other caps are not held back by a rounded month value
     }
+
+    [Fact]
+    public async Task The_harness_flag_shows_the_not_saved_state_and_save_again_clears_it()
+    {
+        var (rig, vm) = await LoadedAsync(h => h.CloudLedgerSaveFailed = true);
+        using var _ = rig;
+        Assert.Equal(CloudBackendState.LedgerNotSaved, vm.Card.State);
+        Assert.Equal(CloudPrimaryAction.SaveLedgerAgain, vm.Card.PrimaryAction);
+        Assert.True(vm.ShowPrimary);
+        await vm.RunPrimaryCommand.ExecuteAsync(null);
+        Assert.NotEqual(CloudBackendState.LedgerNotSaved, vm.Card.State);
+    }
 }
