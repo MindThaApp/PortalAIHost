@@ -25,8 +25,6 @@ public sealed class CloudSettingsAnswer
     public double MaxJobUsd { get; init; }
     public double MaxDayUsd { get; init; }
 
-    /// <summary>The per-month cap in US dollars; 0 means no monthly cap.</summary>
-    public double MaxMonthUsd { get; init; }
     public int IdleCancelSeconds { get; init; }
 
     /// <summary>Set by the connection test only: whether the provider answered.</summary>
@@ -44,8 +42,6 @@ public sealed class CloudSettingsSaveCommand
     public double? MaxJobUsd { get; init; }
     public double? MaxDayUsd { get; init; }
 
-    /// <summary>0 switches the monthly cap off.</summary>
-    public double? MaxMonthUsd { get; init; }
 
     /// <summary>The owner checked the provider after a failed cancel: new cloud jobs may run again.</summary>
     public bool? AcknowledgeCancelFailures { get; init; }
@@ -80,7 +76,6 @@ public static class CloudSettingsApi
             EndpointId = s.EndpointId,
             MaxJobUsd = s.MaxJobUsd,
             MaxDayUsd = s.MaxDayUsd,
-            MaxMonthUsd = s.MaxMonthUsd,
             IdleCancelSeconds = s.IdleCancelSeconds,
             TestOk = testOk,
             Message = message,
@@ -112,11 +107,6 @@ public static class CloudSettingsApi
 
         CheckAmount(cmd.MaxJobUsd, "max_job_usd", "The per-job cap");
         CheckAmount(cmd.MaxDayUsd, "max_day_usd", "The per-day cap");
-        if (cmd.MaxMonthUsd is { } month && (double.IsNaN(month) || double.IsInfinity(month) || month < 0))
-        {
-            throw new ApiException(ErrorCodes.InvalidRequest, "The per-month cap must be zero (off) or more.", "max_month_usd");
-        }
-
         if (cmd.IdleCancelSeconds is < 30 or > 3600)
         {
             throw new ApiException(ErrorCodes.InvalidRequest, "The idle cancel time must be between 30 and 3600 seconds.", "idle_cancel_seconds");
@@ -128,7 +118,6 @@ public static class CloudSettingsApi
             if (endpoint is not null) s.EndpointId = endpoint;
             if (cmd.MaxJobUsd is { } job) s.MaxJobUsd = job;
             if (cmd.MaxDayUsd is { } day) s.MaxDayUsd = day;
-            if (cmd.MaxMonthUsd is { } monthCap) s.MaxMonthUsd = monthCap;
             if (cmd.IdleCancelSeconds is { } idle) s.IdleCancelSeconds = idle;
         });
         if (cmd.AcknowledgeCancelFailures == true)

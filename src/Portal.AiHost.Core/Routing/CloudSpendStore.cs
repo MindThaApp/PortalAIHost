@@ -10,7 +10,7 @@ namespace Portal.AiHost.Core.Routing;
 /// provider ids and amounts only: never keys, prompts or answers. A missing or damaged file means defaults
 /// (local first, cap 10) and is replaced on the next change; it is never read as an error that blocks the app.
 /// </summary>
-public sealed class CloudSpendStore
+public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudget
 {
     public const string FileName = "cloud-routing.json";
     private const int MonthsKept = 13;

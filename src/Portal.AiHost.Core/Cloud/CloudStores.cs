@@ -30,9 +30,6 @@ public sealed class CloudRenderSettings
     public double MaxJobUsd { get; set; } = DefaultMaxJobUsd;
     public double MaxDayUsd { get; set; } = DefaultMaxDayUsd;
 
-    /// <summary>The per-month cap in US dollars; 0 (the default) means no monthly cap. Counts the per-day ledger of the current UTC month.</summary>
-    public double MaxMonthUsd { get; set; }
-
     /// <summary>A job still waiting for a GPU after this many seconds is cancelled.</summary>
     public int IdleCancelSeconds { get; set; } = DefaultIdleCancelSeconds;
 
@@ -46,7 +43,6 @@ public sealed class CloudRenderSettings
         c.PricePerGpuSecondUsd = Finite(c.PricePerGpuSecondUsd, DefaultPricePerGpuSecondUsd, 0, 0.1);
         c.MaxJobUsd = Finite(c.MaxJobUsd, DefaultMaxJobUsd, 0.01, 1000);
         c.MaxDayUsd = Finite(c.MaxDayUsd, DefaultMaxDayUsd, 0.01, 10000);
-        c.MaxMonthUsd = c.MaxMonthUsd <= 0 || double.IsNaN(c.MaxMonthUsd) ? 0 : Finite(c.MaxMonthUsd, 0, 0.01, 100000);
         c.IdleCancelSeconds = Math.Clamp(c.IdleCancelSeconds, 30, 3600);
         return c;
     }

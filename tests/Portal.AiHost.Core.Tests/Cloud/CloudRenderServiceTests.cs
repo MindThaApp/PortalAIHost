@@ -230,22 +230,23 @@ public sealed class CloudRenderServiceTests
     public void There_is_no_monthly_cap_until_one_is_set_and_then_submit_refuses_a_job_over_it()
     {
         using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 1000; });
-        rig.Spend.Add(50);
-        rig.Service.CheckCaps(40, null); // no monthly cap by default
+        rig.Budget.Spent = 50;
+        rig.Service.CheckCaps(40, null); // the shared cap is far away
 
-        rig.Service.UpdateSettings(s => s.MaxMonthUsd = 60);
+        rig.Budget.MonthlyCap = 60;
         rig.Service.CheckCaps(9, null);
         var month = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(11, null));
         Assert.Equal(ErrorCodes.CloudCapReached, month.Code);
-        Assert.Contains("this month's cap", month.Message);
+        Assert.Contains("this month's cloud budget", month.Message);
         Assert.Equal("cap", month.Details!["reason"].GetString());
     }
 
     [Fact]
     public async Task A_running_job_that_would_pass_the_monthly_cap_is_cancelled()
     {
-        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.MaxMonthUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
-        rig.Spend.Add(9.95);
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
+        rig.Budget.MonthlyCap = 10;
+        rig.Budget.Spent = 9.95m;
         rig.Handler.ExecutionMsPerStatus = 1000;
         rig.Handler.FinalStatus = "IN_PROGRESS";
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
@@ -256,9 +257,10 @@ public sealed class CloudRenderServiceTests
     [Fact]
     public void A_used_up_monthly_cap_is_a_cap_reached_state_with_its_own_sentence()
     {
-        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.MaxMonthUsd = 5; });
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; });
+        rig.Budget.MonthlyCap = 5;
         Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
-        rig.Spend.Add(5);
+        rig.Budget.Spent = 5;
         var v = rig.Service.State();
         Assert.Equal(CloudBackendState.CapReached, v.State);
         Assert.Contains("This month's cloud cap", v.StatusLine);
@@ -295,7 +297,8 @@ public sealed class CloudRenderServiceTests
     [Fact]
     public void Cloud_runs_in_progress_count_against_the_day_and_month_caps_of_a_new_job()
     {
-        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 10; s.MaxMonthUsd = 100; });
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 10; });
+        rig.Budget.MonthlyCap = 100;
         var other = rig.Spend.BeginRun();
         rig.Spend.Progress(other, 9);
         rig.Service.CheckCaps(0.5, null);
@@ -408,5 +411,15 @@ public sealed class CloudRenderServiceTests
         rig.Spend.Add(0.5);
         Assert.Equal(1.75, rig.Spend.SpentToday(), 6);
         Assert.Equal(1.75, new CloudSpendStore(rig.Root, rig.Time).SpentToday(), 6);
+    }
+
+    [Fact]
+    public void Cloud_video_spend_is_recorded_in_the_one_monthly_budget_and_counts_with_other_cloud_spend()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 1000; });
+        rig.Budget.MonthlyCap = 10;
+        rig.Budget.Spent = 7; // spent elsewhere in the cloud this month
+        Assert.Throws<ApiException>(() => rig.Service.CheckCaps(4, null));
+        rig.Service.CheckCaps(2.5, null);
     }
 }

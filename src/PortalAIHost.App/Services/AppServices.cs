@@ -422,17 +422,47 @@ public sealed partial class WinUiDialogService : IDialogService
     /// The cloud price prompt: the app, the price shown in US dollars, what is uploaded, and "Send and pay" or "Don't send".
     /// Closing it without a choice leaves the job waiting (it expires on its own and costs nothing).
     /// </summary>
+    private StackPanel BuildCloudConfirmPanel(CloudConfirmRequest r, string price)
+    {
+        var panel = new StackPanel { Spacing = 10 };
+        panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmBody", r.AppId, price), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmProvider", r.Backend.EndsWith("runpod", StringComparison.Ordinal) ? "RunPod" : r.Backend.EndsWith("fake", StringComparison.Ordinal) ? _s.Get("Vm_CloudConfirmTestProvider") : r.Backend), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        if (r.MaxCostUsd is { } cap)
+            panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmCap", "$" + cap.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture)), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        panel.Children.Add(new TextBlock { Text = _s.Get("Vm_CloudConfirmPrivacy"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        return panel;
+    }
+
+    /// <summary>Check support: the dialog's own content (title, text, the three buttons) in a plain frame, so its look can be rendered without opening a modal dialog.</summary>
+    internal FrameworkElement BuildCloudConfirmPreview(CloudConfirmRequest r, ElementTheme theme)
+    {
+        var price = "$" + r.EstimateUsd.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture);
+        var content = new StackPanel { Spacing = 16 };
+        content.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmTitle", price), Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(BuildCloudConfirmPanel(r, price));
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
+        buttons.Children.Add(new Button { Content = _s.Get("Vm_CloudConfirmSend"), Style = (Style)Application.Current.Resources["AccentButtonStyle"] });
+        buttons.Children.Add(new Button { Content = _s.Get("Vm_CloudConfirmDecline") });
+        buttons.Children.Add(new Button { Content = _s.Get("Vm_Later") });
+        content.Children.Add(buttons);
+        return new Border
+        {
+            Width = 520,
+            Padding = new Thickness(24),
+            RequestedTheme = theme,
+            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(theme == ElementTheme.Dark ? Windows.UI.Color.FromArgb(255, 43, 43, 43) : Windows.UI.Color.FromArgb(255, 243, 243, 243)),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = content,
+        };
+    }
+
     public Task<bool?> ShowCloudConfirmAsync(CloudConfirmRequest r) =>
         ShowModalQueuedAsync(
             _ =>
             {
                 var price = "$" + r.EstimateUsd.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture);
-                var panel = new StackPanel { Spacing = 10 };
-                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmBody", r.AppId, price), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
-                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmProvider", r.Backend.EndsWith("runpod", StringComparison.Ordinal) ? "RunPod" : r.Backend.EndsWith("fake", StringComparison.Ordinal) ? _s.Get("Vm_CloudConfirmTestProvider") : r.Backend), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
-                if (r.MaxCostUsd is { } cap)
-                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmCap", "$" + cap.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture)), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
-                panel.Children.Add(new TextBlock { Text = _s.Get("Vm_CloudConfirmPrivacy"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                var panel = BuildCloudConfirmPanel(r, price);
                 var title = _s.Format("Vm_CloudConfirmTitle", price);
                 var dialog = new ContentDialog
                 {

@@ -89,10 +89,21 @@ internal sealed class AutoAdvanceTime : TimeProvider
 }
 
 /// <summary>A temp data folder, a store pair and a service wired to a scripted RunPod.</summary>
+/// <summary>A shared monthly budget the tests move by hand. Cap 0 here means no monthly limit is tested.</summary>
+internal sealed class TestBudget : IMonthlyCloudBudget
+{
+    public decimal MonthlyCap { get; set; } = 1_000_000m;
+    public decimal Spent { get; set; }
+    public List<(string Provider, decimal Usd)> Recorded { get; } = [];
+    public decimal SpentThisMonth() => Spent + Recorded.Sum(r => r.Usd);
+    public void Record(string providerId, decimal usd) => Recorded.Add((providerId, usd));
+}
+
 internal sealed class CloudRig : IDisposable
 {
     public string Root { get; } = Path.Combine(Path.GetTempPath(), "cloud-rig-" + Guid.NewGuid().ToString("N"));
     public ScriptedRunPod Handler { get; } = new();
+    public TestBudget Budget { get; } = new();
     public CloudRenderStore Store { get; }
     public CloudSpendStore Spend { get; }
     public CloudRenderService Service { get; }
@@ -109,6 +120,7 @@ internal sealed class CloudRig : IDisposable
         var keys = new BackendStore(Root, new XorKeyProtector());
         Service = new CloudRenderService(Store, Spend, keys, Http, () => FindFfmpeg(), new CloudRenderOptions
         {
+            Budget = Budget,
             PersonalBuild = () => personal,
             FakeFromEnvironment = () => fakeEnv,
             PollInterval = TimeSpan.FromSeconds(1),

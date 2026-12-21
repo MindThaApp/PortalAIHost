@@ -435,6 +435,21 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
                     var target0 = Path.Combine(dir, name + ".png");
                     if (File.Exists(target0)) continue; // never overwrite an existing file
                     FrameworkElement target = AppServices.Dialogs.Current ?? (FrameworkElement)Root;
+                    FrameworkElement? preview = null;
+                    if (name.StartsWith("cloudconfirm-", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // The confirm dialog's own content, light or dark, in a frame laid over the window for the picture.
+                        preview = AppServices.Dialogs.BuildCloudConfirmPreview(
+                            new Portal.AiHost.Contracts.Control.CloudConfirmRequest { JobId = "demo", AppId = "Demo app", Backend = "cloud:runpod", EstimateUsd = 0.42, MaxCostUsd = 2 },
+                            name.EndsWith("dark", StringComparison.OrdinalIgnoreCase) ? ElementTheme.Dark : ElementTheme.Light);
+                        Grid.SetRowSpan(preview, 10);
+                        Grid.SetColumnSpan(preview, 10);
+                        Microsoft.UI.Xaml.Controls.Canvas.SetZIndex(preview, 1000);
+                        Root.Children.Add(preview);
+                        await Task.Delay(500);
+                        target = preview;
+                    }
+
                     var rtb = new Microsoft.UI.Xaml.Media.Imaging.RenderTargetBitmap();
                     await rtb.RenderAsync(target);
                     var pixels = await rtb.GetPixelsAsync();
@@ -447,6 +462,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
                     stream.Seek(0);
                     await stream.ReadAsync(System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions.AsBuffer(bytes), (uint)bytes.Length, Windows.Storage.Streams.InputStreamOptions.None);
                     await File.WriteAllBytesAsync(target0, bytes);
+                    if (preview is not null) Root.Children.Remove(preview);
                 }
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or System.Runtime.InteropServices.COMException)

@@ -559,8 +559,9 @@ public sealed partial class HostShell : IAsyncDisposable
         Portal.AiHost.Core.Backends.BuiltInProfiles.UseCustom(Portal.AiHost.Core.Backends.CustomBackendProfiles.Load(root,
             line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)));
         // No cloud connection exists in this host yet: the policy and cap are saved and shown, and requests stay local.
+        var routingSpend = new Portal.AiHost.Core.Routing.CloudSpendStore(root);
         _cloudRouting = new Portal.AiHost.Core.Routing.CloudRoutingService(
-            new Portal.AiHost.Core.Routing.CloudSpendStore(root),
+            routingSpend,
             Portal.AiHost.Core.Routing.NoCloudKeys.Instance,
             () => Portal.AiHost.Core.Dashboard.CloudPriceEstimates.Load(root));
         _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
@@ -591,7 +592,7 @@ public sealed partial class HostShell : IAsyncDisposable
             new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
             _cloudHttp,
             () => (_o.MediaTools as Portal.AiHost.Engine.FfmpegRunner)?.ExePath,
-            new Portal.AiHost.Core.Cloud.CloudRenderOptions { Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line) });
+            new Portal.AiHost.Core.Cloud.CloudRenderOptions { Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line), Budget = routingSpend });
         A1111 = new Portal.AiHost.Core.Backends.A1111.A1111Backend(
             new Portal.AiHost.Core.Backends.A1111.A1111Store(root),
             new Portal.AiHost.Core.Backends.A1111.A1111BackendOptions

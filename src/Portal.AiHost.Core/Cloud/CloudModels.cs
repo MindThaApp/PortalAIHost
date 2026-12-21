@@ -10,6 +10,9 @@ public static class CloudBackendIds
     public const string RunPod = "cloud:runpod";
     public const string Fake = "cloud:fake";
 
+    /// <summary>The provider id under which cloud video GPU spend is recorded in the shared monthly ledger.</summary>
+    public const string GpuVideoLedger = "gpu-video";
+
     public static bool IsCloud(string? id) => id is not null && id.StartsWith("cloud:", StringComparison.Ordinal);
 }
 

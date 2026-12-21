@@ -17,6 +17,9 @@ public sealed class CloudRenderOptions
 
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(3);
 
+    /// <summary>The one monthly cloud budget (the Hub's cap and ledger). Null: no monthly cap.</summary>
+    public IMonthlyCloudBudget? Budget { get; init; }
+
     /// <summary>The longest a cloud job may take from submit to result.</summary>
     public TimeSpan MaxRun { get; init; } = TimeSpan.FromMinutes(60);
 
@@ -29,6 +32,22 @@ public sealed class CloudRenderOptions
 
 /// <summary>What one cloud run reports while it goes on.</summary>
 public sealed record CloudRunUpdate(string RawState, double CostSoFarUsd, double? Fraction);
+
+/// <summary>
+/// The one monthly cloud budget the owner sets (the Hub's cloud accounts cap). Cloud video GPU spend counts against it
+/// together with every other cloud spend, and is recorded in the same ledger.
+/// </summary>
+public interface IMonthlyCloudBudget
+{
+    /// <summary>The monthly cap in US dollars; zero or less means paused.</summary>
+    decimal MonthlyCap { get; }
+
+    /// <summary>Everything spent in the cloud this UTC month, all providers together.</summary>
+    decimal SpentThisMonth();
+
+    /// <summary>Adds the cost of a finished cloud job under <paramref name="providerId"/>.</summary>
+    void Record(string providerId, decimal usd);
+}
 
 /// <summary>What one cloud run needs.</summary>
 public sealed record CloudRunInput(CloudRenderRequest Request, double EstimatedCostUsd, double? MaxCostUsd)
@@ -72,6 +91,12 @@ public sealed class CloudRenderService
 
     public bool PersonalBuild => _o.PersonalBuild();
 
+    /// <summary>The monthly cap: the shared budget when there is one, else none.</summary>
+    private double MonthCap() => _o.Budget is { } b ? (double)b.MonthlyCap : 0;
+
+    /// <summary>Everything spent this month: the shared ledger when there is one, else this ledger's own month.</summary>
+    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() : _spend.SpentThisMonth();
+
     private bool UsesFake(CloudRenderSettings s) => PersonalBuild && (s.FakeEnabled || _o.FakeFromEnvironment());
 
     public CloudBackendFacts Facts()
@@ -79,7 +104,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            _spend.SpentThisMonth() + _spend.InFlightTotal(), s.MaxMonthUsd, _spend.UnresolvedCancels().Count);
+            MonthSpent() + _spend.InFlightTotal(), MonthCap(), _spend.UnresolvedCancels().Count);
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -215,10 +240,10 @@ public sealed class CloudRenderService
         }
 
         var running = _spend.InFlightTotal();
-        if (s.MaxMonthUsd > 0 && _spend.SpentThisMonth() + running + cost > s.MaxMonthUsd)
+        if (MonthCap() > 0 && MonthSpent() + running + cost > MonthCap())
         {
             throw new ApiException(ErrorCodes.CloudCapReached,
-                $"The job would pass this month's cap of {CloudBackendStateModel.Usd(s.MaxMonthUsd)} ({CloudBackendStateModel.Usd(_spend.SpentThisMonth() + running)} spent or running).")
+                $"The job would pass this month's cloud budget of {CloudBackendStateModel.Usd(MonthCap())} ({CloudBackendStateModel.Usd(MonthSpent() + running)} spent or running).")
             { Details = Detail(CloudFailureReasons.Cap) };
         }
 
@@ -374,7 +399,7 @@ public sealed class CloudRenderService
                 // The day and month figures are read fresh each poll and include every other cloud run in progress.
                 var others = _spend.InFlightTotal(runId);
                 if (cost > jobCap || _spend.SpentToday() + others + cost > s.MaxDayUsd ||
-                    (s.MaxMonthUsd > 0 && _spend.SpentThisMonth() + others + cost > s.MaxMonthUsd))
+                    (MonthCap() > 0 && MonthSpent() + others + cost > MonthCap()))
                 {
                     await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
                     finished = true;
@@ -407,6 +432,7 @@ public sealed class CloudRenderService
         finally
         {
             _spend.Add(cost);
+            _o.Budget?.Record(CloudBackendIds.GpuVideoLedger, (decimal)cost);
             _spend.EndRun(runId);
         }
     }

@@ -14,9 +14,10 @@ Builds on what is already on main: `docs/specs/gpu-rental-services.md` (goal and
   the per-request `max_cost_usd` field. What really exists today (`CloudSpendStore`, `CloudRenderService.CheckCaps`):
   per job (`MaxJobUsd`, default 2.0), per day (`MaxDayUsd`, default 10.0, from the per-day ledger) and per request
   (`max_cost_usd`, lowered to the job cap). There is NO month cap: the month is only a read-out
-  (`SpentThisMonth`, shown in `/host/capabilities`). The owner asked for a monthly cap, so batch 2 adds a
-  `MaxMonthUsd` setting (default off = no cap; when set, checked in `CheckCaps` next to the day cap, reason
-  `month_cap`, same wording style as the day cap) with unit tests. Batch 1 does not change caps.
+  (`SpentThisMonth`, shown in `/host/capabilities`). Batch 2 adds the monthly limit as ONE monthly cloud budget
+  for the owner: the Hub's cloud accounts cap (`cloud-routing.json`). Cloud video GPU spend is recorded in that same
+  ledger under the id `gpu-video`, and `CheckCaps` (submit, confirm, send, every poll) reads the Hub cap and the Hub
+  month total, so video and other cloud spend count together. There is no second monthly setting. Batch 1 does not change caps.
 
 ## 2. What exists
 
@@ -99,3 +100,16 @@ price or cannot be cancelled. Nothing runs against a paid API in tests or by me 
 ## 7. Provider terms (read 20/12/2026)
 
 See `gpu-rental-provider-terms.md`. Adapter order: Replicate next (no blocker found); fal.ai only after the owner decides whether to ask fal for written authorisation (its terms bar third-party apps that integrate with the service unless authorised in writing). The owner creates every account and key.
+
+## 8. What the caps do and do not guarantee
+
+The confirm dialog shows the price estimate and "the job is stopped at about" the ceiling. What is enforced, and what is not:
+
+- Enforced: nothing is sent without the owner's confirmation of the shown price, provider and ceiling; the run is bound to those values and fails with `confirmation_stale` if any differ at send time; the per-job, per-day and per-month caps are checked at submit, at confirm, at send and at every poll; the day and month figures include cloud runs in progress.
+- A failed provider cancel is never swallowed: the run ends with `cancel_failed` (with the provider job id), the id is kept across restarts, the cloud card shows the state with one action ("I checked the provider"), and new cloud jobs wait until the owner acknowledges it.
+- Not guaranteed, by design of polling providers (the wording says "about"):
+  - the cost is checked after each poll, so a job can pass its ceiling by up to one poll interval times the price, plus the cancel latency;
+  - a job that completes in the same poll that passes the ceiling is accepted;
+  - the cost is the provider's execution seconds times the configured price per GPU second, an estimate of the real bill (cold starts and idle time billed by the provider are not seen), and the ledger records that figure;
+  - the monthly figure is the Hub ledger's total for the current UTC month, all cloud providers together.
+- The owner can always read the real figure on the provider's own dashboard; neither provider offers an account-level hard cap in the terms read (see `gpu-rental-provider-terms.md`).
