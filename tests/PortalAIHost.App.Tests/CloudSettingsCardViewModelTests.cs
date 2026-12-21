@@ -507,7 +507,6 @@ public class CloudSettingsCardViewModelTests
     [Fact]
     public void A_cap_shown_rounded_is_not_an_edit_of_the_shared_cap()
     {
-        Assert.True(CloudSettingsCardModel.SameMoney(7.505, 7.51));
         Assert.False(CloudSettingsCardModel.SameMoney(7.5, 7.52));
         Assert.False(CloudSettingsCardModel.SameMoney(7.5, 7.51)); // one cent is an edit
         var a = Answer(Facts(ledger: false, problem: "damaged"), month: 7.505);
@@ -525,5 +524,18 @@ public class CloudSettingsCardViewModelTests
         Assert.True(vm.ShowPrimary);
         await vm.RunPrimaryCommand.ExecuteAsync(null);
         Assert.NotEqual(CloudBackendState.LedgerNotSaved, vm.Card.State);
+    }
+
+    [Theory]
+    [InlineData(7.505)]
+    [InlineData(7.515)]
+    [InlineData(10)]
+    [InlineData(0.01)]
+    public void A_typed_cap_is_compared_with_the_value_the_box_shows(double stored)
+    {
+        var shown = double.Parse(CloudCardDraft.Money(stored), System.Globalization.CultureInfo.InvariantCulture);
+        Assert.True(CloudSettingsCardModel.SameMoney(shown, stored)); // typing back what is shown is not an edit
+        Assert.False(CloudSettingsCardModel.SameMoney(shown + 0.01, stored)); // one cent either way is an edit
+        Assert.False(CloudSettingsCardModel.SameMoney(shown - 0.01 > 0 ? shown - 0.01 : shown + 0.02, stored));
     }
 }

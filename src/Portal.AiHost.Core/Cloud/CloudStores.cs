@@ -201,8 +201,22 @@ public sealed class CloudSpendStore
             loaded.PendingJobs ??= new();
             Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
+            // Money held only in memory (a write failed, or the file was replaced by an older copy) is never dropped: the larger value wins.
+            foreach (var (day, usd) in _data.Days)
+            {
+                if (!double.IsNaN(usd) && (!loaded.Days.TryGetValue(day, out var onDisk) || double.IsNaN(onDisk) || usd > onDisk)) loaded.Days[day] = usd;
+            }
+
+            loaded.OwedToMonthUsd = Math.Max(loaded.OwedToMonthUsd, _data.OwedToMonthUsd);
+            loaded.PendingEstimates ??= new();
+            foreach (var (id, usd) in _data.PendingEstimates ?? new())
+            {
+                if (!loaded.PendingEstimates.TryGetValue(id, out var onDisk) || usd > onDisk) loaded.PendingEstimates[id] = usd;
+            }
+
             _data = loaded;
             MigratePending();
+            if (_saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
         }
     }
 

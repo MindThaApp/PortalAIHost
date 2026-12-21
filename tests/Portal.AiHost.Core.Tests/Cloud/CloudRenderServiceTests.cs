@@ -922,4 +922,28 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(new[] { 40m }, set);
         Assert.Equal(33, rig.Service.Settings.MaxDayUsd);
     }
+
+    [Fact]
+    public void Reloading_after_a_failed_write_keeps_the_money_held_in_memory_and_saves_it_again()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("job-1");
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        double before = rig.Spend.SpentToday();
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None)) // the write fails
+        {
+            rig.Spend.Add(3.0);
+            Assert.True(rig.Spend.SaveFailed);
+            rig.Spend.Reload(); // the file still holds the old numbers
+            Assert.Equal(before + 3.0, rig.Spend.SpentToday(), 6);
+            Assert.Equal(3.0, rig.Spend.OwedToMonth(), 6);
+            Assert.True(rig.Spend.SaveFailed);
+        }
+
+        rig.Spend.Reload(); // disk is free again: what memory holds is written
+        Assert.False(rig.Spend.SaveFailed);
+        var fresh = new CloudSpendStore(rig.Root, rig.Time);
+        Assert.Equal(before + 3.0, fresh.SpentToday(), 6);
+        Assert.Equal(3.0, fresh.OwedToMonth(), 6);
+    }
 }

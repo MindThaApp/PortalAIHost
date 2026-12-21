@@ -206,7 +206,8 @@ public sealed class CloudSettingsCardModel
         int.TryParse((text ?? "").Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out value) && value is >= 30 and <= 3600;
 
     /// <summary>Amounts the box shows with two decimals: a cap of 7.505 shown as 7.51 is not an edit.</summary>
-    public static bool SameMoney(double a, double b) => Math.Abs(a - b) < 0.0051; // a one-cent edit still counts as an edit
+    public static bool SameMoney(double typed, double stored) =>
+        Math.Abs(typed - double.Parse(CloudCardDraft.Money(stored), CultureInfo.InvariantCulture)) < 0.005; // compared with what the box shows: a one-cent edit is an edit
 
     private static bool Same(double a, double b) => Math.Abs(a - b) < 0.0001;
 }
