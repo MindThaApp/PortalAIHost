@@ -324,4 +324,91 @@ public sealed class ReplicateProviderTests
         using var doc = JsonDocument.Parse(call.Body);
         Assert.Equal(DefaultVersion, doc.RootElement.GetProperty("version").GetString());
     }
+
+    [Theory]
+    [InlineData(HttpStatusCode.NotFound)]
+    [InlineData(HttpStatusCode.Conflict)]
+    [InlineData(HttpStatusCode.UnprocessableEntity)]
+    public async Task Cancel_already_finished_prediction_4xx_throws_provider_failed_without_crash(HttpStatusCode status)
+    {
+        var (p, h) = Make();
+        h.CancelStatus = status;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => p.CancelAsync("pred-1", CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.True(ex.NotAccepted);
+        Assert.Contains(((int)status).ToString(System.Globalization.CultureInfo.InvariantCulture), ex.Message);
+        Assert.DoesNotContain(DummyKey, ex.ToString());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Body_read_timeout_throws_cloud_provider_exception_did_not_answer(bool bareOperationCanceled)
+    {
+        var handler = new SlowBodyHandler(bareOperationCanceled);
+        var provider = new ReplicateProvider(
+            new HttpClient(handler),
+            () => DummyKey,
+            DefaultVersion,
+            requestTimeout: TimeSpan.FromMilliseconds(30));
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
+            provider.SubmitAsync(CloudRig.Request(), CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.Contains("did not answer", ex.Message);
+        Assert.False(ex.NotAccepted);
+        Assert.DoesNotContain(DummyKey, ex.ToString());
+    }
+
+    [Fact]
+    public async Task Body_read_caller_cancellation_still_propagates_operation_canceled()
+    {
+        var handler = new SlowBodyHandler(bareOperationCanceled: true);
+        var provider = new ReplicateProvider(
+            new HttpClient(handler),
+            () => DummyKey,
+            DefaultVersion,
+            requestTimeout: TimeSpan.FromSeconds(10));
+        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(30));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            provider.SubmitAsync(CloudRig.Request(), cts.Token));
+    }
+
+    private sealed class SlowBodyHandler(bool bareOperationCanceled) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.Created)
+            {
+                Content = new SlowBodyContent(bareOperationCanceled),
+            });
+    }
+
+    private sealed class SlowBodyContent(bool bareOperationCanceled) : HttpContent
+    {
+        protected override async Task SerializeToStreamAsync(Stream stream, TransportContext? context) =>
+            await Task.Delay(Timeout.InfiniteTimeSpan);
+
+        protected override async Task SerializeToStreamAsync(Stream stream, TransportContext? context, CancellationToken cancellationToken)
+        {
+            if (bareOperationCanceled)
+            {
+                var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                using var reg = cancellationToken.Register(() => tcs.TrySetException(new OperationCanceledException(cancellationToken)));
+                await tcs.Task;
+                return;
+            }
+
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+        }
+
+        protected override bool TryComputeLength(out long length)
+        {
+            length = 0;
+            return false;
+        }
+    }
 }

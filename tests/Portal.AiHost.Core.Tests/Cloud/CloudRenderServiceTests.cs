@@ -1002,4 +1002,25 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(before + 5, rig.Spend.SpentToday(), 6); // one job capped at 5: counted once, not twice
         Assert.Equal(5, rig.Spend.OwedToMonth(), 6);
     }
+
+    [Theory]
+    [InlineData(HttpStatusCode.Conflict)]
+    [InlineData(HttpStatusCode.UnprocessableEntity)]
+    public async Task A_cancel_returning_4xx_for_an_already_finished_job_applies_cancel_failed_hold_without_crash(HttpStatusCode cancelStatus)
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.0008; });
+        rig.Handler.ExecutionMsPerStatus = 10_000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        rig.Handler.CancelStatus = cancelStatus;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.CancelFailed, ex.Reason);
+        Assert.Contains("job-1", ex.Message);
+        var view = rig.Service.State();
+        Assert.Equal(CloudBackendState.CancelFailed, view.State);
+        Assert.Equal(CloudPrimaryAction.AcknowledgeCancel, view.PrimaryAction);
+        Assert.False(view.Available);
+        Assert.Equal(new[] { "job-1" }, rig.Spend.UnresolvedCancels());
+    }
 }

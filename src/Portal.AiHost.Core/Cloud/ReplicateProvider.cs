@@ -297,27 +297,12 @@ public sealed class ReplicateProvider : ICloudRenderProvider
 
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(_requestTimeout);
-        HttpResponseMessage resp;
+        byte[] bytes;
+        var headersReceived = false;
         try
         {
-            resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cts.Token).ConfigureAwait(false);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
-        {
-            // Only a failure before any request was sent proves that no job exists on the provider's side.
-            var neverSent = ex is HttpRequestException h &&
-                (h.HttpRequestError is HttpRequestError.NameResolutionError or HttpRequestError.SecureConnectionError ||
-                 (h.HttpRequestError == HttpRequestError.ConnectionError && h.InnerException is System.Net.Sockets.SocketException
-                  {
-                      SocketErrorCode: System.Net.Sockets.SocketError.ConnectionRefused or
-                          System.Net.Sockets.SocketError.NetworkUnreachable or
-                          System.Net.Sockets.SocketError.HostUnreachable,
-                  }));
-            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.") { NotAccepted = neverSent };
-        }
-
-        using (resp)
-        {
+            using var resp = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cts.Token).ConfigureAwait(false);
+            headersReceived = true;
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
                 throw new CloudProviderException(CloudFailureReasons.NoKey, "The provider refused the key.") { NotAccepted = true };
@@ -336,20 +321,34 @@ public sealed class ReplicateProvider : ICloudRenderProvider
                 throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider's answer is too large.");
             }
 
-            var bytes = await resp.Content.ReadAsByteArrayAsync(cts.Token).ConfigureAwait(false);
-            if (bytes.Length > MaxResponseBytes)
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider's answer is too large.");
-            }
+            bytes = await resp.Content.ReadAsByteArrayAsync(cts.Token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException && !ct.IsCancellationRequested)
+        {
+            // Only a failure before any request was sent proves that no job exists on the provider's side.
+            var neverSent = !headersReceived && ex is HttpRequestException h &&
+                (h.HttpRequestError is HttpRequestError.NameResolutionError or HttpRequestError.SecureConnectionError ||
+                 (h.HttpRequestError == HttpRequestError.ConnectionError && h.InnerException is System.Net.Sockets.SocketException
+                  {
+                      SocketErrorCode: System.Net.Sockets.SocketError.ConnectionRefused or
+                          System.Net.Sockets.SocketError.NetworkUnreachable or
+                          System.Net.Sockets.SocketError.HostUnreachable,
+                  }));
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.") { NotAccepted = neverSent };
+        }
 
-            try
-            {
-                return JsonDocument.Parse(bytes);
-            }
-            catch (JsonException)
-            {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider sent an answer the Host cannot read.");
-            }
+        if (bytes.Length > MaxResponseBytes)
+        {
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider's answer is too large.");
+        }
+
+        try
+        {
+            return JsonDocument.Parse(bytes);
+        }
+        catch (JsonException)
+        {
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider sent an answer the Host cannot read.");
         }
     }
 
