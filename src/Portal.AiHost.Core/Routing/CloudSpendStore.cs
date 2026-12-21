@@ -56,14 +56,16 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         get { lock (_gate) return _state.MonthlyCap; }
     }
 
-    public void SetPolicy(RoutingPolicy policy)
+    public bool SetPolicy(RoutingPolicy policy)
     {
         lock (_gate)
         {
+            if (UnusableReason is not null) return false; // not saved, so not reported as changed
             _state.Policy = policy switch { RoutingPolicy.CloudFirst => "cloud_first", RoutingPolicy.LocalOnly => "local_only", _ => "local_first" };
             Save();
         }
         Changed?.Invoke();
+        return true;
     }
 
     /// <summary>Sets the cap. Zero or negative amounts are refused (returns false); raising it resumes paused calls.</summary>

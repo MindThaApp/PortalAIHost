@@ -114,7 +114,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem());
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem(), LedgerFileName());
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -563,6 +563,8 @@ public sealed class CloudRenderService
     public void AcknowledgeCancelFailures() => _spend.ClearUnresolvedCancels();
 
     /// <summary>The owner fixed what blocked the spend record: read it again.</summary>
+    private string? LedgerFileName() => _spend.LedgerProblem is not null ? "cloud-spend.json" : _o.Budget?.UnusableReason is not null ? "cloud-routing.json" : null;
+
     private string? LedgerProblem()
     {
         var p = _spend.LedgerProblem ?? _o.Budget?.UnusableReason;

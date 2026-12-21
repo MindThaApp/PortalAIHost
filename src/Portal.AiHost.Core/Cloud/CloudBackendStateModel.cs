@@ -44,7 +44,8 @@ public sealed record CloudBackendFacts(
     double MaxMonthUsd = 0,
     int UnresolvedCancels = 0,
     bool LedgerUsable = true,
-    string? LedgerProblem = null);
+    string? LedgerProblem = null,
+    string? LedgerFile = null);
 
 /// <summary>One control of the Settings card: on or off, and why when off (it becomes the tooltip).</summary>
 public sealed record CloudControl(bool Enabled, string? DisabledReason)
@@ -94,7 +95,7 @@ public static class CloudBackendStateModel
             var line = f.LedgerProblem switch
             {
                 "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced. Update the Host; cloud jobs wait until then.",
-                "damaged" => "The cloud spend record is damaged, so the spending caps cannot be enforced. Close the Host, move the damaged file (cloud-spend.json or cloud-routing.json in the Host's data folder) to a safe place, start the Host again and check; cloud jobs wait until then.",
+                "damaged" => $"The cloud spend record ({f.LedgerFile ?? "cloud-spend.json or cloud-routing.json"}) is damaged, so the spending caps cannot be enforced. Check the provider's dashboard for running jobs first: anything recorded in that file is no longer counted. Then move the file out of the Host's data folder and choose Check again.",
                 _ => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced. Cloud jobs wait until it can: close any program that has the Host's data folder open.",
             };
             return View(CloudBackendState.LedgerUnavailable, line, CloudPrimaryAction.RecheckLedger, "Check again",

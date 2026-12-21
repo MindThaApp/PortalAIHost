@@ -411,7 +411,7 @@ public sealed class CloudSpendStore
 
             try
             {
-                _file.Save(next);
+                if (_file.LoadState is not (SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt)) _file.Save(next);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {

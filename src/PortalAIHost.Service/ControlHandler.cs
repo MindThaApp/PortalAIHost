@@ -245,7 +245,10 @@ internal sealed class ControlHandler(HostShell shell)
                     throw new ApiException(ErrorCodes.InvalidRequest, "The routing policy must be local_first, cloud_first or local_only.", "policy");
                 }
 
-                routing.SetPolicy(policy);
+                if (!routing.SetPolicy(policy))
+                {
+                    throw new ApiException(ErrorCodes.CloudRoutingBlocked, "The cloud spend record cannot be used, so the routing policy was not changed. Open the cloud settings to see why.");
+                }
                 return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
             }
 

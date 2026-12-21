@@ -33,7 +33,7 @@ public sealed class CloudRoutingService(
 
     public CloudAccountsState GetState() => CloudAccountsStateBuilder.Build(store, keys, prices() is { Valid: true, Configured: true });
 
-    public void SetPolicy(RoutingPolicy policy) => store.SetPolicy(policy);
+    public bool SetPolicy(RoutingPolicy policy) => store.SetPolicy(policy);
 
     /// <summary>Saves the cap. Zero, negative and absurd amounts are refused with <c>invalid_request</c>.</summary>
     public void SetMonthlyCap(decimal cap)
