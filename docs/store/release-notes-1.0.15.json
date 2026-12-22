@@ -17,6 +17,6 @@
   "th-th": "แก้ไขแล้ว: การตั้งค่า เช่น รูปลักษณ์ ภาษา โปรไฟล์โมเดล และตัวเลือกรายงานข้อขัดข้อง ถูกรีเซ็ตเมื่ออ่านไฟล์การตั้งค่าไม่ได้ตอนเริ่มต้น",
   "tr-tr": "Düzeltildi: ayar dosyası başlangıçta okunamazsa görünüm, dil, model profilleri ve kilitlenme raporu tercihiniz gibi ayarlar sıfırlanıyordu.",
   "vi-vn": "Đã sửa: các cài đặt như giao diện, ngôn ngữ, hồ sơ mô hình và lựa chọn báo cáo sự cố của bạn bị đặt lại nếu không đọc được tệp cài đặt khi khởi động.",
-  "zh-hans-cn": "已修复：如果启动时无法读取设置文件，外观、语言、模型配置文件以及崩溃报告选择等设置会被重置。",
-  "zh-hant-tw": "已修正：若啟動時無法讀取設定檔，外觀、語言、模型設定檔及當機報告選擇等設定會被重設。"
+  "zh-hans": "已修复：如果启动时无法读取设置文件，外观、语言、模型配置文件以及崩溃报告选择等设置会被重置。",
+  "zh-hant": "已修正：若啟動時無法讀取設定檔，外觀、語言、模型設定檔及當機報告選擇等設定會被重設。"
 }
