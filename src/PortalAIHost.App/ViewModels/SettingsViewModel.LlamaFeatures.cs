@@ -135,7 +135,7 @@ public sealed partial class SettingsViewModel
         _llamaLoading = false;
     }
 
-    private bool IsLlamaReady => _llamaLoaded && !_llamaLoading && !_loading;
+    private bool IsLlamaReady => _settingsLoaded && _llamaLoaded && !_llamaLoading && !_loading;
 
     partial void OnLlamaVisionEnabledChanged(bool value)
     {

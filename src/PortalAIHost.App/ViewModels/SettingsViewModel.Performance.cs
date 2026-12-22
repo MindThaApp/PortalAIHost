@@ -93,6 +93,20 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private string _desktopReserveWarningText = "";
 
     [ObservableProperty] private bool _performanceAvailable;
+
+    /// <summary>The performance controls only work once the host answered both the performance view and the settings; until then a change would be shown but never saved.</summary>
+    public bool PerformanceEnabled => PerformanceAvailable && _settingsLoaded;
+
+    /// <summary>Why the performance controls are disabled right now (null when they are not, or when the host is simply unavailable).</summary>
+    public string? PerformanceDisabledReason => PerformanceAvailable && !_settingsLoaded ? _s.Get("Vm_HomeLoading") : null;
+
+    partial void OnPerformanceAvailableChanged(bool value) => RefreshPerformanceEnabled();
+
+    private void RefreshPerformanceEnabled()
+    {
+        OnPropertyChanged(nameof(PerformanceEnabled));
+        OnPropertyChanged(nameof(PerformanceDisabledReason));
+    }
     [ObservableProperty] private int _presetIndex = BalancedIndex;
     [ObservableProperty] private string _presetHelp = "";
     [ObservableProperty] private double _memoryGb = 51;

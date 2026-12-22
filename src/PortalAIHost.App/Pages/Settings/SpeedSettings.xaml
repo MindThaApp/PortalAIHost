@@ -7,7 +7,7 @@
     <StackPanel Spacing="12">
         <!-- Performance: the preset and what it means for the loaded model. -->
         <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.PerformanceDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -37,7 +37,7 @@
 
         <!-- Ease off: when the AI should give way to what the person is doing. -->
         <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.PerformanceDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="8">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -303,7 +303,7 @@
                     <TextBlock x:Uid="SettingsFineTuneText" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                 </Grid>
             </Expander.Header>
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.PerformanceDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:TipRow HelpKey="SettingsMemoryHelp" SubjectKey="SettingsMemory">
                         <StackPanel Spacing="4">

@@ -261,4 +261,28 @@ public sealed class LateSelectionSettingsTests
         for (var i = 0; i < 100 && !rig.Host.ClientCalls.Contains("setmode:server"); i++) await Task.Delay(10);
         Assert.Contains("setmode:server", rig.Host.ClientCalls);
     }
+
+    [Fact]
+    public async Task Performance_controls_stay_disabled_with_a_reason_until_the_settings_have_loaded()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var gate = new TaskCompletionSource();
+        rig.Host.HardwareGate = gate.Task;
+        using var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 0 };
+        Assert.False(vm.PerformanceEnabled);
+
+        var load = Task.Run(vm.LoadAsync);
+        // The performance view has arrived, the settings have not: nothing may be editable, and the reason is shown.
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (!vm.PerformanceAvailable && DateTime.UtcNow < deadline) await Task.Delay(10);
+        Assert.True(vm.PerformanceAvailable);
+        Assert.False(vm.PerformanceEnabled);
+        Assert.False(string.IsNullOrEmpty(vm.PerformanceDisabledReason));
+        rig.Host.SavedSettings.Clear();
+
+        gate.SetResult();
+        await load;
+        Assert.True(vm.PerformanceEnabled);
+        Assert.Null(vm.PerformanceDisabledReason);
+    }
 }

@@ -2614,16 +2614,24 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     public List<string> FlavourCancels { get; } = new();
     public List<string> FlavourRemovals { get; } = new();
 
-    public Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default)
+    /// <summary>When set, the hardware probe waits for it (tests hold the probe open to look at the loading state).</summary>
+    public Task? HardwareGate { get; set; }
+
+    public async Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default)
     {
         Require();
+        if (HardwareGate is { } gate)
+        {
+            await gate.ConfigureAwait(false);
+        }
+
         HardwareProbeCalls++;
         if (HardwareOverride is { } custom)
         {
-            return Task.FromResult(custom);
+            return custom;
         }
 
-        return Task.FromResult(new HardwareView
+        return new HardwareView
         {
             Gpus = [new HardwareGpu { Name = "AMD Radeon RX 6600", Vendor = "amd", VramBytes = 8L << 30, Driver = "31.0.24002.92" }],
             Backends = new Dictionary<string, string> { ["chat"] = "vulkan", ["generation"] = "vulkan", ["upscale"] = "directml" },
@@ -2662,7 +2670,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                     [EncodeValues.Av1] = "libsvtav1",
                 },
             },
-        });
+        };
     }
 
     public Task StartFlavourDownloadAsync(string flavourId, CancellationToken ct = default)

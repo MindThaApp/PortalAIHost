@@ -60,7 +60,7 @@
             <ctl:SettingsStatusCard x:Name="SpeedCard" Card="{x:Bind Home.SpeedCard}" OpenRequested="OnCard">
                 <ctl:SettingsStatusCard.Quick>
                     <ComboBox x:Uid="SettingsPreset" ItemsSource="{x:Bind ViewModel.PresetChoices, Mode=OneWay}" SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
-                              IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                              IsEnabled="{x:Bind ViewModel.PerformanceEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.PerformanceDisabledReason, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                 </ctl:SettingsStatusCard.Quick>
             </ctl:SettingsStatusCard>
             <ctl:SettingsStatusCard x:Name="ModelsCard" Card="{x:Bind Home.ModelsCard}" OpenRequested="OnCard" />

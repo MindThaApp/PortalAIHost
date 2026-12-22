@@ -387,7 +387,7 @@ public sealed partial class SettingsViewModel
         _ = SaveAsync();
     }
 
-    private bool IsMediaReady => _mediaLoaded && !_mediaLoading && !_loading;
+    private bool IsMediaReady => _settingsLoaded && _mediaLoaded && !_mediaLoading && !_loading;
 
     partial void OnMediaEncoderIndexChanged(int value)
     {
