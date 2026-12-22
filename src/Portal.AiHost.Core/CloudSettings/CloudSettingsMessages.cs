@@ -143,11 +143,6 @@ public static class CloudSettingsApi
                 throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero and at most 1,000,000.", "monthly_cap_usd");
             }
 
-            if (!service.Facts().LedgerUsable)
-            {
-                throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine);
-            }
-
             newMonthlyCap = (decimal)month;
         }
 
@@ -161,6 +156,19 @@ public static class CloudSettingsApi
             throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine); // before anything else is applied
         }
 
+        // The re-read runs before any setting is applied: a refusal (a cloud job is running) leaves every setting and the cap as they were.
+        if (cmd.RecheckLedger == true && !service.RecheckLedger())
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "A cloud job is running, so the spend record is not read again now. Check again when it has finished.");
+        }
+
+        if (newMonthlyCap is not null && !service.Facts().LedgerUsable) // checked on what the re-read found
+        {
+            throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine);
+        }
+
+        // The service's own settings first, the shared cap last. If the cap is refused, the settings go back to what they were.
+        var before = service.Settings;
         service.UpdateSettings(s =>
         {
             if (cmd.Enabled is { } on) s.Enabled = on;
@@ -171,14 +179,14 @@ public static class CloudSettingsApi
         });
         if (newMonthlyCap is { } cap)
         {
-            setMonthlyCap!(cap); // the routing service still refuses with its own line if the record became unreadable meanwhile
-        }
-
-        if (cmd.RecheckLedger == true)
-        {
-            if (!service.RecheckLedger())
+            try
             {
-                throw new ApiException(ErrorCodes.InvalidRequest, "A cloud job is running, so the spend record is not read again now. Check again when it has finished.");
+                setMonthlyCap!(cap); // the routing service still refuses with its own line if the record became unreadable meanwhile
+            }
+            catch (Exception)
+            {
+                RestoreSettings(service, cmd, endpoint, before);
+                throw;
             }
         }
 
@@ -188,6 +196,26 @@ public static class CloudSettingsApi
         }
 
         return Answer(service);
+    }
+
+    /// <summary>Puts back the values this command changed (only those), after a later step refused.</summary>
+    private static void RestoreSettings(CloudRenderService service, CloudSettingsSaveCommand cmd, string? endpoint, CloudRenderSettings before)
+    {
+        try
+        {
+            service.UpdateSettings(s =>
+            {
+                if (cmd.Enabled is not null) s.Enabled = before.Enabled;
+                if (endpoint is not null) s.EndpointId = before.EndpointId;
+                if (cmd.MaxJobUsd is not null) s.MaxJobUsd = before.MaxJobUsd;
+                if (cmd.MaxDayUsd is not null) s.MaxDayUsd = before.MaxDayUsd;
+                if (cmd.IdleCancelSeconds is not null) s.IdleCancelSeconds = before.IdleCancelSeconds;
+            });
+        }
+        catch (ApiException)
+        {
+            // The settings file refused the write back: the cap's refusal is still the answer the caller gets.
+        }
     }
 
     private static void CheckAmount(double? value, string param, string what)
