@@ -364,7 +364,7 @@ F1: Tentang</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Tentang Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host versi {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Gratis. Tidak perlu akun atau pembelian.</value></data>
-  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Build personal · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Versi disalin.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Salin versi</value></data>
@@ -1090,49 +1090,49 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Tampilkan model dari setiap jenis</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Semua</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Obrolan</value></data>
-  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
-  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
-  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
-  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Latih gaya Anda sendiri</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Latih LoRA lokal</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Nama gaya</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Model dasar</value></data>
   <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
-  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
-  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
-  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
-  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
-  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
-  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
-  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Gaya</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Objek</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Karakter</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Kata pemicu</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Pilih folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} gambar dipilih</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Beri takarir otomatis secara lokal</value></data>
   <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Hapus otomatis dataset salinan saat pelatihan selesai</value></data>
-  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Persetujuan dan privasi</value></data>
   <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Gambar-gambar ini milik saya, atau saya memiliki izin tertulis dari setiap orang yang tampil di dalamnya.</value></data>
   <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Saya memahami bahwa pelatihan berjalan sepenuhnya secara lokal di PC ini. Gambar, wajah pribadi, dan dataset pelatihan saya tidak pernah diunggah.</value></data>
   <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Tidak ada anak di bawah umur, tidak ada orang nyata tanpa persetujuan, dan tidak ada konten eksplisit.</value></data>
-  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
-  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
-  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
-  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
-  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
-  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
-  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
-  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
-  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
-  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
-  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
-  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
-  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Latih sekarang</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Antrekan untuk semalam</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Jeda</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Batal</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Pasang pelatih</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Dalam antrean</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Menyiapkan ruang kerja</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Memberi takarir secara lokal</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Melatih</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Mengekspor LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Pelatihan selesai</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Dibatalkan</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Pelatihan gagal</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Siap dilatih secara lokal</value></data>
   <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Runtime pelatih LoRA lokal belum terpasang.</value></data>
-  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
-  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
-  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
-  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Pilih folder dengan 10 hingga 50 gambar.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Hapus ruang kerja pelatihan</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Coba di Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Buka di Model &gt; LoRA</value></data>
   <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>GPU NVIDIA CUDA yang didukung (8 GB+ VRAM) diperlukan untuk pelatihan LoRA lokal.</value></data>
   <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Pelatihan LoRA lokal hanya tersedia pada versi Personal.</value></data>
-  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>Dilatih pengguna</value></data>
   <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Turunkan kekuatan ke 0,5-0,7 di LoRAs, atau latih ulang dengan lebih sedikit langkah.</value></data>
   <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Gunakan 15-30 gambar bervariasi dengan pencahayaan jelas dan sertakan kata pemicu di prompt Anda.</value></data>
-  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Latih ulang dengan pengaturan yang disesuaikan</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Pemrograman</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Penalaran</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Visi</value></data>
@@ -2294,46 +2294,46 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="About_Action_Refresh" xml:space="preserve"><value>Segarkan</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Buka folder</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Folder data aplikasi belum ada.</value></data>
-  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
-  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
-  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
-  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
-  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
-  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
-  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
-  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
-  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
-  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
-  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
-  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
-  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
-  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
-  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
-  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
-  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
-  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
-  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
-  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
-  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
-  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
-  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
-  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
-  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
-  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
-  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
-  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Rendering cloud</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Jalankan pekerjaan video di GPU cloud sewaan.</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>Kunci API RunPod</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Hapus kunci</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>ID endpoint RunPod</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Simpan endpoint</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Maks per pekerjaan (USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Maks per hari (USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Batas bulanan, semua fitur cloud (USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Batalkan setelah menunggu (dtk)</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Simpan batas</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Uji koneksi</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>Membaca pengaturan cloud...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Kunci disimpan</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>Tidak ada kunci tersimpan</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Ketik kunci terlebih dahulu.</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>Tidak ada kunci yang tersimpan.</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Tidak ada yang berubah.</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Hanya huruf, angka, - dan _.</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Gunakan 0,01 atau lebih, dan 30 hingga 3600 dtk.</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Gunakan GPU cloud untuk pekerjaan video.</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Tempel kunci Anda; kunci tidak pernah ditampilkan.</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Lindungi dan simpan kunci.</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Hapus kunci yang tersimpan.</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>ID endpoint RunPod Anda.</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Simpan ID endpoint.</value></data>
   <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>Satu batas bulanan bersama untuk obrolan, gambar, dan video. Hub menampilkan dan mengubah nilai yang sama.</value></data>
-  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
-  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
-  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
-  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
-  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
-  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
-  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
-  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Batas pengeluaran dan waktu tunggu.</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Simpan ketiga batas tersebut.</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Tanya penyedia sekali. Gratis.</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Menjalankan langkah berikutnya di atas.</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Aktifkan</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Masukkan kunci</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Masukkan endpoint</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Naikkan batas</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Uji koneksi</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Saya sudah memeriksa penyedia</value></data>
-  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Simpan lagi</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Periksa lagi</value></data>
 </root>
