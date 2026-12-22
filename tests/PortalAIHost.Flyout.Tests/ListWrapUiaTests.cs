@@ -663,10 +663,7 @@ public sealed class ListWrapUiaTests
 
     private static void RunIfOwnerAway(Action body)
     {
-        if (!OwnerAwayFlagExists())
-        {
-            return;
-        }
+        WindowTestSessionGuard.SkipIfBlocked();
 
         using var mutex = new Mutex(false, UiSmokeLockName);
         var acquired = false;
@@ -701,38 +698,6 @@ public sealed class ListWrapUiaTests
                 }
             }
         }
-    }
-
-    private static bool OwnerAwayFlagExists()
-    {
-        var flag = Environment.GetEnvironmentVariable("PORTAL_OWNER_AWAY_FLAG");
-        if (!string.IsNullOrWhiteSpace(flag) && File.Exists(flag))
-        {
-            return true;
-        }
-
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs))
-            {
-                try
-                {
-                    if (Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).Any())
-                    {
-                        return true;
-                    }
-                }
-                catch
-                {
-                }
-            }
-
-            dir = dir.Parent;
-        }
-
-        return false;
     }
 
     private static string FindDebugAppExe()
