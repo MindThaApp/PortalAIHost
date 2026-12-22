@@ -144,7 +144,72 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(3m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).SpentThisMonth());
     }
 
+    /// <summary>A clock the test moves by hand.</summary>
+    private sealed class Clock(DateTimeOffset now) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = now;
+
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
     private static CloudRenderService ServiceOver(CloudRig rig, CloudSpendStore spend, IMonthlyCloudBudget budget) =>
         new(rig.Store, spend, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
             new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1), Budget = budget });
+
+    [Fact]
+    public void A_reload_after_a_failed_startup_migration_does_not_charge_the_crash_estimate_to_the_month_twice()
+    {
+        using var rig = new CloudRig();
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        File.WriteAllText(path, """{"schema_version":1,"settings":{"days":{},"owed_to_month_usd":1,"pending_jobs":["job-5"],"pending_estimates":{"job-5":5}}}""");
+        var budget = new TestBudget();
+        CloudSpendStore store;
+        CloudRenderService service;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) // readable, but no write reaches it
+        {
+            store = new CloudSpendStore(rig.Root, rig.Time);
+            Assert.True(store.SaveFailed);
+            service = ServiceOver(rig, store, budget); // the start passes the owed 1 and the crash estimate 5 to the month
+            Assert.Equal(6m, budget.Recorded.Sum(r => r.Usd));
+            Assert.Equal(0, store.OwedToMonth(), 6);
+
+            Assert.True(service.RecheckLedger()); // the file still lists the job as pending and still owes 1
+            Assert.Equal(6m, budget.Recorded.Sum(r => r.Usd));
+            Assert.Equal(5, store.SpentToday(), 6);
+        }
+
+        Assert.True(service.RecheckLedger()); // the disk is free again
+        Assert.Equal(6m, budget.Recorded.Sum(r => r.Usd));
+        Assert.Equal(5, store.SpentToday(), 6);
+        Assert.Equal(0, store.OwedToMonth(), 6);
+        Assert.False(store.SaveFailed);
+
+        var fresh = new CloudSpendStore(rig.Root, rig.Time);
+        Assert.Equal(5, fresh.SpentToday(), 6);
+        Assert.Equal(0, fresh.OwedToMonth(), 6);
+        Assert.Contains("job-5", fresh.UnresolvedCancels());
+    }
+
+    [Fact]
+    public void A_reload_after_utc_midnight_counts_a_crash_estimate_on_one_day_only()
+    {
+        using var rig = new CloudRig();
+        var clock = new Clock(new DateTimeOffset(2026, 12, 21, 23, 0, 0, TimeSpan.Zero));
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        File.WriteAllText(path, """{"schema_version":1,"settings":{"days":{},"pending_jobs":["job-5"],"pending_estimates":{"job-5":5}}}""");
+        CloudSpendStore store;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            store = new CloudSpendStore(rig.Root, clock);
+            Assert.True(store.SaveFailed);
+        }
+
+        clock.Now = new DateTimeOffset(2026, 12, 22, 1, 0, 0, TimeSpan.Zero);
+        store.Reload();
+
+        Assert.Equal(5, store.SpentThisMonth(), 6);
+        Assert.Equal(0, store.SpentToday(), 6);
+        Assert.Equal(5, store.OwedToMonth(), 6);
+        Assert.Equal(5, new CloudSpendStore(rig.Root, clock).SpentThisMonth(), 6);
+    }
 }
