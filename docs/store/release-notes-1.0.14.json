@@ -7,16 +7,16 @@
   "hi-in": "ठीक किया गया: मुख्य विंडो अपने पेजों और नेविगेशन के बिना खुल सकती थी।",
   "id-id": "Diperbaiki: jendela utama bisa terbuka tanpa halaman dan navigasinya.",
   "it-it": "Corretto: la finestra principale poteva aprirsi senza le sue pagine e la navigazione.",
-  "ja-jp": "修正: メイン ウィンドウがページとナビゲーションなしで開くことがある問題を修正しました。",
+  "ja-jp": "修正: メイン ウィンドウがページとナビゲーションなしで開くことがありました。",
   "ko-kr": "수정됨: 주 창이 페이지와 탐색 없이 열릴 수 있던 문제를 해결했습니다.",
   "nl-nl": "Opgelost: het hoofdvenster kon openen zonder de pagina’s en de navigatie.",
-  "pl-pl": "Naprawiono: główne okno mogło się otworzyć bez swoich stron i nawigacji.",
+  "pl-pl": "Naprawiono: główne okno mogło się otworzyć bez stron i nawigacji.",
   "pt-br": "Corrigido: a janela principal podia abrir sem as suas páginas e a navegação.",
   "ru-ru": "Исправлено: главное окно могло открываться без страниц и навигации.",
   "sv-se": "Åtgärdat: huvudfönstret kunde öppnas utan sina sidor och navigeringen.",
   "th-th": "แก้ไขแล้ว: หน้าต่างหลักอาจเปิดขึ้นโดยไม่มีหน้าและการนำทาง",
-  "tr-tr": "Düzeltildi: ana pencere sayfaları ve gezinmesi olmadan açılabiliyordu.",
+  "tr-tr": "Düzeltildi: ana pencere sayfaları ve gezinme menüsü olmadan açılabiliyordu.",
   "vi-vn": "Đã sửa: cửa sổ chính có thể mở ra mà không có các trang và thanh điều hướng.",
-  "zh-hans-cn": "已修复:主窗口可能在没有页面和导航的情况下打开。",
-  "zh-hant-tw": "已修正:主視窗可能在沒有頁面與導覽的情況下開啟。"
+  "zh-hans-cn": "已修复：主窗口可能在没有页面和导航的情况下打开。",
+  "zh-hant-tw": "已修正：主視窗可能在沒有頁面與導覽的情況下開啟。"
 }
