@@ -246,12 +246,18 @@ public sealed class CloudSpendStore
         }
     }
 
-    /// <summary>A damaged file cannot make the owed amount or an estimate negative, not-a-number or too large to count.</summary>
+    /// <summary>
+    /// A damaged file cannot make a day's spend, the owed amount or an estimate negative, not-a-number or too large to count
+    /// (a huge amount stays far above any cap). A day that is not a real <c>yyyy-MM-dd</c> date is dropped: it belongs to no day.
+    /// </summary>
     private static void Sanitize(CloudSpendData d)
     {
         static double Clean(double v) => double.IsNaN(v) || v < 0 ? 0 : Math.Min(v, 1_000_000);
         d.OwedToMonthUsd = Clean(d.OwedToMonthUsd);
         d.PendingEstimates = (d.PendingEstimates ?? new()).ToDictionary(e => e.Key, e => Clean(e.Value));
+        d.Days = (d.Days ?? new())
+            .Where(e => DateTime.TryParseExact(e.Key, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+            .ToDictionary(e => e.Key, e => Clean(e.Value));
     }
 
     /// <summary>Every rebuild of the record keeps the estimates of jobs still pending and what is owed to the monthly budget.</summary>
