@@ -185,6 +185,7 @@ public sealed class CloudSpendStore
             if (estimateUsd > 0) next.PendingEstimates[id] = estimateUsd;
             _file.Save(next);
             SaveFailed = false;
+            _settledNotOnDisk = 0;
             _data = next;
         }
     }
@@ -202,6 +203,21 @@ public sealed class CloudSpendStore
             Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
             var held = _data;
+            var merged = false;
+
+            // A job memory already holds as unresolved was counted when it was flagged (a failed cancel, or the start's own
+            // migration whose write failed). The file may still list it as pending: it is not migrated, and so not counted, again,
+            // on this day or on the next one after UTC midnight.
+            var counted = (held.UnresolvedCancels ?? new()).ToHashSet(StringComparer.Ordinal);
+            if (loaded.PendingJobs.RemoveAll(counted.Contains) > 0) merged = true;
+
+            // What memory passed to the monthly budget while its "settled" write failed is still owed in the file: not again.
+            if (_settledNotOnDisk > 0)
+            {
+                loaded.OwedToMonthUsd = Math.Max(0, loaded.OwedToMonthUsd - _settledNotOnDisk);
+                merged = true;
+            }
+
             // A job only memory lists as pending (its write never reached the file) keeps its crash estimate: it may have run to its ceiling.
             // They join the file's pending list before the migration, so ONE job estimate (the largest) is counted for all of them.
             loaded.PendingEstimates ??= new();
@@ -217,9 +233,8 @@ public sealed class CloudSpendStore
             // Money held only in memory (a write failed, or the file was replaced by an older copy) is never dropped: the larger value wins.
             // Done after the migration, so an estimate that memory already counted is not added a second time. This assumes one store
             // object per file (the host creates exactly one); a second writer would be merged by "larger", never summed.
-            // Known, and on the safe side (counts too much, never too little): an owed amount whose "settled" write failed comes back from
-            // disk and is charged to the month again; a migration whose write failed is applied again from the file.
-            var merged = false;
+            // Known, and on the safe side (counts too much, never too little): a job whose "cleared" write failed is still pending in
+            // the file and is counted at its ceiling once more.
             foreach (var (day, usd) in held.Days)
             {
                 if (!double.IsNaN(usd) && (!_data.Days.TryGetValue(day, out var onDisk) || double.IsNaN(onDisk) || usd > onDisk)) { _data.Days[day] = usd; merged = true; }
@@ -265,7 +280,8 @@ public sealed class CloudSpendStore
             };
             Carry(next);
             next.OwedToMonthUsd = Math.Max(0, _data.OwedToMonthUsd - usd);
-            SaveQuietly(next);
+            var settled = _data.OwedToMonthUsd - next.OwedToMonthUsd;
+            if (!SaveQuietly(next)) _settledNotOnDisk += settled; // the file still owes it: a reload must not bring it back
             _data = next;
         }
     }
@@ -471,21 +487,31 @@ public sealed class CloudSpendStore
         }
     }
 
-    private void SaveQuietly(CloudSpendData next)
+    /// <summary>Writes the whole record; false when it did not reach the disk.</summary>
+    private bool SaveQuietly(CloudSpendData next)
     {
         // A record that cannot be read, or that is damaged, is never written over (a save would turn "damaged" into "loaded").
-        if (_file.LoadState is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt) return;
+        if (_file.LoadState is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt) return false;
         try
         {
             _file.Save(next);
             SaveFailed = false;
+            _settledNotOnDisk = 0; // the file now holds memory's owed amount
+            return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             // Keep it in memory: a failed save must never hide a pending problem or make the next job look free.
             SaveFailed = true;
+            return false;
         }
     }
+
+    /// <summary>
+    /// What memory passed to the monthly budget since the last write that reached the disk. The file still lists it as owed, so a
+    /// reload subtracts it instead of charging the month twice.
+    /// </summary>
+    private double _settledNotOnDisk;
 
     /// <summary>True while the last write of the record failed: what is held in memory is not on disk, and a restart would forget it.</summary>
     public bool SaveFailed { get { lock (_gate) return _saveFailed; } private set { lock (_gate) _saveFailed = value; } }
