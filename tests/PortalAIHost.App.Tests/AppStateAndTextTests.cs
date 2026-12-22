@@ -152,6 +152,57 @@ public class AppStateStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_second_reader_loading_fine_does_not_make_the_locked_start_write_defaults()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string original = """{"SchemaVersion":1,"FirstRunDone":true,"Language":"de-DE","SendCrashReports":false}""";
+        File.WriteAllText(path, original);
+        AppStateStore locked;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            locked = new AppStateStore(_dir);
+        }
+
+        var other = new AppStateStore(_dir); // another component reads the file successfully
+        Assert.True(other.FirstRunDone);
+
+        locked.MarkVersionSeen("1.0.14");
+
+        var again = new AppStateStore(_dir);
+        Assert.True(again.FirstRunDone);
+        Assert.Equal("de-DE", again.Language);
+        Assert.False(again.SendCrashReports);
+        Assert.Equal("1.0.14", again.LastSeenVersion);
+    }
+
+    [Fact]
+    public void A_refused_save_says_so_and_an_opt_out_still_applies_to_this_run()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string original = """{"SchemaVersion":1,"FirstRunDone":true,"SendCrashReports":true}""";
+        File.WriteAllText(path, original);
+        using var held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+        var store = new AppStateStore(_dir);
+        var raised = 0;
+        store.SaveRefusedChanged += () => raised++;
+
+        store.SaveSendCrashReports(false);
+
+        Assert.True(store.SaveRefused);
+        Assert.Equal(1, raised);
+        Assert.False(store.SendCrashReports);
+
+        held.Dispose();
+        store.SaveLanguage("fr-FR");
+        Assert.False(store.SaveRefused);
+        Assert.Equal(2, raised);
+        var reloaded = new AppStateStore(_dir);
+        Assert.Equal("fr-FR", reloaded.Language);
+        Assert.False(reloaded.SendCrashReports);
+        Assert.False(reloaded.CrashReportsReadFailed);
+    }
+
+    [Fact]
     public void Newer_schema_app_state_fails_closed_and_is_not_overwritten()
     {
         var path = Path.Combine(_dir, AppStateStore.FileName);

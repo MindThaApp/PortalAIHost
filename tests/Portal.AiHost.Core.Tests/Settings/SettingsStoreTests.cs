@@ -224,6 +224,28 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_second_reader_loading_fine_does_not_let_the_locked_start_write_defaults()
+    {
+        var seed = HostSettingsFile.Create(_dir.Path);
+        seed.Save(new HostSettings { SendCrashReports = false });
+        var before = File.ReadAllText(seed.FilePath);
+
+        HostSettingsFile.Create(_dir.Path).Load(); // nothing locked yet, so this one reads the real file
+        var locked = HostSettingsFile.Create(_dir.Path);
+        using (new FileStream(seed.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            locked.Load();
+        }
+
+        var other = HostSettingsFile.Create(_dir.Path);
+        other.Load();
+        Assert.Equal(SettingsLoadState.Loaded, other.LoadState);
+
+        Assert.Throws<InvalidOperationException>(() => locked.Save(new HostSettings { SendCrashReports = true }));
+        Assert.Equal(before, File.ReadAllText(seed.FilePath));
+    }
+
+    [Fact]
     public void Newer_schema_settings_fails_closed()
     {
         var store = HostSettingsFile.Create(_dir.Path);

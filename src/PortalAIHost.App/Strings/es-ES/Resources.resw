@@ -2337,4 +2337,5 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Comprobar de nuevo</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>No se pudieron leer tus ajustes, así que los informes de errores están desactivados hasta que vuelvas a elegir.</value></data>
+  <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>No se pudo guardar el cambio porque el archivo de configuración está bloqueado o no se puede leer. Inténtalo de nuevo en un momento.</value></data>
 </root>

@@ -2337,4 +2337,5 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Vérifier à nouveau</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Vos paramètres n’ont pas pu être lus ; les rapports d’incident restent donc désactivés jusqu’à ce que vous choisissiez à nouveau.</value></data>
+  <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Votre modification n’a pas pu être enregistrée, car le fichier des paramètres est verrouillé ou illisible. Réessayez dans un instant.</value></data>
 </root>

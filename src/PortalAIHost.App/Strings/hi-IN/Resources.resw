@@ -2337,4 +2337,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>फिर से जाँचें</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>आपकी सेटिंग्स पढ़ी नहीं जा सकीं, इसलिए जब तक आप फिर से नहीं चुनते तब तक क्रैश रिपोर्ट बंद हैं।</value></data>
+  <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>आपका बदलाव सहेजा नहीं जा सका क्योंकि सेटिंग फ़ाइल लॉक है या पढ़ी नहीं जा सकती। थोड़ी देर बाद फिर कोशिश करें।</value></data>
 </root>

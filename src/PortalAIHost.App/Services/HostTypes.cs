@@ -515,6 +515,11 @@ public interface IAppState
     /// <summary>True when saved settings could not be read and crash reporting fell back to off.</summary>
     bool CrashReportsReadFailed => false;
 
+    /// <summary>True while the last change could not be saved because the settings file is locked or unreadable.</summary>
+    bool SaveRefused => false;
+
+    event Action? SaveRefusedChanged { add { } remove { } }
+
     /// <summary>Saved Fast / Balanced / Best profile tier per capability (chat, coding, vision, search).</summary>
     IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => new Dictionary<string, ModelProfileTier>(StringComparer.Ordinal);
 

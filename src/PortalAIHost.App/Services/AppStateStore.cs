@@ -24,6 +24,7 @@ public sealed class AppStateStore : IAppState
     private bool _newerSchema;
     private bool _wasCorrupt;
     private bool _wasUnavailable;
+    private bool _pendingOptOut;
 
     public AppStateStore(string folder)
     {
@@ -71,10 +72,26 @@ public sealed class AppStateStore : IAppState
         var again = Read();
         if (again.WasUnavailable)
         {
+            SaveRefused = true;
+            SaveRefusedChanged?.Invoke();
             return false;
         }
 
         Apply(again);
+        if (_pendingOptOut)
+        {
+            // An opt-out made while the file was locked is written with the next successful save, never dropped.
+            SendCrashReports = false;
+            CrashReportsReadFailed = false;
+            _pendingOptOut = false;
+        }
+
+        if (SaveRefused)
+        {
+            SaveRefused = false;
+            SaveRefusedChanged?.Invoke();
+        }
+
         return true;
     }
 
@@ -85,6 +102,11 @@ public sealed class AppStateStore : IAppState
     public bool CrashReportsReadFailed { get; private set; }
     public IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => _modelProfiles;
     public event Action? ModelProfilesChanged;
+
+    /// <summary>True while the last change could not be saved because the settings file is still locked or unreadable.</summary>
+    public bool SaveRefused { get; private set; }
+
+    public event Action? SaveRefusedChanged;
 
     /// <summary>Chosen app language tag; empty follows Windows.</summary>
     public string Language { get; private set; } = "";
@@ -108,7 +130,17 @@ public sealed class AppStateStore : IAppState
 
     public void SaveSendCrashReports(bool on)
     {
-        if (!ReadyToSave()) return;
+        if (!ReadyToSave())
+        {
+            // An opt-out still takes effect for this run; the file cannot hold it yet, and the notice says so.
+            if (!on)
+            {
+                SendCrashReports = false;
+                _pendingOptOut = true;
+            }
+            return;
+        }
+
         SendCrashReports = on;
         CrashReportsReadFailed = false;
         Write();

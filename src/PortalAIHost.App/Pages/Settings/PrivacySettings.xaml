@@ -29,6 +29,21 @@
                             Margin="0,0,0,8" />
                     </InfoBar.Content>
                 </InfoBar>
+                <InfoBar
+                    x:Name="SettingsSaveRefusedBar"
+                    Severity="Warning"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.SettingsSaveRefused, Mode=OneWay}"
+                    AutomationProperties.LiveSetting="Polite"
+                    AutomationProperties.Name="{x:Bind ViewModel.SettingsSaveRefusedText, Mode=OneWay}">
+                    <InfoBar.Content>
+                        <TextBlock
+                            Text="{x:Bind ViewModel.SettingsSaveRefusedText, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            IsTextSelectionEnabled="True"
+                            Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <ctl:TipRow HelpKey="SettingsCrashReportsHelp" SubjectKey="SettingsCrashReports">
                     <ToggleSwitch x:Name="Anchor_crash" x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
                 </ctl:TipRow>

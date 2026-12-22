@@ -2337,4 +2337,5 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Erneut prüfen</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Ihre Einstellungen konnten nicht gelesen werden, daher sind Absturzberichte deaktiviert, bis Sie erneut wählen.</value></data>
+  <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Ihre Änderung konnte nicht gespeichert werden, weil die Einstellungsdatei gesperrt oder nicht lesbar ist. Versuchen Sie es gleich noch einmal.</value></data>
 </root>

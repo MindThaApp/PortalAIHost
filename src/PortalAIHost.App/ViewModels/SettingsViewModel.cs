@@ -53,6 +53,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.RemoteChanged += OnRemoteChanged;
         shell.CrashReportsStateChanged += OnCrashReportsStateChanged;
+        shell.State.SaveRefusedChanged += OnSaveRefusedChanged;
+        SettingsSaveRefused = shell.State.SaveRefused;
         if (_networkMonitor is not null)
         {
             _networkMonitor.NetworkChanged += OnRemoteChanged;
@@ -82,6 +84,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
         _shell.CrashReportsStateChanged -= OnCrashReportsStateChanged;
+        _shell.State.SaveRefusedChanged -= OnSaveRefusedChanged;
         if (_networkMonitor is not null)
         {
             _networkMonitor.NetworkChanged -= OnRemoteChanged;
@@ -198,6 +201,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _sendCrashReports = true;
     [ObservableProperty] private bool _crashReportsReadFailed;
     public string CrashReportsReadFailedText => _s.Get("Vm_CrashReportsUnreadable");
+    [ObservableProperty] private bool _settingsSaveRefused;
+    public string SettingsSaveRefusedText => _s.Get("Vm_SettingsSaveRefused");
     [ObservableProperty] private bool _notifyDownloads = true;
     [ObservableProperty] private bool _notifyApprovals = true;
     [ObservableProperty] private bool _notifyProblems = true;
@@ -457,6 +462,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         });
         await SaveAsync().ConfigureAwait(false);
     }
+
+    private void OnSaveRefusedChanged() => _ui.Post(() => SettingsSaveRefused = _shell.State.SaveRefused);
 
     private void OnCrashReportsStateChanged() => _ui.Post(() =>
     {
