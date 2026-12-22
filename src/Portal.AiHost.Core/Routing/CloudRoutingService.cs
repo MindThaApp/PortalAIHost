@@ -40,14 +40,23 @@ public sealed class CloudRoutingService(
 
     /// <summary>
     /// Saves the cap. Zero, negative and absurd amounts are refused with <c>invalid_request</c>; any change is refused
-    /// with <c>cloud_routing_blocked</c> while the spend record cannot be read.
+    /// with <c>cloud_routing_blocked</c> while the spend record cannot be read. A write that fails is <c>internal_error</c>,
+    /// and the old cap stays in force.
     /// </summary>
     public void SetMonthlyCap(decimal cap)
     {
         ThrowIfLedgerUnreadable();
-        if (!store.SetMonthlyCap(cap))
+        if (cap <= 0m || cap > 1_000_000m)
         {
             throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero.", "monthly_cap");
+        }
+
+        if (!store.SetMonthlyCap(cap))
+        {
+            ThrowIfLedgerUnreadable(); // the record became unreadable meanwhile: that cause, with its own fix
+            throw new ApiException(ErrorCodes.InternalError,
+                "The monthly cap could not be saved, so the previous cap stays in force. Close any program that has the Host's data folder open and try again.",
+                "monthly_cap");
         }
     }
 

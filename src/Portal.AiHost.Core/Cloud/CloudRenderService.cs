@@ -55,8 +55,17 @@ public interface IMonthlyCloudBudget
     /// <summary>Everything spent in the cloud this UTC month, all providers together.</summary>
     decimal SpentThisMonth();
 
-    /// <summary>Adds the cost of a finished cloud job under <paramref name="providerId"/>.</summary>
-    void Record(string providerId, decimal usd);
+    /// <summary>
+    /// <see cref="SpentThisMonth()"/> without the amounts a <see cref="TryRecord"/> caller still owes because their write failed:
+    /// that caller counts those itself, so it adds this figure to what it owes.
+    /// </summary>
+    decimal SpentThisMonthRecorded();
+
+    /// <summary>
+    /// Adds <paramref name="usd"/> under <paramref name="providerId"/> and writes the record. True only when it reached the disk;
+    /// on false nothing was added, so the caller keeps owing the amount and tries again later.
+    /// </summary>
+    bool TryRecord(string providerId, decimal usd);
 }
 
 /// <summary>What one cloud run needs.</summary>
@@ -102,7 +111,12 @@ public sealed class CloudRenderService
         if (owed <= 0 || _o.Budget is not { LedgerUsable: true } budget) return;
         try
         {
-            budget.Record(CloudBackendIds.GpuVideoLedger, (decimal)owed);
+            if (!budget.TryRecord(CloudBackendIds.GpuVideoLedger, (decimal)owed))
+            {
+                _o.Log?.Invoke("Cloud spend could not be written to the monthly budget; it stays owed.");
+                return; // the day ledger keeps owing it: the next settle tries again
+            }
+
             _spend.SettledToMonth(owed); // told first, cleared second: a crash between counts it twice, never zero times
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or OverflowException)
@@ -125,7 +139,7 @@ public sealed class CloudRenderService
     private double MonthCap() => _o.Budget is { } b ? (b.MonthlyCap <= 0 ? 0.0000001 : (double)b.MonthlyCap) : 0; // a cap of zero pauses, it never switches the cap off
 
     /// <summary>Everything spent this month: the shared ledger when there is one, else this ledger's own month.</summary>
-    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() + _spend.OwedToMonth() : _spend.SpentThisMonth();
+    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonthRecorded() + _spend.OwedToMonth() : _spend.SpentThisMonth();
 
     private bool UsesFake(CloudRenderSettings s) => PersonalBuild && (s.FakeEnabled || _o.FakeFromEnvironment());
 
@@ -384,6 +398,33 @@ public sealed class CloudRenderService
         string? remote = null;
         var finished = false;
         var costRecorded = false;
+
+        // The cost so far goes into the day ledger (and through it the month) once. It is counted before every cancel, so a
+        // kill during or after the cancel can only count too much, never too little.
+        void CountCost()
+        {
+            if (costRecorded) return;
+            _spend.Add(cost, runId); // the run's live cost stops showing on top of the ledger in the same step
+            costRecorded = true; // before the month is told: a throw there must not add the day cost a second time
+            SettleOwedToMonth();
+        }
+
+        async Task CountThenCancelAsync(string id)
+        {
+            try
+            {
+                CountCost();
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                // The day ledger holds the cost (and still owes it to the month): the cancel goes out once, here, whatever the
+                // monthly budget did. Rethrowing would make the caller cancel a second time.
+                _o.Log?.Invoke("Cloud spend could not be passed on before the cancel: " + ex.GetType().Name);
+            }
+
+            await CancelOrFlagAsync(provider, id, () => cost).ConfigureAwait(false);
+        }
+
         try
         {
             if (_spend.UnresolvedCancels().Count > 0)
@@ -431,7 +472,7 @@ public sealed class CloudRenderService
                 var now = _o.Time.GetUtcNow();
                 if (now - started > _o.MaxRun)
                 {
-                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+                    await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
                 }
@@ -450,8 +491,7 @@ public sealed class CloudRenderService
                 {
                     case CloudJobState.Completed when st.Output is { } output:
                         finished = true; // the provider is done: a failed download must not trigger a cancel
-                        RecordCost(cost); // counted BEFORE the pending entry goes: a kill during the download must not leave the job uncounted
-                        costRecorded = true;
+                        CountCost(); // counted BEFORE the pending entry goes: a kill during the download must not leave the job uncounted
                         _spend.ClearPending(remote);
                         var file = await provider.FetchOutputAsync(output, ct).ConfigureAwait(false);
                         NoteSuccess();
@@ -473,14 +513,14 @@ public sealed class CloudRenderService
                 if (cost > jobCap || _spend.SpentToday() + others + cost > s.MaxDayUsd ||
                     (MonthCap() > 0 && MonthSpent() + others + cost > MonthCap()))
                 {
-                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+                    await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.Cap, "The job reached a spend cap and was cancelled.");
                 }
 
                 if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
                 {
-                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+                    await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut,
                         $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled.");
@@ -491,7 +531,7 @@ public sealed class CloudRenderService
         {
             if (remote is not null && !finished)
             {
-                await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+                await CountThenCancelAsync(remote).ConfigureAwait(false);
             }
 
             throw;
@@ -503,7 +543,7 @@ public sealed class CloudRenderService
             {
                 try
                 {
-                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+                    await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;
                 }
                 catch (CloudProviderException cancelFailed)
@@ -518,7 +558,7 @@ public sealed class CloudRenderService
         }
         catch (Exception) when (remote is not null && !finished)
         {
-            await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
+            await CountThenCancelAsync(remote).ConfigureAwait(false);
             finished = true;
             throw;
         }
@@ -528,7 +568,7 @@ public sealed class CloudRenderService
             {
                 try
                 {
-                    if (!costRecorded) RecordCost(cost);
+                    CountCost();
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
                 {
@@ -545,13 +585,6 @@ public sealed class CloudRenderService
                 _spend.EndRun(runId);
             }
         }
-    }
-
-    /// <summary>The day ledger counts the cost, then the shared monthly budget is told (through what the day ledger owes it).</summary>
-    private void RecordCost(double cost)
-    {
-        _spend.Add(cost);
-        SettleOwedToMonth();
     }
 
     private const string UnknownSubmitId = "unknown job (submit unanswered)";
@@ -611,11 +644,24 @@ public sealed class CloudRenderService
     /// <summary>Runs <paramref name="action"/> only while no cloud job runs, and no job can start meanwhile; false when one runs.</summary>
     public bool RunWhileIdle(Action action) => _spend.TryWhileIdle(action);
 
-    /// <summary>Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is touched while it runs.</summary>
-    public bool RecheckLedger() => _spend.TryWhileIdle(() =>
+    /// <summary>
+    /// Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is
+    /// touched while it runs. A shared record another program holds locked is tried again a few times; the waits between tries
+    /// happen outside the spend gate, so they never hold up anything that needs it.
+    /// </summary>
+    public bool RecheckLedger()
     {
-        _spend.Reload();
-        _o.Budget?.Reload();
-        SettleOwedToMonth();
-    });
+        for (var attempt = 1; ; attempt++)
+        {
+            var idle = _spend.TryWhileIdle(() =>
+            {
+                _spend.Reload();
+                _o.Budget?.Reload();
+                SettleOwedToMonth();
+            });
+            if (!idle) return false;
+            if (_o.Budget?.UnusableReason != "locked" || attempt >= 3) return true;
+            Thread.Sleep(TimeSpan.FromMilliseconds(150));
+        }
+    }
 }

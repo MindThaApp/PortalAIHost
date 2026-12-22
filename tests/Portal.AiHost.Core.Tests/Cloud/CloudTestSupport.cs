@@ -223,7 +223,16 @@ internal sealed class TestBudget : IMonthlyCloudBudget
     public decimal Spent { get; set; }
     public List<(string Provider, decimal Usd)> Recorded { get; } = [];
     public decimal SpentThisMonth() => Spent + Recorded.Sum(r => r.Usd);
-    public void Record(string providerId, decimal usd) => Recorded.Add((providerId, usd));
+    public decimal SpentThisMonthRecorded() => SpentThisMonth();
+    /// <summary>Called before an amount is recorded (a test can look at the disk then, or throw).</summary>
+    public Action? OnRecord { get; set; }
+
+    public bool TryRecord(string providerId, decimal usd)
+    {
+        OnRecord?.Invoke();
+        Recorded.Add((providerId, usd));
+        return true;
+    }
 }
 
 internal sealed class CloudRig : IDisposable
