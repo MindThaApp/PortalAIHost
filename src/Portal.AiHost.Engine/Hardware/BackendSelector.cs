@@ -155,7 +155,14 @@ public static class BackendSelector
                 return null;
             }
 
-            deviceId = ListDevicesParser.Match(r.CudaDevices, card)?.DeviceId ?? r.CudaDevices[0].DeviceId;
+            var matched = ListDevicesParser.Match(r.CudaDevices, card);
+            if (matched is null)
+            {
+                why = $"The CUDA engine did not list {card.Name}.";
+                return null;
+            }
+
+            deviceId = matched.DeviceId;
         }
 
         return new BackendCandidate(RuntimeProbe.Cuda, deviceId);

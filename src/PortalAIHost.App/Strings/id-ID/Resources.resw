@@ -2338,4 +2338,8 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Periksa lagi</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Pengaturan Anda tidak dapat dibaca, jadi laporan crash dinonaktifkan hingga Anda memilih lagi.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Perubahan Anda tidak dapat disimpan karena file pengaturan terkunci atau tidak dapat dibaca. Coba lagi sebentar lagi.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (tidak tersedia)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Model draf tersimpan "{0}" tidak tersedia, sehingga decoding spekulatif dilewati sampai Anda memilih model lain atau Otomatis.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (tidak ada di PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Satu atau beberapa aplikasi disetel ke model yang sudah tidak ada di PC. Pilih model lain atau Pilihan PC.</value></data>
 </root>

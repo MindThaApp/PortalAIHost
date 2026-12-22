@@ -2336,4 +2336,8 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Check again</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Your settings could not be read, so crash reports are off until you choose again.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Your change could not be saved because the settings file is locked or unreadable. Try again in a moment.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (not available)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>The saved draft model "{0}" is not available, so speculative decoding is skipped until you choose another model or Automatic.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (not on PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>One or more apps are set to a model that is no longer on the PC. Choose another model or PC's choice.</value></data>
 </root>

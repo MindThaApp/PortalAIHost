@@ -614,7 +614,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         CheckContainer(request);
 
         var comfyWorkflow = ResolveComfyUiWorkflow(request.Model, kind);
-        var a1111Model = await ResolveA1111ModelAsync(request.Model, kind, ct).ConfigureAwait(false);
+        var (a1111Model, a1111FellBackToLocal) = await ResolveA1111ModelAsync(request.Model, kind, ct).ConfigureAwait(false);
+        string? fallbackFromModel = null;
+        string? fallbackReason = null;
         var check = _o.Engine.Check();
         GenerationModel? model = null;
         string? family = null;
@@ -666,43 +668,59 @@ public sealed partial class GenerationService : IAsyncDisposable
                         check.Reason ?? "The image and video engine is not installed on this PC.") { Details = KindDetails(kind) };
                 }
 
-                model = request.Model is { Length: > 0 } wanted && !A1111Backend.IsA1111ModelId(wanted)
-                    ? installed.FirstOrDefault(m => string.Equals(m.Id, wanted, StringComparison.Ordinal))
-                    : installed.FirstOrDefault();
-                if (model is null && request.Model is null && _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault() is { } defaultComfy)
+                if (a1111FellBackToLocal)
                 {
-                    comfyWorkflow = defaultComfy;
-                    model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
-                    family = "comfyui";
-                }
-                else if (model is null && request.Model is null && kind == ModelKinds.Image &&
-                         _o.A1111 is { } a1111Fallback &&
-                         (await a1111Fallback.EnsureModelsAsync(ct).ConfigureAwait(false)).FirstOrDefault() is { } fallbackA1111)
-                {
-                    a1111Model = fallbackA1111;
-                    model = new GenerationModel(a1111Model.EngineId, a1111Model.ModelName, kind, "a1111", []);
-                    family = "a1111";
+                    if (await TryPickLocalImageFallbackAsync(ct).ConfigureAwait(false) is not { } localFallback)
+                    {
+                        throw new ApiException(ErrorCodes.ModelNotInstalled, "That model is not installed on this PC.", "model") { Details = KindDetails(kind) };
+                    }
+
+                    model = localFallback.Model;
+                    family = localFallback.Family;
+                    fallbackFromModel = request.Model;
+                    fallbackReason = ErrorCodes.BackendUnavailable;
                 }
                 else
                 {
-                    if (model is null)
+                    model = request.Model is { Length: > 0 } wanted
+                        ? installed.FirstOrDefault(m => string.Equals(m.Id, wanted, StringComparison.Ordinal))
+                        : installed.FirstOrDefault();
+                    if (model is null && request.Model is null && _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault() is { } defaultComfy)
                     {
-                        throw new ApiException(ErrorCodes.ModelNotInstalled, request.Model is { Length: > 0 }
-                            ? "That model is not installed on this PC."
-                            : $"No {kind} model is installed on this PC.", request.Model is { Length: > 0 } ? "model" : null) { Details = KindDetails(kind) };
+                        comfyWorkflow = defaultComfy;
+                        model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
+                        family = "comfyui";
                     }
-
-                    family = GenerationFamilies.Normalize(model.Entry?.Family ?? model.Family, model.Id + " " + model.DisplayName);
-                    if (family is null || !_o.Engine.SupportsFamily(family, kind))
+                    else if (model is null && request.Model is null && kind == ModelKinds.Image &&
+                             _o.A1111 is { } a1111Fallback &&
+                             (await a1111Fallback.EnsureModelsAsync(ct).ConfigureAwait(false)).FirstOrDefault() is { } fallbackA1111)
                     {
-                        throw new ApiException(ErrorCodes.UnsupportedParameter, "The image and video engine cannot run this model.", "model");
+                        a1111Model = fallbackA1111;
+                        model = new GenerationModel(a1111Model.EngineId, a1111Model.ModelName, kind, "a1111", []);
+                        family = "a1111";
+                    }
+                    else
+                    {
+                        if (model is null)
+                        {
+                            throw new ApiException(ErrorCodes.ModelNotInstalled, request.Model is { Length: > 0 }
+                                ? "That model is not installed on this PC."
+                                : $"No {kind} model is installed on this PC.", request.Model is { Length: > 0 } ? "model" : null) { Details = KindDetails(kind) };
+                        }
+
+                        family = GenerationFamilies.Normalize(model.Entry?.Family ?? model.Family, model.Id + " " + model.DisplayName);
+                        if (family is null || !_o.Engine.SupportsFamily(family, kind))
+                        {
+                            throw new ApiException(ErrorCodes.UnsupportedParameter, "The image and video engine cannot run this model.", "model");
+                        }
                     }
                 }
             }
         }
 
             }
-            catch (ApiException e) when (autoCloud && e.Code is ErrorCodes.EngineMissing or ErrorCodes.ModelNotInstalled &&
+            catch (ApiException e) when (autoCloud && string.IsNullOrEmpty(request.Model) &&
+                                         e.Code is ErrorCodes.EngineMissing or ErrorCodes.ModelNotInstalled &&
                                          cloud!.State().Available)
             {
                 cloudBackend = cloud.Choose(VideoBackendChoices.Cloud, false);
@@ -712,7 +730,19 @@ public sealed partial class GenerationService : IAsyncDisposable
 
         if (cloudBackend is not null && model is null)
         {
-            comfyWorkflow ??= ResolveComfyUiWorkflow(request.Model, kind) ?? _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault();
+            comfyWorkflow ??= ResolveComfyUiWorkflow(request.Model, kind);
+            if (string.IsNullOrEmpty(request.Model))
+            {
+                comfyWorkflow ??= _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault();
+            }
+            else if (comfyWorkflow is null &&
+                     !(cloudBackend == Portal.AiHost.Core.Cloud.CloudBackendIds.Fake &&
+                       string.Equals(request.Model, "cloud-test-clip", StringComparison.Ordinal)))
+            {
+                throw new ApiException(ErrorCodes.ModelNotInstalled,
+                    "That model is not available for cloud rendering.", "model") { Details = KindDetails(kind) };
+            }
+
             if (comfyWorkflow is null && cloudBackend != Portal.AiHost.Core.Cloud.CloudBackendIds.Fake)
             {
                 throw new ApiException(ErrorCodes.BackendUnavailable,
@@ -788,13 +818,23 @@ public sealed partial class GenerationService : IAsyncDisposable
                 ignoreSlot: video && _o.Runtime.DirectorCanYield ? ModelSlots.Second(ModelKinds.Chat) : null).ConfigureAwait(false);
         }
 
-        // auto: this PC when the job fits, else the cloud when it is ready (and has a workflow to send).
-        if (autoCloud && cloudBackend is null && comfyWorkflow is null && a1111Model is null && cloud!.State().Available &&
+        // auto: this PC when the job fits, else the cloud when it is ready (and has a workflow to send), unless the caller pinned a specific local model.
+        if (autoCloud && string.IsNullOrEmpty(request.Model) && cloudBackend is null && comfyWorkflow is null && a1111Model is null && cloud!.State().Available &&
             (_o.ComfyUi?.ListWorkflows(kind).Count > 0 || cloud.ActiveId == Portal.AiHost.Core.Cloud.CloudBackendIds.Fake) &&
             !(await PlanLocalAsync().ConfigureAwait(false)).Fits)
         {
+            fallbackFromModel ??= model.Id;
+            fallbackReason ??= UnavailableReasons.InsufficientMemory;
             cloudBackend = cloud.ActiveId;
             comfyWorkflow = _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault();
+            model = comfyWorkflow is not null
+                ? new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", [])
+                : new GenerationModel("cloud-test-clip", "Test clip", kind, "comfyui", []);
+            family = "comfyui";
+            if (owner.DeviceId != ClientPrincipal.LocalDevice && _o.DeviceMayUse is { } mayUseCloud && !mayUseCloud(owner.DeviceId, model.Id))
+            {
+                throw new ApiException(ErrorCodes.ModelNotFound, "This device may not use that model.");
+            }
         }
 
         if (cloudBackend is not null)
@@ -845,6 +885,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             CloudMaxCostUsd = request.MaxCostUsd,
             EstimateSeconds = cloudSeconds,
             EstimateUsd = cloudEstimate,
+            FallbackFromModel = fallbackFromModel,
+            FallbackReason = fallbackReason,
         };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
@@ -984,24 +1026,29 @@ public sealed partial class GenerationService : IAsyncDisposable
         return list;
     }
 
-    private async Task<A1111Model?> ResolveA1111ModelAsync(string? modelId, string kind, CancellationToken ct)
+    private async Task<(A1111Model? Model, bool FellBackToLocal)> ResolveA1111ModelAsync(string? modelId, string kind, CancellationToken ct)
     {
-        if (kind != ModelKinds.Image || !A1111Backend.IsA1111ModelId(modelId))
+        if (!A1111Backend.IsA1111ModelId(modelId))
         {
-            return null;
+            return (null, false);
+        }
+
+        if (kind != ModelKinds.Image)
+        {
+            throw new ApiException(ErrorCodes.ModelNotInstalled, "That model is not installed on this PC.", "model") { Details = KindDetails(kind) };
         }
 
         var a1111 = _o.A1111 ?? throw new ApiException(ErrorCodes.ModelNotInstalled,
             "Automatic1111 / Forge is not configured on this PC.", "model") { Details = KindDetails(kind) };
         try
         {
-            return await a1111.ResolveModelForJobAsync(modelId!, ct).ConfigureAwait(false);
+            return (await a1111.ResolveModelForJobAsync(modelId!, ct).ConfigureAwait(false), false);
         }
         catch (ApiException ex) when (ex.Code == ErrorCodes.BackendUnavailable && _o.FallbackToLocal?.Invoke() == true)
         {
             if (await CanFallbackToLocalImageAsync(ct).ConfigureAwait(false))
             {
-                return null;
+                return (null, true);
             }
 
             throw;
@@ -1572,6 +1619,16 @@ public sealed partial class GenerationService : IAsyncDisposable
 
                     activeModel = localFallback.Model;
                     activeFamily = localFallback.Family;
+                    var requestedModelId = job.Model.Id;
+                    job.Update(j =>
+                    {
+                        j.Model = localFallback.Model;
+                        j.Family = localFallback.Family;
+                        j.A1111Model = null;
+                        j.FallbackFromModel ??= requestedModelId;
+                        j.FallbackReason = ErrorCodes.BackendUnavailable;
+                    });
+                    Raise(job);
                 }
             }
 
@@ -2009,8 +2066,8 @@ public sealed partial class GenerationService : IAsyncDisposable
         public string Kind { get; } = kind;
         public string AppId { get; } = appId;
         public string DeviceId { get; } = deviceId;
-        public GenerationModel Model { get; } = model;
-        public string Family { get; } = family;
+        public GenerationModel Model { get; set; } = model;
+        public string Family { get; set; } = family;
         public JobSettings Settings { get; } = settings;
         public DateTimeOffset CreatedAt { get; } = createdAt;
         public CancellationTokenSource Cancel { get; } = new();
@@ -2022,7 +2079,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         public string? EndPath { get; set; }
         public List<string> ReferencePaths { get; } = [];
         public StoredComfyUiWorkflow? ComfyUiWorkflow { get; init; }
-        public A1111Model? A1111Model { get; init; }
+        public A1111Model? A1111Model { get; set; }
+        public string? FallbackFromModel { get; set; }
+        public string? FallbackReason { get; set; }
         public string? ExplicitSampler { get; init; }
 
         /// <summary>The cloud backend id when the job renders in the cloud, else null.</summary>
@@ -2153,6 +2212,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                     EstimateUsd = CloudBackend is null ? null : EstimateUsd,
                     ConfirmExpiresAt = CloudBackend is null ? null : ConfirmExpiresAt,
                     Reason = CloudBackend is null ? null : CloudReason,
+                    FallbackFromModel = FallbackFromModel,
+                    FallbackReason = FallbackReason,
                 };
             }
         }

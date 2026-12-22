@@ -2338,4 +2338,8 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Opnieuw controleren</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Uw instellingen konden niet worden gelezen, dus crashrapporten staan uit totdat u opnieuw kiest.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Uw wijziging kon niet worden opgeslagen omdat het instellingenbestand vergrendeld of onleesbaar is. Probeer het zo opnieuw.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (niet beschikbaar)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Het opgeslagen conceptmodel "{0}" is niet beschikbaar, dus speculatief decoderen wordt overgeslagen totdat u een ander model of Automatisch kiest.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (niet op pc)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Een of meer apps zijn ingesteld op een model dat niet meer op de pc staat. Kies een ander model of Keuze van pc.</value></data>
 </root>

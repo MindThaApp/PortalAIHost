@@ -14,6 +14,7 @@ public sealed partial class SettingsViewModel
     private bool _llamaLoading;
     private bool _llamaTouched;
     private readonly List<string> _draftModelIds = [""];
+    private int _missingDraftIndex = -1;
 
     public ObservableCollection<string> DraftModelChoices { get; } = [];
 
@@ -37,6 +38,8 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private int _draftModelIndex;
     [ObservableProperty] private string _llamaFeaturesUnsupportedNote = "";
     [ObservableProperty] private bool _hasLlamaFeaturesUnsupportedNote;
+    [ObservableProperty] private string _llamaDraftMissingNote = "";
+    [ObservableProperty] private bool _hasLlamaDraftMissingNote;
 
     public bool ShowDraftModelPicker => LlamaSpeculativeEnabled && DraftModelChoices.Count > 0;
 
@@ -87,7 +90,22 @@ public sealed partial class SettingsViewModel
         var draftIdx = string.IsNullOrWhiteSpace(llama.DraftModelId)
             ? 0
             : _draftModelIds.FindIndex(id => string.Equals(id, llama.DraftModelId, StringComparison.Ordinal));
-        DraftModelIndex = draftIdx >= 0 ? draftIdx : 0;
+        if (!string.IsNullOrWhiteSpace(llama.DraftModelId) && draftIdx < 0)
+        {
+            _draftModelIds.Add(llama.DraftModelId);
+            DraftModelChoices.Add(_s.Format("Vm_LlamaDraft_Missing", llama.DraftModelId));
+            _missingDraftIndex = _draftModelIds.Count - 1;
+            DraftModelIndex = _missingDraftIndex;
+            LlamaDraftMissingNote = _s.Format("Vm_LlamaDraftMissingNote", llama.DraftModelId);
+            HasLlamaDraftMissingNote = true;
+        }
+        else
+        {
+            _missingDraftIndex = -1;
+            DraftModelIndex = draftIdx >= 0 ? draftIdx : 0;
+            LlamaDraftMissingNote = "";
+            HasLlamaDraftMissingNote = false;
+        }
 
         var anyUnsupported = !LlamaVisionSupported
             || !LlamaToolsGrammarSupported
@@ -109,7 +127,16 @@ public sealed partial class SettingsViewModel
     partial void OnLlamaSpeculativeEnabledChanged(bool value) => LlamaFeatureEdited();
     partial void OnDraftModelIndexChanged(int value)
     {
-        if (!_llamaLoading && value >= 0) LlamaFeatureEdited();
+        if (!_llamaLoading && value >= 0)
+        {
+            if (_missingDraftIndex >= 0 && value != _missingDraftIndex)
+            {
+                LlamaDraftMissingNote = "";
+                HasLlamaDraftMissingNote = false;
+            }
+
+            LlamaFeatureEdited();
+        }
     }
 
     private void LlamaFeatureEdited()
@@ -161,7 +188,10 @@ public sealed partial class SettingsViewModel
         LlamaEmbeddingsRerankEnabled = true;
         LlamaRouterModeEnabled = false;
         LlamaSpeculativeEnabled = false;
+        _missingDraftIndex = -1;
         DraftModelIndex = 0;
+        LlamaDraftMissingNote = "";
+        HasLlamaDraftMissingNote = false;
         _llamaLoading = false;
         _llamaTouched = true;
         OnPropertyChanged(nameof(ShowDraftModelPicker));

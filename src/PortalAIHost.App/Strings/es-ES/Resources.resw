@@ -2338,4 +2338,8 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Comprobar de nuevo</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>No se pudieron leer tus ajustes, así que los informes de errores están desactivados hasta que vuelvas a elegir.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>No se pudo guardar el cambio porque el archivo de configuración está bloqueado o no se puede leer. Inténtalo de nuevo en un momento.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (no disponible)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>El modelo de borrador guardado "{0}" no está disponible, por lo que se omite la decodificación especulativa hasta que elija otro modelo o Automático.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (no está en el PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Una o más aplicaciones tienen asignado un modelo que ya no está en el PC. Elija otro modelo o Elección del PC.</value></data>
 </root>

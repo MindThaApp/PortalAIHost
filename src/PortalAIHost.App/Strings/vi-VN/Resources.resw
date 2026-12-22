@@ -2338,4 +2338,8 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kiểm tra lại</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Không thể đọc cài đặt của bạn, nên báo cáo sự cố sẽ tắt cho đến khi bạn chọn lại.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Không thể lưu thay đổi vì tệp cài đặt bị khóa hoặc không đọc được. Hãy thử lại sau giây lát.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (không khả dụng)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Mô hình nháp đã lưu "{0}" không khả dụng, nên giải mã suy đoán sẽ bị bỏ qua cho đến khi bạn chọn mô hình khác hoặc Tự động.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (không có trên PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Một hoặc nhiều ứng dụng đang đặt thành mô hình không còn trên PC. Hãy chọn mô hình khác hoặc Lựa chọn của PC.</value></data>
 </root>

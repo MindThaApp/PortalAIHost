@@ -460,4 +460,96 @@ public sealed class PeerHostTests : IAsyncLifetime
         var recovered = Assert.Single((await _peersA.TestAsync(peer.Id)).Peers);
         Assert.Equal(BackendStatuses.Running, recovered.Status);
     }
+
+    [Fact]
+    public async Task Multiple_enabled_peers_refuse_unprefixed_requests_and_keep_capabilities_consistent()
+    {
+        // Pair Peer 1 (Host B) and turn it offline, then pair Peer 2 (Host C) online.
+        var peer1 = await PairAndApproveAsync("Studio PC");
+        await _remoteB.ApplyAsync(new RemoteSettings { Enabled = false });
+        await _peersA.RunHealthCheckAsync();
+
+        using var voiceRootC = new TestRoot();
+        var voiceC = new VoiceService(new VoiceServiceOptions
+        {
+            VoicesDirectory = Path.Combine(voiceRootC.Path, "voices-c"),
+            OutputDirectory = Path.Combine(voiceRootC.Path, "speech-c"),
+        }, new FakeSpeechEngine());
+        await using var hostC = await TestHost.StartAsync(
+            chat: new FakeEngineOptions { Reply = "hello from peer c", TokenDelay = TimeSpan.FromMilliseconds(5) },
+            withModels: true,
+            voice: voiceC);
+        await using var genC = new GenerationService(new GenerationServiceOptions
+        {
+            Runtime = hostC.Runtime,
+            Scheduler = hostC.Scheduler,
+            Engine = new FakeGenerationEngine(),
+            Models = new FakeGenerationModels(Path.Combine(hostC.RootPath, "gen-models-c")),
+            Output = new GenerationOutputFolder(Path.Combine(hostC.RootPath, "gen-out-c")),
+            CancelWait = TimeSpan.FromSeconds(5),
+        });
+        genC.MapRoutes(hostC.Runtime.Pipeline);
+
+        await using var remoteC = new RemoteAccess(hostC.Runtime, new RemoteAccessOptions
+        {
+            DataDirectory = hostC.RootPath,
+            KeyProtector = new TestKeyProtector(),
+            RevokeDevice = id => hostC.Registry.RevokeDevice(id),
+            BindAddress = IPAddress.Loopback,
+            AllowSource = _ => true,
+            PortOverride = 0,
+            HostName = "Render Rig",
+            Addresses = () => ["127.0.0.1"],
+        });
+        await remoteC.ApplyAsync(new RemoteSettings { Enabled = true });
+        Assert.True(remoteC.Listening, remoteC.Problem);
+
+        var offerC = remoteC.StartPairing();
+        var listingC = await _peersA.PairAsync(new PeerPairCommand
+        {
+            Address = "127.0.0.1",
+            Port = remoteC.Port,
+            Code = offerC.Code,
+            Name = "Render Rig",
+            DeviceName = "Desk PC",
+        });
+        var peer2 = Assert.Single(listingC.Peers, p => p.Name == "Render Rig");
+        var tokTask = _peersA.RequestTokenAsync(peer2.Id);
+        AccessRequestInfo? pending = null;
+        for (var i = 0; i < 60 && pending is null; i++)
+        {
+            pending = hostC.Registry.PendingRequests.FirstOrDefault();
+            if (pending is null) await Task.Delay(25);
+        }
+        Assert.NotNull(pending);
+        await hostC.Registry.ApproveAsync(pending.RequestId, default);
+        Assert.Equal(TokenOutcome.Approved, await tokTask);
+        await _peersA.TestAsync(peer2.Id);
+
+        // Both Peer 1 (offline) and Peer 2 (online) are Enabled.
+        // 1. ActiveCapabilities must NOT advertise Peer 2's unprefixed capabilities while unprefixed requests are ambiguous.
+        Assert.Null(_peersA.ActiveCapabilities());
+
+        // 2. Unprefixed request must be refused clearly instead of silently picking Peer 1 (and failing offline) or falling back to Peer 2.
+        var appToken = await _hostA.GetTokenAsync();
+        using (var unprefixedReq = _hostA.Authed(HttpMethod.Post, Routes.ChatCompletions, appToken,
+            """{ "messages": [{ "role": "user", "content": "hi" }] }"""))
+        using (var unprefixedResp = await _hostA.Http.SendAsync(unprefixedReq))
+        {
+            Assert.Equal(HttpStatusCode.BadRequest, unprefixedResp.StatusCode);
+            var err = JsonDocument.Parse(await unprefixedResp.Content.ReadAsStringAsync()).RootElement.GetProperty("error");
+            Assert.Equal(ErrorCodes.InvalidRequest, err.GetProperty("code").GetString());
+        }
+
+        // 3. Explicit peer2 prefix still routes cleanly to Peer 2.
+        using (var explicitReq = _hostA.Authed(HttpMethod.Post, Routes.ChatCompletions, appToken,
+            $$"""{ "model": "{{peer2.Id}}/qwen3-30b-a3b-q4km", "messages": [{ "role": "user", "content": "hi peer 2" }] }"""))
+        using (var explicitResp = await _hostA.Http.SendAsync(explicitReq))
+        {
+            Assert.Equal(HttpStatusCode.OK, explicitResp.StatusCode);
+            var content = JsonDocument.Parse(await explicitResp.Content.ReadAsStringAsync()).RootElement
+                .GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
+            Assert.Equal("hello from peer c", content);
+        }
+    }
 }

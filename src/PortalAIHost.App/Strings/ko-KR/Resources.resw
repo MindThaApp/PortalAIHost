@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>다시 확인</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>설정을 읽을 수 없어 다시 선택할 때까지 충돌 보고서가 꺼져 있습니다.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>설정 파일이 잠겨 있거나 읽을 수 없어 변경 내용을 저장하지 못했습니다. 잠시 후 다시 시도하세요.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (사용할 수 없음)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>저장된 초안 모델 "{0}"을(를) 사용할 수 없으므로 다른 모델이나 자동을 선택할 때까지 추측 디코딩을 건너뜁니다.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (PC에 없음)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>하나 이상의 앱이 더 이상 PC에 없는 모델로 설정되어 있습니다. 다른 모델이나 PC 선택을 고르세요.</value></data>
 </root>

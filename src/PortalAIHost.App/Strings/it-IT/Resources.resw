@@ -2338,4 +2338,8 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Controlla di nuovo</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Impossibile leggere le impostazioni, quindi i report sugli arresti anomali restano disattivati finché non scegli di nuovo.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Non è stato possibile salvare la modifica perché il file delle impostazioni è bloccato o illeggibile. Riprova tra un momento.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (non disponibile)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Il modello bozza salvato "{0}" non è disponibile, quindi la decodifica speculativa viene saltata finché non scegli un altro modello o Automatico.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (non presente sul PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Una o più app sono impostate su un modello che non è più sul PC. Scegli un altro modello o Scelta del PC.</value></data>
 </root>

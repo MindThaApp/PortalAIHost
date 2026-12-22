@@ -258,12 +258,20 @@ public sealed class PeerHostHub : IDisposable
             }
         }
 
-        var active = _store.Snapshot().Peers.FirstOrDefault(p => p.Enabled);
-        if (active is null)
+        var enabled = _store.Snapshot().Peers.Where(p => p.Enabled).ToList();
+        if (enabled.Count == 0)
         {
             return null;
         }
 
+        if (enabled.Count > 1)
+        {
+            var names = string.Join(", ", enabled.Select(p => p.Name));
+            throw new ApiException(ErrorCodes.InvalidRequest,
+                $"Multiple peer hosts are enabled ({names}). Specify {HeaderNames.PeerHost} or prefix the model with the peer id.");
+        }
+
+        var active = enabled[0];
         _ = VerifyPairedPeer(active.Id);
         return (active.Id, explicitModel, active);
     }
@@ -666,18 +674,22 @@ public sealed class PeerHostHub : IDisposable
         return list;
     }
 
-    /// <summary>Returns the capabilities of the active online paired peer host, or null if none is online.</summary>
+    /// <summary>Returns the capabilities of the single enabled online paired peer host, or null if zero or multiple peers are enabled.</summary>
     public HostCapabilities? ActiveCapabilities()
     {
-        foreach (var p in _store.Snapshot().Peers.Where(p => p.Enabled))
+        var enabled = _store.Snapshot().Peers.Where(p => p.Enabled).ToList();
+        if (enabled.Count != 1)
         {
-            if (TryVerifyPairedPeer(p.Id, out var link, out _, out _) && link is not null && link.Status.HasToken)
+            return null;
+        }
+
+        var p = enabled[0];
+        if (TryVerifyPairedPeer(p.Id, out var link, out _, out _) && link is not null && link.Status.HasToken)
+        {
+            var live = Live(p.Id);
+            if (live.Status == BackendStatuses.Running && live.Capabilities is { } caps)
             {
-                var live = Live(p.Id);
-                if (live.Status == BackendStatuses.Running && live.Capabilities is { } caps)
-                {
-                    return caps;
-                }
+                return caps;
             }
         }
 

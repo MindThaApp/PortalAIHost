@@ -262,6 +262,67 @@ public sealed class A1111BackendTests : IDisposable
         Assert.True(localEngine.RanCount >= 1);
     }
 
+    [Fact]
+    public async Task ExplicitA1111Model_OnVideoJob_DoesNotFallbackToLocalVideoModel()
+    {
+        var outputFolder = new GenerationOutputFolder(Path.Combine(_tempDir, "generated-video"));
+        var localEngine = new StubAllKindsEngine();
+        var localModels = new StubVideoAndImageModels();
+        await using var runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
+        {
+            Registry = new Portal.AiHost.Core.Auth.ClientRegistry(
+                new Portal.AiHost.Core.Auth.ClientRegistryOptions { DataDirectory = _tempDir },
+                new StubKeyProtector()),
+            Scheduler = new Portal.AiHost.Core.Scheduling.FairScheduler(),
+            Supervisors = new Dictionary<string, IEngineSupervisor>(),
+            Hardware = new FakeHardware(),
+        });
+        await using var gen = new GenerationService(new GenerationServiceOptions
+        {
+            Runtime = runtime,
+            Scheduler = new Portal.AiHost.Core.Scheduling.FairScheduler(),
+            Engine = localEngine,
+            Models = localModels,
+            Output = outputFolder,
+            FallbackToLocal = () => false,
+        });
+
+        var owner = ("media-studio", ClientPrincipal.LocalDevice);
+        var err = await Assert.ThrowsAsync<ApiException>(() => gen.CreateAsync(ModelKinds.Video, owner, new GenerationJobRequest
+        {
+            Model = "a1111/sd_xl_base_1.0",
+            Prompt = "should not run local video model",
+        }, CancellationToken.None));
+        Assert.Equal(ErrorCodes.ModelNotInstalled, err.Code);
+        Assert.Equal(0, localEngine.RanCount);
+    }
+
+    private sealed class StubAllKindsEngine : IGenerationEngine
+    {
+        public int RanCount { get; private set; }
+        public GenerationEngineCheck Check() => new(true, false, null);
+        public bool SupportsFamily(string family, string kind) => true;
+        public async Task RunAsync(GenerationLaunch launch, IProgress<GenerationProgress>? progress, CancellationToken ct)
+        {
+            RanCount++;
+            progress?.Report(new GenerationProgress(GenerationStages.Sampling, launch.Steps, launch.Steps, 1));
+            await File.WriteAllBytesAsync(launch.OutputPath, FakeA1111Server.TinyPng, ct);
+        }
+    }
+
+    private sealed class StubVideoAndImageModels : IGenerationModelSource
+    {
+        public Task<IReadOnlyList<GenerationModel>> ListAsync(string kind, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<GenerationModel>>(kind switch
+            {
+                ModelKinds.Image => [new("sdxl-local", "SDXL Local", kind, GenerationFamilies.Sdxl,
+                    [new(GenerationFileRoles.Model, "sdxl.safetensors", 1_000_000)])],
+                ModelKinds.Video => [new("wan-1.3b", "Wan 1.3B", kind, GenerationFamilies.Wan,
+                    [new(GenerationFileRoles.Diffusion, "wan.gguf", 1_000_000)])],
+                _ => [],
+            });
+    }
+
     private static async Task<GenerationJob> WaitForFinalAsync(GenerationService gen, (string AppId, string DeviceId) owner, string id)
     {
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(10);

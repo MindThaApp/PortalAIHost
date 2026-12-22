@@ -2338,4 +2338,8 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kontrollera igen</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Det gick inte att läsa dina inställningar, så kraschrapporter är av tills du väljer igen.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Ändringen kunde inte sparas eftersom inställningsfilen är låst eller oläsbar. Försök igen om en stund.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (inte tillgänglig)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Den sparade utkastmodellen "{0}" är inte tillgänglig, så spekulativ avkodning hoppas över tills du väljer en annan modell eller Automatisk.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (finns inte på datorn)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>En eller flera appar är inställda på en modell som inte längre finns på datorn. Välj en annan modell eller Datorns val.</value></data>
 </root>
