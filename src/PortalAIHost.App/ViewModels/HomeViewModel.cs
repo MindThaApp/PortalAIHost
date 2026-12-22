@@ -60,6 +60,8 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(CanTryIt))]
     private bool _noHost;
     [ObservableProperty] private bool _showOnboarding;
+    /// <summary>The host is connected but has not answered with its status yet: the page shows a placeholder card.</summary>
+    [ObservableProperty] private bool _loading;
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanTryIt))]
     private bool _showInstalled;
