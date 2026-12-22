@@ -2338,4 +2338,8 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Erneut prüfen</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Ihre Einstellungen konnten nicht gelesen werden, daher sind Absturzberichte deaktiviert, bis Sie erneut wählen.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Ihre Änderung konnte nicht gespeichert werden, weil die Einstellungsdatei gesperrt oder nicht lesbar ist. Versuchen Sie es gleich noch einmal.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (nicht verfügbar)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Das gespeicherte Entwurfsmodell „{0}“ ist nicht verfügbar, daher wird spekulatives Dekodieren übersprungen, bis Sie ein anderes Modell oder Automatisch wählen.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (nicht auf dem PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Mindestens eine App ist auf ein Modell eingestellt, das nicht mehr auf dem PC vorhanden ist. Wählen Sie ein anderes Modell oder Auswahl des PCs.</value></data>
 </root>

@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Проверить снова</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Не удалось прочитать ваши настройки, поэтому отчёты о сбоях выключены, пока вы не выберете снова.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Не удалось сохранить изменение: файл настроек заблокирован или недоступен для чтения. Повторите попытку чуть позже.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (недоступно)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Сохранённая черновая модель «{0}» недоступна, поэтому спекулятивное декодирование пропускается, пока вы не выберете другую модель или «Автоматически».</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (нет на ПК)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Для одного или нескольких приложений выбрана модель, которой больше нет на ПК. Выберите другую модель или «Выбор ПК».</value></data>
 </root>

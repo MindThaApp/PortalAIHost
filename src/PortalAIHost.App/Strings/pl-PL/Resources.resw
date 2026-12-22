@@ -2338,4 +2338,8 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Sprawdź ponownie</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Nie udało się odczytać ustawień, więc raporty o awariach są wyłączone, dopóki nie wybierzesz ponownie.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Nie udało się zapisać zmiany, ponieważ plik ustawień jest zablokowany lub nieczytelny. Spróbuj ponownie za chwilę.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (niedostępny)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Zapisany model roboczy „{0}” jest niedostępny, więc dekodowanie spekulatywne jest pomijane do czasu wybrania innego modelu lub opcji Automatycznie.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (brak na komputerze)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Co najmniej jedna aplikacja używa modelu, którego nie ma już na komputerze. Wybierz inny model lub Wybór komputera.</value></data>
 </root>

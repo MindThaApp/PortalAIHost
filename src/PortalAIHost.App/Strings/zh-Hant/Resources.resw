@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新檢查</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>無法讀取您的設定，因此在您重新選擇之前，當機報告會保持關閉。</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>由於設定檔被鎖定或無法讀取，變更未能儲存。請稍後再試。</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0}（無法使用）</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>已儲存的草稿模型「{0}」無法使用，因此在您選擇其他模型或「自動」之前將略過推測解碼。</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0}（電腦上找不到）</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>一或多個應用程式設定為電腦上已不存在的模型。請選擇其他模型或「由電腦決定」。</value></data>
 </root>

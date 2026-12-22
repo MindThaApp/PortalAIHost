@@ -248,6 +248,40 @@ public class LlamaFeaturesRoutingTests
         Assert.Contains(HostFeatureNames.SpeculativeDecoding, caps.HostFeatures!);
     }
 
+    [Fact]
+    public void Missing_explicit_draft_model_returns_null_instead_of_substituting_smallest_chat_model()
+    {
+        using var root = new TestRoot();
+        var smallPath = Path.Combine(root.Path, "small-draft.gguf");
+        File.WriteAllBytes(smallPath, [1, 2, 3, 4]);
+        var primaryPath = Path.Combine(root.Path, "primary.gguf");
+        File.WriteAllBytes(primaryPath, [1, 2, 3, 4, 5, 6]);
+
+        var records = new List<StoredModel>
+        {
+            new("small-chat", "Small Chat", ModelKinds.Chat, EngineKinds.LlamaServer, ModelOrigin.Catalogue,
+                [new StoredFile("small-draft.gguf", smallPath, 4, "sha", StoredFileState.Verified)]),
+            new("primary-chat", "Primary Chat", ModelKinds.Chat, EngineKinds.LlamaServer, ModelOrigin.Catalogue,
+                [new StoredFile("primary.gguf", primaryPath, 6, "sha2", StoredFileState.Verified)]),
+        };
+        var primary = new ActiveModel(ModelKinds.Chat, "primary-chat", "Primary Chat", [primaryPath]);
+
+        // Automatic (null/empty DraftModelId) picks the smallest other chat model.
+        var autoPicked = PortalAIHost.Service.HostShell.ResolveDraftModelFileFromInstalled(
+            records, null, null, primary, new HostSettings { Llama = new LlamaFeatureSettings { SpeculativeDecoding = true, DraftModelId = null } });
+        Assert.Equal(smallPath, autoPicked);
+
+        // Explicit missing DraftModelId must NOT silently substitute small-chat.
+        var missingPicked = PortalAIHost.Service.HostShell.ResolveDraftModelFileFromInstalled(
+            records, null, null, primary, new HostSettings { Llama = new LlamaFeatureSettings { SpeculativeDecoding = true, DraftModelId = "deleted-draft" } });
+        Assert.Null(missingPicked);
+
+        // Explicit DraftModelId matching the primary chat model must NOT silently substitute small-chat.
+        var sameAsPrimary = PortalAIHost.Service.HostShell.ResolveDraftModelFileFromInstalled(
+            records, null, null, primary, new HostSettings { Llama = new LlamaFeatureSettings { SpeculativeDecoding = true, DraftModelId = "primary-chat" } });
+        Assert.Null(sameAsPrimary);
+    }
+
     private static async Task<string> CreateToolTokenAsync(TestHost host, string name, string[] scopes)
     {
         var created = await host.Registry.CreateToolTokenAsync(

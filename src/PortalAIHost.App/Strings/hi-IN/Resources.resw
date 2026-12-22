@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>फिर से जाँचें</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>आपकी सेटिंग्स पढ़ी नहीं जा सकीं, इसलिए जब तक आप फिर से नहीं चुनते तब तक क्रैश रिपोर्ट बंद हैं।</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>आपका बदलाव सहेजा नहीं जा सका क्योंकि सेटिंग फ़ाइल लॉक है या पढ़ी नहीं जा सकती। थोड़ी देर बाद फिर कोशिश करें।</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (उपलब्ध नहीं)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>सहेजा गया ड्राफ्ट मॉडल "{0}" उपलब्ध नहीं है, इसलिए जब तक आप कोई अन्य मॉडल या स्वचालित नहीं चुनते, तब तक स्पेक्युलेटिव डिकोडिंग छोड़ी जाएगी।</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (PC पर नहीं है)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>एक या अधिक ऐप्स ऐसे मॉडल पर सेट हैं जो अब PC पर नहीं है। कोई अन्य मॉडल या PC का विकल्प चुनें।</value></data>
 </root>

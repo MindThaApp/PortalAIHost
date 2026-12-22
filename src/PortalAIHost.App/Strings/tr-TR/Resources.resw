@@ -2338,4 +2338,8 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Yeniden denetle</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Ayarlarınız okunamadı, bu nedenle siz yeniden seçinceye kadar çökme raporları kapalı kalır.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Ayar dosyası kilitli veya okunamadığı için değişiklik kaydedilemedi. Birazdan tekrar deneyin.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (kullanılamıyor)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Kaydedilen taslak model "{0}" kullanılamıyor, bu nedenle başka bir model veya Otomatik seçeneğini seçene kadar spekülatif kod çözme atlanır.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (bilgisayarda yok)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Bir veya daha fazla uygulama artık bilgisayarda bulunmayan bir modele ayarlı. Başka bir model veya Bilgisayarın seçimi öğesini seçin.</value></data>
 </root>

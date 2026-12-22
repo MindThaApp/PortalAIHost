@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>もう一度確認</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>設定を読み取れなかったため、もう一度選択するまでクラッシュ レポートはオフになっています。</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>設定ファイルがロックされているか読み取れないため、変更を保存できませんでした。しばらくしてからもう一度お試しください。</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (利用不可)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>保存されたドラフトモデル「{0}」が利用できないため、別のモデルまたは自動を選択するまで投機的デコードはスキップされます。</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (PC にありません)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>1 つ以上のアプリに、PC に存在しなくなったモデルが設定されています。別のモデルまたは「PC の選択」を選んでください。</value></data>
 </root>

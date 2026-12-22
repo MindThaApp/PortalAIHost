@@ -2338,4 +2338,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>تحقق مرة أخرى</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>تعذرت قراءة إعداداتك، لذا تم إيقاف تقارير الأعطال حتى تختار مرة أخرى.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>تعذّر حفظ التغيير لأن ملف الإعدادات مقفل أو غير قابل للقراءة. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (غير متاح)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>نموذج المسودة المحفوظ "{0}" غير متاح، لذا يتم تخطي فك الترميز التخميني حتى تختار نموذجًا آخر أو تلقائي.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (غير موجود على الكمبيوتر)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>تم تعيين تطبيق واحد أو أكثر على نموذج لم يعد موجودًا على الكمبيوتر. اختر نموذجًا آخر أو اختيار الكمبيوتر.</value></data>
 </root>

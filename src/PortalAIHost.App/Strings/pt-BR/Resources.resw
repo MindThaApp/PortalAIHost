@@ -2338,4 +2338,8 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Verificar novamente</value></data>
   <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>Não foi possível ler suas configurações, portanto os relatórios de falhas ficam desativados até você escolher novamente.</value></data>
   <data name="Vm_SettingsSaveRefused" xml:space="preserve"><value>Não foi possível salvar sua alteração porque o arquivo de configurações está bloqueado ou ilegível. Tente novamente em instantes.</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (indisponível)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>O modelo de rascunho salvo "{0}" não está disponível, portanto a decodificação especulativa será ignorada até você escolher outro modelo ou Automático.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (não está no PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Um ou mais aplicativos estão definidos para um modelo que não está mais no PC. Escolha outro modelo ou Escolha do PC.</value></data>
 </root>
