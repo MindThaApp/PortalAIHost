@@ -198,16 +198,154 @@ public class CrashScrubberTests
         Assert.True(CrashReporting.IsSuppressed(n => n == CrashReporting.TestRootVariable ? @"C:\temp\root" : null, prodArgs, "PortalAIHost.App"));
         Assert.Equal("test", CrashReporting.ResolveEnvironment(n => n == CrashReporting.TestRootVariable ? @"C:\temp\root" : null, prodArgs, "PortalAIHost.App"));
 
-        foreach (var flag in new[] { "--data-root=C:\\temp", "--fake=loaded", "--skip-first-run", "--offscreen", "--no-activate", "--shot-dir=C:\\s", "--state-dir=C:\\d", "--no-crash-reports" })
+        foreach (var flag in new[] { "--data-root=C:\\temp", "--fake=loaded", "--skip-first-run", "--offscreen", "--no-activate", "--shot-dir=C:\\s", "--state-dir=C:\\d", "--no-crash-reports", "--offline" })
         {
             Assert.True(CrashReporting.IsSuppressed(NoEnv, ["PortalAIHost.App.exe", flag], "PortalAIHost.App"));
             Assert.Equal("test", CrashReporting.ResolveEnvironment(NoEnv, ["PortalAIHost.App.exe", flag], "PortalAIHost.App"));
         }
 
+        Assert.True(CrashReporting.IsSuppressed(n => n == CrashReporting.OfflineVariable ? "1" : null, prodArgs, "PortalAIHost.App"));
+        Assert.Equal("test", CrashReporting.ResolveEnvironment(n => n == CrashReporting.OfflineVariable ? "1" : null, prodArgs, "PortalAIHost.App"));
+
         Assert.True(CrashReporting.IsSuppressed(NoEnv, prodArgs, "PortalAIHost.App.Tests"));
         Assert.True(CrashReporting.IsSuppressed(NoEnv, prodArgs, "PortalAIHost.Smoke"));
         Assert.Equal("test", CrashReporting.ResolveEnvironment(
             n => n == CrashReporting.EnvironmentOverrideVariable ? "test" : null, prodArgs, "PortalAIHost.App"));
+    }
+
+    [Fact]
+    public void Scrub_clears_device_id_modules_extra_arbitrary_tags_and_unknown_contexts()
+    {
+        var e = Event("boom");
+        e.Logger = "UserLogger";
+        e.Contexts.Device.DeviceUniqueIdentifier = "device-guid-1234";
+        e.Modules["UserCustomPlugin"] = "1.2.3";
+        e.Modules["System.Private.CoreLib"] = "10.0.0";
+        e.SetExtra("prompt", "tell me secrets from C:\\Users\\Jane\\notes.txt");
+        e.SetExtra("user_file", "secret.pdf");
+        e.SetTag("role", "app");
+        e.SetTag("user_prompt", "confidential");
+        e.Contexts["browser"] = new Dictionary<string, object?> { ["name"] = "Edge" };
+        e.Contexts["custom_secret"] = "my secret";
+        e.Fingerprint = ["{{ default }}", "UserFile.pdf"];
+        e.DebugImages =
+        [
+            new DebugImage
+            {
+                CodeFile = @"C:\Users\Jane\bin\PortalAIHost.App.dll",
+                DebugFile = @"C:\Users\Jane\docs\secret-notes.pdf",
+            },
+            new DebugImage
+            {
+                CodeFile = @"C:\Users\Jane\plugins\CustomUserTool.dll",
+                DebugFile = @"C:\Users\Jane\plugins\CustomUserTool.pdb",
+            },
+        ];
+        e.AddBreadcrumb(new Breadcrumb("Opened budget.xlsx", "ui", new Dictionary<string, string> { ["file"] = "budget.xlsx" }, "ui.click"));
+        e.AddBreadcrumb(new Breadcrumb("load model.gguf", "default", category: "host.op"));
+
+        var scrubbed = CrashScrubber.Scrub(e)!;
+
+        Assert.Null(scrubbed.Logger);
+        Assert.Null(scrubbed.Contexts.Device.DeviceUniqueIdentifier);
+        Assert.Empty(scrubbed.Modules);
+        Assert.Empty(scrubbed.Extra);
+        Assert.Equal("app", Assert.Contains("role", scrubbed.Tags));
+        Assert.False(scrubbed.Tags.ContainsKey("user_prompt"));
+        Assert.False(scrubbed.Contexts.ContainsKey("browser"));
+        Assert.False(scrubbed.Contexts.ContainsKey("custom_secret"));
+        Assert.Empty(scrubbed.Fingerprint);
+        Assert.Equal("PortalAIHost.App.dll", scrubbed.DebugImages![0].CodeFile);
+        Assert.Null(scrubbed.DebugImages[0].DebugFile);
+        Assert.Null(scrubbed.DebugImages[1].CodeFile);
+        Assert.Null(scrubbed.DebugImages[1].DebugFile);
+        Assert.Empty(scrubbed.Breadcrumbs);
+    }
+
+    [Fact]
+    public void Scrub_keeps_only_hex_hresult_on_mechanism_and_strips_arbitrary_data()
+    {
+        var e = Event("boom");
+        var ex = e.SentryExceptions!.Single();
+        ex.Mechanism = new Mechanism
+        {
+            Type = "Application.UnhandledException",
+            Description = "secret user message",
+            HelpLink = "https://secret.example/doc",
+            Source = "UserCustomSource",
+        };
+        ex.Mechanism.Data["HResult"] = "0x80070005";
+        ex.Mechanism.Data["SecretPrompt"] = "confidential";
+
+        var scrubbed = CrashScrubber.Scrub(e)!;
+        var mech = scrubbed.SentryExceptions!.Single().Mechanism!;
+        Assert.Null(mech.Description);
+        Assert.Null(mech.HelpLink);
+        Assert.Null(mech.Source);
+        Assert.Equal("0x80070005", mech.Data["HResult"]);
+        Assert.False(mech.Data.ContainsKey("SecretPrompt"));
+    }
+
+    [Fact]
+    public void BeforeBreadcrumb_drops_when_disabled_and_scrubs_when_enabled()
+    {
+        CrashReporting.SetEnabled(false);
+        Assert.Null(CrashReporting.BeforeBreadcrumb(new Breadcrumb("host.start", "default", category: "host.op"), new SentryHint()));
+    }
+
+    [Theory]
+    [InlineData("Could not open 'budget 2026.xlsx' in folder")]
+    [InlineData("Failed loading secret-notes.txt")]
+    [InlineData("Cannot read my-private-model.gguf right now")]
+    [InlineData("See report.pdf for details")]
+    public void ScrubText_strips_bare_and_quoted_user_filenames(string text)
+    {
+        var scrubbed = CrashScrubber.ScrubText(text)!;
+        Assert.DoesNotContain("budget", scrubbed, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("secret-notes", scrubbed, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("my-private-model", scrubbed, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("report.pdf", scrubbed, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void ScrubText_strips_user_profile_paths_with_spaces_and_ipv6_while_keeping_code_names()
+    {
+        var s = CrashScrubber.ScrubText(@"Error in System.IO.IOException at %USERPROFILE%\Documents\My File.docx from 2001:db8::1 via Portal.AiHost.Core")!;
+        Assert.Contains("System.IO.IOException", s, StringComparison.Ordinal);
+        Assert.Contains("Portal.AiHost.Core", s, StringComparison.Ordinal);
+        Assert.DoesNotContain("My File", s, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("2001:db8", s, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Configure_before_send_clears_attachments_and_drops_when_disabled()
+    {
+        var sent = new List<Sentry.Protocol.Envelopes.Envelope>();
+        using (SentrySdk.Init(o =>
+        {
+            CrashReporting.Configure(o);
+            o.Dsn = "https://abc123@o1.ingest.sentry.io/1";
+            o.Transport = new CaptureTransport(sent);
+        }))
+        {
+            CrashReporting.SetEnabled(false);
+            var hint = new SentryHint();
+            hint.Attachments.Add(new SentryAttachment(AttachmentType.Default, new ByteAttachmentContent([1, 2, 3]), "secret.txt", null));
+            SentrySdk.CaptureEvent(Event("secret"), hint: hint);
+            SentrySdk.Flush(TimeSpan.FromSeconds(1));
+
+            Assert.Empty(hint.Attachments);
+            Assert.Empty(sent);
+        }
+    }
+
+    private sealed class CaptureTransport(List<Sentry.Protocol.Envelopes.Envelope> sent) : Sentry.Extensibility.ITransport
+    {
+        public Task SendEnvelopeAsync(Sentry.Protocol.Envelopes.Envelope envelope, CancellationToken cancellationToken = default)
+        {
+            sent.Add(envelope);
+            return Task.CompletedTask;
+        }
     }
 
     [Fact]

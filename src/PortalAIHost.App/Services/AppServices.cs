@@ -105,8 +105,8 @@ public static class AppServices
             embeddedCatalog,
             suitePlatform,
             dismissalStore,
-            useRealSuitePlatform ? new AppDirectoryRefreshService() : null,
-            enableBackgroundRefresh: useRealSuitePlatform);
+            refresher: null,
+            enableBackgroundRefresh: false);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
             UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 } || testRoot is not null, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
         Shell = new ShellViewModel(Host, launcher, Ui, Strings, state)

@@ -136,6 +136,23 @@ public sealed class AppDirectoryTests
     }
 
     [Fact]
+    public async Task SuiteAppService_does_not_fetch_remote_directory_automatically_by_default()
+    {
+        var called = 0;
+        var refresher = new AppDirectoryRefreshService(new HttpClient(new StubHandler((_, _) =>
+        {
+            called++;
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        })));
+        var service = new SuiteAppService(AppDirectoryCatalog.LoadEmbedded(), new FakeSuiteAppPlatform(), new MemoryAppSuggestionDismissalStore(), refresher);
+
+        await service.EnsureDetectedAsync();
+        await Task.Delay(50);
+
+        Assert.Equal(0, called);
+    }
+
+    [Fact]
     public void DismissalStorePersistsAcrossReloadAndResets()
     {
         var dir = Path.Combine(Path.GetTempPath(), "pah-appdir-" + Guid.NewGuid().ToString("N"));

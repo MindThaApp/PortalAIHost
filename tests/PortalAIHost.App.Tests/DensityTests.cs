@@ -139,6 +139,13 @@ public sealed class DensityTests : IDisposable
     }
 
     [Fact]
+    public void Fresh_app_state_defaults_send_crash_reports_to_opt_out_true()
+    {
+        var store = new AppStateStore(_dir);
+        Assert.True(store.SendCrashReports);
+    }
+
+    [Fact]
     public void Legacy_settings_with_explicit_compact_or_comfortable_keep_their_choice()
     {
         File.WriteAllText(

@@ -29,6 +29,18 @@ public sealed class CrashReportingTests : IDisposable
 
         Assert.True(opts.AttachStacktrace);
         Assert.False(opts.SendDefaultPii);
+        Assert.False(opts.IsEnvironmentUser);
+        Assert.False(opts.SendClientReports);
+        Assert.Equal(ReportAssembliesMode.None, opts.ReportAssembliesMode);
+        Assert.False(opts.EnableLogs);
+        Assert.False(opts.AutoSessionTracking);
+        Assert.Equal(0, opts.TracesSampleRate);
+        Assert.Equal(0, opts.ProfilesSampleRate);
+        Assert.Equal(0, opts.MaxAttachmentSize);
+        Assert.False(opts.CaptureFailedRequests);
+        Assert.True(opts.DisableSentryHttpMessageHandler);
+        Assert.Null(opts.CacheDirectoryPath);
+        Assert.True(opts.DisableFileWrite);
         Assert.Equal(StackTraceMode.Original, opts.StackTraceMode);
 
         var prop = typeof(SentryOptions).GetProperty("InAppInclude", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);

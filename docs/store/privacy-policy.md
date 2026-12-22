@@ -7,11 +7,11 @@ text stays on your PC.
 
 ## In short
 
-- Your prompts and the model's answers are processed on your PC only. They are never sent to us or to anyone else.
+- Your prompts and the model's answers are processed on your PC only by default. They are never sent to us or to anyone else unless you turn on "Other devices" for your own paired devices or connect an external backend on your network.
 - Prompts and answers are never saved or logged.
 - No account, no sign-in, no advertising, no telemetry and no analytics.
 - If the app crashes it sends a short crash report so we can fix the problem. This is on by default and you can turn it off at any time (see "Crash reports" below). Reports never include your files or what you type.
-- The app connects to the internet only to download the AI model files you choose, from Hugging Face.
+- By default, the app connects to the internet only to check the Microsoft Store for updates, send optional scrubbed crash reports (unless turned off), and download the AI model files or optional NVIDIA CUDA engine files you choose.
 
 ## What the app does with your text
 
@@ -51,11 +51,15 @@ yourself stay until you delete them.
 
 ## Internet connections
 
-The app connects to the internet only to download AI model files. The list of models is built into the app and
-signed, and every download address in it points to huggingface.co (Hugging Face, which hosts the models). A
-download request contains the file address and a user agent of the form "PortalAIHost/1.0"; like any web request,
-Hugging Face also sees your IP address. Hugging Face's own privacy policy applies to those requests:
-https://huggingface.co/privacy
+By default, the app connects to the internet only for:
+- **Model downloads:** The list of models is built into the app and signed, and every download address in it points to huggingface.co (Hugging Face, which hosts the models). A download request contains the file address and a user agent of the form "PortalAIHost/1.0"; like any web request, Hugging Face sees your IP address. Hugging Face's own privacy policy applies to those requests: https://huggingface.co/privacy
+- **Optional NVIDIA CUDA engine downloads:** If you choose to install an optional CUDA runtime flavour for NVIDIA graphics cards, the app downloads the SHA-256-verified archive from its pinned release address.
+- **Crash reports:** On by default and scrubbed on your PC before sending (see "Crash reports" below). Turning it off stops crash reports immediately, and offline/test runs send nothing.
+- **Microsoft Store update checks:** Queries the Microsoft Store for pending app updates (it never downloads or installs updates automatically).
+
+Optional connections (off by default):
+- **Other devices relay:** Only when you turn on "Other devices" and relay access in Settings does the host connect outbound to `portal-relay.portalai.workers.dev` (or a relay address you configure) to pass end-to-end encrypted traffic between your PC and your paired devices.
+- **External backends and cloud rendering:** If you configure external AI servers or a cloud rendering provider (in builds where cloud rendering is enabled), the app connects only to the addresses you configured. Cloud rendering is disabled in the Microsoft Store edition.
 
 The app does not send prompts, answers, hardware details, usage statistics or any identifier to us or to any other
 service. The hardware check on first run (memory, graphics card, free disk space) happens on your PC and is used

@@ -12,6 +12,7 @@ public static class CrashReporting
 {
     public const string NoCrashReportsVariable = "NO_CRASH_REPORTS";
     public const string PortalNoCrashReportsVariable = "PORTALAIHOST_NO_CRASH_REPORTS";
+    public const string OfflineVariable = "PORTALAIHOST_OFFLINE";
     public const string TestRootVariable = "PORTALAIHOST_TEST_DATA_ROOT";
     public const string TestTrayVariable = "PORTALAIHOST_TEST_TRAY";
     public const string EnvironmentOverrideVariable = "PORTALAIHOST_SENTRY_ENVIRONMENT";
@@ -38,7 +39,9 @@ public static class CrashReporting
         string? entryAssemblyName = null)
     {
         var getEnv = env ?? Environment.GetEnvironmentVariable;
-        if (IsTruthy(getEnv(NoCrashReportsVariable)) || IsTruthy(getEnv(PortalNoCrashReportsVariable)))
+        if (IsTruthy(getEnv(NoCrashReportsVariable))
+            || IsTruthy(getEnv(PortalNoCrashReportsVariable))
+            || IsTruthy(getEnv(OfflineVariable)))
         {
             return true;
         }
@@ -109,6 +112,7 @@ public static class CrashReporting
                || a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)
                || a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)
                || a.Equals("--no-crash-reports", StringComparison.OrdinalIgnoreCase)
+               || a.Equals("--offline", StringComparison.OrdinalIgnoreCase)
                || a.Equals("--shot-dir", StringComparison.OrdinalIgnoreCase)
                || a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)
                || a.Equals("--state-dir", StringComparison.OrdinalIgnoreCase)
@@ -304,20 +308,75 @@ public static class CrashReporting
     internal static void Configure(SentryOptions o)
     {
         o.Dsn = CrashBuildInfo.Dsn;
+        o.Debug = false;
         o.Release = _version;
         o.Environment = ResolveEnvironment();
         o.SendDefaultPii = false;
+        o.IsEnvironmentUser = false;
         o.ServerName = null;
         o.AutoSessionTracking = false;
+        o.SendClientReports = false;
+        o.ReportAssembliesMode = ReportAssembliesMode.None;
         o.MaxBreadcrumbs = 25;
+        o.MaxAttachmentSize = 0;
         o.TracesSampleRate = 0;
+        o.ProfilesSampleRate = 0;
+        o.CaptureFailedRequests = false;
+        o.DisableSentryHttpMessageHandler = true;
+        o.EnableLogs = false;
+        o.EnableSpotlight = false;
+        o.EnableScopeSync = false;
+        o.EnableBackpressureHandling = false;
+        o.PropagateTraceparent = false;
         o.AttachStacktrace = true;
         o.IsGlobalModeEnabled = true;
         o.StackTraceMode = StackTraceMode.Original;
+        o.CacheDirectoryPath = null;
+        o.DisableFileWrite = true;
+        o.DisableUnobservedTaskExceptionCapture();
         o.AddInAppInclude("Portal.AiHost");
         o.AddInAppInclude("PortalAIHost");
-        o.SetBeforeSend((e, _) => _enabled ? CrashScrubber.Scrub(Tag(e)) : null);
-        o.SetBeforeBreadcrumb((b, _) => CrashScrubber.ScrubBreadcrumb(b));
+        o.SetBeforeSend(BeforeSend);
+        o.SetBeforeBreadcrumb(BeforeBreadcrumb);
+        o.SetBeforeSendTransaction(static _ => null);
+        o.SetBeforeSendFeedback(static _ => null);
+        o.SetBeforeSendLog(static _ => null);
+        o.SetBeforeSendMetric(static _ => null);
+    }
+
+    internal static SentryEvent? BeforeSend(SentryEvent e, SentryHint hint)
+    {
+        hint.Attachments.Clear();
+        if (!_enabled)
+        {
+            return null;
+        }
+
+        try
+        {
+            return CrashScrubber.Scrub(Tag(e));
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    internal static Breadcrumb? BeforeBreadcrumb(Breadcrumb b, SentryHint _)
+    {
+        if (!_enabled)
+        {
+            return null;
+        }
+
+        try
+        {
+            return CrashScrubber.ScrubBreadcrumb(b);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
     }
 
     private static SentryEvent Tag(SentryEvent e)
