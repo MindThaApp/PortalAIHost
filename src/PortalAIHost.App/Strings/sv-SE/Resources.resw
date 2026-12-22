@@ -364,7 +364,7 @@ F1: Om</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Om Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host-version {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Gratis. Inget konto eller köp behövs.</value></data>
-  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal-version · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Versionen kopierades.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Kopiera version</value></data>
@@ -1090,49 +1090,49 @@ Dina andra modeller berörs inte.</value></data>
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Visa modeller av alla slag</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Alla</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Chatt</value></data>
-  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
-  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
-  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
-  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
-  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
-  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
-  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
-  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
-  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
-  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
-  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
-  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Träna en egen stil</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Träna en lokal LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Stilnamn</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Basmodell</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Förinställning</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Stil</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Objekt</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Karaktär</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Triggerord</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Välj mapp</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} bilder valda</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Skapa bildtexter lokalt</value></data>
   <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Ta automatiskt bort kopierat dataset när träningen är klar</value></data>
-  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Samtycke och integritet</value></data>
   <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Dessa bilder är mina egna, eller så har jag uttryckligt tillstånd från varje person som syns på dem.</value></data>
   <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Jag förstår att träningen körs helt lokalt på den här datorn. Mina bilder, personliga ansikten och träningsdataset laddas aldrig upp.</value></data>
   <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Inga minderåriga, inga verkliga personer utan deras samtycke och inga explicita avbildningar.</value></data>
-  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
-  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
-  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
-  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
-  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
-  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
-  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
-  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
-  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
-  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
-  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
-  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
-  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Träna nu</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Köa till natten</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pausa</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Installera tränare</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>I kö</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Förbereder arbetsyta</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Skapar bildtexter lokalt</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Tränar</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Pausad</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporterar LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Träningen klar</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Avbruten</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Träningen misslyckades</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Redo att träna lokalt</value></data>
   <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Körtidsmiljön för lokal LoRA-träning är inte installerad ännu.</value></data>
-  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
-  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
-  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
-  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Välj en mapp med 10 till 50 bilder.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Ta bort träningsarbetsyta</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Testa i Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Öppna i Modeller &gt; LoRAs</value></data>
   <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>En NVIDIA CUDA-GPU som stöds (8 GB+ VRAM) krävs för lokal LoRA-träning.</value></data>
   <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Lokal LoRA-träning är endast tillgänglig i Personal-versioner.</value></data>
-  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>Användartränad</value></data>
   <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Sänk styrkan till 0,5-0,7 i LoRAs eller träna om med färre steg.</value></data>
   <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Använd 15-30 varierade bilder med tydlig belysning och inkludera triggerordet i din prompt.</value></data>
-  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Träna om med justerade inställningar</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Kodning</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Resonemang</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Bildförståelse</value></data>
@@ -2294,46 +2294,46 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="About_Action_Refresh" xml:space="preserve"><value>Uppdatera</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Öppna mapp</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Appens datamapp finns inte än.</value></data>
-  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
-  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
-  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
-  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
-  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
-  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
-  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
-  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
-  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
-  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
-  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
-  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
-  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
-  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
-  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
-  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
-  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
-  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
-  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
-  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
-  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
-  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
-  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
-  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
-  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
-  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
-  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
-  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Molnrendering</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Kör videojobb på en hyrd moln-GPU.</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API-nyckel</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Spara nyckel</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Rensa nyckel</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint-id</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Spara endpoint</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per jobb (USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per dag (USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Månadsgräns, alla molnfunktioner (USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Avbryt efter väntan (s)</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Spara gränser</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Testa anslutning</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>Läser molninställningar...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Nyckel sparad</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>Ingen nyckel sparad</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Skriv in nyckeln först.</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>Ingen nyckel är sparad.</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Inget har ändrats.</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Endast bokstäver, siffror, - och _.</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Använd 0,01 eller mer, och 30 till 3600 s.</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Använd en moln-GPU för videojobb.</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Klistra in din nyckel; den visas aldrig.</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Skydda nyckeln och spara den.</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Ta bort den sparade nyckeln.</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>Id:t för din RunPod-endpoint.</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Spara endpoint-id:t.</value></data>
   <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>En gemensam månadsgräns för chatt, bilder och video. Hubben visar och ändrar samma värde.</value></data>
-  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
-  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
-  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
-  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
-  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
-  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
-  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
-  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Gränser för kostnader och väntetid.</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Spara de tre gränserna.</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Fråga leverantören en gång. Kostar inget.</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Gör nästa steg som visas ovan.</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Slå på</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Ange nyckel</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Ange endpoint</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Höj gräns</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Testa anslutning</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Jag har kontrollerat leverantören</value></data>
-  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Spara igen</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kontrollera igen</value></data>
 </root>
