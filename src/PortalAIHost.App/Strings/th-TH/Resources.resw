@@ -2336,4 +2336,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>ฉันตรวจสอบผู้ให้บริการแล้ว</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (ไม่พร้อมใช้งาน)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>โมเดลร่างที่บันทึกไว้ "{0}" ไม่พร้อมใช้งาน จึงข้ามการถอดรหัสแบบคาดการณ์จนกว่าคุณจะเลือกโมเดลอื่นหรืออัตโนมัติ</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (ไม่มีใน PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>แอปอย่างน้อยหนึ่งแอปตั้งค่าเป็นโมเดลที่ไม่มีอยู่ใน PC แล้ว โปรดเลือกโมเดลอื่นหรือตัวเลือกของ PC</value></data>
 </root>

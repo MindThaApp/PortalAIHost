@@ -138,6 +138,24 @@ public sealed class A1111GenerationApiTests : IAsyncLifetime
         var fallbackId = await CreateJobAsync(token, """{ "model": "a1111/flux1-dev", "prompt": "fallback test" }""");
         var fallbackDone = await WaitJobAsync(token, fallbackId);
         Assert.Equal(GenerationJobStates.Succeeded, fallbackDone.GetProperty("state").GetString());
+        Assert.Equal("local-sdxl", fallbackDone.GetProperty("model").GetString());
+        Assert.Equal("a1111/flux1-dev", fallbackDone.GetProperty("fallback_from_model").GetString());
+        Assert.Equal("backend_unavailable", fallbackDone.GetProperty("fallback_reason").GetString());
+    }
+
+    [Fact]
+    public async Task RuntimeA1111Fallback_UpdatesJobModelAndRecordsReason()
+    {
+        var token = await _host.GetTokenAsync("com.portal.mediastudio");
+        _fallbackToLocal = true;
+        _a1111Server.FailTxt2Img = true;
+
+        var id = await CreateJobAsync(token, """{ "model": "a1111/flux1-dev", "prompt": "runtime fallback test" }""");
+        var done = await WaitJobAsync(token, id);
+        Assert.Equal(GenerationJobStates.Succeeded, done.GetProperty("state").GetString());
+        Assert.Equal("local-sdxl", done.GetProperty("model").GetString());
+        Assert.Equal("a1111/flux1-dev", done.GetProperty("fallback_from_model").GetString());
+        Assert.Equal("backend_unavailable", done.GetProperty("fallback_reason").GetString());
     }
 
     private async Task<string> CreateJobAsync(string token, string json)
@@ -217,6 +235,7 @@ public sealed class A1111GenerationApiTests : IAsyncLifetime
 
         public int Port { get; }
         public string? LastEndpoint { get; private set; }
+        public bool FailTxt2Img { get; set; }
 
         public FakeA1111Server()
         {
@@ -249,6 +268,13 @@ public sealed class A1111GenerationApiTests : IAsyncLifetime
                     }
                     else if (ctx.Request.HttpMethod == "POST" && (path == "/sdapi/v1/txt2img" || path == "/sdapi/v1/img2img"))
                     {
+                        if (FailTxt2Img)
+                        {
+                            ctx.Response.StatusCode = 503;
+                            ctx.Response.Close();
+                            continue;
+                        }
+
                         LastEndpoint = path;
                         var b64 = Convert.ToBase64String(TinyPng);
                         await WriteJsonAsync(ctx, $$"""{ "images": ["{{b64}}"], "info": "{}" }""");

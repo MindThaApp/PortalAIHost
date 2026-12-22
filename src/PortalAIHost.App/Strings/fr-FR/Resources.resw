@@ -2336,4 +2336,8 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>J'ai vérifié le fournisseur</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Vérifier à nouveau</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (indisponible)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Le modèle brouillon enregistré « {0} » n’est pas disponible ; le décodage spéculatif est ignoré jusqu’à ce que vous choisissiez un autre modèle ou Automatique.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (absent du PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Une ou plusieurs applications utilisent un modèle qui n’est plus sur le PC. Choisissez un autre modèle ou Choix du PC.</value></data>
 </root>

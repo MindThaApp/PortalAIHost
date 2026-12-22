@@ -30,9 +30,9 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
 
     public async ValueTask InitializeAsync() => await StartAsync(personalBuild: true);
 
-    private async Task StartAsync(bool personalBuild, TimeSpan? confirmWindow = null)
+    private async Task StartAsync(bool personalBuild, TimeSpan? confirmWindow = null, IHardwareProbe? hardware = null)
     {
-        _host = await TestHost.StartAsync(withModels: false);
+        _host = await TestHost.StartAsync(withModels: false, hardware: hardware);
         _engine = new FakeGenerationEngine();
         _models = new FakeGenerationModels(Path.Combine(_host.RootPath, "models"));
         _output = new GenerationOutputFolder(Path.Combine(_host.RootPath, "generated"));
@@ -543,5 +543,41 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
         }
 
         Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task Explicit_model_on_cloud_or_auto_is_refused_instead_of_falling_back_to_cloud_workflow()
+    {
+        var token = await _host.GetTokenAsync();
+
+        // 1. Explicit non-ComfyUI model on cloud must be refused (never silently switch to cloud-test-clip / ComfyUI workflow).
+        var (cloudStatus, cloudErr) = await PostVideoAsync(token,
+            """{ "model": "wan-1.3b", "prompt": "explicit model on cloud", "width": 512, "height": 512, "steps": 8, "frames": 33, "backend": "cloud" }""");
+        AssertError(cloudStatus, cloudErr, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+
+        // 2. Explicit local model on auto when missing locally must keep ModelNotInstalled instead of falling back to paid cloud.
+        _models.Empty = true;
+        var (missingStatus, missingErr) = await PostVideoAsync(token,
+            """{ "model": "wan-1.3b", "prompt": "missing local model on auto", "width": 512, "height": 512, "steps": 8, "frames": 33, "backend": "auto" }""");
+        AssertError(missingStatus, missingErr, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+
+        // 3. Explicit local model on auto when local overflows VRAM must refuse with InsufficientMemory instead of falling back to paid cloud.
+        await StopAsync();
+        await StartAsync(personalBuild: true, hardware: new GenerationProbe());
+        token = await _host.GetTokenAsync();
+        _models.VideoDiffusionBytes = 64L << 30;
+        _models.VideoEncoderBytes = 64L << 30;
+        var (vramStatus, vramErr) = await PostVideoAsync(token,
+            """{ "model": "wan-1.3b", "prompt": "explicit vram overflow on auto", "width": 512, "height": 512, "steps": 8, "frames": 33, "backend": "auto" }""");
+        AssertError(vramStatus, vramErr, HttpStatusCode.ServiceUnavailable, ErrorCodes.InsufficientMemory);
+
+        // 4. Omitted model on auto when local overflows VRAM chooses cloud AND updates job.Model to the cloud model (not stale local model).
+        var (autoStatus, autoJob) = await PostVideoAsync(token,
+            """{ "prompt": "auto overflow switches model", "width": 512, "height": 512, "steps": 8, "frames": 33, "backend": "auto" }""");
+        Assert.Equal(HttpStatusCode.Accepted, autoStatus);
+        Assert.Equal("cloud:fake", autoJob.GetProperty("backend").GetString());
+        Assert.Equal("cloud-test-clip", autoJob.GetProperty("model").GetString());
+        Assert.Equal("wan-1.3b", autoJob.GetProperty("fallback_from_model").GetString());
+        Assert.Equal(UnavailableReasons.InsufficientMemory, autoJob.GetProperty("fallback_reason").GetString());
     }
 }

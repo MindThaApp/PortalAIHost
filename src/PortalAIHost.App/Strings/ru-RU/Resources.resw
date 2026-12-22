@@ -2336,4 +2336,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Я проверил провайдера</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Проверить снова</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (недоступно)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Сохранённая черновая модель «{0}» недоступна, поэтому спекулятивное декодирование пропускается, пока вы не выберете другую модель или «Автоматически».</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (нет на ПК)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Для одного или нескольких приложений выбрана модель, которой больше нет на ПК. Выберите другую модель или «Выбор ПК».</value></data>
 </root>

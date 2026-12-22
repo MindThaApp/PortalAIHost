@@ -2336,4 +2336,8 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Saya sudah memeriksa penyedia</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Periksa lagi</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (tidak tersedia)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Model draf tersimpan "{0}" tidak tersedia, sehingga decoding spekulatif dilewati sampai Anda memilih model lain atau Otomatis.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (tidak ada di PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Satu atau beberapa aplikasi disetel ke model yang sudah tidak ada di PC. Pilih model lain atau Pilihan PC.</value></data>
 </root>

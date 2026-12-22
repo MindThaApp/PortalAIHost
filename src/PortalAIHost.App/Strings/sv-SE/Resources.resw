@@ -2336,4 +2336,8 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Jag har kontrollerat leverantören</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kontrollera igen</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (inte tillgänglig)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>Den sparade utkastmodellen "{0}" är inte tillgänglig, så spekulativ avkodning hoppas över tills du väljer en annan modell eller Automatisk.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (finns inte på datorn)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>En eller flera appar är inställda på en modell som inte längre finns på datorn. Välj en annan modell eller Datorns val.</value></data>
 </root>

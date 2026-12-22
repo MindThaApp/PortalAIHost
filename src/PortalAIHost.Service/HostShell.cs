@@ -2161,13 +2161,29 @@ public sealed partial class HostShell : IAsyncDisposable
         }
 
         var records = await _store.ListAsync(ct).ConfigureAwait(false);
+        return ResolveDraftModelFileFromInstalled(records, _o.Catalogue, id => _notes?.DamagedReason(id), primary, settings,
+            msg =>
+            {
+                System.Diagnostics.Trace.WriteLine("Portal AI Host: " + msg);
+                _o.EngineLog?.Invoke("speculative", msg);
+            });
+    }
+
+    internal static string? ResolveDraftModelFileFromInstalled(
+        IReadOnlyList<StoredModel> records,
+        IReadOnlyList<CatalogueEntry>? catalogue,
+        Func<string, string?>? damagedReason,
+        ActiveModel primary,
+        HostSettings? settings,
+        Action<string>? log = null)
+    {
         var installed = records
             .Where(m => m.Kind == ModelKinds.Chat
                 && m.IsComplete
                 && m.UnsupportedReason is null
                 && !string.Equals(m.Id, primary.ModelId, StringComparison.Ordinal)
                 && m.Files.Count > 0
-                && _notes?.DamagedReason(m.Id) is null)
+                && damagedReason?.Invoke(m.Id) is null)
             .ToList();
         if (installed.Count == 0)
         {
@@ -2179,21 +2195,28 @@ public sealed partial class HostShell : IAsyncDisposable
         if (!string.IsNullOrWhiteSpace(requestedId))
         {
             chosen = installed.FirstOrDefault(m => string.Equals(m.Id, requestedId, StringComparison.Ordinal));
+            if (chosen is null)
+            {
+                log?.Invoke($"Speculative draft model '{requestedId}' is not available (uninstalled, damaged, or matches primary model '{primary.ModelId}'); skipping speculative decoding.");
+                return null;
+            }
         }
-
-        chosen ??= installed
-            .Select(m => (Model: m, Bytes: m.Files.Sum(f => f.SizeBytes > 0 ? f.SizeBytes : (File.Exists(f.Path) ? new FileInfo(f.Path).Length : 0L))))
-            .Where(x => x.Bytes > 0)
-            .OrderBy(x => x.Bytes)
-            .Select(x => x.Model)
-            .FirstOrDefault();
+        else
+        {
+            chosen = installed
+                .Select(m => (Model: m, Bytes: m.Files.Sum(f => f.SizeBytes > 0 ? f.SizeBytes : (File.Exists(f.Path) ? new FileInfo(f.Path).Length : 0L))))
+                .Where(x => x.Bytes > 0)
+                .OrderBy(x => x.Bytes)
+                .Select(x => x.Model)
+                .FirstOrDefault();
+        }
 
         if (chosen is null)
         {
             return null;
         }
 
-        var entry = _o.Catalogue?.FirstOrDefault(e => string.Equals(e.Id, chosen.Id, StringComparison.Ordinal));
+        var entry = catalogue?.FirstOrDefault(e => string.Equals(e.Id, chosen.Id, StringComparison.Ordinal));
         var filePaths = chosen.Files.Select(f => f.Path).ToList();
         var weights = VisionFiles.Split(filePaths, entry).Weights;
         if (weights.Count == 0)
