@@ -307,8 +307,11 @@ public static class CrashReporting
         o.Release = _version;
         o.Environment = ResolveEnvironment();
         o.SendDefaultPii = false;
+        o.IsEnvironmentUser = false;
         o.ServerName = null;
         o.AutoSessionTracking = false;
+        o.SendClientReports = false;
+        o.ReportAssembliesMode = ReportAssembliesMode.None;
         o.MaxBreadcrumbs = 25;
         o.TracesSampleRate = 0;
         o.AttachStacktrace = true;

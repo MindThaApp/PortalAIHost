@@ -29,6 +29,9 @@ public sealed class CrashReportingTests : IDisposable
 
         Assert.True(opts.AttachStacktrace);
         Assert.False(opts.SendDefaultPii);
+        Assert.False(opts.IsEnvironmentUser);
+        Assert.False(opts.SendClientReports);
+        Assert.Equal(ReportAssembliesMode.None, opts.ReportAssembliesMode);
         Assert.Equal(StackTraceMode.Original, opts.StackTraceMode);
 
         var prop = typeof(SentryOptions).GetProperty("InAppInclude", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
