@@ -229,4 +229,43 @@ public sealed class CloudMoneyPathTests
         var absurd = new CloudSpendStore(rig.Root, rig.Time);
         Assert.Equal(1_000_000, absurd.SpentToday(), 6); // still far above any cap, and a finite number
     }
+
+    [Fact]
+    public void A_save_with_a_recheck_while_a_job_runs_changes_no_setting_and_no_cap()
+    {
+        using var rig = new CloudRig();
+        var set = new List<decimal>();
+        var before = rig.Service.Settings.MaxDayUsd;
+        var run = rig.Spend.TryBeginExclusiveRun(1);
+        Assert.NotNull(run);
+        try
+        {
+            Assert.Throws<ApiException>(() => CloudSettingsApi.Save(rig.Service,
+                new CloudSettingsSaveCommand { MaxDayUsd = 33, MonthlyCapUsd = 40, RecheckLedger = true }, set.Add));
+        }
+        finally
+        {
+            rig.Spend.EndRun(run!.Value);
+        }
+
+        Assert.Empty(set);
+        Assert.Equal(before, rig.Service.Settings.MaxDayUsd);
+        Assert.Equal(before, new CloudRenderStore(rig.Root).Snapshot().MaxDayUsd);
+    }
+
+    [Fact]
+    public void A_cap_the_shared_budget_refuses_leaves_the_other_settings_as_they_were()
+    {
+        using var rig = new CloudRig();
+        var day = rig.Service.Settings.MaxDayUsd;
+        var job = rig.Service.Settings.MaxJobUsd;
+
+        Assert.Throws<ApiException>(() => CloudSettingsApi.Save(rig.Service,
+            new CloudSettingsSaveCommand { MaxDayUsd = 33, MaxJobUsd = 3, MonthlyCapUsd = 40 },
+            _ => throw new ApiException(ErrorCodes.CloudRoutingBlocked, "The spend record cannot be used.")));
+
+        Assert.Equal(day, rig.Service.Settings.MaxDayUsd);
+        Assert.Equal(job, rig.Service.Settings.MaxJobUsd);
+        Assert.Equal(day, new CloudRenderStore(rig.Root).Snapshot().MaxDayUsd);
+    }
 }
