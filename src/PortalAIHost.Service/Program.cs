@@ -161,7 +161,7 @@ internal static class Program
 
         if (!paths.TestMode)
         {
-            CrashReporting.Start("host", typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", shell.Settings.Current.SendCrashReports);
+            CrashReporting.Start("host", typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", shell.Settings.Current.SendCrashReports, paths.DataRoot);
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
 

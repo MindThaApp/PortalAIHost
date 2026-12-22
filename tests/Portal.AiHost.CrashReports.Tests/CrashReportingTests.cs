@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection;
+using CrashPrivacy;
 using Portal.AiHost.CrashReports;
 using Sentry;
 using Sentry.Protocol;
@@ -8,6 +9,11 @@ namespace Portal.AiHost.CrashReports.Tests;
 
 public sealed class CrashReportingTests : IDisposable
 {
+    private static SentryEvent Scrub(SentryEvent e)
+    {
+        CrashSentryScrubber.Scrub(e, CrashReportRedactor.ForThisPc());
+        return e;
+    }
     private readonly string _tempDir = Path.Combine(
         Path.GetTempPath(),
         "portal-crash-reporting-tests-" + Guid.NewGuid().ToString("N"));
@@ -29,6 +35,7 @@ public sealed class CrashReportingTests : IDisposable
 
         Assert.True(opts.AttachStacktrace);
         Assert.False(opts.SendDefaultPii);
+        Assert.False(opts.AutoSessionTracking);
         Assert.Equal(StackTraceMode.Original, opts.StackTraceMode);
 
         var prop = typeof(SentryOptions).GetProperty("InAppInclude", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
@@ -74,7 +81,7 @@ public sealed class CrashReportingTests : IDisposable
             ],
         };
 
-        var scrubbed = CrashScrubber.Scrub(e)!;
+        var scrubbed = Scrub(e);
         var frames = scrubbed.SentryExceptions!.Single().Stacktrace!.Frames;
 
         Assert.Null(frames[0].AbsolutePath);
@@ -83,7 +90,7 @@ public sealed class CrashReportingTests : IDisposable
 
         Assert.Null(frames[1].AbsolutePath);
         Assert.Null(frames[1].ContextLine);
-        Assert.Equal("Helper.cs", frames[1].FileName);
+        Assert.Equal(CrashReportRedactor.PathToken, frames[1].FileName);
     }
 
     [Fact]
@@ -132,26 +139,24 @@ public sealed class CrashReportingTests : IDisposable
             ],
         };
 
-        var scrubbed = CrashScrubber.Scrub(e)!;
+        var scrubbed = Scrub(e);
 
         Assert.NotNull(scrubbed.Message);
-        Assert.Contains("Host startup check failed for [email] at '[path]'", scrubbed.Message!.Message, StringComparison.Ordinal);
+        Assert.Contains("Host startup check failed for <email> at '<path>", scrubbed.Message!.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("Alice", scrubbed.Message.Message, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("me@example.com", scrubbed.Message.Formatted, StringComparison.OrdinalIgnoreCase);
 
         var thread = Assert.Single(scrubbed.SentryThreads!);
         Assert.DoesNotContain("Alice", thread.Name, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("[path]", thread.Name, StringComparison.Ordinal);
+        Assert.Contains(CrashReportRedactor.PathToken, thread.Name, StringComparison.Ordinal);
         var frames = thread.Stacktrace!.Frames;
         Assert.Null(frames[0].AbsolutePath);
         Assert.Null(frames[0].ContextLine);
         Assert.Equal("/_/src/Portal.AiHost.Core/Worker.cs", frames[0].FileName);
         Assert.Null(frames[1].AbsolutePath);
-        Assert.Equal("Lib.cs", frames[1].FileName);
+        Assert.Equal(CrashReportRedactor.PathToken, frames[1].FileName);
 
-        var img = Assert.Single(scrubbed.DebugImages!);
-        Assert.Equal("PortalAIHost.App.dll", img.CodeFile);
-        Assert.Equal("PortalAIHost.App.pdb", img.DebugFile);
+        Assert.Empty(scrubbed.DebugImages!);
     }
 
     [Fact]

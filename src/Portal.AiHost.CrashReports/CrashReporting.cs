@@ -1,4 +1,5 @@
 using System.Reflection;
+using CrashPrivacy;
 using Sentry;
 
 namespace Portal.AiHost.CrashReports;
@@ -17,10 +18,12 @@ public static class CrashReporting
     public const string EnvironmentOverrideVariable = "PORTALAIHOST_SENTRY_ENVIRONMENT";
 
     private static readonly Lock Gate = new();
+    private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc();
     private static volatile bool _enabled;
     private static IDisposable? _sdk;
     private static string _role = "app";
     private static string _version = "0.0.0";
+    private static string? _dataRoot;
 
     /// <summary>True when this build carries a crash-report address and is not suppressed by test/harness settings.</summary>
     public static bool IsAvailable => CrashBuildInfo.Dsn.Length > 0 && !IsSuppressed();
@@ -116,12 +119,13 @@ public static class CrashReporting
     }
 
     /// <summary>Starts (or leaves off) crash reports for this process. <paramref name="role"/> is "app" or "host".</summary>
-    public static void Start(string role, string version, bool enabled)
+    public static void Start(string role, string version, bool enabled, string? dataRoot = null)
     {
         lock (Gate)
         {
             _role = role;
             _version = version;
+            _dataRoot = string.IsNullOrWhiteSpace(dataRoot) ? null : dataRoot;
         }
 
         SetEnabled(enabled);
@@ -135,19 +139,32 @@ public static class CrashReporting
             _enabled = enabled && IsAvailable;
             if (_enabled && _sdk is null)
             {
+                if (_dataRoot is { Length: > 0 } root)
+                {
+                    CrashReportCache.RemoveOlder(root);
+                }
+
                 _sdk = SentrySdk.Init(Configure);
             }
-            else if (!_enabled && _sdk is not null)
+            else if (!_enabled)
             {
-                var sdk = _sdk;
-                _sdk = null;
-                try
+                if (_sdk is not null)
                 {
-                    sdk.Dispose();
+                    var sdk = _sdk;
+                    _sdk = null;
+                    try
+                    {
+                        sdk.Dispose();
+                    }
+                    catch (Exception)
+                    {
+                        // Closing must never throw into the app.
+                    }
                 }
-                catch (Exception)
+
+                if (_dataRoot is { Length: > 0 } root)
                 {
-                    // Closing must never throw into the app.
+                    CrashReportCache.RemoveAll(root);
                 }
             }
         }
@@ -161,13 +178,13 @@ public static class CrashReporting
             return;
         }
 
-        var safe = CrashScrubber.ScrubOperationName(operation);
-        if (safe is null)
+        var safe = Redactor.Redact(operation.Trim());
+        if (string.IsNullOrWhiteSpace(safe) || safe.StartsWith("CRASH", StringComparison.Ordinal))
         {
             return;
         }
 
-        SentrySdk.AddBreadcrumb(safe, category, level: BreadcrumbLevel.Info);
+        SentrySdk.AddBreadcrumb(safe.Length > 200 ? safe[..200] : safe, category, level: BreadcrumbLevel.Info);
     }
 
     /// <summary>Sends one handled error (for example a failure the app recovers from). No-op when off.</summary>
@@ -303,22 +320,22 @@ public static class CrashReporting
 
     internal static void Configure(SentryOptions o)
     {
-        o.Dsn = CrashBuildInfo.Dsn;
-        o.Release = _version;
-        o.Environment = ResolveEnvironment();
-        o.SendDefaultPii = false;
-        o.ServerName = null;
-        o.AutoSessionTracking = false;
-        o.MaxBreadcrumbs = 25;
-        o.TracesSampleRate = 0;
-        o.AttachStacktrace = true;
-        o.IsGlobalModeEnabled = true;
-        o.StackTraceMode = StackTraceMode.Original;
-        o.AddInAppInclude("Portal.AiHost");
-        o.AddInAppInclude("PortalAIHost");
-        o.SetBeforeSend((e, _) => _enabled ? CrashScrubber.Scrub(Tag(e)) : null);
-        o.SetBeforeBreadcrumb((b, _) => CrashScrubber.ScrubBreadcrumb(b));
+        var cacheDir = _dataRoot is { Length: > 0 } root ? CrashReportCache.Folder(root) : null;
+        CrashSentryScrubber.ConfigureOptions(
+            o,
+            CrashBuildInfo.Dsn,
+            _version,
+            ResolveEnvironment(),
+            cacheDir,
+            BeforeSend,
+            BeforeBreadcrumb);
     }
+
+    internal static SentryEvent? BeforeSend(SentryEvent e, SentryHint hint) =>
+        CrashSentryScrubber.FilterBeforeSend(Tag(e), hint, _enabled, Redactor);
+
+    internal static Breadcrumb? BeforeBreadcrumb(Breadcrumb b, SentryHint _) =>
+        CrashSentryScrubber.ScrubBreadcrumb(b, Redactor);
 
     private static SentryEvent Tag(SentryEvent e)
     {

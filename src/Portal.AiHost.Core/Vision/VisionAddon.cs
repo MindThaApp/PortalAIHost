@@ -225,7 +225,8 @@ public sealed partial class VisionAddonInstall(string addonRoot, string? customM
 
     private VisionAddonModel? Skip(string folder, string why)
     {
-        log?.Invoke($"Vision model folder '{Path.GetFileName(folder)}' skipped: {why}.");
+        var name = CrashPrivacy.CrashReportRedactor.ForThisPc().Redact(Path.GetFileName(folder));
+        log?.Invoke($"Vision model folder '{name}' skipped: {why}.");
         return null;
     }
 
