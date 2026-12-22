@@ -1,7 +1,9 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Settings;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -21,22 +23,68 @@ public sealed partial class SettingsViewModel
     private const long Gb = 1L << 30;
     private static readonly string[] PresetNames = [PerformancePresets.Quiet, PerformancePresets.Balanced, PerformancePresets.Fast, PerformancePresets.Custom];
     private static readonly string[] ComputeNames = ["auto", "gpu", "cpu"];
-    private static readonly int?[] ContextOverrideValues = [null, 8192, 16384, 32768, 65536, 131072, 262144];
-    private static readonly int?[] ParallelOverrideValues = [null, 1, 2, 4];
+    private static readonly string[] PriorityNames = [PerformancePriorities.Low, PerformancePriorities.Normal];
+    private static readonly int?[] DefaultContextOverrideValues = [null, 8192, 16384, 32768, 65536, 131072, 262144];
+    private static readonly int?[] DefaultParallelOverrideValues = [null, 1, 2, 4];
+
+    private enum PerfField
+    {
+        Preset,
+        MemoryLimit,
+        KeepFree,
+        Compute,
+        GpuMemoryLimit,
+        CpuThreads,
+        Priority,
+        CpuCeiling,
+        EaseOff,
+        ContextTokens,
+        ParallelSlots,
+        BatchPauseOnBattery,
+        BatchPauseWhenGpuBusy,
+        BatchOvernightOnly,
+        PauseMediaWhileGaming,
+        BatchOvernightStartHour,
+        BatchOvernightEndHour,
+    }
+
+    private sealed class SavedPerformanceState
+    {
+        public string Preset { get; set; } = PerformancePresets.Balanced;
+        public long MemoryLimitBytes { get; set; }
+        public long KeepFreeBytes { get; set; }
+        public string Compute { get; set; } = "auto";
+        public long? GpuMemoryLimitBytes { get; set; }
+        public int CpuThreads { get; set; }
+        public string Priority { get; set; } = PerformancePriorities.Low;
+        public int CpuCeilingPercent { get; set; } = 100;
+        public List<string> EaseOff { get; set; } = [.. EaseOffReasons.Defaults];
+        public int? ContextTokensOverride { get; set; }
+        public int? ParallelSlotsOverride { get; set; }
+        public bool BatchPauseOnBattery { get; set; } = true;
+        public bool BatchPauseWhenGpuBusy { get; set; } = true;
+        public bool BatchOvernightOnly { get; set; }
+        public bool PauseMediaWhileGaming { get; set; }
+        public int BatchOvernightStartHour { get; set; } = 22;
+        public int BatchOvernightEndHour { get; set; } = 7;
+    }
 
     /// <summary>How long the controls rest before the host is asked (milliseconds).</summary>
     public int PerformanceApplyDelayMs { get; set; } = 400;
 
     private PerformanceView? _perf;
     private bool _perfLoading;
-    private bool _perfTouched;
     private int _perfVersion;
+    private readonly List<int?> _contextOverrideValues = [.. DefaultContextOverrideValues];
+    private readonly List<int?> _parallelOverrideValues = [.. DefaultParallelOverrideValues];
+    private readonly HashSet<PerfField> _perfDirty = [];
+    private readonly SavedPerformanceState _savedPerf = new();
 
     public IReadOnlyList<string> PresetChoices { get; private set; } = [];
     public IReadOnlyList<string> RunOnChoices { get; private set; } = [];
     public IReadOnlyList<string> PriorityChoices { get; private set; } = [];
-    public IReadOnlyList<string> ContextChoices { get; private set; } = [];
-    public IReadOnlyList<string> ParallelChoices { get; private set; } = [];
+    public ObservableCollection<string> ContextChoices { get; } = [];
+    public ObservableCollection<string> ParallelChoices { get; } = [];
 
     [ObservableProperty] private int _contextChoiceIndex;
     [ObservableProperty] private int _parallelChoiceIndex;
@@ -107,24 +155,44 @@ public sealed partial class SettingsViewModel
         PresetChoices = Names("Vm_Perf_", "Quiet", "Balanced", "Fast", "Custom");
         RunOnChoices = Names("Vm_Perf_Run_", "Auto", "Gpu", "Cpu");
         PriorityChoices = Names("Vm_Perf_Prio_", "Low", "Normal");
-        ContextChoices =
-        [
-            _s.Get("Vm_Perf_Ctx_Auto"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "8k", "8,192"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "16k", "16,384"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "32k", "32,768"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "64k", "65,536"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "128k", "131,072"),
-            _s.Format("Vm_Perf_Ctx_Tokens", "256k", "262,144"),
-        ];
-        ParallelChoices =
-        [
-            _s.Get("Vm_Perf_Par_Auto"),
-            _s.Format("Vm_Perf_Par_Slots", 1),
-            _s.Format("Vm_Perf_Par_Slots", 2),
-            _s.Format("Vm_Perf_Par_Slots", 4),
-        ];
+        ResetContextChoices();
+        ResetParallelChoices();
         RefreshPerformanceLabels();
+    }
+
+    private void ResetContextChoices()
+    {
+        _contextOverrideValues.Clear();
+        _contextOverrideValues.AddRange(DefaultContextOverrideValues);
+        ContextChoices.Clear();
+        ContextChoices.Add(_s.Get("Vm_Perf_Ctx_Auto"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "8k", "8,192"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "16k", "16,384"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "32k", "32,768"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "64k", "65,536"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "128k", "131,072"));
+        ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", "256k", "262,144"));
+    }
+
+    private void ResetParallelChoices()
+    {
+        _parallelOverrideValues.Clear();
+        _parallelOverrideValues.AddRange(DefaultParallelOverrideValues);
+        ParallelChoices.Clear();
+        ParallelChoices.Add(_s.Get("Vm_Perf_Par_Auto"));
+        ParallelChoices.Add(_s.Format("Vm_Perf_Par_Slots", 1));
+        ParallelChoices.Add(_s.Format("Vm_Perf_Par_Slots", 2));
+        ParallelChoices.Add(_s.Format("Vm_Perf_Par_Slots", 4));
+    }
+
+    private void SyncBatchPerformanceBaseline(HostSettings s)
+    {
+        _savedPerf.BatchPauseOnBattery = s.BatchPauseOnBattery;
+        _savedPerf.BatchPauseWhenGpuBusy = s.BatchPauseWhenGpuBusy;
+        _savedPerf.BatchOvernightOnly = s.BatchOvernightOnly;
+        _savedPerf.PauseMediaWhileGaming = s.PauseMediaJobsWhileGaming;
+        _savedPerf.BatchOvernightStartHour = Math.Clamp(s.BatchOvernightStartHour, 0, 23);
+        _savedPerf.BatchOvernightEndHour = Math.Clamp(s.BatchOvernightEndHour, 0, 23);
     }
 
     // ---- loading ------------------------------------------------------------------------------
@@ -165,21 +233,50 @@ public sealed partial class SettingsViewModel
         KeepFreeGb = info.KeepFreeBytes / (double)Gb;
         GpuMemoryGb = (info.GpuMemoryLimitBytes ?? r.GpuMemoryLimitBytes?.Max ?? 0) / (double)Gb;
         CoresValue = info.CpuThreads;
-        PresetIndex = Math.Max(0, Array.IndexOf(PresetNames, info.Preset));
-        RunOnIndex = Math.Max(0, Array.IndexOf(ComputeNames, info.Compute));
-        PriorityIndex = info.Priority == PerformancePriorities.Normal ? 1 : 0;
+        PresetIndex = Array.IndexOf(PresetNames, (info.Preset ?? "").ToLowerInvariant());
+        RunOnIndex = Array.IndexOf(ComputeNames, (info.Compute ?? "").ToLowerInvariant());
+        PriorityIndex = Array.IndexOf(PriorityNames, (info.Priority ?? "").ToLowerInvariant());
         CeilingValue = Math.Clamp(info.CpuCeilingPercent, 20, 100);
         EaseOffFullscreen = info.EaseOff.Contains(EaseOffReasons.Fullscreen);
         EaseOffBattery = info.EaseOff.Contains(EaseOffReasons.Battery);
         EaseOffAppBusy = info.EaseOff.Contains(EaseOffReasons.AppBusy);
         _easeOffGpuBusy = info.EaseOff.Contains(EaseOffReasons.GpuBusy);
-        ContextChoiceIndex = Math.Max(0, Array.IndexOf(ContextOverrideValues, info.ContextTokensOverride));
-        ParallelChoiceIndex = Math.Max(0, Array.IndexOf(ParallelOverrideValues, info.ParallelSlotsOverride));
+
+        ResetContextChoices();
+        var ctxResolution = SettingsSelectionPolicy.ResolveNullableIntChoiceIndex(info.ContextTokensOverride, _contextOverrideValues);
+        if (ctxResolution.AddedCustom && info.ContextTokensOverride is { } customCtx)
+        {
+            ContextChoices.Add(_s.Format("Vm_Perf_Ctx_Tokens", _s.Get("Vm_Perf_Custom"), customCtx.ToString("N0")));
+        }
+
+        ContextChoiceIndex = ctxResolution.SelectedIndex;
+
+        ResetParallelChoices();
+        var parResolution = SettingsSelectionPolicy.ResolveNullableIntChoiceIndex(info.ParallelSlotsOverride, _parallelOverrideValues);
+        if (parResolution.AddedCustom && info.ParallelSlotsOverride is { } customPar)
+        {
+            ParallelChoices.Add($"{_s.Get("Vm_Perf_Custom")} ({customPar})");
+        }
+
+        ParallelChoiceIndex = parResolution.SelectedIndex;
+
+        _savedPerf.Preset = info.Preset ?? "";
+        _savedPerf.MemoryLimitBytes = BytesFor(MemoryGb, r.MemoryLimitBytes);
+        _savedPerf.KeepFreeBytes = BytesFor(KeepFreeGb, r.KeepFreeBytes);
+        _savedPerf.Compute = info.Compute ?? "";
+        _savedPerf.GpuMemoryLimitBytes = r.GpuMemoryLimitBytes is { } gpuRange ? BytesFor(GpuMemoryGb, gpuRange) : null;
+        _savedPerf.CpuThreads = (int)Math.Round(CoresValue);
+        _savedPerf.Priority = info.Priority ?? "";
+        _savedPerf.CpuCeilingPercent = (int)Math.Clamp(Math.Round(CeilingValue / 5) * 5, 20, 100);
+        _savedPerf.EaseOff = EaseOffFlagsOnScreen();
+        _savedPerf.ContextTokensOverride = info.ContextTokensOverride;
+        _savedPerf.ParallelSlotsOverride = info.ParallelSlotsOverride;
+        _perfDirty.Clear();
+
         RunOnEnabled = r.GpuAvailable;
         HasGpuBusyNote = info.GpuPressure?.State == GpuPressureStates.Busy;
         GpuNote = r.GpuAvailable ? "" : view.GpuUnavailableReason ?? _s.Get("Vm_Perf_NoGpu");
         PerformanceAvailable = true;
-        _perfTouched = false;
         _perfLoading = false;
         RefreshPerformanceLabels();
         ShowFit(view);
@@ -189,15 +286,30 @@ public sealed partial class SettingsViewModel
 
     private void RefreshPerformanceLabels()
     {
-        PresetHelp = _s.Get("Vm_Perf_Help_" + PresetNames[Math.Clamp(PresetIndex, 0, 3)]);
-        MemoryLabel = MemoryLabelFor(MemoryGb);
+        PresetHelp = PresetIndex >= 0 && PresetIndex < PresetNames.Length
+            ? _s.Get("Vm_Perf_Help_" + PresetNames[PresetIndex])
+            : "";
+        var memGb = double.IsFinite(MemoryGb) ? MemoryGb : _savedPerf.MemoryLimitBytes / (double)Gb;
+        var freeGb = double.IsFinite(KeepFreeGb) ? KeepFreeGb : _savedPerf.KeepFreeBytes / (double)Gb;
+        var gpuGb = double.IsFinite(GpuMemoryGb) ? GpuMemoryGb : (_savedPerf.GpuMemoryLimitBytes ?? 0) / (double)Gb;
+        var cores = double.IsFinite(CoresValue) ? CoresValue : _savedPerf.CpuThreads;
+        var ceiling = double.IsFinite(CeilingValue) ? CeilingValue : _savedPerf.CpuCeilingPercent;
+
+        MemoryLabel = MemoryLabelFor(memGb);
         MemoryRangeText = _perf is null ? "" : _s.Format("Vm_Perf_MemoryRange", Fmt.Gb(MemoryMinGb), Fmt.Gb(MemoryMaxGb));
-        KeepFreeLabel = _s.Format("Vm_Perf_Gb", Fmt.Gb(KeepFreeGb));
-        GpuMemoryLabel = _s.Format("Vm_Perf_Gb", Fmt.Gb(GpuMemoryGb));
-        CoresLabel = _s.Format("Vm_Perf_Cores", (int)Math.Round(CoresValue), _perf?.LogicalCores ?? (int)CoresMax + 1);
-        RunOnHelp = _s.Get("Vm_Perf_RunHelp_" + ComputeNames[Math.Clamp(RunOnIndex, 0, 2)]);
-        PriorityHelp = _s.Get(PriorityIndex == 1 ? "Vm_Perf_PrioHelp_Normal" : "Vm_Perf_PrioHelp_Low");
-        CeilingLabel = CeilingValue >= 100 ? _s.Get("Vm_Perf_CeilingNone") : _s.Format("Vm_Perf_Percent", (int)Math.Round(CeilingValue));
+        KeepFreeLabel = _s.Format("Vm_Perf_Gb", Fmt.Gb(freeGb));
+        GpuMemoryLabel = _s.Format("Vm_Perf_Gb", Fmt.Gb(gpuGb));
+        CoresLabel = _s.Format("Vm_Perf_Cores", (int)Math.Round(cores), _perf?.LogicalCores ?? (int)CoresMax + 1);
+        RunOnHelp = RunOnIndex >= 0 && RunOnIndex < ComputeNames.Length
+            ? _s.Get("Vm_Perf_RunHelp_" + ComputeNames[RunOnIndex])
+            : "";
+        PriorityHelp = PriorityIndex switch
+        {
+            0 => _s.Get("Vm_Perf_PrioHelp_Low"),
+            1 => _s.Get("Vm_Perf_PrioHelp_Normal"),
+            _ => "",
+        };
+        CeilingLabel = ceiling >= 100 ? _s.Get("Vm_Perf_CeilingNone") : _s.Format("Vm_Perf_Percent", (int)Math.Round(ceiling));
         GpuMemoryVisible = (_perf?.Info.Ranges.GpuAvailable ?? false) && RunOnIndex != 2;
         RefreshContextCostLabel(_perf);
     }
@@ -224,8 +336,12 @@ public sealed partial class SettingsViewModel
 
     private void RefreshContextCostLabel(PerformanceView? view)
     {
-        var ctx = ContextOverrideValues[Math.Clamp(ContextChoiceIndex, 0, ContextOverrideValues.Length - 1)];
-        var slots = ParallelOverrideValues[Math.Clamp(ParallelChoiceIndex, 0, ParallelOverrideValues.Length - 1)];
+        var ctx = ContextChoiceIndex >= 0 && ContextChoiceIndex < _contextOverrideValues.Count
+            ? _contextOverrideValues[ContextChoiceIndex]
+            : _savedPerf.ContextTokensOverride;
+        var slots = ParallelChoiceIndex >= 0 && ParallelChoiceIndex < _parallelOverrideValues.Count
+            ? _parallelOverrideValues[ParallelChoiceIndex]
+            : _savedPerf.ParallelSlotsOverride;
         if (view is null)
         {
             ContextMemoryCostText = _s.Get("Vm_Perf_CtxCostAuto");
@@ -305,64 +421,237 @@ public sealed partial class SettingsViewModel
 
     // ---- edits --------------------------------------------------------------------------------
 
-    private void PerformanceEdited(bool toCustom = true)
+    private bool IsPerfReady => _perf is not null && _settingsLoaded && !_loading && !_perfLoading;
+
+    private void CommitPerformanceEdit(bool toCustom = true)
     {
-        if (_perfLoading || _perf is null) return;
-        _perfTouched = true;
-        if (toCustom && PresetIndex != CustomIndex)
+        if (toCustom)
         {
-            _perfLoading = true;
-            PresetIndex = CustomIndex;
-            _perfLoading = false;
+            _savedPerf.Preset = PerformancePresets.Custom;
+            _perfDirty.Add(PerfField.Preset);
+            if (PresetIndex != CustomIndex)
+            {
+                _perfLoading = true;
+                PresetIndex = CustomIndex;
+                _perfLoading = false;
+            }
         }
 
         RefreshPerformanceLabels();
         _ = ApplyPerformanceSoonAsync();
     }
 
-    partial void OnMemoryGbChanged(double value) => PerformanceEdited();
-    partial void OnGpuMemoryGbChanged(double value) => PerformanceEdited();
-    partial void OnCoresValueChanged(double value) => PerformanceEdited();
-    partial void OnPriorityIndexChanged(int value) => PerformanceEdited();
-    partial void OnContextChoiceIndexChanged(int value) => PerformanceEdited(toCustom: false);
-    partial void OnParallelChoiceIndexChanged(int value) => PerformanceEdited(toCustom: false);
+    partial void OnMemoryGbChanged(double value)
+    {
+        if (!IsPerfReady) return;
+        var decision = SettingsSelectionPolicy.DecideFiniteLongChange(
+            IsPerfReady,
+            _savedPerf.MemoryLimitBytes,
+            value,
+            v => BytesFor(v, _perf!.Info.Ranges.MemoryLimitBytes));
+        if (!decision.ShouldWrite) return;
+        _savedPerf.MemoryLimitBytes = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.MemoryLimit);
+        CommitPerformanceEdit();
+    }
+
+    partial void OnGpuMemoryGbChanged(double value)
+    {
+        if (!IsPerfReady || _perf!.Info.Ranges.GpuMemoryLimitBytes is not { } g) return;
+        var decision = SettingsSelectionPolicy.DecideFiniteLongChange(
+            IsPerfReady,
+            _savedPerf.GpuMemoryLimitBytes ?? g.Max,
+            value,
+            v => BytesFor(v, g));
+        if (!decision.ShouldWrite) return;
+        _savedPerf.GpuMemoryLimitBytes = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.GpuMemoryLimit);
+        CommitPerformanceEdit();
+    }
+
+    partial void OnCoresValueChanged(double value)
+    {
+        var decision = SettingsSelectionPolicy.DecideFiniteLongChange(
+            IsPerfReady,
+            _savedPerf.CpuThreads,
+            value,
+            v => (long)Math.Round(v));
+        if (!decision.ShouldWrite) return;
+        _savedPerf.CpuThreads = (int)decision.ValueToWrite;
+        _perfDirty.Add(PerfField.CpuThreads);
+        CommitPerformanceEdit();
+    }
+
+    partial void OnPriorityIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(
+            IsPerfReady,
+            _savedPerf.Priority,
+            PerformancePriorities.Low,
+            value,
+            PriorityNames);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.Priority = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.Priority);
+        CommitPerformanceEdit();
+    }
+
+    partial void OnContextChoiceIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideNullableIntChoiceChange(
+            IsPerfReady,
+            _savedPerf.ContextTokensOverride,
+            value,
+            _contextOverrideValues);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.ContextTokensOverride = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.ContextTokens);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnParallelChoiceIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideNullableIntChoiceChange(
+            IsPerfReady,
+            _savedPerf.ParallelSlotsOverride,
+            value,
+            _parallelOverrideValues);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.ParallelSlotsOverride = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.ParallelSlots);
+        CommitPerformanceEdit(toCustom: false);
+    }
 
     // The ceiling and the ease-off rules are not part of any preset, so they do not switch it to Custom.
-    partial void OnCeilingValueChanged(double value) => PerformanceEdited(toCustom: false);
-    partial void OnEaseOffFullscreenChanged(bool value) => PerformanceEdited(toCustom: false);
-    partial void OnEaseOffBatteryChanged(bool value) => PerformanceEdited(toCustom: false);
-    partial void OnEaseOffAppBusyChanged(bool value) => PerformanceEdited(toCustom: false);
-    partial void OnBatchPauseOnBatteryChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
-    partial void OnBatchPauseWhenGpuBusyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
-    partial void OnBatchOvernightOnlyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
-    partial void OnPauseMediaWhileGamingChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
+    partial void OnCeilingValueChanged(double value)
+    {
+        var decision = SettingsSelectionPolicy.DecideFiniteLongChange(
+            IsPerfReady,
+            _savedPerf.CpuCeilingPercent,
+            value,
+            v => (long)Math.Clamp(Math.Round(v / 5) * 5, 20, 100));
+        if (!decision.ShouldWrite) return;
+        _savedPerf.CpuCeilingPercent = (int)decision.ValueToWrite;
+        _perfDirty.Add(PerfField.CpuCeiling);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnEaseOffFullscreenChanged(bool value) => UpdateEaseOff(EaseOffReasons.Fullscreen, value);
+    partial void OnEaseOffBatteryChanged(bool value) => UpdateEaseOff(EaseOffReasons.Battery, value);
+    partial void OnEaseOffAppBusyChanged(bool value) => UpdateEaseOff(EaseOffReasons.AppBusy, value);
+
+    private void UpdateEaseOff(string reason, bool enabled)
+    {
+        var current = _savedPerf.EaseOff.Contains(reason);
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsPerfReady, current, enabled);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.EaseOff = EaseOffFlagsOnScreen();
+        _perfDirty.Add(PerfField.EaseOff);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnBatchPauseOnBatteryChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsPerfReady, _savedPerf.BatchPauseOnBattery, value);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.BatchPauseOnBattery = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.BatchPauseOnBattery);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnBatchPauseWhenGpuBusyChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsPerfReady, _savedPerf.BatchPauseWhenGpuBusy, value);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.BatchPauseWhenGpuBusy = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.BatchPauseWhenGpuBusy);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnBatchOvernightOnlyChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsPerfReady, _savedPerf.BatchOvernightOnly, value);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.BatchOvernightOnly = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.BatchOvernightOnly);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
+    partial void OnPauseMediaWhileGamingChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsPerfReady, _savedPerf.PauseMediaWhileGaming, value);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.PauseMediaWhileGaming = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.PauseMediaWhileGaming);
+        CommitPerformanceEdit(toCustom: false);
+    }
+
     partial void OnBatchOvernightStartHourChanged(int value)
     {
-        if (!_loading && value >= 0) PerformanceEdited(toCustom: false);
+        var decision = SettingsSelectionPolicy.DecideBoundedIntChange(IsPerfReady, _savedPerf.BatchOvernightStartHour, value, 0, 23);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.BatchOvernightStartHour = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.BatchOvernightStartHour);
+        CommitPerformanceEdit(toCustom: false);
     }
+
     partial void OnBatchOvernightEndHourChanged(int value)
     {
-        if (!_loading && value >= 0) PerformanceEdited(toCustom: false);
+        var decision = SettingsSelectionPolicy.DecideBoundedIntChange(IsPerfReady, _savedPerf.BatchOvernightEndHour, value, 0, 23);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.BatchOvernightEndHour = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.BatchOvernightEndHour);
+        CommitPerformanceEdit(toCustom: false);
     }
-    partial void OnRunOnIndexChanged(int value) => PerformanceEdited();
+
+    partial void OnRunOnIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(
+            IsPerfReady,
+            _savedPerf.Compute,
+            "auto",
+            value,
+            ComputeNames);
+        if (!decision.ShouldWrite) return;
+        _savedPerf.Compute = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.Compute);
+        CommitPerformanceEdit();
+    }
 
     partial void OnKeepFreeGbChanged(double value)
     {
-        if (_perfLoading || _perf is null) return;
+        if (!IsPerfReady) return;
+        var decision = SettingsSelectionPolicy.DecideFiniteLongChange(
+            IsPerfReady,
+            _savedPerf.KeepFreeBytes,
+            value,
+            v => BytesFor(v, _perf!.Info.Ranges.KeepFreeBytes));
+        if (!decision.ShouldWrite) return;
+        _savedPerf.KeepFreeBytes = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.KeepFree);
+
         // The memory range follows: it ends where "always leave free" begins.
-        var ram = _perf.RamBytes / (double)Gb;
+        var ram = _perf!.RamBytes / (double)Gb;
         _perfLoading = true;
         MemoryMaxGb = Math.Max(MemoryMinGb, ram - value);
-        if (MemoryGb > MemoryMaxGb) MemoryGb = MemoryMaxGb;
+        if (MemoryGb > MemoryMaxGb)
+        {
+            MemoryGb = MemoryMaxGb;
+            _savedPerf.MemoryLimitBytes = BytesFor(MemoryGb, _perf.Info.Ranges.MemoryLimitBytes);
+            _perfDirty.Add(PerfField.MemoryLimit);
+        }
         _perfLoading = false;
-        PerformanceEdited();
+        CommitPerformanceEdit();
     }
 
     partial void OnPresetIndexChanged(int value)
     {
-        if (_perfLoading || _perf is null) return;
-        _perfTouched = true;
-        if (value is >= QuietIndex and <= FastIndex && _perf.Presets.TryGetValue(PresetNames[value], out var p))
+        var decision = SettingsSelectionPolicy.DecidePerformancePresetChange(IsPerfReady, _savedPerf.Preset, value, PresetNames);
+        if (!decision.ShouldWrite) return;
+
+        _savedPerf.Preset = decision.ValueToWrite;
+        _perfDirty.Add(PerfField.Preset);
+        if (value is >= QuietIndex and <= FastIndex && _perf!.Presets.TryGetValue(decision.ValueToWrite, out var p))
         {
             _perfLoading = true;
             MemoryGb = p.MemoryLimitBytes / (double)Gb;
@@ -370,36 +659,47 @@ public sealed partial class SettingsViewModel
             PriorityIndex = p.Priority == PerformancePriorities.Normal ? 1 : 0;
             RunOnIndex = 0;
             _perfLoading = false;
+
+            var r = _perf.Info.Ranges;
+            _savedPerf.MemoryLimitBytes = BytesFor(MemoryGb, r.MemoryLimitBytes);
+            _savedPerf.CpuThreads = (int)Math.Round(CoresValue);
+            _savedPerf.Priority = PriorityNames[PriorityIndex];
+            _savedPerf.Compute = ComputeNames[0];
+            _perfDirty.Add(PerfField.MemoryLimit);
+            _perfDirty.Add(PerfField.CpuThreads);
+            _perfDirty.Add(PerfField.Priority);
+            _perfDirty.Add(PerfField.Compute);
         }
 
         RefreshPerformanceLabels();
         _ = ApplyPerformanceSoonAsync();
     }
 
-    /// <summary>Settings for the values on screen: the current ones with only the performance fields replaced.</summary>
+    /// <summary>Settings for the values on screen: the current ones with only the changed performance fields replaced.</summary>
     private void WritePerformance(HostSettings s)
     {
-        if (!_perfTouched || _perf is null) return;
-        var r = _perf.Info.Ranges;
-        var compute = ComputeNames[Math.Clamp(RunOnIndex, 0, 2)];
-        s.Preset = PresetNames[Math.Clamp(PresetIndex, 0, 3)];
-        s.MemoryLimitBytes = BytesFor(MemoryGb, r.MemoryLimitBytes);
-        s.KeepFreeBytes = BytesFor(KeepFreeGb, r.KeepFreeBytes);
-        s.Compute = compute;
-        s.Backend = compute; // the older setting follows, so the two never disagree
-        s.GpuMemoryLimitBytes = r.GpuMemoryLimitBytes is { } g ? BytesFor(GpuMemoryGb, g) : null;
-        s.CpuThreads = (int)Math.Round(CoresValue);
-        s.Priority = PriorityIndex == 1 ? PerformancePriorities.Normal : PerformancePriorities.Low;
-        s.CpuCeilingPercent = (int)Math.Clamp(Math.Round(CeilingValue / 5) * 5, 20, 100);
-        s.EaseOff = EaseOffFlagsOnScreen();
-        s.BatchPauseOnBattery = BatchPauseOnBattery;
-        s.BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy;
-        s.BatchOvernightOnly = BatchOvernightOnly;
-        s.PauseMediaJobsWhileGaming = PauseMediaWhileGaming;
-        s.BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23);
-        s.BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23);
-        s.ContextTokensOverride = ContextOverrideValues[Math.Clamp(ContextChoiceIndex, 0, ContextOverrideValues.Length - 1)];
-        s.ParallelSlotsOverride = ParallelOverrideValues[Math.Clamp(ParallelChoiceIndex, 0, ParallelOverrideValues.Length - 1)];
+        if (_perfDirty.Count == 0 || _perf is null) return;
+        if (_perfDirty.Contains(PerfField.Preset)) s.Preset = _savedPerf.Preset;
+        if (_perfDirty.Contains(PerfField.MemoryLimit)) s.MemoryLimitBytes = _savedPerf.MemoryLimitBytes;
+        if (_perfDirty.Contains(PerfField.KeepFree)) s.KeepFreeBytes = _savedPerf.KeepFreeBytes;
+        if (_perfDirty.Contains(PerfField.Compute))
+        {
+            s.Compute = _savedPerf.Compute;
+            s.Backend = _savedPerf.Compute; // the older setting follows, so the two never disagree
+        }
+        if (_perfDirty.Contains(PerfField.GpuMemoryLimit)) s.GpuMemoryLimitBytes = _savedPerf.GpuMemoryLimitBytes;
+        if (_perfDirty.Contains(PerfField.CpuThreads)) s.CpuThreads = _savedPerf.CpuThreads;
+        if (_perfDirty.Contains(PerfField.Priority)) s.Priority = _savedPerf.Priority;
+        if (_perfDirty.Contains(PerfField.CpuCeiling)) s.CpuCeilingPercent = _savedPerf.CpuCeilingPercent;
+        if (_perfDirty.Contains(PerfField.EaseOff)) s.EaseOff = [.. _savedPerf.EaseOff];
+        if (_perfDirty.Contains(PerfField.BatchPauseOnBattery)) s.BatchPauseOnBattery = _savedPerf.BatchPauseOnBattery;
+        if (_perfDirty.Contains(PerfField.BatchPauseWhenGpuBusy)) s.BatchPauseWhenGpuBusy = _savedPerf.BatchPauseWhenGpuBusy;
+        if (_perfDirty.Contains(PerfField.BatchOvernightOnly)) s.BatchOvernightOnly = _savedPerf.BatchOvernightOnly;
+        if (_perfDirty.Contains(PerfField.PauseMediaWhileGaming)) s.PauseMediaJobsWhileGaming = _savedPerf.PauseMediaWhileGaming;
+        if (_perfDirty.Contains(PerfField.BatchOvernightStartHour)) s.BatchOvernightStartHour = _savedPerf.BatchOvernightStartHour;
+        if (_perfDirty.Contains(PerfField.BatchOvernightEndHour)) s.BatchOvernightEndHour = _savedPerf.BatchOvernightEndHour;
+        if (_perfDirty.Contains(PerfField.ContextTokens)) s.ContextTokensOverride = _savedPerf.ContextTokensOverride;
+        if (_perfDirty.Contains(PerfField.ParallelSlots)) s.ParallelSlotsOverride = _savedPerf.ParallelSlotsOverride;
     }
 
     private List<string> EaseOffFlagsOnScreen()
@@ -439,6 +739,7 @@ public sealed partial class SettingsViewModel
             _ui.Post(() =>
             {
                 _current = candidate;
+                _perfDirty.Clear();
                 SayPerformance(ResultText(saved, preview), saved.PerformanceReloaded?.Unloaded.Count > 0 ? MessageWarning : MessageSuccess);
             });
         }
@@ -501,6 +802,8 @@ public sealed partial class SettingsViewModel
             _ui.Post(() =>
             {
                 _current = defaults;
+                _perfDirty.Clear();
+                SyncBatchPerformanceBaseline(defaults);
                 _loading = true;
                 BatchPauseOnBattery = true;
                 BatchPauseWhenGpuBusy = true;
@@ -537,6 +840,10 @@ public sealed partial class SettingsViewModel
         var next = Build();
         next.ContextTokensOverride = null;
         next.ParallelSlotsOverride = null;
+        _savedPerf.ContextTokensOverride = null;
+        _savedPerf.ParallelSlotsOverride = null;
+        _perfDirty.Remove(PerfField.ContextTokens);
+        _perfDirty.Remove(PerfField.ParallelSlots);
         try
         {
             var saved = await _shell.Host.SetSettingsAsync(next).ConfigureAwait(false);

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Settings;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -41,10 +42,14 @@ public sealed partial class SettingsViewModel
     private bool _hwLoading;
     private bool _hwTouched;
     private bool _mediaLoading;
-    private bool _mediaTouched;
+    private bool _mediaLoaded;
+    private readonly HashSet<MediaField> _mediaDirty = [];
+    private MediaEncodePreferences _savedMedia = new();
     private bool _nvidiaOfferDismissed;
     private HardwareView? _hardware;
     private readonly List<string> _encoderIds = [EncodeValues.Auto];
+
+    private enum MediaField { Encoder, Codec, Preset, Mode, Quality, BitrateKbps }
 
     public IReadOnlyList<string> EngineBackendChoices { get; private set; } = [];
     public IReadOnlyList<string> MediaCodecChoices { get; private set; } = [];
@@ -175,11 +180,19 @@ public sealed partial class SettingsViewModel
         }
 
         var media = settings.Media ?? new MediaEncodePreferences();
-        var encIdx = _encoderIds.FindIndex(id => string.Equals(id, media.Encoder, StringComparison.OrdinalIgnoreCase));
-        MediaEncoderIndex = encIdx >= 0 ? encIdx : 0;
-        MediaCodecIndex = Math.Max(0, Array.IndexOf(MediaCodecValues, (media.Codec ?? EncodeValues.H264).ToLowerInvariant()));
-        MediaPresetIndex = Math.Max(0, Array.IndexOf(MediaPresetValues, (media.Preset ?? EncodeValues.Balanced).ToLowerInvariant()));
-        MediaRateModeIndex = Math.Max(0, Array.IndexOf(MediaModeValues, (media.Mode ?? EncodeValues.Quality).ToLowerInvariant()));
+        var encResolution = SettingsSelectionPolicy.ResolveCustomStringChoice(
+            media.Encoder,
+            _encoderIds,
+            StringComparison.OrdinalIgnoreCase);
+        if (encResolution.AddedCustom && !string.IsNullOrWhiteSpace(media.Encoder))
+        {
+            MediaEncoderChoices.Add($"{media.Encoder} ({_s.Get("Vm_Perf_Custom")})");
+        }
+
+        MediaEncoderIndex = encResolution.SelectedIndex;
+        MediaCodecIndex = Array.IndexOf(MediaCodecValues, (media.Codec ?? EncodeValues.H264).ToLowerInvariant());
+        MediaPresetIndex = Array.IndexOf(MediaPresetValues, (media.Preset ?? EncodeValues.Balanced).ToLowerInvariant());
+        MediaRateModeIndex = Array.IndexOf(MediaModeValues, (media.Mode ?? EncodeValues.Quality).ToLowerInvariant());
         MediaQualityValue = Math.Clamp(media.Quality, 1, 100);
         MediaBitrateKbps = Math.Clamp(media.BitrateKbps, 500, EncodeValues.MaxKbps);
 
@@ -188,7 +201,9 @@ public sealed partial class SettingsViewModel
         MediaAvailable = !MediaMissing;
         CheckingHardware = false;
         _hwTouched = false;
-        _mediaTouched = false;
+        _savedMedia = CloneMedia(media);
+        _mediaDirty.Clear();
+        _mediaLoaded = true;
         _hwLoading = false;
         _mediaLoading = false;
         RefreshMediaLabels();
@@ -372,32 +387,76 @@ public sealed partial class SettingsViewModel
         _ = SaveAsync();
     }
 
-    partial void OnMediaEncoderIndexChanged(int value) => MediaEdited();
-    partial void OnMediaCodecIndexChanged(int value) => MediaEdited();
-    partial void OnMediaPresetIndexChanged(int value) => MediaEdited();
+    private bool IsMediaReady => _mediaLoaded && !_mediaLoading && !_loading;
+
+    partial void OnMediaEncoderIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(IsMediaReady, _savedMedia.Encoder, EncodeValues.Auto, value, _encoderIds);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.Encoder = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.Encoder);
+        _ = SaveAsync();
+    }
+
+    partial void OnMediaCodecIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(IsMediaReady, _savedMedia.Codec, EncodeValues.H264, value, MediaCodecValues);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.Codec = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.Codec);
+        _ = SaveAsync();
+    }
+
+    partial void OnMediaPresetIndexChanged(int value)
+    {
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(IsMediaReady, _savedMedia.Preset, EncodeValues.Balanced, value, MediaPresetValues);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.Preset = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.Preset);
+        _ = SaveAsync();
+    }
 
     partial void OnMediaRateModeIndexChanged(int value)
     {
-        RefreshMediaLabels();
-        MediaEdited();
+        if (value >= 0 && value < MediaModeValues.Length)
+        {
+            RefreshMediaLabels();
+        }
+
+        var decision = SettingsSelectionPolicy.DecideStringChoiceChange(IsMediaReady, _savedMedia.Mode, EncodeValues.Quality, value, MediaModeValues);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.Mode = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.Mode);
+        _ = SaveAsync();
     }
 
     partial void OnMediaQualityValueChanged(double value)
     {
-        RefreshMediaLabels();
-        MediaEdited();
+        if (double.IsFinite(value))
+        {
+            RefreshMediaLabels();
+        }
+
+        var decision = SettingsSelectionPolicy.DecideMediaQualityChange(IsMediaReady, _savedMedia.Quality, value);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.Quality = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.Quality);
+        _ = SaveAsync();
     }
 
     partial void OnMediaBitrateKbpsChanged(double value)
     {
         RefreshMediaLabels();
-        if (!double.IsFinite(value)) return;
-        MediaEdited();
+        var decision = SettingsSelectionPolicy.DecideMediaBitrateChange(IsMediaReady, _savedMedia.BitrateKbps, value, EncodeValues.MaxKbps);
+        if (!decision.ShouldWrite) return;
+        _savedMedia.BitrateKbps = decision.ValueToWrite;
+        _mediaDirty.Add(MediaField.BitrateKbps);
+        _ = SaveAsync();
     }
 
     private int SafeBitrateKbps(double value)
     {
-        var fallback = Math.Clamp(_current.Media?.BitrateKbps ?? 12000, 500, EncodeValues.MaxKbps);
+        var fallback = Math.Clamp(_savedMedia.BitrateKbps, 500, EncodeValues.MaxKbps);
         return double.IsFinite(value)
             ? (int)Math.Round(Math.Clamp(value, 500, EncodeValues.MaxKbps))
             : fallback;
@@ -407,15 +466,9 @@ public sealed partial class SettingsViewModel
     {
         MediaQualityVisible = MediaRateModeIndex == 0;
         MediaBitrateVisible = MediaRateModeIndex == 1;
-        MediaQualityLabel = ((int)Math.Round(Math.Clamp(MediaQualityValue, 1, 100))).ToString(CultureInfo.InvariantCulture);
+        var q = double.IsFinite(MediaQualityValue) ? MediaQualityValue : _savedMedia.Quality;
+        MediaQualityLabel = ((int)Math.Round(Math.Clamp(q, 1, 100))).ToString(CultureInfo.InvariantCulture);
         MediaBitrateLabel = _s.Format("Vm_Media_BitrateValue", SafeBitrateKbps(MediaBitrateKbps));
-    }
-
-    private void MediaEdited()
-    {
-        if (_mediaLoading) return;
-        _mediaTouched = true;
-        _ = SaveAsync();
     }
 
     /// <summary>Restores the Media encoding defaults (Auto encoder, H.264, Balanced, Quality 75).</summary>
@@ -430,9 +483,24 @@ public sealed partial class SettingsViewModel
         MediaQualityValue = 75;
         MediaBitrateKbps = 12000;
         _mediaLoading = false;
-        _mediaTouched = true;
+        _savedMedia = new MediaEncodePreferences();
+        _mediaDirty.UnionWith(Enum.GetValues<MediaField>());
         RefreshMediaLabels();
         await SaveAsync().ConfigureAwait(false);
+    }
+
+    private static MediaEncodePreferences CloneMedia(MediaEncodePreferences? source)
+    {
+        var cur = source ?? new MediaEncodePreferences();
+        return new MediaEncodePreferences
+        {
+            Encoder = cur.Encoder,
+            Codec = cur.Codec,
+            Preset = cur.Preset,
+            Mode = cur.Mode,
+            Quality = cur.Quality,
+            BitrateKbps = cur.BitrateKbps,
+        };
     }
 
     private void WriteHardwareAndMedia(HostSettings next)
@@ -448,33 +516,13 @@ public sealed partial class SettingsViewModel
             next.GenerationBackend = _current.GenerationBackend;
         }
 
-        if (_mediaTouched)
-        {
-            var encoderId = MediaEncoderIndex >= 0 && MediaEncoderIndex < _encoderIds.Count
-                ? _encoderIds[MediaEncoderIndex]
-                : EncodeValues.Auto;
-            next.Media = new MediaEncodePreferences
-            {
-                Encoder = encoderId,
-                Codec = MediaCodecValues[Math.Clamp(MediaCodecIndex, 0, MediaCodecValues.Length - 1)],
-                Preset = MediaPresetValues[Math.Clamp(MediaPresetIndex, 0, MediaPresetValues.Length - 1)],
-                Mode = MediaModeValues[Math.Clamp(MediaRateModeIndex, 0, MediaModeValues.Length - 1)],
-                Quality = (int)Math.Round(Math.Clamp(MediaQualityValue, 1, 100)),
-                BitrateKbps = SafeBitrateKbps(MediaBitrateKbps),
-            };
-        }
-        else
-        {
-            var cur = _current.Media ?? new MediaEncodePreferences();
-            next.Media = new MediaEncodePreferences
-            {
-                Encoder = cur.Encoder,
-                Codec = cur.Codec,
-                Preset = cur.Preset,
-                Mode = cur.Mode,
-                Quality = cur.Quality,
-                BitrateKbps = cur.BitrateKbps,
-            };
-        }
+        var result = CloneMedia(_current.Media);
+        if (_mediaDirty.Contains(MediaField.Encoder)) result.Encoder = _savedMedia.Encoder;
+        if (_mediaDirty.Contains(MediaField.Codec)) result.Codec = _savedMedia.Codec;
+        if (_mediaDirty.Contains(MediaField.Preset)) result.Preset = _savedMedia.Preset;
+        if (_mediaDirty.Contains(MediaField.Mode)) result.Mode = _savedMedia.Mode;
+        if (_mediaDirty.Contains(MediaField.Quality)) result.Quality = _savedMedia.Quality;
+        if (_mediaDirty.Contains(MediaField.BitrateKbps)) result.BitrateKbps = _savedMedia.BitrateKbps;
+        next.Media = result;
     }
 }

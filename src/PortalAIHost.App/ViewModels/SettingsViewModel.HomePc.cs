@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Settings;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -16,8 +17,17 @@ public sealed partial class SettingsViewModel
     public const int ModeThisPc = 0;
     public const int ModeHomePc = 1;
 
+    private static readonly string[] HomeModeValues = [HostModes.Server, HostModes.Client];
+    private static readonly string[] HomeFallbackValues = [ClientFallbackModes.None, ClientFallbackModes.Local];
+    private static readonly string[] HomeRelayModeValues = [RelayModes.Auto, RelayModes.Manual];
+
     private bool _homeLoading;
+    private bool _homeLoaded;
     private bool _homeSubscribed;
+    private string _savedHomeMode = HostModes.Server;
+    private string _savedHomeFallback = ClientFallbackModes.None;
+    private string _savedHomeRelayMode = RelayModes.Auto;
+    private bool _savedHomeUseRelay;
 
     public IReadOnlyList<string> ModeChoices { get; private set; } = [];
     public IReadOnlyList<string> FallbackChoices { get; private set; } = [];
@@ -96,19 +106,24 @@ public sealed partial class SettingsViewModel
         lock (_homeGate)
         {
             _homeLoading = true;
+            _homeLoaded = true;
             _applyThreadId = Environment.CurrentManagedThreadId;
         }
         try
         {
             var link = _shell.ClientLink;
+            _savedHomeMode = status.Mode ?? HostModes.Server;
             HomeInClientMode = status.Mode == HostModes.Client;
-            ModeIndex = HomeInClientMode ? ModeHomePc : ModeThisPc;
+            ModeIndex = Array.IndexOf(HomeModeValues, _savedHomeMode);
             HomePaired = status.Paired;
             HomePcName = status.PcName ?? "";
             HomeRouteText = HomeInClientMode ? link.ChipText : "";
             HomeLastSeenText = link.LastSeenText;
-            FallbackIndex = status.ClientFallback == ClientFallbackModes.Local ? 1 : 0;
-            RelayModeIndex = status.RelayMode == RelayModes.Manual ? 1 : 0;
+            _savedHomeFallback = status.ClientFallback ?? ClientFallbackModes.None;
+            FallbackIndex = Array.IndexOf(HomeFallbackValues, _savedHomeFallback);
+            _savedHomeRelayMode = status.RelayMode ?? RelayModes.Auto;
+            RelayModeIndex = Array.IndexOf(HomeRelayModeValues, _savedHomeRelayMode);
+            _savedHomeUseRelay = status.UseRelay;
             UseRelay = status.UseRelay;
         }
         finally
@@ -120,10 +135,22 @@ public sealed partial class SettingsViewModel
                 {
                     switch (key)
                     {
-                        case nameof(ModeIndex): ModeIndex = (int)value; break;
-                        case nameof(FallbackIndex): FallbackIndex = (int)value; break;
-                        case nameof(RelayModeIndex): RelayModeIndex = (int)value; break;
-                        case nameof(UseRelay): UseRelay = (bool)value; break;
+                        case nameof(ModeIndex):
+                            ModeIndex = (int)value;
+                            if (ModeIndex >= 0 && ModeIndex < HomeModeValues.Length) _savedHomeMode = HomeModeValues[ModeIndex];
+                            break;
+                        case nameof(FallbackIndex):
+                            FallbackIndex = (int)value;
+                            if (FallbackIndex >= 0 && FallbackIndex < HomeFallbackValues.Length) _savedHomeFallback = HomeFallbackValues[FallbackIndex];
+                            break;
+                        case nameof(RelayModeIndex):
+                            RelayModeIndex = (int)value;
+                            if (RelayModeIndex >= 0 && RelayModeIndex < HomeRelayModeValues.Length) _savedHomeRelayMode = HomeRelayModeValues[RelayModeIndex];
+                            break;
+                        case nameof(UseRelay):
+                            UseRelay = (bool)value;
+                            _savedHomeUseRelay = UseRelay;
+                            break;
                     }
                 }
                 toSend = [.. _pendingEdits.Values];
@@ -175,11 +202,20 @@ public sealed partial class SettingsViewModel
         }
     }
 
+    private bool IsHomeApplyThread()
+    {
+        lock (_homeGate)
+        {
+            return _homeLoading && _applyThreadId == Environment.CurrentManagedThreadId;
+        }
+    }
+
     partial void OnModeIndexChanged(int value)
     {
-        Func<CancellationToken, Task<ClientModeStatus>> send =
-            ct => Host.SetClientModeAsync(value == ModeHomePc ? HostModes.Client : HostModes.Server, ct);
-        if (IgnoreOrQueue(nameof(ModeIndex), value, send)) return;
+        if (IsHomeApplyThread()) return;
+        var decision = SettingsSelectionPolicy.DecideHomePcChoiceChange(_homeLoaded, _savedHomeMode, value, HomeModeValues);
+        if (!decision.ShouldWrite) return;
+
         if (value == ModeHomePc && !HomePaired)
         {
             // Nothing to use yet: show the pairing dialog; the switch goes back until a PC is paired.
@@ -190,14 +226,23 @@ public sealed partial class SettingsViewModel
             return;
         }
 
+        var chosenMode = decision.ValueToWrite;
+        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetClientModeAsync(chosenMode, ct);
+        if (IgnoreOrQueue(nameof(ModeIndex), value, send)) return;
+        _savedHomeMode = chosenMode;
         _ = HomeCallAsync(send);
     }
 
     partial void OnFallbackIndexChanged(int value)
     {
-        Func<CancellationToken, Task<ClientModeStatus>> send =
-            ct => Host.SetClientFallbackAsync(value == 1 ? ClientFallbackModes.Local : ClientFallbackModes.None, ct);
+        if (IsHomeApplyThread()) return;
+        var decision = SettingsSelectionPolicy.DecideHomePcChoiceChange(_homeLoaded, _savedHomeFallback, value, HomeFallbackValues);
+        if (!decision.ShouldWrite) return;
+
+        var chosenFallback = decision.ValueToWrite;
+        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetClientFallbackAsync(chosenFallback, ct);
         if (IgnoreOrQueue(nameof(FallbackIndex), value, send)) return;
+        _savedHomeFallback = chosenFallback;
         _ = HomeCallAsync(send);
     }
 
@@ -209,16 +254,27 @@ public sealed partial class SettingsViewModel
 
     private void RelayChangedCore(int newValue)
     {
-        Func<CancellationToken, Task<ClientModeStatus>> send =
-            ct => Host.SetRelayModeAsync(newValue == 1 ? RelayModes.Manual : RelayModes.Auto, ct);
+        if (IsHomeApplyThread()) return;
+        var decision = SettingsSelectionPolicy.DecideHomePcChoiceChange(_homeLoaded, _savedHomeRelayMode, newValue, HomeRelayModeValues);
+        if (!decision.ShouldWrite) return;
+
+        var chosenRelayMode = decision.ValueToWrite;
+        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetRelayModeAsync(chosenRelayMode, ct);
         if (IgnoreOrQueue(nameof(RelayModeIndex), newValue, send)) return;
+        _savedHomeRelayMode = chosenRelayMode;
         _ = HomeCallAsync(send);
     }
 
     partial void OnUseRelayChanged(bool value)
     {
-        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetUseRelayAsync(value, ct);
+        if (IsHomeApplyThread()) return;
+        var decision = SettingsSelectionPolicy.DecideBoolChange(_homeLoaded, _savedHomeUseRelay, value);
+        if (!decision.ShouldWrite) return;
+
+        var chosenUseRelay = decision.ValueToWrite;
+        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetUseRelayAsync(chosenUseRelay, ct);
         if (IgnoreOrQueue(nameof(UseRelay), value, send)) return;
+        _savedHomeUseRelay = chosenUseRelay;
         _ = HomeCallAsync(send);
     }
 
