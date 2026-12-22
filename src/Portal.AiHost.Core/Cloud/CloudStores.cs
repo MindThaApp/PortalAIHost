@@ -526,15 +526,25 @@ public sealed class CloudSpendStore
         }
     }
 
-    public void Add(double usd)
+    /// <summary>
+    /// Counts <paramref name="usd"/> today and owes it to the monthly budget. With <paramref name="run"/>, that run's live cost
+    /// stops being shown on top of the ledger in the same step (its reserved ceiling still holds the run's place).
+    /// </summary>
+    public void Add(double usd, Guid? run = null)
     {
         if (double.IsNaN(usd) || double.IsInfinity(usd) || usd <= 0)
         {
+            if (run is { } none)
+            {
+                lock (_gate) _cost.Remove(none);
+            }
+
             return;
         }
 
         lock (_gate)
         {
+            if (run is { } counted) _cost.Remove(counted);
             var next = new CloudSpendData
             {
                 Days = new Dictionary<string, double>(_data.Days),
