@@ -31,10 +31,7 @@ public class IdentityTests
     public async Task ResolvesOwnLoopbackConnectionToThisProcess(string address)
     {
         var ip = IPAddress.Parse(address);
-        if (ip.AddressFamily == AddressFamily.InterNetworkV6 && !Socket.OSSupportsIPv6)
-        {
-            return;
-        }
+        Assert.SkipWhen(ip.AddressFamily == AddressFamily.InterNetworkV6 && !Socket.OSSupportsIPv6, "IPv6 is not available on this host.");
 
         using var listener = new TcpListener(ip, 0);
         listener.Start();

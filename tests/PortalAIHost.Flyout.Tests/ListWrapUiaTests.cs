@@ -663,10 +663,7 @@ public sealed class ListWrapUiaTests
 
     private static void RunIfOwnerAway(Action body)
     {
-        if (!OwnerAwayFlagExists())
-        {
-            return;
-        }
+        Assert.SkipUnless(OwnerAwayFlagExists(), "Live UI test requires docs/owner-away.flag (opens windows; run only in the isolated test session).");
 
         using var mutex = new Mutex(false, UiSmokeLockName);
         var acquired = false;

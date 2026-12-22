@@ -20,10 +20,7 @@ public sealed class FakeCloudProviderTests
     [Fact]
     public async Task The_fake_walks_queue_progress_completed_and_returns_a_real_mp4()
     {
-        if (CloudRig.FindFfmpeg() is null)
-        {
-            return; // no ffmpeg on this PC: the clip cannot be made
-        }
+        Assert.SkipWhen(CloudRig.FindFfmpeg() is null, "ffmpeg is not installed on this PC."); // no ffmpeg on this PC: the clip cannot be made
 
         using var rig = new CloudRig(fakeEnv: true, key: "", enable: false);
         Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);

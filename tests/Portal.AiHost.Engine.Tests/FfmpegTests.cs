@@ -283,10 +283,7 @@ public sealed class FfmpegIntegrationTests : IDisposable
     [Fact]
     public async Task ConvertsAnAviToMp4AndExtractsTheLastFrame()
     {
-        if (_ffmpeg is null)
-        {
-            return;
-        }
+        Assert.SkipWhen(_ffmpeg is null, "ffmpeg is not installed on this PC.");
 
         var ct = TestContext.Current.CancellationToken;
         var avi = await Make("a.avi", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=16:duration=2", "-c:v", "mjpeg", "-q:v", "3");
@@ -313,10 +310,7 @@ public sealed class FfmpegIntegrationTests : IDisposable
     [Fact]
     public async Task JoinsClipsWithACrossfadeAndASoundtrack()
     {
-        if (_ffmpeg is null)
-        {
-            return;
-        }
+        Assert.SkipWhen(_ffmpeg is null, "ffmpeg is not installed on this PC.");
 
         var ct = TestContext.Current.CancellationToken;
         var a = await Make("a.avi", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=16:duration=2", "-c:v", "mjpeg", "-q:v", "3");
@@ -337,10 +331,7 @@ public sealed class FfmpegIntegrationTests : IDisposable
     [Fact]
     public async Task DecodesMp3OverPipes()
     {
-        if (_ffmpeg is null)
-        {
-            return;
-        }
+        Assert.SkipWhen(_ffmpeg is null, "ffmpeg is not installed on this PC.");
 
         var mp3 = await Make("t.mp3", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-c:a", "libmp3lame");
         var wav = await new FfmpegAudioDecoder(_ffmpeg).DecodeToWavAsync(await File.ReadAllBytesAsync(mp3, TestContext.Current.CancellationToken),
@@ -352,10 +343,7 @@ public sealed class FfmpegIntegrationTests : IDisposable
     [Fact]
     public async Task ATimeoutKillsTheProcessAndSaysSo()
     {
-        if (_ffmpeg is null)
-        {
-            return;
-        }
+        Assert.SkipWhen(_ffmpeg is null, "ffmpeg is not installed on this PC.");
 
         var ct = TestContext.Current.CancellationToken;
         var avi = await Make("a.avi", "-f", "lavfi", "-i", "testsrc=size=640x480:rate=25:duration=20", "-c:v", "mjpeg", "-q:v", "2");

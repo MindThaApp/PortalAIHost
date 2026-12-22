@@ -278,7 +278,7 @@ public sealed class FlavourTests : IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return; // symbolic links need developer mode or elevation
+            Assert.Skip("Symbolic links need developer mode or elevation on this machine.");
         }
 
         Assert.Throws<FlavourSafetyException>(() => _store.DeleteOwnedFolder(staging, Id));

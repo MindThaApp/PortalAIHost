@@ -171,10 +171,7 @@ public sealed class JobMemoryLimitAndOomParserTests
     [Fact]
     public void JobObject_memory_limit_and_peak_memory_query_lifecycle()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Job objects are Windows-only.");
 
         using var job = new JobObject();
         Assert.Null(job.MemoryLimitBytes);

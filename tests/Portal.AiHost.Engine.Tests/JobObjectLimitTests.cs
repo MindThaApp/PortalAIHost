@@ -8,10 +8,7 @@ public class JobObjectLimitTests
     [Fact]
     public void MemoryLimitCanBeSetChangedAndRemoved()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Job objects are Windows-only.");
 
         using var job = new JobObject();
         Assert.Null(job.MemoryLimitBytes);
@@ -26,10 +23,7 @@ public class JobObjectLimitTests
     [Fact]
     public void CpuRateCanBeSetChangedAndRemovedWithoutLosingTheMemoryCap()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Job objects are Windows-only.");
 
         using var job = new JobObject();
         Assert.True(job.SetMemoryLimit(8L << 30));
@@ -46,10 +40,7 @@ public class JobObjectLimitTests
     [Fact]
     public void AProcessCanJoinAJobThatHasALimit()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Job objects are Windows-only.");
 
         using var job = new JobObject();
         Assert.True(job.SetMemoryLimit(2L << 30));

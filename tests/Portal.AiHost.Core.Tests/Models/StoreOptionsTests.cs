@@ -250,7 +250,7 @@ public class StoreOptionsTests
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
         {
-            return; // no symlink right on this machine
+            Assert.Skip("Symbolic links need developer mode or elevation on this machine.");
         }
 
         Assert.Equal(AdoptStatus.SourceIsLink, (await store.AdoptFromPathAsync("m", "w.bin", link, TestData.Sha(data), 3, Ct)).Status);
