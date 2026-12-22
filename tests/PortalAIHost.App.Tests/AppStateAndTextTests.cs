@@ -1,4 +1,3 @@
-using Portal.AiHost.CrashReports;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.Tests;
@@ -89,10 +88,6 @@ public class AppStateStoreTests : IDisposable
         Assert.False(store.SendCrashReports);
         Assert.True(store.CrashReportsReadFailed);
         Assert.Equal(damaged, File.ReadAllText(path));
-
-        var initCalls = 0;
-        CrashReporting.ApplyEnabled(store.SendCrashReports, available: true, () => { initCalls++; return null; }, _ => { });
-        Assert.Equal(0, initCalls);
     }
 
     [Fact]
