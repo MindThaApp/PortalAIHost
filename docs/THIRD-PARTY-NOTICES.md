@@ -6,7 +6,7 @@ none is bundled with the app. The helper `portal-voice-server.exe` ships in `eng
 
 ## sherpa-onnx
 
-Speech runtime used by the voice helper (org.k2fsa.sherpa.onnx 2.0.3, with ONNX Runtime).
+Speech runtime used by the voice helper (org.k2fsa.sherpa.onnx 2.0.4, with ONNX Runtime).
 Licence: Apache License 2.0. Copyright the k2-fsa authors. https://github.com/k2-fsa/sherpa-onnx
 ONNX Runtime: MIT licence, Copyright Microsoft Corporation.
 

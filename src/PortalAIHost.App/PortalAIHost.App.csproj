@@ -33,8 +33,8 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" VersionOverride="2.3.9" />
     <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" VersionOverride="2.3.12" />
     <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" VersionOverride="2.1.9" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" VersionOverride="10.0.28000.2705" />
-    <PackageReference Include="CommunityToolkit.Mvvm" VersionOverride="8.4.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" VersionOverride="10.0.28000.3231" />
+    <PackageReference Include="CommunityToolkit.Mvvm" VersionOverride="8.4.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
