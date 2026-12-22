@@ -261,6 +261,8 @@ public partial class App : Application
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             DebugLog.Write("StartWindowAsync: " + ex);
+            // The window kept running without its pages and nothing was reported: send this one handled error (the crash scrubber removes paths and names).
+            CrashReporting.Report(ex);
         }
     }
 
