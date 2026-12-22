@@ -197,10 +197,10 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
                     op.Unadvise(cookie);
                 }
 
-                (op as ComObject)?.FinalRelease();
+                ((object)op as ComObject)?.FinalRelease();
             }
 
-            (shellItem as ComObject)?.FinalRelease();
+            ((object)shellItem as ComObject)?.FinalRelease();
         }
 
         LastPreDeleteFlags = sink.PreDeleteFlags;
