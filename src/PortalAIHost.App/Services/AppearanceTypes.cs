@@ -242,6 +242,24 @@ public static class AppearanceMath
     /// <summary>True when slides and fades should be skipped: the user asked for it, or Windows has animations off.</summary>
     public static bool ReducedMotion(MotionChoice choice, bool windowsAnimationsOn) =>
         choice != MotionChoice.FollowWindows || !windowsAnimationsOn;
+
+    /// <summary>
+    /// Resolves the effective backdrop material kind for a window.
+    /// Windows High Contrast always forces a plain <see cref="MaterialChoice.Solid"/> surface.
+    /// </summary>
+    public static MaterialChoice EffectiveMaterial(MaterialChoice material, bool highContrast) =>
+        highContrast || material == MaterialChoice.Solid
+            ? MaterialChoice.Solid
+            : material == MaterialChoice.Acrylic
+                ? MaterialChoice.Acrylic
+                : MaterialChoice.Mica;
+
+    /// <summary>
+    /// Returns true only when the active backdrop kind differs from the desired effective material,
+    /// so colour or theme notifications keep the existing backdrop intact.
+    /// </summary>
+    public static bool NeedsBackdropSwap(MaterialChoice currentKind, MaterialChoice desiredMaterial, bool highContrast) =>
+        currentKind != EffectiveMaterial(desiredMaterial, highContrast);
 }
 
 /// <summary>

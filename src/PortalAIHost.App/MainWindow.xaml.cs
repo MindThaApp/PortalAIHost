@@ -67,7 +67,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Apply(AppOptions.WithOverrides(_shell.State.Appearance));
         // Windows high contrast can change while the window is open: switch materials and caption colours with it.
         // (AccessibilitySettings.HighContrastChanged cannot be subscribed to in an unpackaged run; UISettings can.)
-        try { _uiSettings.ColorValuesChanged += (_, _) => AppServices.Ui.Post(() => Apply(_prefs)); }
+        try { _uiSettings.ColorValuesChanged += OnColorValuesChanged; }
         catch (System.Runtime.InteropServices.COMException) { }
         _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 100);
         _lifecycle.ActivateChanged += (active, otherHwnd) => FlyoutWindowTeardown.RunSafe("main-wm-activate", () =>
@@ -99,6 +99,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Closed += (_, _) =>
         {
             _closed = true;
+            try { _uiSettings.ColorValuesChanged -= OnColorValuesChanged; }
+            catch (System.Runtime.InteropServices.COMException) { }
             DismissAll();
             AppServices.Dialogs.NonModalHost = null;
             AppServices.Dialogs.Root = null;
@@ -166,10 +168,22 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Task.Run(() => AppServices.UpdateNudge.Dismiss(version)).Observe("app.update_dismiss");
     }
 
+    private void OnColorValuesChanged(Windows.UI.ViewManagement.UISettings sender, object args)
+    {
+        if (_closed) return;
+        AppServices.Ui.Post(() =>
+        {
+            if (!_closed && !FlyoutWindowTeardown.IsBackdropSuspended(this))
+            {
+                Apply(_prefs);
+            }
+        });
+    }
+
     /// <summary>Makes the caption buttons match the app theme (and follow it when it changes).</summary>
     private void ApplyTitleBarColours()
     {
-        if (!AppWindowTitleBar.IsCustomizationSupported()) return;
+        if (_closed || !AppWindowTitleBar.IsCustomizationSupported()) return;
         var tb = AppWindow.TitleBar;
         if (_access.HighContrast)
         {
@@ -218,19 +232,17 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     /// <summary>Applies theme, material, corners, density, text size and motion to the window. Called live from Settings.</summary>
     public void Apply(AppearancePrefs prefs)
     {
+        if (_closed) return;
         _prefs = prefs;
-        if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
-        Root.RequestedTheme = prefs.Theme switch
+        if (FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
+        var targetTheme = WindowBackdrop.ToElementTheme(prefs.Theme);
+        if (Root.RequestedTheme != targetTheme)
         {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
+            Root.RequestedTheme = targetTheme;
+        }
         // High contrast and the solid choice use a plain system background, never a see-through material.
-        var plain = _access.HighContrast || prefs.Material == MaterialChoice.Solid;
-        SystemBackdrop = plain ? null : prefs.Material == MaterialChoice.Acrylic
-            ? new Microsoft.UI.Xaml.Media.DesktopAcrylicBackdrop()
-            : new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        var plain = AppearanceMath.EffectiveMaterial(prefs.Material, _access.HighContrast) == MaterialChoice.Solid;
+        WindowBackdrop.ApplyIfChanged(this, prefs.Material, _access.HighContrast, _closed);
         Root.Background = plain ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
         PaletteCard.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush"];
         AppearanceMetrics.Instance.Set(prefs);
@@ -293,7 +305,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     /// <summary>The app-menu button and palette pill must stay clickable inside the draggable title strip.</summary>
     private void UpdateCaptionRegions()
     {
-        if (!AppWindowTitleBar.IsCustomizationSupported() || AppMenuButton.XamlRoot is null) return;
+        if (_closed || !AppWindowTitleBar.IsCustomizationSupported() || AppMenuButton.XamlRoot is null) return;
         var scale = AppMenuButton.XamlRoot.RasterizationScale;
         var rects = new List<Windows.Graphics.RectInt32>(2);
         foreach (var btn in new FrameworkElement[] { AppMenuButton, PaletteButton })

@@ -25,6 +25,7 @@ public sealed partial class WelcomeWindow : Window
 
     private readonly ShellViewModel _shell = AppServices.Shell;
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
+    private readonly Windows.UI.ViewManagement.AccessibilitySettings _access = new();
     private readonly AppearancePrefs _prefs;
     private readonly StackPanel[] _panels;
     private readonly IntPtr _hwnd;
@@ -55,17 +56,7 @@ public sealed partial class WelcomeWindow : Window
         _panels = [Panel0, Panel1, Panel2];
         Title = AppServices.Strings.Get("Vm_WelcomeTitle");
 
-        Root.RequestedTheme = _prefs.Theme switch
-        {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
-        var plain = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast || _prefs.Material == MaterialChoice.Solid;
-        SystemBackdrop = plain ? null : _prefs.Material == MaterialChoice.Acrylic
-            ? new DesktopAcrylicBackdrop()
-            : new MicaBackdrop();
-        Root.Background = plain ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+        ApplyAppearance();
         ApplyTextScale(AppOptions.TextScale ?? AppearanceMath.BodyFontSize(_prefs.TextStep) / 14.0);
         PlaceWindow();
 
@@ -96,6 +87,7 @@ public sealed partial class WelcomeWindow : Window
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
         Root.Loaded += async (_, _) =>
         {
+            if (_closed) return;
             ApplyTitleBarColours();
             LayoutFooter();
             AutomationProperties_SetDots();
@@ -140,12 +132,25 @@ public sealed partial class WelcomeWindow : Window
         Head2.FontSize = 28 * k;
     }
 
+    private void ApplyAppearance()
+    {
+        if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
+        var targetTheme = WindowBackdrop.ToElementTheme(_prefs.Theme);
+        if (Root.RequestedTheme != targetTheme)
+        {
+            Root.RequestedTheme = targetTheme;
+        }
+        var plain = AppearanceMath.EffectiveMaterial(_prefs.Material, _access.HighContrast) == MaterialChoice.Solid;
+        WindowBackdrop.ApplyIfChanged(this, _prefs.Material, _access.HighContrast, _closed);
+        Root.Background = plain ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+    }
+
     /// <summary>Caption buttons follow the app theme, as in the main window.</summary>
     private void ApplyTitleBarColours()
     {
-        if (!AppWindowTitleBar.IsCustomizationSupported()) return;
+        if (_closed || !AppWindowTitleBar.IsCustomizationSupported()) return;
         var tb = AppWindow.TitleBar;
-        if (new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast)
+        if (_access.HighContrast)
         {
             tb.ButtonBackgroundColor = null; tb.ButtonInactiveBackgroundColor = null; tb.ButtonForegroundColor = null;
             tb.ButtonInactiveForegroundColor = null; tb.ButtonHoverBackgroundColor = null; tb.ButtonHoverForegroundColor = null;
@@ -249,11 +254,15 @@ public sealed partial class WelcomeWindow : Window
         // Focus the first thing to act on: Download when it is offered, otherwise Next.
         DispatcherQueue.TryEnqueue(() =>
         {
+            if (_closed) return;
             var first = step == FirstRunViewModel.StepModel && ViewModel.ShowOffer ? DownloadButton : NextButton;
             first.Focus(FocusState.Programmatic);
             // With large text the button can sit below the fold: scroll it into view once the step has laid out.
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
-                first.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false }));
+            {
+                if (_closed) return;
+                first.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
+            });
         });
         var move = (TranslateTransform)panel.RenderTransform;
         StopArriveAnimation();

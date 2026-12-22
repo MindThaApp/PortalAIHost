@@ -117,28 +117,14 @@ public sealed partial class TrayPopupWindow : LightDismissWindow
             return;
         }
 
-        Root.RequestedTheme = prefs.Theme switch
+        var targetTheme = WindowBackdrop.ToElementTheme(prefs.Theme);
+        if (Root.RequestedTheme != targetTheme)
         {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
-        var plain = _access.HighContrast || prefs.Material == MaterialChoice.Solid;
-        if (plain)
-        {
-            SystemBackdrop = null;
+            Root.RequestedTheme = targetTheme;
         }
-        else if (prefs.Material == MaterialChoice.Mica)
-        {
-            if (SystemBackdrop is not MicaBackdrop)
-            {
-                SystemBackdrop = new MicaBackdrop();
-            }
-        }
-        else if (SystemBackdrop is not DesktopAcrylicBackdrop)
-        {
-            SystemBackdrop = new DesktopAcrylicBackdrop();
-        }
+
+        var plain = AppearanceMath.EffectiveMaterial(prefs.Material, _access.HighContrast) == MaterialChoice.Solid;
+        WindowBackdrop.ApplyIfChanged(this, prefs.Material, _access.HighContrast, _closed);
 
         Root.Background = plain
             ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]
