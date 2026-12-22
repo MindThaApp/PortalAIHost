@@ -151,6 +151,16 @@ public class HardwareProbeTests
     }
 
     [Fact]
+    public void UnmatchedCudaDeviceSkipsCudaInsteadOfFallingBackToDeviceZero()
+    {
+        const string output = "Available devices:\n  CUDA0: NVIDIA GeForce GTX 1050 (4096 MiB, 3900 MiB free)\n  CUDA1: NVIDIA GeForce RTX 3060 (12287 MiB, 11000 MiB free)\n";
+        var devices = ListDevicesParser.Parse(output, 0, "CUDA");
+        var c = BackendSelector.Choose(Req(nvml: Rtx(), cudaDevices: devices));
+        Assert.DoesNotContain("cuda", Flavours(c));
+        Assert.True(c.Skipped.TryGetValue("cuda", out var why) && why.Contains("RTX 4070", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void ParserHandlesRecordedOutputsAndFailures()
     {
         var cuda = "ggml_cuda_init: found 1 CUDA devices:\n  Device 0: NVIDIA GeForce RTX 3060, compute capability 8.6, VMM: yes\nAvailable devices:\n  CUDA0: NVIDIA GeForce RTX 3060 (12287 MiB, 11200 MiB free)\n";

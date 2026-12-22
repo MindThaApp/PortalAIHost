@@ -188,7 +188,11 @@
                         <TextBlock x:Name="Anchor_appmodels" x:Uid="SettingsAppModelsHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level3" />
                         <ctl:InfoTip HelpKey="SettingsAppModelsHelp" SubjectKey="SettingsAppModelsHeader" />
                     </ctl:ChipWrap>
-                    <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False" />
+                    <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" IsClosable="False" AutomationProperties.Name="{x:Bind AppModels.Message, Mode=OneWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind AppModels.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Margin="0,0,0,12" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ItemsControl ItemsSource="{x:Bind AppModels.Rows}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:AppModelRowViewModel">

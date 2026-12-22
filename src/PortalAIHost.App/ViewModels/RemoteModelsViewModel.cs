@@ -298,11 +298,12 @@ public sealed partial class AppModelRowViewModel : ObservableObject
     private readonly AppModelsViewModel _owner;
     private bool _loading;
 
-    public AppModelRowViewModel(AppModelsViewModel owner, string appId, string name)
+    public AppModelRowViewModel(AppModelsViewModel owner, string appId, string name, IEnumerable<string> baseChoices)
     {
         _owner = owner;
         AppId = appId;
         Name = name;
+        foreach (var choice in baseChoices) Choices.Add(choice);
     }
 
     public string AppId { get; }
@@ -311,9 +312,11 @@ public sealed partial class AppModelRowViewModel : ObservableObject
 
     public string Automation => _owner.AutomationFor(Name);
 
-    public ObservableCollection<string> Choices => _owner.Choices;
+    public ObservableCollection<string> Choices { get; } = [];
 
-    /// <summary>Index 0 is "PC's choice"; the others follow <see cref="AppModelsViewModel.Choices"/>.</summary>
+    internal string? UnavailableModelId { get; set; }
+
+    /// <summary>Index 0 is "PC's choice"; indices 1..N are the PC's installed models; optional N+1 is a missing saved model.</summary>
     [ObservableProperty] private int _selectedIndex;
 
     public void Set(int index)
@@ -422,25 +425,59 @@ public sealed partial class AppModelsViewModel : ObservableObject, IDisposable
         var apps = clients.Where(c => !c.Revoked && c.DeviceId == "local")
             .GroupBy(c => c.AppId, StringComparer.Ordinal).Select(g => g.First()).OrderBy(c => c.AppName, StringComparer.CurrentCultureIgnoreCase);
         Rows.Clear();
+        var anyUnavailable = false;
         foreach (var app in apps)
         {
-            var row = new AppModelRowViewModel(this, app.AppId, app.AppName.Length > 0 ? app.AppName : app.AppId);
-            var at = chosen.TryGetValue(app.AppId, out var id) ? _modelIds.IndexOf(id) : -1;
-            row.Set(at >= 0 ? at + 1 : 0);
+            var row = new AppModelRowViewModel(this, app.AppId, app.AppName.Length > 0 ? app.AppName : app.AppId, Choices);
+            if (chosen.TryGetValue(app.AppId, out var id))
+            {
+                var at = _modelIds.IndexOf(id);
+                if (at >= 0)
+                {
+                    row.Set(at + 1);
+                }
+                else
+                {
+                    row.UnavailableModelId = id;
+                    row.Choices.Add(_s.Format("Vm_AppModelUnavailable", id));
+                    row.Set(row.Choices.Count - 1);
+                    anyUnavailable = true;
+                }
+            }
+            else
+            {
+                row.Set(0);
+            }
+
             Rows.Add(row);
         }
 
         Available = true;
-        Message = "";
+        Message = anyUnavailable ? _s.Get("Vm_AppModelsUnavailableNote") : "";
     }
 
     internal async Task ChooseAsync(AppModelRowViewModel row, int index)
     {
-        var modelId = index > 0 && index <= _modelIds.Count ? _modelIds[index - 1] : null;
+        if (index > _modelIds.Count) return;
+        var modelId = index > 0 ? _modelIds[index - 1] : null;
         try
         {
             var ct = _cts.Token;
             await Task.Run(() => Host.SetAppModelAsync(row.AppId, modelId, ct), ct).ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                if (row.UnavailableModelId is null) return;
+                row.UnavailableModelId = null;
+                if (row.Choices.Count > _modelIds.Count + 1)
+                {
+                    row.Choices.RemoveAt(row.Choices.Count - 1);
+                }
+
+                if (Rows.All(r => r.UnavailableModelId is null))
+                {
+                    Message = "";
+                }
+            });
         }
         catch (OperationCanceledException)
         {

@@ -183,6 +183,20 @@ public class RemoteModelsViewModelTests
         await apps.RefreshAsync(default);
         Assert.Equal(1, apps.Rows.Single(r => r.AppId == "voice-portal").SelectedIndex); // Shown from what is saved, without saving again.
         Assert.Equal(2, rig.Host.RemoteCalls.Count(c => c.StartsWith("appmodel:")));
+
+        // Missing saved remote model must NOT silently show "PC's choice" (index 0).
+        rig.Host.AppModelChoices["voice-portal"] = "uninstalled-remote-model";
+        await apps.RefreshAsync(default);
+        var missingRow = apps.Rows.Single(r => r.AppId == "voice-portal");
+        Assert.NotEqual(0, missingRow.SelectedIndex);
+        Assert.Contains("uninstalled-remote-model", missingRow.Choices[missingRow.SelectedIndex]);
+        Assert.True(apps.HasMessage);
+
+        // Selecting a valid choice clears the warning and updates the store.
+        missingRow.SelectedIndex = 0;
+        await Task.Delay(100);
+        Assert.False(rig.Host.AppModelChoices.ContainsKey("voice-portal"));
+        Assert.False(apps.HasMessage);
         apps.Dispose();
     }
 }

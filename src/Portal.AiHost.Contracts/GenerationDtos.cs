@@ -385,6 +385,12 @@ public sealed class GenerationJob
 
     /// <summary>A failed or stopped cloud job: the honest cause, see <see cref="CloudFailureReasons"/>.</summary>
     public string? Reason { get; set; }
+
+    /// <summary>When a fallback ran instead of the requested model, the model that was originally requested or tried first.</summary>
+    public string? FallbackFromModel { get; set; }
+
+    /// <summary>Short stable reason why a fallback occurred (for example <c>backend_unavailable</c> or <c>insufficient_memory</c>).</summary>
+    public string? FallbackReason { get; set; }
 }
 
 /// <summary>The <c>generation</c> section of /host/status and /host/capabilities.</summary>

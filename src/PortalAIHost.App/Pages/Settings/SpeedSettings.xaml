@@ -252,6 +252,7 @@
                     <TextBlock Text="{x:Bind ViewModel.LlamaFeaturesUnsupportedNote, Mode=OneWay}"
                                Visibility="{x:Bind ViewModel.HasLlamaFeaturesUnsupportedNote, Mode=OneWay}"
                                Style="{StaticResource SettingsCardDescription}"
+                               IsTextSelectionEnabled="True"
                                Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                     <ctl:TipRow HelpKey="SettingsLlamaVisionHelp" SubjectKey="SettingsLlamaVision">
                         <ToggleSwitch x:Name="Anchor_llamavision" x:Uid="SettingsLlamaVision"
@@ -284,6 +285,11 @@
                               Visibility="{x:Bind ViewModel.ShowDraftModelPicker, Mode=OneWay}"
                               IsEnabled="{x:Bind ViewModel.LlamaSpeculativeSupported, Mode=OneWay}"
                               MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                    <TextBlock Text="{x:Bind ViewModel.LlamaDraftMissingNote, Mode=OneWay}"
+                               Visibility="{x:Bind ViewModel.HasLlamaDraftMissingNote, Mode=OneWay}"
+                               Style="{StaticResource SettingsCardDescription}"
+                               IsTextSelectionEnabled="True"
+                               Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                 </StackPanel>
             </ContentControl>
         </Border>

@@ -199,6 +199,41 @@ public class LlamaFeaturesAndPagefileUiTests
     }
 
     [Fact]
+    public async Task SettingsViewModel_missing_draft_model_shows_missing_entry_instead_of_automatic()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var cur = await rig.Host.GetSettingsAsync();
+        cur.Llama = new LlamaFeatureSettings
+        {
+            SpeculativeDecoding = true,
+            DraftModelId = "deleted-draft-id",
+        };
+        await rig.Host.SetSettingsAsync(cur);
+
+        var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 0 };
+        await vm.LoadAsync();
+
+        // Must NOT silently reset DraftModelIndex to 0 ("Automatic").
+        Assert.NotEqual(0, vm.DraftModelIndex);
+        Assert.Contains("deleted-draft-id", vm.DraftModelChoices[vm.DraftModelIndex]);
+        Assert.True(vm.HasLlamaDraftMissingNote);
+        Assert.Contains("deleted-draft-id", vm.LlamaDraftMissingNote);
+
+        // Toggling an unrelated Llama feature must preserve the saved DraftModelId rather than overwriting it.
+        vm.LlamaVisionEnabled = false;
+        await Task.Delay(50);
+        var saved = await rig.Host.GetSettingsAsync();
+        Assert.Equal("deleted-draft-id", saved.Llama?.DraftModelId);
+
+        // Choosing Automatic clears the missing note and clears DraftModelId.
+        vm.DraftModelIndex = 0;
+        await Task.Delay(50);
+        Assert.False(vm.HasLlamaDraftMissingNote);
+        saved = await rig.Host.GetSettingsAsync();
+        Assert.Null(saved.Llama?.DraftModelId);
+    }
+
+    [Fact]
     public void All_new_llama_and_pagefile_keys_exist_and_are_translated_in_all_20_locales()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -236,6 +271,10 @@ public class LlamaFeaturesAndPagefileUiTests
             "SettingsLlamaSpeculativeHelp.Text",
             "SettingsLlamaDraftModel.Header",
             "Vm_LlamaDraft_Auto",
+            "Vm_LlamaDraft_Missing",
+            "Vm_LlamaDraftMissingNote",
+            "Vm_AppModelUnavailable",
+            "Vm_AppModelsUnavailableNote",
         ];
 
         foreach (var lang in locales)

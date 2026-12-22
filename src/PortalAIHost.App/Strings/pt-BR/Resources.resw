@@ -2336,4 +2336,8 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Verifiquei o provedor</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Verificar novamente</value></data>
+  <data name="Vm_LlamaDraft_Missing" xml:space="preserve"><value>{0} (indisponível)</value></data>
+  <data name="Vm_LlamaDraftMissingNote" xml:space="preserve"><value>O modelo de rascunho salvo "{0}" não está disponível, portanto a decodificação especulativa será ignorada até você escolher outro modelo ou Automático.</value></data>
+  <data name="Vm_AppModelUnavailable" xml:space="preserve"><value>{0} (não está no PC)</value></data>
+  <data name="Vm_AppModelsUnavailableNote" xml:space="preserve"><value>Um ou mais aplicativos estão definidos para um modelo que não está mais no PC. Escolha outro modelo ou Escolha do PC.</value></data>
 </root>
