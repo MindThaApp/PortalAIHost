@@ -22,6 +22,7 @@ public partial class App : Application
 
     public App()
     {
+        if (AppOptions.WindowsTheme is { } windowsTheme) RequestedTheme = windowsTheme;
         InitializeComponent();
         CrashLog.Configure(ResolveLogsDirectory());
         PortalAIHost.App.ViewModels.FriendlyError.Log = ex => DebugLog.Write("Handled: " + ex);

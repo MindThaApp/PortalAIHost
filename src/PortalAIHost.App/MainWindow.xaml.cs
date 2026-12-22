@@ -46,6 +46,25 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
         Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         Root.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
+        if (AppOptions.OffScreen && AppOptions.ContrastCheck)
+        {
+            var contrastFolder = AppOptions.StateFolder ?? Environment.GetEnvironmentVariable(Services.SingleInstanceKey.TestRootVariable);
+            if (contrastFolder is { Length: > 0 })
+            {
+                Root.Loaded += async (_, _) =>
+                {
+                    await Task.Delay(3000);
+                    try
+                    {
+                        await new ContrastCheck(this, Root, _shell).RunAsync(contrastFolder);
+                    }
+                    finally
+                    {
+                        AllowCloseAndClose();
+                    }
+                };
+            }
+        }
         TitleBarArea.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
@@ -528,6 +547,30 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             ClientFlows.PairHomePcAsync().Observe("app.pair_home_pc");
         });
         await _shell.PumpApprovalsAsync();
+    }
+
+    internal void ShowPageForCheck(string tag) => SelectPage(tag);
+
+    /// <summary>Menus and dialogs the contrast check opens: each entry opens one and returns how to close it.</summary>
+    internal IEnumerable<(string Name, Func<Action> Open)> PopupsForCheck()
+    {
+        yield return ("app-menu", () => { AppMenuFlyout.ShowAt(AppMenuButton); return AppMenuFlyout.Hide; });
+        yield return ("palette", () => { if (!Palette.IsOpen) TogglePalette(); return () => Palette.Close(); });
+        yield return ("shortcuts", () => { _ = ShowShortcutsDialogAsync(); return DismissTransientFlyouts; });
+        yield return ("confirm-dialog", () => { _ = AppServices.Dialogs.ConfirmAsync(AppServices.Strings.Get("Vm_ShortcutsTitle"), AppServices.Strings.Get("Vm_ShortcutsBody"), AppServices.Strings.Get("Vm_Close"), AppServices.Strings.Get("Vm_Cancel")); return CloseDialogs; });
+    }
+
+    /// <summary>In-window overlays (command palette or info flyout) that do not live in the popup layer.</summary>
+    internal FrameworkElement? OverlayForCheck =>
+        Palette.IsOpen ? PaletteCard : InfoFlyoutHost.Visibility == Visibility.Visible ? InfoFlyoutHost : null;
+
+    private void CloseDialogs()
+    {
+        if (Root.XamlRoot is null) return;
+        foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(Root.XamlRoot))
+        {
+            if (popup.Child is ContentDialog dialog) dialog.Hide();
+        }
     }
 
     private void SelectPage(string fullTag)

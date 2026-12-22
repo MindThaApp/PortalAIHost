@@ -128,6 +128,12 @@ public static class AppOptions
     /// <summary>Check-only: raise one cloud price confirmation in fake host mode (debug builds only).</summary>
     public static bool CloudConfirmDemo { get; private set; }
 
+    /// <summary>Check-only: draws every page and writes contrast.txt into the state folder (debug builds only, requires an isolated state folder).</summary>
+    public static bool ContrastCheck { get; private set; }
+
+    /// <summary>Check-only: start as if Windows used light or dark theme (debug builds only, requires an isolated state folder).</summary>
+    public static Microsoft.UI.Xaml.ApplicationTheme? WindowsTheme { get; private set; }
+
     public static void Parse(string[] args)
     {
         foreach (var a in args)
@@ -148,7 +154,13 @@ public static class AppOptions
             else if (a.Equals("--fallback-prompt", StringComparison.OrdinalIgnoreCase)) FallbackPrompt = true;
             else if (a.Equals("--cloud-confirm", StringComparison.OrdinalIgnoreCase)) CloudConfirmDemo = true;
             else if (a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)) NoActivate = true;
+            else if (a.Equals("--contrast-check", StringComparison.OrdinalIgnoreCase)) ContrastCheck = true;
+            else if (a.StartsWith("--windows-theme=", StringComparison.OrdinalIgnoreCase))
+                WindowsTheme = a[16..].Equals("dark", StringComparison.OrdinalIgnoreCase)
+                    ? Microsoft.UI.Xaml.ApplicationTheme.Dark
+                    : Microsoft.UI.Xaml.ApplicationTheme.Light;
             else if (a.StartsWith("--state-dir=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
+            else if (a.StartsWith("--data-root=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
             else if (a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)) ShotDir = a[11..];
             else if (a.StartsWith("--theme=", StringComparison.OrdinalIgnoreCase)) ThemeOverride = a[8..].ToLowerInvariant();
             else if (a.StartsWith("--lang=", StringComparison.OrdinalIgnoreCase))
@@ -167,5 +179,13 @@ public static class AppOptions
                 TextScale = Math.Clamp(k, 1, 3);
 #endif
         }
+
+#if DEBUG
+        if (!Portal.AiHost.Core.Shell.ContrastCheckArgs.IsAllowed(args, StateFolder, Environment.GetEnvironmentVariable(Services.SingleInstanceKey.TestRootVariable)))
+        {
+            WindowsTheme = null;
+            ContrastCheck = false;
+        }
+#endif
     }
 }
