@@ -35,6 +35,12 @@ public enum RecycleBinRefusal
 
     /// <summary>The shell would not put the file in the Recycle Bin (it was stopped before it could destroy it).</summary>
     ShellRefused,
+
+    /// <summary>Another program has the file open (sharing or lock violation).</summary>
+    InUse,
+
+    /// <summary>Windows denied access to the file.</summary>
+    AccessDenied,
 }
 
 /// <summary>The Recycle Bin of one volume: a refusal, or its size limit and how much it holds now (null when not known).</summary>
@@ -200,6 +206,18 @@ public sealed class RecycleBinGuard(IVolumeInspector volumes, IRecycleBinSetting
             return new(RecycleBinRefusal.NoRecycleBin); // network and device paths have no bin
         }
 
+        try
+        {
+            return ProbeVolume(full, drive);
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or IOException or UnauthorizedAccessException)
+        {
+            return new(RecycleBinRefusal.Unreadable); // settings or volume that cannot be read: refuse, never guess
+        }
+    }
+
+    private RecycleBinProbe ProbeVolume(string full, string drive)
+    {
         var facts = volumes.Inspect(full);
         if (facts is null)
         {
@@ -254,6 +272,8 @@ public sealed class RecycleBinGuard(IVolumeInspector volumes, IRecycleBinSetting
 
         var volume = settings.ReadVolume(volumeGuid);
         var global = settings.ReadGlobal();
+        // A delete-at-once anywhere refuses, even when the volume's own value says otherwise. Whether the shell lets a
+        // volume's value override the default is not documented, so this fails closed: a refused file stays put.
         if (global?.NukeOnDelete == true || (volume?.NukeOnDelete ?? false))
         {
             return new RecycleBinProbe(RecycleBinRefusal.DeletesAtOnce, VolumeRoot: volumeRoot);
@@ -291,9 +311,12 @@ public sealed partial class WindowsVolumeInspector : IVolumeInspector
                 return null;
             }
 
-            if (IsSubst(drive))
+            switch (IsSubst(drive))
             {
-                return new VolumeFacts(true, null, null, null, false, 0, null);
+                case null:
+                    return null;
+                case true:
+                    return new VolumeFacts(true, null, null, null, false, 0, null);
             }
 
             var finalPath = FinalPathOf(fullPath);
@@ -326,19 +349,20 @@ public sealed partial class WindowsVolumeInspector : IVolumeInspector
         }
     }
 
-    /// <summary>True when the drive letter is a subst of a folder (its device target starts with <c>\??\</c>), or unreadable.</summary>
-    private static unsafe bool IsSubst(string driveRoot)
+    /// <summary>
+    /// True when a drive letter's device target names a folder (a <c>subst</c>, starting with <c>\??\</c>); null when the
+    /// target could not be read, which the guard refuses as unreadable.
+    /// </summary>
+    internal static bool? SubstFromDosDevice(string? target) =>
+        string.IsNullOrEmpty(target) ? null : target.StartsWith(@"\??\", StringComparison.Ordinal);
+
+    private static unsafe bool? IsSubst(string driveRoot)
     {
         var target = new char[1024];
         fixed (char* p = target)
         {
             var length = QueryDosDeviceW(driveRoot[..2], p, target.Length);
-            if (length == 0)
-            {
-                return true;
-            }
-
-            return new string(target, 0, (int)Math.Min(length, (uint)target.Length)).StartsWith(@"\??\", StringComparison.Ordinal);
+            return SubstFromDosDevice(length == 0 ? null : new string(target, 0, (int)Math.Min(length, (uint)target.Length)).TrimEnd('\0'));
         }
     }
 

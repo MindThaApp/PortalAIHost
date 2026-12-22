@@ -415,17 +415,6 @@ internal sealed class OwnedFolder
         recycler.Recycle(full, info.Length);
     }
 
-    /// <summary>Throws when the file at <paramref name="relativePath"/> (inside the store) could not go to the Recycle Bin.</summary>
-    public void AssertRecyclable(string relativePath, IFileRecycler recycler)
-    {
-        var full = Resolve(relativePath);
-        var info = new FileInfo(full);
-        if (info.Exists)
-        {
-            recycler.AssertCanRecycle(full, info.Length);
-        }
-    }
-
     /// <summary>
     /// Throws when the files at <paramref name="relativePaths"/> (inside the store), taken together, could not all go to the
     /// Recycle Bin. Files already gone are skipped. Nothing is moved.

@@ -84,17 +84,26 @@ public sealed class ShellRecycler(IRecycleBinGuard guard, IRecycleBinShell shell
     {
         AssertCanRecycle(fullPath, sizeBytes);
         var name = Path.GetFileName(fullPath);
-        switch (shell.Send(fullPath))
+        var result = shell.Send(fullPath);
+        switch (result.Outcome)
         {
             case ShellRecycleOutcome.Recycled when !File.Exists(fullPath):
                 return;
             case ShellRecycleOutcome.Recycled:
             case ShellRecycleOutcome.NotMoved:
-                throw Refused(RecycleBinRefusal.ShellRefused, name, null, sizeBytes);
+                throw Refused(CauseOf(result.ErrorCode), name, null, sizeBytes);
             default:
                 throw new RecycleNotConfirmedException(RecycleBinText.NotConfirmed(name));
         }
     }
+
+    /// <summary>The real cause of a file the shell kept: in use, access denied, or the shell would not recycle it.</summary>
+    private static RecycleBinRefusal CauseOf(int errorCode) => unchecked((uint)errorCode) switch
+    {
+        0x80070020 or 0x80070021 => RecycleBinRefusal.InUse, // sharing or lock violation
+        0x80070005 => RecycleBinRefusal.AccessDenied,
+        _ => RecycleBinRefusal.ShellRefused,
+    };
 
     private static RecycleBinRefusedException Refused(RecycleBinRefusal refusal, string? name, RecycleBinProbe? probe, long neededBytes) =>
         new(refusal, RecycleBinText.Refused(refusal, name, probe?.VolumeRoot, probe?.RoomBytes, neededBytes));
@@ -106,7 +115,7 @@ public sealed class ShellRecycler(IRecycleBinGuard guard, IRecycleBinShell shell
 
         public RecycleBinProbe Probe(string fullPath) => new(RecycleBinRefusal.NoRecycleBin);
 
-        public ShellRecycleOutcome Send(string fullPath) => ShellRecycleOutcome.NotMoved;
+        public ShellRecycleResult Send(string fullPath) => new(ShellRecycleOutcome.NotMoved);
     }
 }
 
@@ -119,6 +128,19 @@ public static class RecycleBinText
     /// </summary>
     public static string Refused(RecycleBinRefusal refusal, string? name, string? volume = null, long? roomBytes = null, long? neededBytes = null)
     {
+        switch (refusal)
+        {
+            // Not a Recycle Bin limit: one line naming the real cause.
+            case RecycleBinRefusal.InUse:
+                return name is null
+                    ? "A model file is in use by another program and was left in place. Close the program that has it open, then try again."
+                    : $"'{name}' is in use by another program and was left in place. Close the program that has it open, then try again.";
+            case RecycleBinRefusal.AccessDenied:
+                return name is null
+                    ? "Windows denied access to a model file, so it was left in place."
+                    : $"Windows denied access to '{name}', so it was left in place.";
+        }
+
         var where = string.IsNullOrWhiteSpace(volume) ? "its drive" : volume.TrimEnd('\\');
         var cause = refusal switch
         {

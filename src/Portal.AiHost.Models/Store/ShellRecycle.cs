@@ -20,7 +20,19 @@ public enum ShellRecycleOutcome
 /// <summary>Sends one file to the Recycle Bin through the shell. Faked in tests so no test touches the real bin.</summary>
 public interface IRecycleBinShell
 {
-    ShellRecycleOutcome Send(string fullPath);
+    ShellRecycleResult Send(string fullPath);
+}
+
+/// <summary>What the shell did, with the error it reported for the file (0 when none), so the cause can be named.</summary>
+public readonly record struct ShellRecycleResult(ShellRecycleOutcome Outcome, int ErrorCode = 0);
+
+/// <summary>
+/// Reads which file a path names (volume serial number and file index, not its path text), without following a link at
+/// the end of the path. Null when it cannot be read. Faked in tests.
+/// </summary>
+public interface IFileIdentityReader
+{
+    string? Read(string fullPath);
 }
 
 /// <summary>Pure rules of the delete sink, kept apart so they can be tested without the shell.</summary>
@@ -36,6 +48,14 @@ public static class RecycleDecision
     /// </summary>
     public static bool MayProceed(uint tsfFlags, bool isTheRequestedFile) =>
         isTheRequestedFile && (tsfFlags & TsfDeleteRecycleIfPossible) != 0;
+
+    /// <summary>
+    /// True when the shell may go on deleting this item: the same path, the same file identity (volume serial and file
+    /// index) as read before the shell was asked, so a folder swapped for a junction in between is stopped, and the shell
+    /// will recycle it.
+    /// </summary>
+    public static bool MayProceed(uint tsfFlags, bool samePath, string? expected, string? seen) =>
+        expected is not null && string.Equals(expected, seen, StringComparison.Ordinal) && MayProceed(tsfFlags, samePath);
 
     /// <summary>
     /// The outcome of one shell delete. Recycled only when the file left its folder, the sink never had to stop the shell,
@@ -86,20 +106,35 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
     private static readonly Guid IidShellItem = new("43826D1E-E718-42EE-BC55-A1E261C37BFE");
 
     private readonly Func<uint, bool>? _testVeto;
+    private readonly IFileIdentityReader _identities;
 
     public WindowsRecycleBinShell()
+        : this(WindowsFileIdentityReader.Instance, null)
     {
     }
 
     /// <summary>Test seam: a sink that also stops the shell whenever <paramref name="veto"/> says so.</summary>
-    internal WindowsRecycleBinShell(Func<uint, bool> veto) => _testVeto = veto;
+    internal WindowsRecycleBinShell(Func<uint, bool> veto)
+        : this(WindowsFileIdentityReader.Instance, veto)
+    {
+    }
+
+    /// <summary>
+    /// Test seam: file identities from <paramref name="identities"/>; <paramref name="veto"/> is asked only after every real
+    /// check passed, and also stops the shell when it says so.
+    /// </summary>
+    internal WindowsRecycleBinShell(IFileIdentityReader identities, Func<uint, bool>? veto)
+    {
+        _identities = identities;
+        _testVeto = veto;
+    }
 
     /// <summary>The PreDeleteItem flags the last call saw, or null when the shell never asked (test seam).</summary>
     internal uint? LastPreDeleteFlags { get; private set; }
 
-    public ShellRecycleOutcome Send(string fullPath)
+    public ShellRecycleResult Send(string fullPath)
     {
-        var outcome = ShellRecycleOutcome.NotMoved;
+        var outcome = new ShellRecycleResult(ShellRecycleOutcome.NotMoved);
         Exception? error = null;
         var thread = new Thread(() =>
         {
@@ -121,13 +156,13 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
         thread.Join();
         if (error is not null)
         {
-            return File.Exists(fullPath) ? ShellRecycleOutcome.NotMoved : ShellRecycleOutcome.GoneNotConfirmed;
+            return new(File.Exists(fullPath) ? ShellRecycleOutcome.NotMoved : ShellRecycleOutcome.GoneNotConfirmed, error.HResult);
         }
 
         return outcome;
     }
 
-    private ShellRecycleOutcome SendOnThisThread(string fullPath)
+    private ShellRecycleResult SendOnThisThread(string fullPath)
     {
         var init = CoInitializeEx(0, CoinitApartmentThreaded);
         try
@@ -143,15 +178,22 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
         }
     }
 
-    private ShellRecycleOutcome Perform(string fullPath)
+    private ShellRecycleResult Perform(string fullPath)
     {
+        // The file the store checked, by identity: the sink lets the shell delete only this very file.
+        var expected = _identities.Read(fullPath);
+        if (expected is null)
+        {
+            return new(ShellRecycleOutcome.NotMoved);
+        }
+
         var hr = SHCreateItemFromParsingName(fullPath, 0, IidShellItem, out var shellItem);
         if (hr < 0 || shellItem is null)
         {
-            return ShellRecycleOutcome.NotMoved;
+            return new(ShellRecycleOutcome.NotMoved, hr);
         }
 
-        var sink = new Sink(fullPath, _testVeto);
+        var sink = new Sink(fullPath, expected, _identities, _testVeto);
         IFileOperation? op = null;
         uint cookie = 0;
         var advised = false;
@@ -205,13 +247,14 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
 
         LastPreDeleteFlags = sink.PreDeleteFlags;
         var binItem = sink.RecycledPath;
-        return RecycleDecision.Outcome(
+        var errorCode = sink.PostSeen && sink.PostHr < 0 ? sink.PostHr : hr < 0 && hr != HResultCancelled ? hr : 0;
+        return new ShellRecycleResult(RecycleDecision.Outcome(
             fileStillThere: File.Exists(fullPath),
             vetoed: sink.Stopped,
             succeeded: hr >= 0 && !aborted,
             postSeen: sink.PostSeen,
             postHr: sink.PostHr,
-            binItemExists: binItem is not null && (File.Exists(binItem) || Directory.Exists(binItem)));
+            binItemExists: binItem is not null && (File.Exists(binItem) || Directory.Exists(binItem))), errorCode);
     }
 
     private static string? PathOf(IShellItem? item)
@@ -259,7 +302,8 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
     }
 
     [GeneratedComClass]
-    private sealed partial class Sink(string fullPath, Func<uint, bool>? testVeto) : IFileOperationProgressSink
+    private sealed partial class Sink(string fullPath, string expected, IFileIdentityReader identities, Func<uint, bool>? testVeto)
+        : IFileOperationProgressSink
     {
         private const int SOk = 0;
 
@@ -278,7 +322,9 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
             try
             {
                 PreDeleteFlags = flags;
-                if (testVeto?.Invoke(flags) != true && RecycleDecision.MayProceed(flags, SamePath(PathOf(item), fullPath)))
+                var path = PathOf(item);
+                if (RecycleDecision.MayProceed(flags, SamePath(path, fullPath), expected, path is null ? null : identities.Read(path))
+                    && testVeto?.Invoke(flags) != true)
                 {
                     return SOk;
                 }
@@ -286,10 +332,17 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
             }
+            finally
+            {
+                Release(item);
+            }
 
             Stopped = true;
             return HResultCancelled;
         }
+
+        /// <summary>Drops this callback's own reference; the shell keeps its own.</summary>
+        private static void Release(IShellItem? item) => ((object?)item as ComObject)?.FinalRelease();
 
         public int PostDeleteItem(uint flags, IShellItem item, int hr, IShellItem? newItem)
         {
@@ -304,6 +357,11 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
+            }
+            finally
+            {
+                Release(item);
+                Release(newItem);
             }
 
             return SOk;
@@ -386,8 +444,10 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
         [PreserveSig] int PostMoveItem(uint flags, nint item, nint destination, nint newName, int hr, nint newItem);
         [PreserveSig] int PreCopyItem(uint flags, nint item, nint destination, nint newName);
         [PreserveSig] int PostCopyItem(uint flags, nint item, nint destination, nint newName, int hr, nint newItem);
-        [PreserveSig] int PreDeleteItem(uint flags, IShellItem item);
-        [PreserveSig] int PostDeleteItem(uint flags, IShellItem item, int hr, IShellItem? newItem);
+        // Unique wrappers, so each callback can release its own reference without touching a wrapper shared elsewhere.
+        [PreserveSig] int PreDeleteItem(uint flags, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<IShellItem>))] IShellItem item);
+        [PreserveSig] int PostDeleteItem(uint flags, [MarshalUsing(typeof(UniqueComInterfaceMarshaller<IShellItem>))] IShellItem item, int hr,
+            [MarshalUsing(typeof(UniqueComInterfaceMarshaller<IShellItem>))] IShellItem? newItem);
         [PreserveSig] int PreNewItem(uint flags, nint folder, nint newName);
         [PreserveSig] int PostNewItem(uint flags, nint folder, nint newName, nint template, uint attributes, int hr, nint newItem);
         [PreserveSig] int UpdateProgress(uint workTotal, uint workSoFar);
@@ -395,4 +455,36 @@ public sealed partial class WindowsRecycleBinShell : IRecycleBinShell
         [PreserveSig] int PauseTimer();
         [PreserveSig] int ResumeTimer();
     }
+}
+
+/// <summary>
+/// Reads a file's identity (volume serial and file index) through a handle that does not follow a link at the end of the
+/// path, with the identity format the store already records. Null when the file cannot be opened.
+/// </summary>
+[SupportedOSPlatform("windows")]
+internal sealed partial class WindowsFileIdentityReader : IFileIdentityReader
+{
+    public static WindowsFileIdentityReader Instance { get; } = new();
+
+    private const uint FileShareAll = 1 | 2 | 4;
+    private const uint OpenExisting = 3;
+    private const uint FileFlagBackupSemantics = 0x02000000;
+    private const uint FileFlagOpenReparsePoint = 0x00200000;
+
+    public string? Read(string fullPath)
+    {
+        try
+        {
+            using var handle = CreateFileW(fullPath, 0, FileShareAll, 0, OpenExisting, FileFlagBackupSemantics | FileFlagOpenReparsePoint, 0);
+            return handle.IsInvalid ? null : FileIdentity.Read(handle).Id;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+    private static partial Microsoft.Win32.SafeHandles.SafeFileHandle CreateFileW(string fileName, uint desiredAccess, uint shareMode,
+        nint securityAttributes, uint creationDisposition, uint flagsAndAttributes, nint templateFile);
 }

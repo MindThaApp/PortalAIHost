@@ -1108,7 +1108,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             await RestoreActiveAsync(id, steppedAway).ConfigureAwait(false);
             throw new ControlPipeException(ErrorCodes.NotFound, "That model is not on this PC.");
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
             // Includes the store's safety refusals: nothing that failed a check was deleted.
             await RestoreActiveAsync(id, steppedAway).ConfigureAwait(false);
