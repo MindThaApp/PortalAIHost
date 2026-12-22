@@ -212,4 +212,21 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(5, store.OwedToMonth(), 6);
         Assert.Equal(5, new CloudSpendStore(rig.Root, clock).SpentThisMonth(), 6);
     }
+
+    [Fact]
+    public void Damaged_day_amounts_and_dates_cannot_lower_the_caps()
+    {
+        using var rig = new CloudRig(); // the clock reads 2026-12-19
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        File.WriteAllText(path, """{"schema_version":1,"settings":{"days":{"2026-12-19":-100,"2026-12-01":-50,"2026-12-05":2,"2026-12-zz":-9,"2026-13-01":4}}}""");
+
+        var store = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.Equal(0, store.SpentToday(), 6);
+        Assert.Equal(2, store.SpentThisMonth(), 6);
+
+        File.WriteAllText(path, """{"schema_version":1,"settings":{"days":{"2026-12-19":1e300}}}""");
+        var absurd = new CloudSpendStore(rig.Root, rig.Time);
+        Assert.Equal(1_000_000, absurd.SpentToday(), 6); // still far above any cap, and a finite number
+    }
 }
