@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Descripción breve
 
-Ejecuta un modelo de IA local en tu propio PC y compártelo con tus aplicaciones Portal. Con un clic se elige el mejor modelo para tu equipo, se descarga y queda listo. Tu texto se queda en este PC: sin cuenta, sin nube, sin suscripción.
+Ejecuta un modelo de IA local en tu propio PC y compártelo con tus aplicaciones Portal. Con un clic se elige el mejor modelo para tu equipo, se descarga y queda listo. De forma predeterminada tu texto se queda en este PC: sin cuenta, sin suscripción y sin necesidad de servicio en la nube.
 
 ## Descripción
 
@@ -24,10 +24,10 @@ Fácil de configurar
 - No hay nada más que instalar: el motor viene incluido. Sin Python, sin línea de comandos, sin herramientas adicionales.
 
 Privado por diseño
-- El modelo se ejecuta en este PC. Las indicaciones y las respuestas nunca salen de él.
+- Los modelos locales se ejecutan en este PC. De forma predeterminada, las indicaciones y las respuestas permanecen en este PC a menos que actives «Otros dispositivos» para tus propios dispositivos emparejados o conectes un backend externo en tu red.
 - Sin cuenta y sin inicio de sesión.
 - Sin analíticas. Los informes de errores opcionales nunca incluyen tus archivos ni lo que escribes, y puedes desactivarlos. Tus indicaciones nunca se guardan ni se registran.
-- El host solo escucha en este PC (bucle local). Otros equipos de tu red no pueden acceder a él.
+- De forma predeterminada, el host solo escucha en este PC (bucle local 127.0.0.1). Nada escucha en tu red a menos que actives «Otros dispositivos» en Configuración para compartir con tus propios dispositivos emparejados.
 
 Tú tienes el control
 - Una aplicación debe pedir permiso antes de usar el host, y decides: permitir, denegar o decidir más tarde. Puedes retirar el acceso de una aplicación en cualquier momento.
@@ -42,18 +42,18 @@ Funciona con tu hardware
 Para desarrolladores
 - El host ofrece una API estándar compatible con OpenAI en 127.0.0.1 (chat completions con streaming, embeddings y una lista de modelos), así que las bibliotecas cliente existentes funcionan. Cada aplicación necesita primero la aprobación del usuario.
 
-Los modelos se descargan desde las páginas de sus editores en Hugging Face. Cada modelo tiene su propia licencia; la aplicación solo ofrece modelos cuyas licencias permiten el uso comercial (Apache 2.0 o MIT).
+Los modelos se descargan desde las páginas de sus editores en Hugging Face. Cada modelo tiene su propia licencia; la edición de Microsoft Store solo ofrece modelos cuyas licencias permiten el uso comercial (como Apache 2.0, MIT, BSD-3-Clause o CreativeML OpenRAIL++-M).
 
 ## Características (Partner Center, «Características del producto», máximo 20, 200 caracteres cada una)
 
-1. Ejecuta un modelo de IA en tu PC, sin necesidad de nube
+1. Ejecuta modelos de IA localmente en tu PC; no requiere servicio en la nube
 2. Un solo modelo compartido por todas tus aplicaciones Portal
 3. Recomienda el mejor modelo para tu hardware
 4. Descarga con un clic, con pausa, reanudación y comprobación de archivos
 5. Usa tu tarjeta gráfica (Vulkan), con recurso automático al procesador
 6. Sin cuenta, sin inicio de sesión, sin suscripción
 7. Sin analíticas; los informes de errores son opcionales y están depurados; las indicaciones nunca se guardan ni se registran
-8. Escucha solo en este PC (bucle local)
+8. Escucha en bucle local (127.0.0.1) por defecto; el uso compartido en LAN está desactivado hasta activarlo
 9. Las aplicaciones deben pedir permiso; tú permites, deniegas o retiras el acceso
 10. Indica si una aplicación que pide acceso está verificada
 11. Libera memoria cuando está inactivo, o mantiene el modelo cargado

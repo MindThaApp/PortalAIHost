@@ -23,7 +23,7 @@ find and fix problems quickly.
   path, Windows user name or models folder can leak.
 - Your computer name, your user name or account name.
 - Request contents, or the names of the apps that use the host.
-- Your IP address. We do not store it.
+- Your IP address in the report payload (default PII collection and machine names are disabled in the app; server-side IP discarding is configured in the Sentry project settings on sentry.io rather than verified in app code).
 
 ### How to turn it off
 
@@ -32,7 +32,7 @@ find and fix problems quickly.
 
 ### How long we keep it
 
-Crash reports are deleted after 90 days.
+Configured for deletion after 90 days in the publisher's Sentry project settings on sentry.io (a server-side setting, not enforced in app code).
 
 ### Contact
 

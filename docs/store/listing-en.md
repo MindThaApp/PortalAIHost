@@ -1,8 +1,7 @@
 # Store listing (English, en-us)
 
 Paste these into Partner Center > the submission > Store listings > English. Keep the texts in step with the app:
-everything below is checked against the 1.0 code. Do not add LAN sharing, pairing, remote access, speech or
-other languages until they ship.
+keep the texts in step with the current app code.
 
 ## App name
 
@@ -13,7 +12,7 @@ Portal AI Host
 ## Short description (Store "short description", up to 1,000 characters; shown on Xbox and in some lists)
 
 Run a local AI model on your own PC and share it with your Portal apps. One click picks the best model for your
-hardware, downloads it and keeps it ready. Your text stays on this PC: no account, no cloud, no subscription.
+hardware, downloads it and keeps it ready. By default your text stays on this PC: no account, no subscription, and no cloud service required.
 
 ## Description
 
@@ -32,10 +31,10 @@ Simple to set up
 - Nothing else to install: the engine is built in. No Python, no command line, no extra tools.
 
 Private by design
-- The model runs on this PC. Prompts and answers never leave it.
+- Local models run on this PC. By default, prompts and answers stay on this PC unless you turn on "Other devices" for your own paired devices or connect an external backend on your network.
 - No account and no sign-in.
 - No analytics. Optional crash reports never include your files or what you type, and you can turn them off. Your prompts are never saved or logged.
-- The host only listens on this PC (loopback). Other computers on your network cannot reach it.
+- By default, the host listens on this PC only (loopback 127.0.0.1). Nothing listens on your network unless you turn on "Other devices" in Settings to share with your own paired devices.
 
 You stay in control
 - An app has to ask before it can use the host, and you decide: allow, deny or decide later. You can remove an app's
@@ -54,19 +53,19 @@ For developers
 - The host offers a standard OpenAI-compatible API on 127.0.0.1 (chat completions with streaming, embeddings and a
   models list), so existing client libraries work. Every app needs the user's approval first.
 
-Models are downloaded from their publishers' pages on Hugging Face. Each model has its own licence; the app only
-offers models whose licences allow commercial use (Apache 2.0 or MIT).
+Models are downloaded from their publishers' pages on Hugging Face. Each model has its own licence; the Microsoft Store
+edition only offers models whose licences allow commercial use (such as Apache 2.0, MIT, BSD-3-Clause or CreativeML OpenRAIL++-M).
 
 ## Features (Partner Center "Product features", max 20, 200 characters each)
 
-1. Runs an AI model locally on your PC, no cloud needed
+1. Runs AI models locally on your PC; no cloud service required
 2. One model shared by all your Portal apps
 3. Recommends the best model for your hardware
 4. One-click download with pause, resume and file checks
 5. Uses your graphics card (Vulkan) with automatic CPU fallback
 6. No account, no sign-in, no subscription
 7. No analytics; crash reports are optional and scrubbed; prompts are never saved or logged
-8. Listens on this PC only (loopback)
+8. Listens on loopback (127.0.0.1) by default; LAN sharing is off until enabled
 9. Apps must ask first; you allow, deny or remove access
 10. Shows whether an asking app is verified
 11. Frees memory when idle, or keeps the model loaded
@@ -128,10 +127,8 @@ Category in the questionnaire: "Productivity / Utility" (not a game, not social,
 - Does the app let users interact or exchange content with other users? No (no chat between people, no sharing).
 - Does the app share the user's location with other users? No.
 - Does the app allow purchases of digital goods? No (unless a paid add-on is added later; then update the rating).
-- Unrestricted internet access (a browser or search engine)? No. It only downloads model files from fixed addresses.
-- Does the app generate content with AI? Yes, if asked: a local AI model writes text on request. It has no image
-  generation. Answer the generative AI question truthfully ("yes, text"); the expected rating is PEGI 3 / ESRB
-  Everyone, possibly with "Users Interact: No" and an AI content note, depending on the questionnaire wording.
+- Unrestricted internet access (a browser or search engine)? No. It only downloads signed/pinned model and optional engine files from fixed addresses, checks the Microsoft Store for updates, sends optional scrubbed crash reports if enabled, and connects to the relay or user-configured backends only if enabled.
+- Does the app generate content with AI? Yes, if asked: local AI models generate text, images, video and speech on request (image, video and voice tools require a 64-bit Intel or AMD PC). Answer the generative AI question truthfully ("yes, text, image, video and audio") and update the IARC questionnaire accordingly before submitting.
 
 ## Restricted capability justification (runFullTrust)
 
@@ -142,7 +139,7 @@ Paste into Submission options > "Why do you need the runFullTrust capability":
 >    (PortalAIHost.Service.exe) that keeps serving local apps after the window is closed and shows a tray icon.
 > 2. The host starts the bundled llama.cpp engine (llama-server.exe, inside the package) as a child process in a Job
 >    Object, so the AI model runs out of process and a graphics-driver fault cannot take the host down.
-> 3. The host serves a local HTTP API bound to 127.0.0.1 only, and a per-user named pipe for its own window. It uses
+> 3. By default, the host serves its local HTTP API on 127.0.0.1 only and a per-user named pipe for its own window. It uses
 >    the GPU through Vulkan.
 > 4. The optional "Start with Windows" uses the standard desktop StartupTask, off by default and turned on only when
 >    the user ticks it.
@@ -166,11 +163,11 @@ Paste into Submission options > "Why do you need the runFullTrust capability":
 > 6. "Start with Windows" is offered in step 3 of setup and in Settings. It is off until the user ticks it (Windows
 >    StartupTask; it can also be turned off in Task Manager > Startup apps).
 > 7. The "Devices and apps" page lists apps that asked to use the host. No other app is needed to test the main
->    flow. The local API listens on 127.0.0.1 only and needs the user's approval per app.
+>    flow. By default the local API listens on 127.0.0.1 only and needs the user's approval per app (optional "Other devices" LAN sharing is off by default in Settings).
 > No account, sign-in or test credentials are needed. The app has no in-app purchases.
 
 ## Copyright and trademark
 
 - Copyright: (c) 2026 MindThaApp
 - Third-party notice (Additional licence terms or the description footer, optional): "Includes llama.cpp (MIT
-  licence). AI models are downloaded from Hugging Face under their own licences (Apache 2.0 or MIT)."
+  licence). AI models are downloaded from Hugging Face under their own licences (commercial-use licences such as Apache 2.0, MIT, BSD-3-Clause or CreativeML OpenRAIL++-M in Store builds)."

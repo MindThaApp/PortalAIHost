@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Kurzbeschreibung
 
-Betreibe ein lokales KI-Modell auf deinem eigenen PC und teile es mit deinen Portal-Apps. Ein Klick wählt das beste Modell für deine Hardware, lädt es herunter und hält es bereit. Dein Text bleibt auf diesem PC: kein Konto, keine Cloud, kein Abo.
+Betreibe ein lokales KI-Modell auf deinem eigenen PC und teile es mit deinen Portal-Apps. Ein Klick wählt das beste Modell für deine Hardware, lädt es herunter und hält es bereit. Standardmäßig bleibt dein Text auf diesem PC: kein Konto, kein Abo und kein Cloud-Dienst nötig.
 
 ## Beschreibung
 
@@ -24,10 +24,10 @@ Einfach einzurichten
 - Nichts weiter zu installieren: Die Engine ist integriert. Kein Python, keine Kommandozeile, keine zusätzlichen Werkzeuge.
 
 Privat by design
-- Das Modell läuft auf diesem PC. Eingaben und Antworten verlassen ihn nicht.
+- Lokale Modelle laufen auf diesem PC. Standardmäßig bleiben Eingaben und Antworten auf diesem PC, außer du aktivierst „Weitere Geräte“ für deine eigenen gekoppelten Geräte oder verbindest ein externes Backend in deinem Netzwerk.
 - Kein Konto und keine Anmeldung.
 - Keine Analysedaten. Optionale Absturzberichte enthalten nie deine Dateien oder deine Eingaben, und du kannst sie abschalten. Deine Eingaben werden nie gespeichert oder protokolliert.
-- Der Host lauscht nur auf diesem PC (Loopback). Andere Computer in deinem Netzwerk können ihn nicht erreichen.
+- Standardmäßig lauscht der Host nur auf diesem PC (Loopback 127.0.0.1). Im Netzwerk lauscht nichts, bis du in den Einstellungen „Weitere Geräte“ zum Teilen mit deinen eigenen gekoppelten Geräten aktivierst.
 
 Du behältst die Kontrolle
 - Eine App muss fragen, bevor sie den Host nutzen darf. Du entscheidest: erlauben, ablehnen oder später entscheiden. Den Zugriff einer App kannst du jederzeit entfernen.
@@ -42,18 +42,18 @@ Funktioniert mit deiner Hardware
 Für Entwickler
 - Der Host bietet eine OpenAI-kompatible Standard-API auf 127.0.0.1 (Chat Completions mit Streaming, Embeddings und eine Modellliste), sodass vorhandene Client-Bibliotheken funktionieren. Jede App braucht zuerst die Zustimmung des Nutzers.
 
-Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen. Jedes Modell hat seine eigene Lizenz. Die App bietet nur Modelle an, deren Lizenz die kommerzielle Nutzung erlaubt (Apache 2.0 oder MIT).
+Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen. Jedes Modell hat seine eigene Lizenz. Die Microsoft-Store-Ausgabe bietet nur Modelle an, deren Lizenz die kommerzielle Nutzung erlaubt (z. B. Apache 2.0, MIT, BSD-3-Clause oder CreativeML OpenRAIL++-M).
 
 ## Funktionen (Partner Center „Produktfunktionen“, max. 20, je 200 Zeichen)
 
-1. Führt ein KI-Modell lokal auf deinem PC aus, ohne Cloud
+1. Führt KI-Modelle lokal auf deinem PC aus; kein Cloud-Dienst nötig
 2. Ein Modell, von allen deinen Portal-Apps gemeinsam genutzt
 3. Empfiehlt das beste Modell für deine Hardware
 4. Ein-Klick-Download mit Anhalten, Fortsetzen und Dateiprüfung
 5. Nutzt deine Grafikkarte (Vulkan), mit automatischem Rückgriff auf den Prozessor
 6. Kein Konto, keine Anmeldung, kein Abo
 7. Keine Analysedaten; Absturzberichte sind optional und bereinigt; Eingaben werden nie gespeichert oder protokolliert
-8. Lauscht nur auf diesem PC (Loopback)
+8. Lauscht standardmäßig auf Loopback (127.0.0.1); LAN-Freigabe ist bis zur Aktivierung aus
 9. Apps müssen zuerst fragen; du erlaubst, lehnst ab oder entfernst den Zugriff
 10. Zeigt, ob eine anfragende App verifiziert ist
 11. Gibt Speicher frei, wenn untätig, oder hält das Modell geladen

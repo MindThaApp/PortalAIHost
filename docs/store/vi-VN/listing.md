@@ -10,7 +10,7 @@ Portal AI Host
 ## Mô tả ngắn (tối đa 1.000 ký tự)
 
 Chạy một mô hình AI cục bộ trên máy tính của bạn và chia sẻ với các ứng dụng Portal của bạn. Chỉ một cú nhấp, ứng dụng chọn mô hình tốt nhất
-cho phần cứng của bạn, tải xuống và giữ sẵn sàng. Văn bản của bạn ở lại trên máy tính này: không tài khoản, không đám mây, không đăng ký.
+cho phần cứng của bạn, tải xuống và giữ sẵn sàng. Theo mặc định, văn bản của bạn ở lại trên máy tính này: không tài khoản, không đăng ký và không cần dịch vụ đám mây.
 
 ## Mô tả
 
@@ -29,11 +29,11 @@ Thiết lập đơn giản
 - Không cần cài thêm gì: động cơ đã được tích hợp sẵn. Không Python, không dòng lệnh, không công cụ bổ sung.
 
 Riêng tư theo thiết kế
-- Mô hình chạy trên máy tính này. Câu lệnh và câu trả lời không bao giờ rời khỏi máy.
+- Các mô hình cục bộ chạy trên máy tính này. Theo mặc định, câu lệnh và câu trả lời ở lại trên máy tính này trừ khi bạn bật "Thiết bị khác" cho các thiết bị đã ghép nối của riêng mình hoặc kết nối một phần phụ trợ bên ngoài trên mạng của bạn.
 - Không tài khoản và không đăng nhập.
 - Không phân tích dữ liệu. Báo cáo sự cố tùy chọn không bao giờ chứa tệp hay nội dung bạn gõ, và bạn có thể tắt chúng.
   Câu lệnh của bạn không bao giờ được lưu hay ghi nhật ký.
-- Máy chủ chỉ lắng nghe trên máy tính này (loopback). Các máy khác trong mạng của bạn không thể truy cập được.
+- Theo mặc định, máy chủ chỉ lắng nghe trên máy tính này (loopback 127.0.0.1). Không có gì lắng nghe trên mạng của bạn cho đến khi bạn bật "Thiết bị khác" trong Cài đặt để chia sẻ với các thiết bị đã ghép nối của riêng mình.
 
 Bạn luôn kiểm soát
 - Một ứng dụng phải hỏi trước khi có thể dùng máy chủ, và bạn quyết định: cho phép, từ chối hoặc quyết định sau. Bạn có thể thu hồi quyền truy cập
@@ -50,19 +50,19 @@ Dành cho nhà phát triển
 - Máy chủ cung cấp một API tiêu chuẩn tương thích OpenAI tại 127.0.0.1 (hoàn thành hội thoại có truyền trực tiếp, embedding và danh sách
   mô hình), vì vậy các thư viện máy khách hiện có vẫn hoạt động. Mỗi ứng dụng cần sự chấp thuận của người dùng trước.
 
-Các mô hình được tải từ trang của nhà phát hành trên Hugging Face. Mỗi mô hình có giấy phép riêng; ứng dụng chỉ cung cấp các mô hình
-có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
+Các mô hình được tải từ trang của nhà phát hành trên Hugging Face. Mỗi mô hình có giấy phép riêng; phiên bản Microsoft Store chỉ cung cấp các mô hình
+có giấy phép cho phép sử dụng thương mại (như Apache 2.0, MIT, BSD-3-Clause hoặc CreativeML OpenRAIL++-M).
 
 ## Tính năng (Partner Center "Product features", tối đa 20, mỗi mục 200 ký tự)
 
-1. Chạy mô hình AI cục bộ trên máy tính của bạn, không cần đám mây
+1. Chạy các mô hình AI cục bộ trên máy tính của bạn; không cần dịch vụ đám mây
 2. Một mô hình dùng chung cho tất cả ứng dụng Portal của bạn
 3. Đề xuất mô hình tốt nhất cho phần cứng của bạn
 4. Tải xuống một cú nhấp với tạm dừng, tiếp tục và kiểm tra tệp
 5. Dùng card đồ họa (Vulkan) với tự động chuyển sang CPU khi cần
 6. Không tài khoản, không đăng nhập, không đăng ký
 7. Không phân tích dữ liệu; báo cáo sự cố là tùy chọn và đã được làm sạch; câu lệnh không bao giờ được lưu hoặc ghi nhật ký
-8. Chỉ lắng nghe trên máy tính này (loopback)
+8. Mặc định lắng nghe trên loopback (127.0.0.1); tính năng chia sẻ LAN tắt cho đến khi được bật
 9. Ứng dụng phải hỏi trước; bạn cho phép, từ chối hoặc thu hồi quyền truy cập
 10. Hiển thị ứng dụng đang hỏi có được xác minh hay không
 11. Giải phóng bộ nhớ khi không hoạt động, hoặc giữ mô hình được tải

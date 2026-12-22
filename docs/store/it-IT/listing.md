@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Descrizione breve
 
-Esegui un modello di IA locale sul tuo PC e condividilo con le tue app Portal. Con un clic viene scelto il modello migliore per il tuo hardware, scaricato e tenuto pronto. Il tuo testo resta su questo PC: nessun account, nessun cloud, nessun abbonamento.
+Esegui un modello di IA locale sul tuo PC e condividilo con le tue app Portal. Con un clic viene scelto il modello migliore per il tuo hardware, scaricato e tenuto pronto. Per impostazione predefinita il tuo testo resta su questo PC: nessun account, nessun abbonamento e nessun servizio cloud richiesto.
 
 ## Descrizione
 
@@ -24,10 +24,10 @@ Semplice da configurare
 - Non c'è nient'altro da installare: il motore è incluso. Niente Python, niente riga di comando, nessuno strumento aggiuntivo.
 
 Privato per progettazione
-- Il modello gira su questo PC. Richieste e risposte non lasciano mai il PC.
+- I modelli locali girano su questo PC. Per impostazione predefinita, richieste e risposte restano su questo PC a meno che tu non attivi «Altri dispositivi» per i tuoi dispositivi associati o colleghi un backend esterno nella tua rete.
 - Nessun account e nessun accesso.
 - Nessuna analisi. I rapporti di arresto anomalo facoltativi non includono mai i tuoi file né ciò che digiti, e puoi disattivarli. Le tue richieste non vengono mai salvate né registrate.
-- Il server ascolta solo su questo PC (loopback). Gli altri computer della rete non possono raggiungerlo.
+- Per impostazione predefinita, il server ascolta solo su questo PC (loopback 127.0.0.1). Nulla ascolta sulla tua rete finché non attivi «Altri dispositivi» nelle Impostazioni per condividere con i tuoi dispositivi associati.
 
 Tu mantieni il controllo
 - Un'app deve chiedere il permesso prima di usare il server, e sei tu a decidere: consentire, negare o decidere più tardi. Puoi revocare l'accesso di un'app in qualsiasi momento.
@@ -42,18 +42,18 @@ Funziona con il tuo hardware
 Per gli sviluppatori
 - Il server offre un'API standard compatibile con OpenAI su 127.0.0.1 (chat completions con streaming, embeddings ed elenco dei modelli), quindi le librerie client esistenti funzionano. Ogni app richiede prima l'approvazione dell'utente.
 
-I modelli vengono scaricati dalle pagine dei loro editori su Hugging Face. Ogni modello ha una propria licenza; l'app offre solo modelli le cui licenze consentono l'uso commerciale (Apache 2.0 o MIT).
+I modelli vengono scaricati dalle pagine dei loro editori su Hugging Face. Ogni modello ha una propria licenza; l'edizione Microsoft Store offre solo modelli le cui licenze consentono l'uso commerciale (come Apache 2.0, MIT, BSD-3-Clause o CreativeML OpenRAIL++-M).
 
 ## Funzionalità (Partner Center, «Funzionalità del prodotto», massimo 20, 200 caratteri ciascuna)
 
-1. Esegue un modello di IA in locale sul tuo PC, senza cloud
+1. Esegue modelli di IA in locale sul tuo PC; nessun servizio cloud richiesto
 2. Un solo modello condiviso da tutte le tue app Portal
 3. Consiglia il modello migliore per il tuo hardware
 4. Download con un clic, con pausa, ripresa e controllo dei file
 5. Usa la scheda grafica (Vulkan), con ripiego automatico sul processore
 6. Nessun account, nessun accesso, nessun abbonamento
 7. Nessuna analisi; i rapporti di arresto anomalo sono facoltativi e depurati; le richieste non vengono mai salvate né registrate
-8. Ascolta solo su questo PC (loopback)
+8. Ascolta su loopback (127.0.0.1) per impostazione predefinita; la condivisione LAN è disattivata finché non viene abilitata
 9. Le app devono chiedere il permesso; tu consenti, neghi o revochi l'accesso
 10. Indica se un'app richiedente è verificata
 11. Libera la memoria quando è inattivo, oppure mantiene il modello caricato

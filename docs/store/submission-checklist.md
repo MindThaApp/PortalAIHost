@@ -78,8 +78,7 @@ Check before upload:
 ## F. Partner Center submission
 
 1. Pricing and availability: markets (all), price (free), discoverability (public). Free trial: none.
-2. Properties: category Productivity; tick "This product accesses, collects or transmits personal information"
-   = **No** (nothing leaves the PC; model downloads carry no personal data). Privacy policy URL: the page from A.4.
+2. Properties: category Productivity; review the "This product accesses, collects or transmits personal information" declaration against the privacy policy (prompts and answers stay local by default; the app checks Microsoft Store for updates, sends optional scrubbed crash reports unless opted out, downloads user-chosen models/engine packages, and only opens LAN/relay connections if the user turns on "Other devices"). Privacy policy URL: the page from A.4.
    Support contact: mindthaapp@gmail.com (the address on the privacy page). System requirements from
    `listing-en.md`.
 3. Age ratings: answer the IARC questionnaire as in `listing-en.md`.

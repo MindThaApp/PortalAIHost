@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Descrição curta
 
-Execute um modelo de IA local no seu próprio PC e compartilhe-o com seus aplicativos Portal. Com um clique, o melhor modelo para o seu hardware é escolhido, baixado e deixado pronto. Seu texto fica neste PC: sem conta, sem nuvem, sem assinatura.
+Execute um modelo de IA local no seu próprio PC e compartilhe-o com seus aplicativos Portal. Com um clique, o melhor modelo para o seu hardware é escolhido, baixado e deixado pronto. Por padrão, seu texto fica neste PC: sem conta, sem assinatura e sem necessidade de serviço na nuvem.
 
 ## Descrição
 
@@ -24,10 +24,10 @@ Fácil de configurar
 - Nada mais para instalar: o mecanismo já vem incluído. Sem Python, sem linha de comando, sem ferramentas extras.
 
 Privado por design
-- O modelo roda neste PC. Os prompts e as respostas nunca saem dele.
+- Os modelos locais rodam neste PC. Por padrão, os prompts e as respostas ficam neste PC, a menos que você ative "Outros dispositivos" para seus próprios dispositivos pareados ou conecte um backend externo na sua rede.
 - Sem conta e sem login.
 - Sem análises de uso. Os relatórios de falha opcionais nunca incluem seus arquivos nem o que você digita, e podem ser desativados. Seus prompts nunca são salvos nem registrados.
-- O host escuta apenas neste PC (loopback). Outros computadores da sua rede não conseguem acessá-lo.
+- Por padrão, o host escuta apenas neste PC (loopback 127.0.0.1). Nada escuta na sua rede até você ativar "Outros dispositivos" nas Configurações para compartilhar com seus dispositivos pareados.
 
 Você mantém o controle
 - Um aplicativo precisa pedir permissão antes de usar o host, e você decide: permitir, negar ou decidir depois. Você pode remover o acesso de um aplicativo a qualquer momento.
@@ -42,18 +42,18 @@ Funciona com o seu hardware
 Para desenvolvedores
 - O host oferece uma API padrão compatível com a OpenAI em 127.0.0.1 (chat completions com streaming, embeddings e lista de modelos), então as bibliotecas cliente existentes funcionam. Cada aplicativo precisa da aprovação do usuário primeiro.
 
-Os modelos são baixados das páginas dos seus editores no Hugging Face. Cada modelo tem sua própria licença; o aplicativo oferece apenas modelos cujas licenças permitem uso comercial (Apache 2.0 ou MIT).
+Os modelos são baixados das páginas dos seus editores no Hugging Face. Cada modelo tem sua própria licença; a edição da Microsoft Store oferece apenas modelos cujas licenças permitem uso comercial (como Apache 2.0, MIT, BSD-3-Clause ou CreativeML OpenRAIL++-M).
 
 ## Recursos (Partner Center, "Recursos do produto", máximo de 20, 200 caracteres cada)
 
-1. Executa um modelo de IA localmente no seu PC, sem precisar de nuvem
+1. Executa modelos de IA localmente no seu PC; nenhum serviço na nuvem é necessário
 2. Um único modelo compartilhado por todos os seus aplicativos Portal
 3. Recomenda o melhor modelo para o seu hardware
 4. Download com um clique, com pausa, retomada e verificação de arquivos
 5. Usa a sua placa de vídeo (Vulkan), com alternativa automática no processador
 6. Sem conta, sem login, sem assinatura
 7. Sem análises de uso; relatórios de falha são opcionais e higienizados; prompts nunca são salvos nem registrados
-8. Escuta apenas neste PC (loopback)
+8. Escuta em loopback (127.0.0.1) por padrão; o compartilhamento em LAN fica desativado até ser ativado
 9. Os aplicativos precisam pedir permissão; você permite, nega ou remove o acesso
 10. Mostra se um aplicativo solicitante é verificado
 11. Libera a memória quando ocioso, ou mantém o modelo carregado

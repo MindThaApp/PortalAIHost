@@ -11,7 +11,7 @@ Portal AI Host
 ## Deskripsi singkat (maks. 1.000 karakter)
 
 Jalankan model AI lokal di PC Anda sendiri dan bagikan ke aplikasi Portal Anda. Satu klik memilih model terbaik untuk perangkat
-keras Anda, mengunduhnya, dan menyiapkannya. Teks Anda tetap di PC ini: tanpa akun, tanpa cloud, tanpa langganan.
+keras Anda, mengunduhnya, dan menyiapkannya. Secara default teks Anda tetap di PC ini: tanpa akun, tanpa langganan, dan tanpa perlu layanan cloud.
 
 ## Deskripsi
 
@@ -30,11 +30,11 @@ Mudah diatur
 - Tidak ada yang perlu dipasang lagi: mesinnya sudah termasuk. Tanpa Python, tanpa baris perintah, tanpa alat tambahan.
 
 Privat sejak dari desainnya
-- Model berjalan di PC ini. Permintaan dan jawaban tidak pernah meninggalkannya.
+- Model lokal berjalan di PC ini. Secara default, permintaan dan jawaban tetap di PC ini kecuali Anda mengaktifkan "Perangkat lain" untuk perangkat Anda yang dipasangkan atau menghubungkan backend eksternal di jaringan Anda.
 - Tanpa akun dan tanpa masuk.
 - Tanpa analitik. Laporan crash yang bersifat opsional tidak pernah menyertakan file Anda atau apa yang Anda ketik, dan Anda dapat
   mematikannya. Permintaan Anda tidak pernah disimpan atau dicatat.
-- Host hanya mendengarkan di PC ini (loopback). Komputer lain di jaringan Anda tidak dapat menjangkaunya.
+- Secara default, host hanya mendengarkan di PC ini (loopback 127.0.0.1). Tidak ada yang mendengarkan di jaringan Anda sampai Anda mengaktifkan "Perangkat lain" di Pengaturan untuk berbagi dengan perangkat Anda yang dipasangkan.
 
 Anda tetap memegang kendali
 - Aplikasi harus meminta izin sebelum dapat menggunakan host, dan Andalah yang memutuskan: izinkan, tolak, atau putuskan nanti. Anda
@@ -51,19 +51,19 @@ Untuk pengembang
 - Host menawarkan API standar yang kompatibel dengan OpenAI di 127.0.0.1 (penyelesaian obrolan dengan streaming, embedding, dan daftar
   model), sehingga pustaka klien yang sudah ada dapat digunakan. Setiap aplikasi memerlukan izin pengguna terlebih dahulu.
 
-Model diunduh dari halaman penerbitnya di Hugging Face. Setiap model memiliki lisensinya sendiri; aplikasi hanya menawarkan model
-yang lisensinya mengizinkan penggunaan komersial (Apache 2.0 atau MIT).
+Model diunduh dari halaman penerbitnya di Hugging Face. Setiap model memiliki lisensinya sendiri; edisi Microsoft Store hanya menawarkan model
+yang lisensinya mengizinkan penggunaan komersial (seperti Apache 2.0, MIT, BSD-3-Clause, atau CreativeML OpenRAIL++-M).
 
 ## Fitur (Partner Center "Product features", maks. 20, 200 karakter masing-masing)
 
-1. Menjalankan model AI secara lokal di PC Anda, tanpa perlu cloud
+1. Menjalankan model AI secara lokal di PC Anda; tidak perlu layanan cloud
 2. Satu model dibagikan ke semua aplikasi Portal Anda
 3. Merekomendasikan model terbaik untuk perangkat keras Anda
 4. Unduh satu klik dengan jeda, lanjutkan, dan pemeriksaan file
 5. Menggunakan kartu grafis Anda (Vulkan) dengan cadangan CPU otomatis
 6. Tanpa akun, tanpa masuk, tanpa langganan
 7. Tanpa analitik; laporan crash bersifat opsional dan dibersihkan; permintaan tidak pernah disimpan atau dicatat
-8. Hanya mendengarkan di PC ini (loopback)
+8. Mendengarkan di loopback (127.0.0.1) secara default; berbagi LAN nonaktif hingga diaktifkan
 9. Aplikasi harus meminta dulu; Anda mengizinkan, menolak, atau mencabut akses
 10. Menampilkan apakah aplikasi yang meminta sudah terverifikasi
 11. Membebaskan memori saat menganggur, atau tetap menyimpan model dalam memori

@@ -11,8 +11,8 @@ Portal AI Host
 ## Krótki opis (do 1000 znaków)
 
 Uruchom lokalny model AI na swoim komputerze i udostępnij go swoim aplikacjom Portal. Jedno kliknięcie wybiera najlepszy
-model do Twojego sprzętu, pobiera go i trzyma w gotowości. Twój tekst zostaje na tym komputerze: bez konta, bez chmury,
-bez subskrypcji.
+model do Twojego sprzętu, pobiera go i trzyma w gotowości. Domyślnie Twój tekst zostaje na tym komputerze: bez konta,
+bez subskrypcji i bez potrzeby korzystania z usługi w chmurze.
 
 ## Opis
 
@@ -31,11 +31,11 @@ Prosta konfiguracja
 - Nic więcej nie trzeba instalować: silnik jest wbudowany. Bez Pythona, bez wiersza poleceń, bez dodatkowych narzędzi.
 
 Prywatność w założeniach
-- Model działa na tym komputerze. Zapytania i odpowiedzi nigdy go nie opuszczają.
+- Lokalne modele działają na tym komputerze. Domyślnie zapytania i odpowiedzi pozostają na tym komputerze, chyba że włączysz opcję „Inne urządzenia” dla własnych sparowanych urządzeń lub podłączysz zewnętrzny backend w swojej sieci.
 - Bez konta i bez logowania.
 - Bez analityki. Opcjonalne raporty o awariach nigdy nie zawierają Twoich plików ani tego, co wpisujesz, i możesz je wyłączyć.
   Twoje zapytania nigdy nie są zapisywane ani rejestrowane.
-- Host nasłuchuje tylko na tym komputerze (loopback). Inne komputery w Twojej sieci nie mają do niego dostępu.
+- Domyślnie host nasłuchuje tylko na tym komputerze (pętla zwrotna 127.0.0.1). Nic nie nasłuchuje w sieci, dopóki nie włączysz w Ustawieniach opcji „Inne urządzenia”, aby udostępniać model własnym sparowanym urządzeniom.
 
 Ty kontrolujesz
 - Aplikacja musi zapytać, zanim będzie mogła użyć hosta, a decyzja należy do Ciebie: zezwól, odmów lub zdecyduj później.
@@ -52,19 +52,19 @@ Dla deweloperów
 - Host oferuje standardowe API zgodne z OpenAI pod adresem 127.0.0.1 (uzupełnianie czatu ze strumieniowaniem, osadzenia
   i lista modeli), więc istniejące biblioteki klienckie działają. Każda aplikacja najpierw potrzebuje zgody użytkownika.
 
-Modele są pobierane ze stron ich wydawców na Hugging Face. Każdy model ma własną licencję; aplikacja oferuje tylko modele,
-których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
+Modele są pobierane ze stron ich wydawców na Hugging Face. Każdy model ma własną licencję; edycja z Microsoft Store oferuje tylko modele,
+których licencje pozwalają na użytek komercyjny (takie jak Apache 2.0, MIT, BSD-3-Clause lub CreativeML OpenRAIL++-M).
 
 ## Funkcje (Partner Center „Product features”, maks. 20, po 200 znaków)
 
-1. Uruchamia model AI lokalnie na Twoim komputerze, bez chmury
+1. Uruchamia modele AI lokalnie na Twoim komputerze; bez wymogu usługi w chmurze
 2. Jeden model dla wszystkich Twoich aplikacji Portal
 3. Poleca najlepszy model do Twojego sprzętu
 4. Pobieranie jednym kliknięciem, z wstrzymywaniem, wznawianiem i sprawdzaniem plików
 5. Korzysta z karty graficznej (Vulkan) z automatycznym przejściem na procesor
 6. Bez konta, bez logowania, bez subskrypcji
 7. Bez analityki; raporty o awariach są opcjonalne i oczyszczone; zapytania nigdy nie są zapisywane ani rejestrowane
-8. Nasłuch tylko na tym komputerze (loopback)
+8. Domyślnie nasłuchuje na pętli zwrotnej (127.0.0.1); udostępnianie w sieci LAN jest wyłączone do czasu włączenia
 9. Aplikacje muszą zapytać; Ty zezwalasz, odmawiasz lub odbierasz dostęp
 10. Pokazuje, czy pytająca aplikacja jest zweryfikowana
 11. Zwalnia pamięć, gdy jest bezczynny, albo trzyma model załadowany

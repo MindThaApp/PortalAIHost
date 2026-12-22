@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Kort beskrivning
 
-Kör en lokal AI-modell på din egen dator och dela den med dina Portal-appar. Ett klick väljer den bästa modellen för din hårdvara, laddar ner den och håller den redo. Din text stannar på den här datorn: inget konto, inget moln, ingen prenumeration.
+Kör en lokal AI-modell på din egen dator och dela den med dina Portal-appar. Ett klick väljer den bästa modellen för din hårdvara, laddar ner den och håller den redo. Som standard stannar din text på den här datorn: inget konto, ingen prenumeration och ingen molntjänst behövs.
 
 ## Beskrivning
 
@@ -24,10 +24,10 @@ Enkel att komma igång med
 - Inget annat att installera: motorn ingår. Ingen Python, ingen kommandorad, inga extra verktyg.
 
 Privat i sin konstruktion
-- Modellen körs på den här datorn. Frågor och svar lämnar aldrig datorn.
+- Lokala modeller körs på den här datorn. Som standard stannar frågor och svar på den här datorn, om du inte slår på "Andra enheter" för dina egna parkopplade enheter eller ansluter en extern backend i ditt nätverk.
 - Inget konto och ingen inloggning.
 - Inga analyser. Valfria kraschrapporter innehåller aldrig dina filer eller det du skriver, och du kan stänga av dem. Dina frågor sparas eller loggas aldrig.
-- Värdtjänsten lyssnar endast på den här datorn (loopback). Andra datorer i ditt nätverk kan inte nå den.
+- Som standard lyssnar värdtjänsten endast på den här datorn (loopback 127.0.0.1). Ingenting lyssnar i ditt nätverk förrän du slår på "Andra enheter" i Inställningar för att dela med dina egna parkopplade enheter.
 
 Du behåller kontrollen
 - En app måste fråga innan den kan använda värdtjänsten, och du bestämmer: tillåt, neka eller besluta senare. Du kan när som helst ta bort en apps åtkomst.
@@ -42,18 +42,18 @@ Fungerar med din hårdvara
 För utvecklare
 - Värdtjänsten erbjuder ett standard-API som är kompatibelt med OpenAI på 127.0.0.1 (chat completions med strömning, inbäddningar och en modellista), så att befintliga klientbibliotek fungerar. Varje app behöver först användarens godkännande.
 
-Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har sin egen licens; appen erbjuder bara modeller vars licenser tillåter kommersiell användning (Apache 2.0 eller MIT).
+Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har sin egen licens; Microsoft Store-utgåvan erbjuder bara modeller vars licenser tillåter kommersiell användning (som Apache 2.0, MIT, BSD-3-Clause eller CreativeML OpenRAIL++-M).
 
 ## Funktioner (Partner Center, "Produktfunktioner", högst 20, 200 tecken vardera)
 
-1. Kör en AI-modell lokalt på din dator, inget moln behövs
+1. Kör AI-modeller lokalt på din dator; ingen molntjänst krävs
 2. En modell som delas av alla dina Portal-appar
 3. Rekommenderar den bästa modellen för din hårdvara
 4. Nedladdning med ett klick, med paus, återupptagning och filkontroll
 5. Använder ditt grafikkort (Vulkan), med automatisk reserv på processorn
 6. Inget konto, ingen inloggning, ingen prenumeration
 7. Inga analyser; kraschrapporter är valfria och rensade; prompter sparas aldrig eller loggas
-8. Lyssnar endast på den här datorn (loopback)
+8. Lyssnar på loopback (127.0.0.1) som standard; LAN-delning är avstängd tills den aktiveras
 9. Appar måste fråga först; du tillåter, nekar eller tar bort åtkomst
 10. Visar om en frågande app är verifierad
 11. Frigör minne när den är inaktiv, eller håller modellen laddad

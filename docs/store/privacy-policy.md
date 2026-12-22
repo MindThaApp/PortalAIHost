@@ -7,11 +7,11 @@ text stays on your PC.
 
 ## In short
 
-- Your prompts and the model's answers are processed on your PC only. They are never sent to us or to anyone else.
+- Your prompts and the model's answers are processed on your PC only by default. They are never sent to us or to anyone else unless you turn on "Other devices" for your own paired devices or connect an external backend on your network.
 - Prompts and answers are never saved or logged.
 - No account, no sign-in, no advertising, no telemetry and no analytics.
 - If the app crashes it sends a short crash report so we can fix the problem. This is on by default and you can turn it off at any time (see "Crash reports" below). Reports never include your files or what you type.
-- The app connects to the internet only to download the AI model files you choose, from Hugging Face.
+- By default, the app connects to the internet only to check the Microsoft Store for updates, send optional scrubbed crash reports (unless turned off), and download the AI model files or optional NVIDIA CUDA engine files you choose.
 
 ## What the app does with your text
 
@@ -24,8 +24,7 @@ The app keeps only counts and timings in memory (for example how many requests a
 
 ## Which apps can use the model
 
-The host listens on your PC only (the loopback address 127.0.0.1). Other computers, including those on your home
-or office network, cannot reach it.
+By default, the host listens on your PC only (the loopback address 127.0.0.1), and other computers on your network cannot reach it until you turn on "Other devices" in Settings.
 
 An app on your PC must ask first. Portal AI Host shows the app's name and whether its publisher is verified, and
 you decide whether to allow it. You can remove an app's access at any time on the "Devices and apps" page. An app
@@ -51,11 +50,15 @@ yourself stay until you delete them.
 
 ## Internet connections
 
-The app connects to the internet only to download AI model files. The list of models is built into the app and
-signed, and every download address in it points to huggingface.co (Hugging Face, which hosts the models). A
-download request contains the file address and a user agent of the form "PortalAIHost/1.0"; like any web request,
-Hugging Face also sees your IP address. Hugging Face's own privacy policy applies to those requests:
-https://huggingface.co/privacy
+By default, the app connects to the internet only for:
+- **Model downloads:** The list of models is built into the app and signed, and every download address in it points to huggingface.co (Hugging Face, which hosts the models). A download request contains the file address and a user agent of the form "PortalAIHost/1.0"; like any web request, Hugging Face sees your IP address. Hugging Face's own privacy policy applies to those requests: https://huggingface.co/privacy
+- **Optional NVIDIA CUDA engine downloads:** If you choose to install an optional CUDA runtime flavour for NVIDIA graphics cards, the app downloads the SHA-256-verified archive from its pinned GitHub release URL (`github.com`).
+- **Crash reports:** On by default and scrubbed on your PC before sending (see "Crash reports" below). Turning it off stops crash reports immediately.
+- **Microsoft Store update checks:** Queries the Microsoft Store for pending app updates (it never downloads or installs updates automatically).
+
+Optional connections (off by default):
+- **Other devices relay:** Only when you turn on "Other devices" and relay access in Settings does the host connect outbound to `portal-relay.portalai.workers.dev` (or a relay address you configure) to pass end-to-end encrypted traffic between your PC and your paired devices.
+- **External backends:** If you add external AI servers in Settings, the app connects only to the addresses you configured. Cloud rendering in Settings is disabled in the Microsoft Store edition.
 
 The app does not send prompts, answers, hardware details, usage statistics or any identifier to us or to any other
 service. The hardware check on first run (memory, graphics card, free disk space) happens on your PC and is used
@@ -67,9 +70,7 @@ The app does not collect personal information from anyone, including children.
 
 ## Changes
 
-If a future version adds a feature that changes any of the above (for example sharing the model with your other
-devices), this policy will be updated before that version is released, and the feature will be off until you turn
-it on.
+If a future version adds a feature that changes any of the above, this policy will be updated before that version is released, and any new network-sharing feature will be off until you turn it on.
 
 ## Contact
 
@@ -84,13 +85,11 @@ What is sent: the error type and where in the app it happened (function and modu
 version, the Windows version and the kind of build (store or development). Whether the report came from the window or
 the host.
 
-What is never sent: your prompts or the model's answers, any file names or folder paths (including your Windows user
-name and the models folder), your computer's name or your account name, request contents, or your IP address. Paths,
-names and anything that looks like typed text are removed on your PC before a report leaves it.
+What is never included by the app: your prompts or the model's answers, any file names or folder paths (including your Windows user name and the models folder), your computer's name, your account name, error message text, or request contents. Paths, names and anything that looks like typed text are removed on your PC before a report leaves it, and default PII fields and machine names are disabled in the app (`SendDefaultPii = false`, `ServerName = null`). Like any HTTPS connection, the crash-reporting endpoint receives a network connection from your IP address; server-side IP discarding is configured in the Sentry project settings on sentry.io rather than verified from app code.
 
 How to turn it off: open Settings > Privacy and switch off "Send crash reports". It stops straight away and the app
 never asks again. You can also untick it on the welcome screen the first time you run the app.
 
-How long we keep it: 90 days, then it is deleted.
+How long we keep it: configured for 90-day retention in the publisher's Sentry project settings on sentry.io (managed server-side, not enforced in app code).
 
 Questions or deletion requests: mindthaapp@gmail.com.

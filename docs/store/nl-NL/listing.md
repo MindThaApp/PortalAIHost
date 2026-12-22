@@ -8,7 +8,7 @@ Portal AI Host
 
 ## Korte beschrijving
 
-Draai een lokaal AI-model op je eigen pc en deel het met je Portal-apps. Eén klik kiest het beste model voor je hardware, downloadt het en houdt het klaar. Je tekst blijft op deze pc: geen account, geen cloud, geen abonnement.
+Draai een lokaal AI-model op je eigen pc en deel het met je Portal-apps. Eén klik kiest het beste model voor je hardware, downloadt het en houdt het klaar. Standaard blijft je tekst op deze pc: geen account, geen abonnement en geen clouddienst nodig.
 
 ## Beschrijving
 
@@ -24,10 +24,10 @@ Eenvoudig in te stellen
 - Er is niets anders te installeren: de engine zit erin. Geen Python, geen opdrachtregel, geen extra hulpmiddelen.
 
 Privé by design
-- Het model draait op deze pc. Prompts en antwoorden verlaten nooit je pc.
+- Lokale modellen draaien op deze pc. Standaard blijven prompts en antwoorden op deze pc, tenzij je 'Andere apparaten' inschakelt voor je eigen gekoppelde apparaten of een externe backend in je netwerk verbindt.
 - Geen account en geen aanmelding.
 - Geen analyses. Optionele crashrapporten bevatten nooit je bestanden of wat je typt, en je kunt ze uitzetten. Je prompts worden nooit opgeslagen of gelogd.
-- De host luistert alleen op deze pc (loopback). Andere computers in je netwerk kunnen hem niet bereiken.
+- Standaard luistert de host alleen op deze pc (loopback 127.0.0.1). Er luistert niets op je netwerk totdat je in Instellingen 'Andere apparaten' inschakelt om te delen met je eigen gekoppelde apparaten.
 
 Jij houdt de regie
 - Een app moet om toestemming vragen voordat hij de host kan gebruiken, en jij beslist: toestaan, weigeren of later beslissen. Je kunt de toegang van een app altijd intrekken.
@@ -42,18 +42,18 @@ Werkt met jouw hardware
 Voor ontwikkelaars
 - De host biedt een standaard OpenAI-compatibele API op 127.0.0.1 (chat completions met streaming, embeddings en een modellenlijst), zodat bestaande clientbibliotheken werken. Elke app heeft eerst toestemming van de gebruiker nodig.
 
-Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. Elk model heeft een eigen licentie; de app biedt alleen modellen aan waarvan de licentie commercieel gebruik toestaat (Apache 2.0 of MIT).
+Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. Elk model heeft een eigen licentie; de Microsoft Store-versie biedt alleen modellen aan waarvan de licentie commercieel gebruik toestaat (zoals Apache 2.0, MIT, BSD-3-Clause of CreativeML OpenRAIL++-M).
 
 ## Functies (Partner Center "Productfuncties", maximaal 20, elk 200 tekens)
 
-1. Draait lokaal een AI-model op je pc, geen cloud nodig
+1. Draait AI-modellen lokaal op je pc; geen clouddienst nodig
 2. Eén model gedeeld door al je Portal-apps
 3. Raadt het beste model voor jouw hardware aan
 4. Download met één klik, met pauzeren, hervatten en bestandscontrole
 5. Gebruikt je videokaart (Vulkan), met automatische terugval op de processor
 6. Geen account, geen aanmelding, geen abonnement
 7. Geen analyses; crashrapporten zijn optioneel en geanonimiseerd; prompts worden nooit opgeslagen of gelogd
-8. Luistert alleen op deze pc (loopback)
+8. Luistert standaard op loopback (127.0.0.1); LAN-delen staat uit totdat je het inschakelt
 9. Apps moeten eerst vragen; jij staat toe, weigert of trekt toegang in
 10. Toont of een vragende app geverifieerd is
 11. Geeft geheugen vrij als het inactief is, of houdt het model geladen

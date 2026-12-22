@@ -11,7 +11,7 @@ Portal AI Host
 ## Kısa açıklama (en fazla 1000 karakter)
 
 Bilgisayarınızda yerel bir yapay zeka modeli çalıştırın ve bunu Portal uygulamalarınızla paylaşın. Tek tıkla donanımınıza en uygun
-modeli seçer, indirir ve hazır tutar. Metniniz bu bilgisayarda kalır: hesap yok, bulut yok, abonelik yok.
+modeli seçer, indirir ve hazır tutar. Varsayılan olarak metniniz bu bilgisayarda kalır: hesap yok, abonelik yok ve bulut hizmeti gerekmez.
 
 ## Açıklama
 
@@ -30,11 +30,11 @@ Kurulumu kolay
 - Başka bir şey kurmanız gerekmez: motor uygulamanın içinde hazırdır. Python yok, komut satırı yok, ek araç yok.
 
 Tasarımı gereği özel
-- Model bu bilgisayarda çalışır. İstemler ve yanıtlar hiçbir zaman bilgisayarınızdan çıkmaz.
+- Yerel modeller bu bilgisayarda çalışır. Kendi eşleştirilmiş cihazlarınız için "Diğer cihazlar" seçeneğini açmadığınız veya ağınızdaki harici bir arka uca bağlanmadığınız sürece istemler ve yanıtlar varsayılan olarak bu bilgisayarda kalır.
 - Hesap ve oturum açma gerekmez.
 - Analitik yoktur. İsteğe bağlı çökme raporları dosyalarınızı ya da yazdıklarınızı hiçbir zaman içermez ve bunları kapatabilirsiniz.
   İstemleriniz asla kaydedilmez veya günlüğe yazılmaz.
-- Ana bilgisayar yalnızca bu bilgisayarı dinler (loopback). Ağınızdaki diğer bilgisayarlar ona erişemez.
+- Varsayılan olarak ana bilgisayar yalnızca bu bilgisayarı dinler (geridönüş 127.0.0.1). Ayarlar'da kendi eşleştirilmiş cihazlarınızla paylaşmak için "Diğer cihazlar"ı açana kadar ağınızda hiçbir şey dinlenmez.
 
 Kontrol sizde
 - Bir uygulamanın ana bilgisayarı kullanabilmesi için önce izin istemesi gerekir ve kararı siz verirsiniz: izin ver, reddet veya
@@ -52,19 +52,19 @@ Geliştiriciler için
 - Ana bilgisayar, 127.0.0.1 adresinde standart bir OpenAI uyumlu API sunar (akışlı sohbet tamamlama, gömmeler ve model listesi);
   bu yüzden mevcut istemci kitaplıkları çalışır. Her uygulamanın önce kullanıcının izni gerekir.
 
-Modeller, yayıncılarının Hugging Face sayfalarından indirilir. Her modelin kendi lisansı vardır; uygulama yalnızca lisansı ticari
-kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
+Modeller, yayıncılarının Hugging Face sayfalarından indirilir. Her modelin kendi lisansı vardır; Microsoft Store sürümü yalnızca lisansı ticari
+kullanıma izin veren modelleri (Apache 2.0, MIT, BSD-3-Clause veya CreativeML OpenRAIL++-M gibi) sunar.
 
 ## Özellikler (Partner Center "Product features", en fazla 20, her biri 200 karakter)
 
-1. Bilgisayarınızda yerel olarak bir yapay zeka modeli çalıştırır, bulut gerekmez
+1. Bilgisayarınızda yerel olarak yapay zeka modelleri çalıştırır; bulut hizmeti gerekmez
 2. Tüm Portal uygulamalarınız için tek bir model
 3. Donanımınız için en iyi modeli önerir
 4. Duraklatma, devam ettirme ve dosya denetimiyle tek tıkla indirme
 5. Ekran kartınızı (Vulkan) kullanır ve otomatik olarak işlemciye geçer
 6. Hesap yok, oturum açma yok, abonelik yok
 7. Analitik yok; çökme raporları isteğe bağlı ve temizlenmiş; istemler asla kaydedilmez veya günlüğe yazılmaz
-8. Yalnızca bu bilgisayarı dinler (loopback)
+8. Varsayılan olarak geridönüş (127.0.0.1) üzerinde dinler; LAN paylaşımı etkinleştirilene kadar kapalıdır
 9. Uygulamalar önce izin ister; siz izin verir, reddeder veya erişimi kaldırırsınız
 10. İzin isteyen uygulamanın doğrulanmış olup olmadığını gösterir
 11. Boşken belleği boşaltır veya modeli yüklü tutar
