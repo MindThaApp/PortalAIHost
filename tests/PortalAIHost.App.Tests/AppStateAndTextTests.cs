@@ -109,6 +109,49 @@ public class AppStateStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_locked_start_followed_by_one_change_never_writes_defaults_over_the_other_values()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string original = """{"SchemaVersion":1,"FirstRunDone":true,"Appearance":{"Theme":"Dark","Material":"Solid"},"LastSeenVersion":"1.0.9","SendCrashReports":true,"Language":"de-DE","ModelProfiles":{"chat":"Fast"}}""";
+        File.WriteAllText(path, original);
+        AppStateStore store;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            store = new AppStateStore(_dir);
+        }
+
+        // The lock is gone; the user changes ONE setting in the running app.
+        store.MarkVersionSeen("1.0.14");
+
+        var after = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        var before = System.Text.Json.Nodes.JsonNode.Parse(original)!.AsObject();
+        foreach (var (key, value) in before)
+        {
+            if (key == "LastSeenVersion") continue;
+            var got = after.FirstOrDefault(p => string.Equals(p.Key, key, StringComparison.OrdinalIgnoreCase)).Value;
+            Assert.True(got is not null && got.ToJsonString().Contains(value!.ToJsonString().Trim('{', '}').Split(',')[0].Trim('"')),
+                $"'{key}' was overwritten: now {got?.ToJsonString() ?? "missing"}, was {value!.ToJsonString()}");
+        }
+    }
+
+    [Fact]
+    public void A_file_that_is_still_locked_is_not_written_at_all()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string original = """{"SchemaVersion":1,"FirstRunDone":true,"Language":"de-DE"}""";
+        File.WriteAllText(path, original);
+        using var held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+        var store = new AppStateStore(_dir);
+
+        store.SaveLanguage("fr-FR");
+        store.MarkVersionSeen("1.0.14");
+
+        held.Dispose();
+        Assert.Equal(original, File.ReadAllText(path));
+        Assert.Equal(new[] { AppStateStore.FileName }, Directory.GetFiles(_dir).Select(Path.GetFileName).ToArray());
+    }
+
+    [Fact]
     public void Newer_schema_app_state_fails_closed_and_is_not_overwritten()
     {
         var path = Path.Combine(_dir, AppStateStore.FileName);

@@ -28,7 +28,12 @@ public sealed class AppStateStore : IAppState
     public AppStateStore(string folder)
     {
         _path = Path.Combine(folder, FileName);
-        var (d, crashReadFailed, newerSchema, wasCorrupt, wasUnavailable) = Read();
+        Apply(Read());
+    }
+
+    private void Apply((Data Data, bool CrashReportsFailed, bool NewerSchema, bool WasCorrupt, bool WasUnavailable) read)
+    {
+        var (d, crashReadFailed, newerSchema, wasCorrupt, wasUnavailable) = read;
         _newerSchema = newerSchema;
         _wasCorrupt = wasCorrupt;
         _wasUnavailable = wasUnavailable;
@@ -38,6 +43,7 @@ public sealed class AppStateStore : IAppState
         LastSeenVersion = d.LastSeenVersion;
         SendCrashReports = crashReadFailed ? false : (d.SendCrashReports ?? true);
         Language = LanguageCatalog.Normalize(d.Language);
+        _modelProfiles.Clear();
         if (d.ModelProfiles is not null)
         {
             foreach (var (key, tier) in d.ModelProfiles)
@@ -50,8 +56,30 @@ public sealed class AppStateStore : IAppState
         }
     }
 
+    /// <summary>
+    /// A start that could not read the file holds only defaults. Before any change is saved, read the file again:
+    /// when it is readable now, take every stored value from it so one change never writes defaults over the rest;
+    /// when it is still unreadable, report that nothing may be saved.
+    /// </summary>
+    private bool ReadyToSave()
+    {
+        if (!_wasUnavailable)
+        {
+            return true;
+        }
+
+        var again = Read();
+        if (again.WasUnavailable)
+        {
+            return false;
+        }
+
+        Apply(again);
+        return true;
+    }
+
     public bool FirstRunDone { get; private set; }
-    public AppearancePrefs Appearance { get; private set; }
+    public AppearancePrefs Appearance { get; private set; } = AppearancePrefs.Default;
     public string? LastSeenVersion { get; private set; }
     public bool SendCrashReports { get; private set; } = true;
     public bool CrashReportsReadFailed { get; private set; }
@@ -63,6 +91,7 @@ public sealed class AppStateStore : IAppState
 
     public void SaveModelProfile(string capability, ModelProfileTier tier)
     {
+        if (!ReadyToSave()) return;
         var key = Services.ModelProfiles.NormalizeCapability(capability);
         if (!Enum.IsDefined(tier)) tier = ModelProfileTier.Balanced;
         _modelProfiles[key] = tier;
@@ -72,12 +101,14 @@ public sealed class AppStateStore : IAppState
 
     public void SaveLanguage(string tag)
     {
+        if (!ReadyToSave()) return;
         Language = LanguageCatalog.Normalize(tag);
         Write();
     }
 
     public void SaveSendCrashReports(bool on)
     {
+        if (!ReadyToSave()) return;
         SendCrashReports = on;
         CrashReportsReadFailed = false;
         Write();
@@ -85,18 +116,21 @@ public sealed class AppStateStore : IAppState
 
     public void MarkFirstRunDone()
     {
+        if (!ReadyToSave()) return;
         FirstRunDone = true;
         Write();
     }
 
     public void SaveAppearance(AppearancePrefs prefs)
     {
+        if (!ReadyToSave()) return;
         Appearance = prefs.Normalized();
         Write();
     }
 
     public void MarkVersionSeen(string version)
     {
+        if (!ReadyToSave()) return;
         LastSeenVersion = version;
         Write();
     }
