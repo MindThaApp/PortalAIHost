@@ -1194,16 +1194,24 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.FromResult(view);
     }
 
+    /// <summary>Optional test hook wrapping <see cref="SetSettingsAsync"/> so tests can delay or fail specific saves.</summary>
+    public Func<HostSettings, Func<Task<SettingsSaved>>, Task<SettingsSaved>>? SetSettingsInterceptor { get; set; }
+
     public Task<SettingsSaved> SetSettingsAsync(HostSettings settings, CancellationToken ct = default)
     {
-        lock (_gate) SavedSettings.Add(settings);
-        bool moved;
-        lock (_gate)
+        Task<SettingsSaved> Apply()
         {
-            moved = !string.Equals(_settings.ModelsFolder, settings.ModelsFolder, StringComparison.OrdinalIgnoreCase);
-            _settings = settings;
+            lock (_gate) SavedSettings.Add(settings);
+            bool moved;
+            lock (_gate)
+            {
+                moved = !string.Equals(_settings.ModelsFolder, settings.ModelsFolder, StringComparison.OrdinalIgnoreCase);
+                _settings = settings;
+            }
+            return Task.FromResult(new SettingsSaved { ModelsFolderChanged = moved, AppliesAtRestart = moved });
         }
-        return Task.FromResult(new SettingsSaved { ModelsFolderChanged = moved, AppliesAtRestart = moved });
+
+        return SetSettingsInterceptor is { } interceptor ? interceptor(settings, Apply) : Apply();
     }
 
     /// <summary>The turns of the latest "Try it" request (for tests).</summary>

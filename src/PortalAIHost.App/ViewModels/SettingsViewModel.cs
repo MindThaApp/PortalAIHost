@@ -37,6 +37,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly IModelFilePicker? _picker;
     private readonly LanNetworkMonitor? _networkMonitor;
     private HostSettings _current = new();
+    private long _saveVersion;
     private bool _loading;
     private bool _settingsLoaded;
     private bool _appearanceLoading;
@@ -389,6 +390,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             _ui.Post(() =>
             {
                 _loading = true;
+                Interlocked.Increment(ref _saveVersion);
                 _current = s;
                 CaptureAutoBaseline();
                 ApplyStartup(startup);
@@ -552,14 +554,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     private async Task SaveAsync(string? folder = null)
     {
-        var next = Build(folder);
+        var candidate = CaptureSaveCandidate(folder);
+        var next = candidate.Settings;
         try
         {
-            var old = _current.ModelsFolder;
             var saved = await _shell.Host.SetSettingsAsync(next).ConfigureAwait(false);
             _ui.Post(() =>
             {
-                _current = next;
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                var old = _current.ModelsFolder;
+                AdoptSaveCandidate(candidate);
                 if (saved.FolderRefused is { } refused)
                 {
                     _current.ModelsFolder = old; // the host kept the old folder
@@ -576,18 +580,31 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 else
                     Message = "";
             });
+            if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
             if (saved.FolderRefused is null && saved.ModelsFolderChanged && !string.IsNullOrEmpty(next.ModelsFolder))
                 await OfferMoveAsync(next.ModelsFolder);
             else
-                _ui.Post(() => MoveOfferVisible = false);
+                _ui.Post(() =>
+                {
+                    if (candidate.Version == Volatile.Read(ref _saveVersion))
+                        MoveOfferVisible = false;
+                });
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => Say(_s.Get("Vm_SaveFailed"), MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                Say(_s.Get("Vm_SaveFailed"), MessageError);
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => Say(ex.Message, MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                Say(ex.Message, MessageError);
+            });
         }
     }
 

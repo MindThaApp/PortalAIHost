@@ -187,4 +187,194 @@ public class PerformanceSettingsTests
         Assert.Equal(100, vm.CeilingValue);
         Assert.True(vm.EaseOffFullscreen);
     }
+
+    private sealed class HoldableDispatcher : IUiDispatcher
+    {
+        private readonly object _gate = new();
+        private readonly Queue<Action> _queue = new();
+
+        public bool Hold { get; set; }
+
+        public int PendingCount
+        {
+            get { lock (_gate) return _queue.Count; }
+        }
+
+        public void Post(Action action)
+        {
+            lock (_gate)
+            {
+                if (Hold)
+                {
+                    _queue.Enqueue(action);
+                    return;
+                }
+            }
+            action();
+        }
+
+        public void FlushAll()
+        {
+            while (true)
+            {
+                Action next;
+                lock (_gate)
+                {
+                    if (_queue.Count == 0) return;
+                    next = _queue.Dequeue();
+                }
+                next();
+            }
+        }
+    }
+
+    [Fact]
+    public async Task Out_of_order_save_completion_keeps_the_newer_cpu_ceiling_on_disk()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var slowSaveStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var slowSaveRelease = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var call = 0;
+        rig.Host.SetSettingsInterceptor = async (_, apply) =>
+        {
+            var n = Interlocked.Increment(ref call);
+            var result = await apply().ConfigureAwait(false);
+            if (n == 1)
+            {
+                slowSaveStarted.TrySetResult();
+                await slowSaveRelease.Task.ConfigureAwait(false);
+            }
+            return result;
+        };
+
+        using var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 0 };
+        await vm.LoadAsync();
+
+        // 1. Start an unrelated save whose completion returns slowly (carries old CpuCeilingPercent = 100).
+        vm.IdleIndex = SettingsViewModel.FiveMinutesIndex;
+        await slowSaveStarted.Task;
+
+        // 2. Apply a newer CPU ceiling (60) which completes first and clears _perfDirty.
+        vm.CeilingValue = 60;
+        await WaitForSavesAsync(rig, 2);
+        Assert.Equal(60, (await rig.Host.GetSettingsAsync()).CpuCeilingPercent);
+
+        // 3. Let the older SaveAsync completion post back after the newer apply finished.
+        slowSaveRelease.SetResult();
+        await Task.Delay(40);
+
+        // 4. Next unrelated save must still keep the newer CPU ceiling (60) on disk, not 100.
+        vm.NotifyDownloads = false;
+        await WaitForSavesAsync(rig, 3);
+        Assert.Equal(60, rig.Host.SavedSettings[^1].CpuCeilingPercent);
+        Assert.Equal(60, (await rig.Host.GetSettingsAsync()).CpuCeilingPercent);
+    }
+
+    [Fact]
+    public async Task Failed_second_apply_keeps_the_newer_field_dirty_and_shows_save_failed_notice()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var ui = new HoldableDispatcher();
+        var firstSaved = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var call = 0;
+        rig.Host.SetSettingsInterceptor = async (_, apply) =>
+        {
+            var n = Interlocked.Increment(ref call);
+            if (n == 1)
+            {
+                var result = await apply().ConfigureAwait(false);
+                ui.Hold = true;
+                firstSaved.TrySetResult();
+                return result;
+            }
+            if (n == 2)
+            {
+                throw new HostUnavailableException();
+            }
+            return await apply().ConfigureAwait(false);
+        };
+
+        using var vm = new SettingsViewModel(rig.Shell, ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 0 };
+        await vm.LoadAsync();
+
+        // 1. First apply succeeds on the host, then queues its Post on the UI dispatcher.
+        vm.CeilingValue = 60;
+        await firstSaved.Task;
+        for (var i = 0; i < 100 && ui.PendingCount < 2; i++) await Task.Delay(10);
+
+        // 2. Before the first Post executes, user edits a second performance field and that second apply fails.
+        vm.EaseOffBattery = false;
+        for (var i = 0; i < 100 && ui.PendingCount < 4; i++) await Task.Delay(10);
+
+        // 3. Flush queued UI Posts: the stale first Post must NOT clear EaseOff's dirty flag.
+        ui.Hold = false;
+        ui.FlushAll();
+
+        Assert.Equal("Vm_SaveFailed", vm.PerformanceMessage);
+        Assert.Equal(SettingsViewModel.MessageError, vm.PerformanceMessageKind);
+        Assert.DoesNotContain(EaseOffReasons.Battery, vm.Build().EaseOff);
+
+        // 4. Subsequent unrelated save must still persist the dirty EaseOff edit.
+        vm.NotifyDownloads = false;
+        await WaitForSavesAsync(rig, 2);
+        Assert.DoesNotContain(EaseOffReasons.Battery, rig.Host.SavedSettings[^1].EaseOff);
+    }
+
+    [Fact]
+    public async Task Earlier_unrelated_save_clears_only_fields_it_carried_when_newer_perf_edit_fails_after_delay()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var call = 0;
+        var secondAttemptFailed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        rig.Host.SetSettingsInterceptor = async (_, apply) =>
+        {
+            var n = Interlocked.Increment(ref call);
+            if (n == 2)
+            {
+                secondAttemptFailed.TrySetResult();
+                throw new HostUnavailableException();
+            }
+            return await apply().ConfigureAwait(false);
+        };
+
+        using var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 80 };
+        await vm.LoadAsync();
+
+        // 1. Unrelated save completes immediately (carries no performance edits).
+        vm.IdleIndex = SettingsViewModel.FiveMinutesIndex;
+        // 2. Immediately make a performance edit whose apply waits for the debounce delay and then fails.
+        vm.CeilingValue = 65;
+
+        await secondAttemptFailed.Task;
+        await Task.Delay(30);
+
+        Assert.Equal("Vm_SaveFailed", vm.PerformanceMessage);
+        Assert.Equal(SettingsViewModel.MessageError, vm.PerformanceMessageKind);
+        Assert.Equal(65, vm.Build().CpuCeilingPercent);
+
+        // 3. Subsequent save must persist the dirty CPU ceiling.
+        vm.NotifyDownloads = false;
+        await WaitForSavesAsync(rig, 2);
+        Assert.Equal(65, rig.Host.SavedSettings[^1].CpuCeilingPercent);
+    }
+
+    [Fact]
+    public void Settings_notice_bars_keep_text_selectable()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "src", "PortalAIHost.App")))
+        {
+            dir = dir.Parent;
+        }
+        Assert.NotNull(dir);
+
+        var speedXaml = File.ReadAllText(Path.Combine(dir.FullName, "src", "PortalAIHost.App", "Pages", "Settings", "SpeedSettings.xaml"));
+        var pageXaml = File.ReadAllText(Path.Combine(dir.FullName, "src", "PortalAIHost.App", "Pages", "SettingsPage.xaml"));
+        Assert.Contains("x:Name=\"PerformanceResultBar\"", speedXaml, StringComparison.Ordinal);
+        Assert.Contains("Text=\"{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}\"", speedXaml, StringComparison.Ordinal);
+        Assert.Contains("x:Name=\"ResultBar\"", pageXaml, StringComparison.Ordinal);
+        Assert.Contains("Text=\"{x:Bind ViewModel.Message, Mode=OneWay}\"", pageXaml, StringComparison.Ordinal);
+        Assert.Contains("IsTextSelectionEnabled=\"True\"", speedXaml, StringComparison.Ordinal);
+        Assert.Contains("IsTextSelectionEnabled=\"True\"", pageXaml, StringComparison.Ordinal);
+    }
 }

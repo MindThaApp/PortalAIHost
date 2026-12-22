@@ -64,8 +64,17 @@
             <InfoBar
                 x:Name="ResultBar"
                 IsOpen="{x:Bind ViewModel.HasPageMessage, Mode=OneWay}"
-                Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-                IsClosable="False" />
+                IsClosable="False"
+                AutomationProperties.LiveSetting="Polite"
+                AutomationProperties.Name="{x:Bind ViewModel.Message, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock
+                        Text="{x:Bind ViewModel.Message, Mode=OneWay}"
+                        TextWrapping="Wrap"
+                        IsTextSelectionEnabled="True"
+                        Margin="0,0,0,12" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <ContentControl x:Name="HomeHost" HorizontalContentAlignment="Stretch" IsTabStop="False" />
 

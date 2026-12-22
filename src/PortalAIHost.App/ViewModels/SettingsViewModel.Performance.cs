@@ -734,36 +734,135 @@ public sealed partial class SettingsViewModel
 
     // ---- apply --------------------------------------------------------------------------------
 
+    private sealed record SaveCandidate(
+        long Version,
+        HostSettings Settings,
+        IReadOnlySet<PerfField> CarriedPerfFields,
+        SavedPerformanceState PerfSnapshot);
+
+    private SaveCandidate CaptureSaveCandidate(string? folder = null) =>
+        new(
+            Interlocked.Increment(ref _saveVersion),
+            Build(folder),
+            new HashSet<PerfField>(_perfDirty),
+            CloneSavedPerf(_savedPerf));
+
+    private void AdoptSaveCandidate(SaveCandidate candidate)
+    {
+        _current = candidate.Settings;
+        foreach (var field in candidate.CarriedPerfFields)
+        {
+            if (PerfFieldMatches(field, _savedPerf, candidate.PerfSnapshot))
+            {
+                _perfDirty.Remove(field);
+            }
+        }
+    }
+
+    private Task<T> OnUiAsync<T>(Func<T> func)
+    {
+        var tcs = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _ui.Post(() =>
+        {
+            try { tcs.TrySetResult(func()); }
+            catch (Exception ex) { tcs.TrySetException(ex); }
+        });
+        return tcs.Task;
+    }
+
+    private static SavedPerformanceState CloneSavedPerf(SavedPerformanceState s) => new()
+    {
+        Preset = s.Preset,
+        MemoryLimitBytes = s.MemoryLimitBytes,
+        KeepFreeBytes = s.KeepFreeBytes,
+        Compute = s.Compute,
+        GpuMemoryLimitBytes = s.GpuMemoryLimitBytes,
+        CpuThreads = s.CpuThreads,
+        Priority = s.Priority,
+        CpuCeilingPercent = s.CpuCeilingPercent,
+        EaseOff = [.. s.EaseOff],
+        ContextTokensOverride = s.ContextTokensOverride,
+        ParallelSlotsOverride = s.ParallelSlotsOverride,
+        BatchPauseOnBattery = s.BatchPauseOnBattery,
+        BatchPauseWhenGpuBusy = s.BatchPauseWhenGpuBusy,
+        BatchOvernightOnly = s.BatchOvernightOnly,
+        PauseMediaWhileGaming = s.PauseMediaWhileGaming,
+        BatchOvernightStartHour = s.BatchOvernightStartHour,
+        BatchOvernightEndHour = s.BatchOvernightEndHour,
+    };
+
+    private static bool PerfFieldMatches(PerfField field, SavedPerformanceState current, SavedPerformanceState snapshot) => field switch
+    {
+        PerfField.Preset => string.Equals(current.Preset, snapshot.Preset, StringComparison.OrdinalIgnoreCase),
+        PerfField.MemoryLimit => current.MemoryLimitBytes == snapshot.MemoryLimitBytes,
+        PerfField.KeepFree => current.KeepFreeBytes == snapshot.KeepFreeBytes,
+        PerfField.Compute => string.Equals(current.Compute, snapshot.Compute, StringComparison.OrdinalIgnoreCase),
+        PerfField.GpuMemoryLimit => current.GpuMemoryLimitBytes == snapshot.GpuMemoryLimitBytes,
+        PerfField.CpuThreads => current.CpuThreads == snapshot.CpuThreads,
+        PerfField.Priority => string.Equals(current.Priority, snapshot.Priority, StringComparison.OrdinalIgnoreCase),
+        PerfField.CpuCeiling => current.CpuCeilingPercent == snapshot.CpuCeilingPercent,
+        PerfField.EaseOff => current.EaseOff.SequenceEqual(snapshot.EaseOff, StringComparer.Ordinal),
+        PerfField.ContextTokens => current.ContextTokensOverride == snapshot.ContextTokensOverride,
+        PerfField.ParallelSlots => current.ParallelSlotsOverride == snapshot.ParallelSlotsOverride,
+        PerfField.BatchPauseOnBattery => current.BatchPauseOnBattery == snapshot.BatchPauseOnBattery,
+        PerfField.BatchPauseWhenGpuBusy => current.BatchPauseWhenGpuBusy == snapshot.BatchPauseWhenGpuBusy,
+        PerfField.BatchOvernightOnly => current.BatchOvernightOnly == snapshot.BatchOvernightOnly,
+        PerfField.PauseMediaWhileGaming => current.PauseMediaWhileGaming == snapshot.PauseMediaWhileGaming,
+        PerfField.BatchOvernightStartHour => current.BatchOvernightStartHour == snapshot.BatchOvernightStartHour,
+        PerfField.BatchOvernightEndHour => current.BatchOvernightEndHour == snapshot.BatchOvernightEndHour,
+        _ => false,
+    };
+
     private async Task ApplyPerformanceSoonAsync()
     {
-        var version = Interlocked.Increment(ref _perfVersion);
-        var candidate = Build();
+        var perfVersion = Interlocked.Increment(ref _perfVersion);
+        SaveCandidate? candidate = PerformanceApplyDelayMs <= 0 ? CaptureSaveCandidate() : null;
         try
         {
-            if (PerformanceApplyDelayMs > 0) await Task.Delay(PerformanceApplyDelayMs).ConfigureAwait(false);
-            if (version != Volatile.Read(ref _perfVersion)) return; // moved again: the later change wins
+            if (PerformanceApplyDelayMs > 0)
+            {
+                await Task.Delay(PerformanceApplyDelayMs).ConfigureAwait(false);
+                if (perfVersion != Volatile.Read(ref _perfVersion)) return; // moved again: the later change wins
+                candidate = await OnUiAsync(() => perfVersion == Volatile.Read(ref _perfVersion) ? CaptureSaveCandidate() : null).ConfigureAwait(false);
+            }
+
+            if (candidate is null || perfVersion != Volatile.Read(ref _perfVersion)) return;
 
             // The fit line first, then the same settings are applied.
-            var preview = await _shell.Host.GetPerformanceAsync(candidate).ConfigureAwait(false);
-            if (version != Volatile.Read(ref _perfVersion)) return;
-            _ui.Post(() => ShowFit(preview));
-
-            var saved = await _shell.Host.SetSettingsAsync(candidate).ConfigureAwait(false);
-            if (version != Volatile.Read(ref _perfVersion)) return;
+            var preview = await _shell.Host.GetPerformanceAsync(candidate.Settings).ConfigureAwait(false);
+            if (perfVersion != Volatile.Read(ref _perfVersion)) return;
             _ui.Post(() =>
             {
-                _current = candidate;
-                _perfDirty.Clear();
+                if (candidate.Version == Volatile.Read(ref _saveVersion))
+                {
+                    ShowFit(preview);
+                }
+            });
+
+            var saved = await _shell.Host.SetSettingsAsync(candidate.Settings).ConfigureAwait(false);
+            if (perfVersion != Volatile.Read(ref _perfVersion)) return;
+            _ui.Post(() =>
+            {
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                AdoptSaveCandidate(candidate);
                 SayPerformance(ResultText(saved, preview), saved.PerformanceReloaded?.Unloaded.Count > 0 ? MessageWarning : MessageSuccess);
             });
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => SayPerformance(_s.Get("Vm_SaveFailed"), MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate is not null && candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(_s.Get("Vm_SaveFailed"), MessageError);
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => SayPerformance(ex.Message, MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate is not null && candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(ex.Message, MessageError);
+            });
         }
     }
 
@@ -787,6 +886,7 @@ public sealed partial class SettingsViewModel
     {
         if (_perf is null) return;
         Interlocked.Increment(ref _perfVersion); // drop any pending change
+        var saveVersion = Interlocked.Increment(ref _saveVersion);
         var defaults = Build();
         defaults.Preset = PerformancePresets.Balanced;
         defaults.MemoryLimitBytes = null;
@@ -815,6 +915,7 @@ public sealed partial class SettingsViewModel
             var view = await _shell.Host.GetPerformanceAsync().ConfigureAwait(false);
             _ui.Post(() =>
             {
+                if (saveVersion != Volatile.Read(ref _saveVersion)) return;
                 _current = defaults;
                 _perfDirty.Clear();
                 SyncBatchPerformanceBaseline(defaults);
@@ -833,11 +934,19 @@ public sealed partial class SettingsViewModel
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => SayPerformance(_s.Get("Vm_SaveFailed"), MessageError));
+            _ui.Post(() =>
+            {
+                if (saveVersion != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(_s.Get("Vm_SaveFailed"), MessageError);
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => SayPerformance(ex.Message, MessageError));
+            _ui.Post(() =>
+            {
+                if (saveVersion != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(ex.Message, MessageError);
+            });
         }
     }
 
@@ -851,31 +960,39 @@ public sealed partial class SettingsViewModel
         ContextChoiceIndex = 0;
         ParallelChoiceIndex = 0;
         _perfLoading = false;
-        var next = Build();
-        next.ContextTokensOverride = null;
-        next.ParallelSlotsOverride = null;
         _savedPerf.ContextTokensOverride = null;
         _savedPerf.ParallelSlotsOverride = null;
-        _perfDirty.Remove(PerfField.ContextTokens);
-        _perfDirty.Remove(PerfField.ParallelSlots);
+        _perfDirty.Add(PerfField.ContextTokens);
+        _perfDirty.Add(PerfField.ParallelSlots);
+        var candidate = CaptureSaveCandidate();
+        var next = candidate.Settings;
         try
         {
             var saved = await _shell.Host.SetSettingsAsync(next).ConfigureAwait(false);
             var view = await _shell.Host.GetPerformanceAsync().ConfigureAwait(false);
             _ui.Post(() =>
             {
-                _current = next;
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                AdoptSaveCandidate(candidate);
                 ShowPerformance(view);
                 SayPerformance(ResultText(saved, view), MessageSuccess);
             });
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => SayPerformance(_s.Get("Vm_SaveFailed"), MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(_s.Get("Vm_SaveFailed"), MessageError);
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => SayPerformance(ex.Message, MessageError));
+            _ui.Post(() =>
+            {
+                if (candidate.Version != Volatile.Read(ref _saveVersion)) return;
+                SayPerformance(ex.Message, MessageError);
+            });
         }
     }
 }

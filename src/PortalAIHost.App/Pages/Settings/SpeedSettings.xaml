@@ -19,8 +19,17 @@
                     <InfoBar
                         x:Name="PerformanceResultBar"
                         IsOpen="{x:Bind ViewModel.HasPerformanceMessage, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
-                        IsClosable="False" />
+                        IsClosable="False"
+                        AutomationProperties.LiveSetting="Polite"
+                        AutomationProperties.Name="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}">
+                        <InfoBar.Content>
+                            <TextBlock
+                                Text="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
+                                TextWrapping="Wrap"
+                                IsTextSelectionEnabled="True"
+                                Margin="0,0,0,12" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ComboBox
                         x:Name="Anchor_preset" x:Uid="SettingsPreset"
                         ItemsSource="{x:Bind ViewModel.PresetChoices}"
