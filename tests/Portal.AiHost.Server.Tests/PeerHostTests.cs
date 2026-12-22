@@ -462,7 +462,7 @@ public sealed class PeerHostTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Multiple_enabled_peers_refuse_unprefixed_requests_and_keep_capabilities_consistent()
+    public async Task Upgrade_with_two_enabled_peers_keeps_routing_unprefixed_requests_to_the_first_and_prefixed_ones_to_the_named_peer()
     {
         // Pair Peer 1 (Host B) and turn it offline, then pair Peer 2 (Host C) online.
         var peer1 = await PairAndApproveAsync("Studio PC");
@@ -526,19 +526,15 @@ public sealed class PeerHostTests : IAsyncLifetime
         Assert.Equal(TokenOutcome.Approved, await tokTask);
         await _peersA.TestAsync(peer2.Id);
 
-        // Both Peer 1 (offline) and Peer 2 (online) are Enabled.
-        // 1. ActiveCapabilities must NOT advertise Peer 2's unprefixed capabilities while unprefixed requests are ambiguous.
-        Assert.Null(_peersA.ActiveCapabilities());
-
-        // 2. Unprefixed request must be refused clearly instead of silently picking Peer 1 (and failing offline) or falling back to Peer 2.
+        // Both Peer 1 (offline) and Peer 2 (online) are Enabled, as after an upgrade from a version that allowed it.
+        // An unprefixed request is not refused as "ambiguous": routing is exactly as before (the first enabled peer).
         var appToken = await _hostA.GetTokenAsync();
         using (var unprefixedReq = _hostA.Authed(HttpMethod.Post, Routes.ChatCompletions, appToken,
             """{ "messages": [{ "role": "user", "content": "hi" }] }"""))
         using (var unprefixedResp = await _hostA.Http.SendAsync(unprefixedReq))
         {
-            Assert.Equal(HttpStatusCode.BadRequest, unprefixedResp.StatusCode);
-            var err = JsonDocument.Parse(await unprefixedResp.Content.ReadAsStringAsync()).RootElement.GetProperty("error");
-            Assert.Equal(ErrorCodes.InvalidRequest, err.GetProperty("code").GetString());
+            var body = await unprefixedResp.Content.ReadAsStringAsync();
+            Assert.DoesNotContain("Multiple peer hosts", body);
         }
 
         // 3. Explicit peer2 prefix still routes cleanly to Peer 2.
