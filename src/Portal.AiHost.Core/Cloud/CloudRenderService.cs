@@ -634,11 +634,24 @@ public sealed class CloudRenderService
     /// <summary>Runs <paramref name="action"/> only while no cloud job runs, and no job can start meanwhile; false when one runs.</summary>
     public bool RunWhileIdle(Action action) => _spend.TryWhileIdle(action);
 
-    /// <summary>Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is touched while it runs.</summary>
-    public bool RecheckLedger() => _spend.TryWhileIdle(() =>
+    /// <summary>
+    /// Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is
+    /// touched while it runs. A shared record another program holds locked is tried again a few times; the waits between tries
+    /// happen outside the spend gate, so they never hold up anything that needs it.
+    /// </summary>
+    public bool RecheckLedger()
     {
-        _spend.Reload();
-        _o.Budget?.Reload();
-        SettleOwedToMonth();
-    });
+        for (var attempt = 1; ; attempt++)
+        {
+            var idle = _spend.TryWhileIdle(() =>
+            {
+                _spend.Reload();
+                _o.Budget?.Reload();
+                SettleOwedToMonth();
+            });
+            if (!idle) return false;
+            if (_o.Budget?.UnusableReason != "locked" || attempt >= 3) return true;
+            Thread.Sleep(TimeSpan.FromMilliseconds(150));
+        }
+    }
 }

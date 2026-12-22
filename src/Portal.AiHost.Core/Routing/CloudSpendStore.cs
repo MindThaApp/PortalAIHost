@@ -24,8 +24,11 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
     {
         _path = Path.Combine(Path.GetFullPath(dataDirectory), FileName);
         _now = now ?? (() => DateTimeOffset.UtcNow);
-        _state = Load(_path);
+        _state = Load(_path, ReadAttempts);
     }
+
+    private const int ReadAttempts = 3;
+    private static readonly TimeSpan ReadRetryDelay = TimeSpan.FromMilliseconds(150);
 
     /// <summary>Why the file could not be used (locked, newer version, damaged), or null when it is in use. While set, nothing is ever written to the file.</summary>
     public string? UnusableReason { get; private set; }
@@ -33,12 +36,15 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
     /// <summary>False while the policy, cap and spend record cannot be trusted: cloud sends must be refused then.</summary>
     public bool LedgerUsable => UnusableReason is null;
 
-    /// <summary>Reads the file again (the owner closed what locked it, or restored it).</summary>
+    /// <summary>
+    /// Reads the file again (the owner closed what locked it, or restored it). One attempt, never a wait: callers may hold the
+    /// cloud spend gate. A caller that wants to try a locked file again waits outside that gate (see <see cref="ReloadIfIdle"/>).
+    /// </summary>
     public void Reload()
     {
         lock (_gate)
         {
-            _state = Load(_path);
+            _state = Load(_path, 1);
         }
 
         Changed?.Invoke();
@@ -52,18 +58,24 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
     /// </summary>
     public Func<Action, bool>? IdleGate { get; set; }
 
-    /// <summary>Reads the file again if no cloud job is running; false (and nothing read) while one runs.</summary>
+    /// <summary>
+    /// Reads the file again if no cloud job is running; false (and nothing read) while one runs. A locked file is tried again a few
+    /// times, waiting between tries outside the gate, so no cloud job start is held up by the wait.
+    /// </summary>
     public bool ReloadIfIdle()
     {
-        var gate = IdleGate;
-        if (gate is null)
+        for (var attempt = 1; ; attempt++)
         {
-            Reload();
-            return true;
+            var gate = IdleGate;
+            if (gate is null) Reload();
+            else if (!gate(Reload)) return false;
+            if (!IsLockedNow || attempt >= ReadAttempts) return true;
+            Thread.Sleep(ReadRetryDelay);
         }
-
-        return gate(Reload);
     }
+
+    /// <summary>True when the last read found the file locked (another program holds it): worth trying again shortly.</summary>
+    private bool IsLockedNow => UnusableReason == "locked";
 
     public RoutingPolicy Policy
     {
@@ -202,7 +214,7 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         }
     }
 
-    private RoutingStateFile Load(string path)
+    private RoutingStateFile Load(string path, int attempts)
     {
         try
         {
@@ -214,7 +226,7 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
             }
 
             if (info.Length > 256 * 1024) return Unusable(path, "too large");
-            var s = JsonSerializer.Deserialize(ReadWithRetry(path), RoutingJsonContext.Default.RoutingStateFile);
+            var s = JsonSerializer.Deserialize(ReadWithRetry(path, attempts), RoutingJsonContext.Default.RoutingStateFile);
             if (s is null || s.MonthlyCap <= 0m || s.SchemaVersion < 1) return Unusable(path, "damaged");
             if (s.SchemaVersion > 1) return Unusable(path, "newer version");
             s.Spend ??= new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
@@ -233,7 +245,7 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         }
     }
 
-    private static byte[] ReadWithRetry(string path)
+    private static byte[] ReadWithRetry(string path, int attempts)
     {
         for (var attempt = 1; ; attempt++)
         {
@@ -241,9 +253,9 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
             {
                 return File.ReadAllBytes(path);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < 3)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < attempts)
             {
-                Thread.Sleep(150);
+                Thread.Sleep(ReadRetryDelay);
             }
         }
     }
