@@ -268,4 +268,35 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(job, rig.Service.Settings.MaxJobUsd);
         Assert.Equal(day, new CloudRenderStore(rig.Root).Snapshot().MaxDayUsd);
     }
+
+    [Fact]
+    public void Reading_a_locked_routing_record_never_sleeps_while_holding_the_spend_gate()
+    {
+        using var rig = new CloudRig(); // only its temp folder is used
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        Assert.True(routing.SetMonthlyCap(10)); // the file exists
+        var held = new List<TimeSpan>();
+        routing.IdleGate = action =>
+        {
+            var sw = Stopwatch.StartNew();
+            action();
+            held.Add(sw.Elapsed);
+            return true;
+        };
+        var path = Path.Combine(rig.Root, Portal.AiHost.Core.Routing.CloudSpendStore.FileName);
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.True(routing.ReloadIfIdle());
+            Assert.Equal("locked", routing.UnusableReason);
+
+            var direct = Stopwatch.StartNew();
+            routing.Reload(); // what "Check again" on the cloud card runs inside the spend gate
+            Assert.True(direct.Elapsed < TimeSpan.FromMilliseconds(120), $"a reload held its caller for {direct.Elapsed.TotalMilliseconds} ms");
+        }
+
+        Assert.True(held.Count >= 2, "a locked file is tried again, outside the gate");
+        Assert.All(held, h => Assert.True(h < TimeSpan.FromMilliseconds(120), $"the gate was held for {h.TotalMilliseconds} ms"));
+        Assert.True(routing.ReloadIfIdle());
+        Assert.True(routing.LedgerUsable);
+    }
 }
