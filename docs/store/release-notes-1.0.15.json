@@ -1,0 +1,22 @@
+{
+  "en-us": "Fixes settings such as appearance, language, model profiles and your crash-report choice being reset if the settings file could not be read at start.",
+  "ar-sa": "إصلاح إعادة ضبط إعدادات مثل المظهر واللغة وملفات النماذج واختيارك لتقارير الأعطال عند تعذّر قراءة ملف الإعدادات عند البدء.",
+  "de-de": "Behoben: Einstellungen wie Darstellung, Sprache, Modellprofile und Ihre Wahl zu Absturzberichten wurden zurückgesetzt, wenn die Einstellungsdatei beim Start nicht gelesen werden konnte.",
+  "es-es": "Corregido: ajustes como la apariencia, el idioma, los perfiles de modelo y tu elección de informes de fallos se restablecían si el archivo de configuración no se podía leer al iniciar.",
+  "fr-fr": "Corrigé : des réglages tels que l’apparence, la langue, les profils de modèle et votre choix pour les rapports de plantage étaient réinitialisés si le fichier de paramètres n’était pas lisible au démarrage.",
+  "hi-in": "ठीक किया गया: शुरू होते समय सेटिंग फ़ाइल न पढ़ी जा सकने पर दिखावट, भाषा, मॉडल प्रोफ़ाइल और क्रैश रिपोर्ट का आपका चुनाव जैसी सेटिंग रीसेट हो जाती थीं।",
+  "id-id": "Diperbaiki: pengaturan seperti tampilan, bahasa, profil model, dan pilihan laporan error Anda kembali ke awal jika file pengaturan tidak dapat dibaca saat mulai.",
+  "it-it": "Corretto: impostazioni come aspetto, lingua, profili dei modelli e la tua scelta sui rapporti di arresto venivano reimpostate se il file delle impostazioni non poteva essere letto all’avvio.",
+  "ja-jp": "修正: 起動時に設定ファイルを読み取れなかった場合に、外観、言語、モデル プロファイル、クラッシュ レポートの選択などの設定がリセットされることがありました。",
+  "ko-kr": "수정됨: 시작할 때 설정 파일을 읽을 수 없으면 모양, 언어, 모델 프로필, 크래시 보고서 선택 같은 설정이 초기화되던 문제를 해결했습니다.",
+  "nl-nl": "Opgelost: instellingen zoals uiterlijk, taal, modelprofielen en uw keuze voor crashrapporten werden gereset als het instellingenbestand bij het starten niet kon worden gelezen.",
+  "pl-pl": "Naprawiono: ustawienia, takie jak wygląd, język, profile modeli i wybór dotyczący raportów o awariach, były resetowane, gdy nie można było odczytać pliku ustawień przy uruchomieniu.",
+  "pt-br": "Corrigido: configurações como aparência, idioma, perfis de modelo e sua escolha sobre relatórios de falhas eram redefinidas se o arquivo de configurações não pudesse ser lido na inicialização.",
+  "ru-ru": "Исправлено: настройки, такие как оформление, язык, профили моделей и ваш выбор по отчётам о сбоях, сбрасывались, если файл настроек не удавалось прочитать при запуске.",
+  "sv-se": "Åtgärdat: inställningar som utseende, språk, modellprofiler och ditt val för kraschrapporter återställdes om inställningsfilen inte kunde läsas vid start.",
+  "th-th": "แก้ไขแล้ว: การตั้งค่า เช่น รูปลักษณ์ ภาษา โปรไฟล์โมเดล และตัวเลือกรายงานข้อขัดข้อง ถูกรีเซ็ตเมื่ออ่านไฟล์การตั้งค่าไม่ได้ตอนเริ่มต้น",
+  "tr-tr": "Düzeltildi: ayar dosyası başlangıçta okunamazsa görünüm, dil, model profilleri ve kilitlenme raporu tercihiniz gibi ayarlar sıfırlanıyordu.",
+  "vi-vn": "Đã sửa: các cài đặt như giao diện, ngôn ngữ, hồ sơ mô hình và lựa chọn báo cáo sự cố của bạn bị đặt lại nếu không đọc được tệp cài đặt khi khởi động.",
+  "zh-hans-cn": "已修复：如果启动时无法读取设置文件，外观、语言、模型配置文件以及崩溃报告选择等设置会被重置。",
+  "zh-hant-tw": "已修正：若啟動時無法讀取設定檔，外觀、語言、模型設定檔及當機報告選擇等設定會被重設。"
+}
