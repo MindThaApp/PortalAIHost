@@ -15,7 +15,17 @@ public sealed class CardGrid : Panel
 
     public int MaxColumns { get; set; } = 2;
 
-    public double Spacing { get; set; } = 12;
+    /// <summary>A dependency property so XAML can bind it (a binding to a plain CLR property throws when the page loads).</summary>
+    public static readonly DependencyProperty SpacingProperty = DependencyProperty.Register(
+        nameof(Spacing), typeof(double), typeof(CardGrid), new PropertyMetadata(12d, OnSpacingChanged));
+
+    public double Spacing
+    {
+        get => (double)GetValue(SpacingProperty);
+        set => SetValue(SpacingProperty, value);
+    }
+
+    private static void OnSpacingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((Panel)d).InvalidateMeasure();
 
     private int Columns(double width)
     {
@@ -28,6 +38,7 @@ public sealed class CardGrid : Panel
     {
         var columns = Columns(available.Width);
         var cell = double.IsInfinity(available.Width) ? double.PositiveInfinity : (available.Width - Spacing * (columns - 1)) / columns;
+        foreach (var child in Children) child.Measure(new Size(cell, double.PositiveInfinity)); // collapsed ones too: one shown later must not stay 0x0
         var visible = Children.Where(c => c.Visibility == Visibility.Visible).ToList();
         double height = 0;
         for (var row = 0; row * columns < visible.Count; row++)
@@ -69,15 +80,25 @@ public sealed class CardGrid : Panel
 /// <summary>Chips side by side, wrapping onto the next line when the width runs out.</summary>
 public sealed class ChipWrap : Panel
 {
-    public double Spacing { get; set; } = 8;
+    /// <summary>A dependency property so XAML can bind it (a binding to a plain CLR property throws when the page loads).</summary>
+    public static readonly DependencyProperty SpacingProperty = DependencyProperty.Register(
+        nameof(Spacing), typeof(double), typeof(ChipWrap), new PropertyMetadata(8d, OnSpacingChanged));
+
+    public double Spacing
+    {
+        get => (double)GetValue(SpacingProperty);
+        set => SetValue(SpacingProperty, value);
+    }
+
+    private static void OnSpacingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((Panel)d).InvalidateMeasure();
 
     protected override Size MeasureOverride(Size available)
     {
         double x = 0, y = 0, rowHeight = 0, widest = 0;
         foreach (var child in Children)
         {
+            child.Measure(new Size(available.Width, double.PositiveInfinity)); // collapsed ones too: one shown later must not stay 0x0
             if (child.Visibility != Visibility.Visible) continue;
-            child.Measure(new Size(available.Width, double.PositiveInfinity));
             var size = child.DesiredSize;
             if (x > 0 && x + size.Width > available.Width)
             {
