@@ -15,7 +15,17 @@ public sealed class CardGrid : Panel
 
     public int MaxColumns { get; set; } = 2;
 
-    public double Spacing { get; set; } = 12;
+    /// <summary>A dependency property so XAML can bind it (a binding to a plain CLR property throws when the page loads).</summary>
+    public static readonly DependencyProperty SpacingProperty = DependencyProperty.Register(
+        nameof(Spacing), typeof(double), typeof(CardGrid), new PropertyMetadata(12d, OnSpacingChanged));
+
+    public double Spacing
+    {
+        get => (double)GetValue(SpacingProperty);
+        set => SetValue(SpacingProperty, value);
+    }
+
+    private static void OnSpacingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((Panel)d).InvalidateMeasure();
 
     private int Columns(double width)
     {
@@ -69,7 +79,17 @@ public sealed class CardGrid : Panel
 /// <summary>Chips side by side, wrapping onto the next line when the width runs out.</summary>
 public sealed class ChipWrap : Panel
 {
-    public double Spacing { get; set; } = 8;
+    /// <summary>A dependency property so XAML can bind it (a binding to a plain CLR property throws when the page loads).</summary>
+    public static readonly DependencyProperty SpacingProperty = DependencyProperty.Register(
+        nameof(Spacing), typeof(double), typeof(ChipWrap), new PropertyMetadata(8d, OnSpacingChanged));
+
+    public double Spacing
+    {
+        get => (double)GetValue(SpacingProperty);
+        set => SetValue(SpacingProperty, value);
+    }
+
+    private static void OnSpacingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((Panel)d).InvalidateMeasure();
 
     protected override Size MeasureOverride(Size available)
     {
