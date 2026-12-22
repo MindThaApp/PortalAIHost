@@ -25,14 +25,23 @@ public class PanelBindingTests
     {
         var app = AppDir();
         var code = File.ReadAllText(Path.Combine(app, "Controls", "CardGrid.cs"));
+        var start = code.IndexOf("class " + panel, StringComparison.Ordinal);
+        Assert.True(start >= 0, panel + " not found");
+        var next = code.IndexOf("\npublic ", start + 10, StringComparison.Ordinal);
+        var body = next < 0 ? code[start..] : code[start..next];
+
+        // Properties the panel declares itself (inherited ones such as Margin are already dependency properties).
+        var declared = Regex.Matches(body, @"public\s+(?!static)[\w<>?]+\s+(\w+)\s*(?:\{|=>)").Select(m => m.Groups[1].Value).ToHashSet();
         var bound = new HashSet<string>();
         foreach (var file in Directory.EnumerateFiles(app, "*.xaml", SearchOption.AllDirectories))
         {
-            foreach (Match m in Regex.Matches(File.ReadAllText(file), @"<ctl:" + panel + @"\b[^>]*?\s(\w+)=""\{(?:Binding|x:Bind|StaticResource|ThemeResource)"))
-                bound.Add(m.Groups[1].Value);
+            foreach (Match element in Regex.Matches(File.ReadAllText(file), @"<ctl:" + panel + @"\b[^>]*>"))
+                foreach (Match attr in Regex.Matches(element.Value, @"\s(\w+)=""\{(?:Binding|x:Bind|StaticResource|ThemeResource)"))
+                    bound.Add(attr.Groups[1].Value);
         }
 
-        foreach (var name in bound)
-            Assert.Matches(@"class " + panel + @"\b[\s\S]*?DependencyProperty\.Register\(\s*nameof\(" + name + @"\)[\s\S]*?typeof\(" + panel + @"\)", code);
+        foreach (var name in bound.Where(declared.Contains))
+            Assert.Matches(@"DependencyProperty\.Register\(\s*nameof\(" + name + @"\)", body);
+        Assert.Contains("Spacing", declared); // the property the pages bind: keeps this test honest if the scan finds nothing
     }
 }
