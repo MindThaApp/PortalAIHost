@@ -4,6 +4,17 @@ using Xunit;
 
 namespace PortalAIHost.App.Tests;
 
+/// <summary>
+/// DensityPreference is one process-wide value that every SettingsViewModel listens to, so these tests must not run
+/// at the same time as other tests that build a view model: the collection runs alone, after the parallel ones.
+/// </summary>
+[CollectionDefinition(Name, DisableParallelization = true)]
+public sealed class DensityPreferenceCollection
+{
+    public const string Name = "DensityPreference";
+}
+
+[Collection(DensityPreferenceCollection.Name)]
 public sealed class DensityTests : IDisposable
 {
     private readonly string _dir = Path.Combine(Path.GetTempPath(), "PortalAIHost.DensityTests-" + Guid.NewGuid().ToString("N"));
