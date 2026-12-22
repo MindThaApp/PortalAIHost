@@ -45,11 +45,12 @@ public sealed class SettingsStore<T>
     private readonly JsonTypeInfo<T> _typeInfo;
     private readonly Func<T> _defaults;
     private readonly ISettingsMigrator? _migrator;
+    private readonly Func<T, SettingsLoadState, JsonObject?, bool>? _postLoad;
     private readonly Lock _gate = new();
     private T _current;
 
     public SettingsStore(string path, JsonTypeInfo<T> typeInfo, int schemaVersion, Func<T> defaults,
-        ISettingsMigrator? migrator = null)
+        ISettingsMigrator? migrator = null, Func<T, SettingsLoadState, JsonObject?, bool>? postLoad = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
         ArgumentOutOfRangeException.ThrowIfLessThan(schemaVersion, 1);
@@ -58,6 +59,7 @@ public sealed class SettingsStore<T>
         SchemaVersion = schemaVersion;
         _defaults = defaults;
         _migrator = migrator;
+        _postLoad = postLoad;
         _current = defaults();
     }
 
@@ -71,6 +73,9 @@ public sealed class SettingsStore<T>
     public string FilePath => _path;
 
     public SettingsLoadState LoadState { get; private set; } = SettingsLoadState.Defaults;
+
+    /// <summary>True when loading fell back to a safe state (unreadable, damaged, newer schema, or missing safety value).</summary>
+    public bool FailClosedTriggered { get; private set; }
 
     /// <summary>Path of the backup made by the last load, if any.</summary>
     public string? LastBackupPath { get; private set; }
@@ -98,6 +103,7 @@ public sealed class SettingsStore<T>
             {
                 LoadState = SettingsLoadState.Defaults;
                 _current = _defaults();
+                FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, null) ?? false;
                 return _current;
             }
 
@@ -122,6 +128,7 @@ public sealed class SettingsStore<T>
                 // Locked or unreadable: use defaults in memory, refuse to save over the file.
                 LoadState = SettingsLoadState.Unavailable;
                 _current = _defaults();
+                FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, null) ?? true;
                 return _current;
             }
 
@@ -129,12 +136,13 @@ public sealed class SettingsStore<T>
             {
                 var root = JsonNode.Parse(raw) as JsonObject ?? throw new JsonException("Not an object.");
                 var version = root["schema_version"]?.GetValue<int>() ?? throw new JsonException("No schema_version.");
-                var settings = root["settings"] ?? throw new JsonException("No settings.");
+                var settings = root["settings"] as JsonObject ?? throw new JsonException("No settings object.");
 
                 if (version > SchemaVersion)
                 {
                     LoadState = SettingsLoadState.NewerSchema;
                     _current = _defaults();
+                    FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, settings) ?? true;
                     return _current;
                 }
 
@@ -147,19 +155,23 @@ public sealed class SettingsStore<T>
 
                     LastBackupPath = AtomicFile.CopyToUniqueBackup(_path,
                         Path.GetFileNameWithoutExtension(_path) + $".v{version}.bak");
+                    JsonNode migratedNode = settings;
                     for (var v = version; v < SchemaVersion; v++)
                     {
-                        settings = _migrator.Migrate(v, settings);
+                        migratedNode = _migrator.Migrate(v, migratedNode);
                     }
 
-                    _current = settings.Deserialize(_typeInfo) ?? _defaults();
-                    WriteLocked(_current);
+                    var migratedObj = migratedNode as JsonObject ?? throw new JsonException("Migrated settings is not an object.");
+                    _current = migratedObj.Deserialize(_typeInfo) ?? _defaults();
                     LoadState = SettingsLoadState.Migrated;
+                    FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, migratedObj) ?? false;
+                    WriteLocked(_current);
                     return _current;
                 }
 
                 _current = settings.Deserialize(_typeInfo) ?? _defaults();
                 LoadState = SettingsLoadState.Loaded;
+                FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, settings) ?? false;
                 return _current;
             }
             catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
@@ -176,6 +188,7 @@ public sealed class SettingsStore<T>
                 }
                 LoadState = SettingsLoadState.Corrupt;
                 _current = _defaults();
+                FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, null) ?? true;
                 return _current;
             }
         }
@@ -195,6 +208,7 @@ public sealed class SettingsStore<T>
 
             WriteLocked(settings);
             _current = settings;
+            FailClosedTriggered = false;
             if (LoadState == SettingsLoadState.Defaults || LoadState == SettingsLoadState.Corrupt)
             {
                 LoadState = SettingsLoadState.Loaded;
@@ -227,5 +241,28 @@ public static class HostSettingsFile
 
     public static SettingsStore<HostSettings> Create(string dataDirectory, ISettingsMigrator? migrator = null) =>
         new(Path.Combine(dataDirectory, FileName), AiHostJsonContext.Default.HostSettings, CurrentSchemaVersion,
-            static () => new HostSettings(), migrator);
+            static () => new HostSettings(), migrator, postLoad: FailClosedCrashReports);
+
+    private static bool FailClosedCrashReports(HostSettings settings, SettingsLoadState state, JsonObject? rawSettings)
+    {
+        if (state is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt)
+        {
+            settings.SendCrashReports = false;
+            return true;
+        }
+
+        if (state is SettingsLoadState.Loaded or SettingsLoadState.Migrated)
+        {
+            if (rawSettings is null
+                || !rawSettings.TryGetPropertyValue("send_crash_reports", out var node)
+                || node is not JsonValue value
+                || !value.TryGetValue<bool>(out _))
+            {
+                settings.SendCrashReports = false;
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

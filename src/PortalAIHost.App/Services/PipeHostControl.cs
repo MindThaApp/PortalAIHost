@@ -405,6 +405,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         UpgradeModelId = s.UpgradeModelId,
         UncleanExits = s.UncleanExits,
         StoreProblem = s.StoreProblem,
+        SettingsReadFailed = s.SettingsReadFailed,
     };
 
     // ---- plumbing -------------------------------------------------------------------------------

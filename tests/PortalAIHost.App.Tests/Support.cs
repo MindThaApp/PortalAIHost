@@ -50,7 +50,17 @@ internal sealed class MemoryState : IAppState
     public string? LastSeenVersion { get; private set; }
     public void MarkVersionSeen(string version) => LastSeenVersion = version;
     public bool SendCrashReports { get; private set; } = true;
-    public void SaveSendCrashReports(bool on) => SendCrashReports = on;
+    public bool CrashReportsReadFailed { get; private set; }
+    public void SimulateCrashReportsReadFailed()
+    {
+        SendCrashReports = false;
+        CrashReportsReadFailed = true;
+    }
+    public void SaveSendCrashReports(bool on)
+    {
+        SendCrashReports = on;
+        CrashReportsReadFailed = false;
+    }
     public IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => _profiles;
     public event Action? ModelProfilesChanged;
     public void SaveModelProfile(string capability, ModelProfileTier tier)

@@ -161,7 +161,8 @@ internal static class Program
 
         if (!paths.TestMode)
         {
-            CrashReporting.Start("host", typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", shell.Settings.Current.SendCrashReports);
+            CrashReporting.Start("host", typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
+                ShouldStartCrashReporting(shell.Settings.LoadState, shell.Settings.Current));
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
 
@@ -510,6 +511,12 @@ internal static class Program
 
         return stores;
     }
+
+    internal static bool ShouldStartCrashReporting(Portal.AiHost.Core.Settings.SettingsLoadState loadState, HostSettings settings) =>
+        loadState is Portal.AiHost.Core.Settings.SettingsLoadState.Defaults
+            or Portal.AiHost.Core.Settings.SettingsLoadState.Loaded
+            or Portal.AiHost.Core.Settings.SettingsLoadState.Migrated
+        && settings.SendCrashReports;
 
     /// <summary>Starts the window next to this exe; never in test mode.</summary>
     private static void OpenWindow(HostPaths paths, string? page, (int X, int Y)? trayPopup = null)

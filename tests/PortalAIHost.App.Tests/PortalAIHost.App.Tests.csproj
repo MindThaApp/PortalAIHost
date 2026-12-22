@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Portal.AiHost.Core\Portal.AiHost.Core.csproj" />
+    <ProjectReference Include="..\..\src\Portal.AiHost.CrashReports\Portal.AiHost.CrashReports.csproj" />
     <ProjectReference Include="..\..\src\Portal.AiHost.Models\Portal.AiHost.Models.csproj" />
     <ProjectReference Include="..\..\src\Portal.AppDirectory\Portal.AppDirectory.csproj" />
   </ItemGroup>

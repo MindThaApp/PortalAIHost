@@ -2541,6 +2541,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     /// <summary>Custom host status snapshot for UI tests (null builds the default fake status).</summary>
     public HostStatus? StatusOverride { get; set; }
 
+    /// <summary>Simulates unreadable/damaged host settings in UI tests.</summary>
+    public bool SettingsReadFailedOverride { get; set; }
+
     private HostSnapshot Snapshot()
     {
         lock (_gate)
@@ -2548,7 +2551,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             if (!_connected) return HostSnapshot.NoHost;
             if (StatusOverride is { } statusOverride)
             {
-                return new HostSnapshot(true, statusOverride, _safeMode);
+                return new HostSnapshot(true, statusOverride, _safeMode) { SettingsReadFailed = SettingsReadFailedOverride };
             }
             var active = _models.FirstOrDefault(m => m.Id == _activeId);
             var downloading = _downloads.Values.Any(d => d.State == "downloading");
@@ -2583,7 +2586,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                     Engines = [new EngineMemoryStatus { Slot = "chat", RamBytes = 19L << 30, VramBytes = 5L << 30 }],
                 } : null,
             };
-            return new HostSnapshot(true, status, _safeMode);
+            return new HostSnapshot(true, status, _safeMode) { SettingsReadFailed = SettingsReadFailedOverride };
         }
     }
 

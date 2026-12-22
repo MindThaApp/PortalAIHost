@@ -832,6 +832,8 @@ public sealed partial class HostShell : IAsyncDisposable
         UpgradeModelId = Models?.UpgradeModelId,
         OnBattery = SafeBattery(),
         StoreProblem = StoreProblem,
+        SettingsReadFailed = _settings.FailClosedTriggered
+            || _settings.LoadState is SettingsLoadState.Corrupt or SettingsLoadState.NewerSchema or SettingsLoadState.Unavailable,
     };
 
     // The window (not apps) also learns whether music and stems can run, for the Music card.

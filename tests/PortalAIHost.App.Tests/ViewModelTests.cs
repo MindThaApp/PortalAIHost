@@ -583,6 +583,70 @@ public class CrashReportChoiceTests
         await rig.Shell.SyncCrashReportsAsync();
         Assert.False((await rig.Host.GetSettingsAsync()).SendCrashReports);
     }
+
+    [Fact]
+    public async Task Unreadable_settings_show_honest_off_state_and_keep_toggle_usable()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        rig.State.SimulateCrashReportsReadFailed();
+        var applied = new List<bool>();
+        rig.Shell.CrashReportsApplier = applied.Add;
+        using var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs);
+
+        Assert.False(vm.SendCrashReports);
+        Assert.True(vm.CrashReportsReadFailed);
+        Assert.Equal("Vm_CrashReportsUnreadable", vm.CrashReportsReadFailedText);
+
+        // Even before LoadAsync or while Host settings are loaded, toggle stays OFF and usable.
+        await vm.LoadAsync();
+        Assert.False(vm.SendCrashReports);
+        Assert.True(vm.CrashReportsReadFailed);
+
+        // Choosing again clears the unreadable banner and applies at once.
+        vm.SendCrashReports = true;
+        await rig.Shell.SyncCrashReportsAsync();
+        Assert.Equal(new[] { true }, applied);
+        Assert.True(rig.State.SendCrashReports);
+        Assert.False(rig.State.CrashReportsReadFailed);
+        Assert.False(vm.CrashReportsReadFailed);
+        Assert.True((await rig.Host.GetSettingsAsync()).SendCrashReports);
+    }
+
+    [Fact]
+    public async Task Startup_sync_does_not_overwrite_host_when_app_settings_could_not_be_read()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Host.SetSettingsAsync(new HostSettings { SendCrashReports = true });
+        rig.State.SimulateCrashReportsReadFailed();
+
+        await rig.Shell.SyncCrashReportsAsync();
+
+        Assert.True((await rig.Host.GetSettingsAsync()).SendCrashReports);
+        Assert.False(rig.Shell.EffectiveSendCrashReports);
+    }
+
+    [Fact]
+    public async Task Host_settings_read_failed_snapshot_turns_crash_reports_off_until_user_chooses()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var applied = new List<bool>();
+        rig.Shell.CrashReportsApplier = applied.Add;
+        using var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs);
+
+        rig.Host.SettingsReadFailedOverride = true;
+        await rig.Shell.RefreshAsync();
+
+        Assert.True(rig.Shell.CrashReportsReadFailed);
+        Assert.False(rig.Shell.EffectiveSendCrashReports);
+        Assert.False(vm.SendCrashReports);
+        Assert.True(vm.CrashReportsReadFailed);
+        Assert.Equal(new[] { false }, applied);
+
+        vm.SendCrashReports = true;
+        Assert.False(vm.CrashReportsReadFailed);
+        Assert.True(rig.State.SendCrashReports);
+        Assert.Equal(new[] { false, true }, applied);
+    }
 }
 
 public class SettingsTests

@@ -1,5 +1,7 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using Portal.AiHost.Core.Settings;
 
 namespace PortalAIHost.App.Services;
 
@@ -10,6 +12,7 @@ namespace PortalAIHost.App.Services;
 public sealed class AppStateStore : IAppState
 {
     public const string FileName = "app-state.json";
+    public const int CurrentSchemaVersion = 1;
     private static readonly JsonSerializerOptions Json = new()
     {
         WriteIndented = true,
@@ -18,15 +21,22 @@ public sealed class AppStateStore : IAppState
 
     private readonly string _path;
     private readonly Dictionary<string, ModelProfileTier> _modelProfiles = new(StringComparer.Ordinal);
+    private bool _newerSchema;
+    private bool _wasCorrupt;
+    private bool _wasUnavailable;
 
     public AppStateStore(string folder)
     {
         _path = Path.Combine(folder, FileName);
-        var d = Read();
+        var (d, crashReadFailed, newerSchema, wasCorrupt, wasUnavailable) = Read();
+        _newerSchema = newerSchema;
+        _wasCorrupt = wasCorrupt;
+        _wasUnavailable = wasUnavailable;
+        CrashReportsReadFailed = crashReadFailed;
         FirstRunDone = d.FirstRunDone;
         Appearance = (d.Appearance ?? AppearancePrefs.Default).Normalized();
         LastSeenVersion = d.LastSeenVersion;
-        SendCrashReports = d.SendCrashReports ?? true;
+        SendCrashReports = crashReadFailed ? false : (d.SendCrashReports ?? true);
         Language = LanguageCatalog.Normalize(d.Language);
         if (d.ModelProfiles is not null)
         {
@@ -44,6 +54,7 @@ public sealed class AppStateStore : IAppState
     public AppearancePrefs Appearance { get; private set; }
     public string? LastSeenVersion { get; private set; }
     public bool SendCrashReports { get; private set; } = true;
+    public bool CrashReportsReadFailed { get; private set; }
     public IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => _modelProfiles;
     public event Action? ModelProfilesChanged;
 
@@ -68,6 +79,7 @@ public sealed class AppStateStore : IAppState
     public void SaveSendCrashReports(bool on)
     {
         SendCrashReports = on;
+        CrashReportsReadFailed = false;
         Write();
     }
 
@@ -91,6 +103,7 @@ public sealed class AppStateStore : IAppState
 
     private sealed class Data
     {
+        public int? SchemaVersion { get; set; }
         public bool FirstRunDone { get; set; }
         public AppearancePrefs? Appearance { get; set; }
         public string? LastSeenVersion { get; set; }
@@ -101,19 +114,38 @@ public sealed class AppStateStore : IAppState
 
     private void Write()
     {
+        if (_newerSchema)
+        {
+            return;
+        }
+
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+            if ((_wasCorrupt || _wasUnavailable) && File.Exists(_path))
+            {
+                try
+                {
+                    AtomicFile.CopyToUniqueBackupOnce(_path, "app-state.corrupt.bak");
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                }
+                _wasCorrupt = false;
+                _wasUnavailable = false;
+            }
+
             var data = new Data
             {
+                SchemaVersion = CurrentSchemaVersion,
                 FirstRunDone = FirstRunDone,
                 Appearance = Appearance,
                 LastSeenVersion = LastSeenVersion,
-                SendCrashReports = SendCrashReports,
+                SendCrashReports = CrashReportsReadFailed ? null : SendCrashReports,
                 Language = Language,
                 ModelProfiles = _modelProfiles.Count == 0 ? null : new Dictionary<string, ModelProfileTier>(_modelProfiles, StringComparer.Ordinal),
             };
-            File.WriteAllText(_path, JsonSerializer.Serialize(data, Json));
+            AtomicFile.WriteAllBytes(_path, JsonSerializer.SerializeToUtf8Bytes(data, Json));
         }
         catch (IOException)
         {
@@ -124,18 +156,104 @@ public sealed class AppStateStore : IAppState
         }
     }
 
-    private Data Read()
+    private (Data Data, bool CrashReportsFailed, bool NewerSchema, bool WasCorrupt, bool WasUnavailable) Read()
     {
+        if (!File.Exists(_path))
+        {
+            return (new Data(), false, false, false, false);
+        }
+
+        string text;
         try
         {
-            if (!File.Exists(_path)) return new Data();
-            var text = File.ReadAllText(_path);
-            // Older files only held {"firstRunDone":true}; missing fields keep their defaults.
-            return JsonSerializer.Deserialize<Data>(text, new JsonSerializerOptions(Json) { PropertyNameCaseInsensitive = true }) ?? new Data();
+            text = File.ReadAllText(_path);
         }
-        catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException or NotSupportedException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            return new Data();
+            return (new Data { SendCrashReports = false }, true, false, false, true);
         }
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return (new Data { SendCrashReports = false }, true, false, true, false);
+        }
+
+        try
+        {
+            if (JsonNode.Parse(text) is not JsonObject obj)
+            {
+                return (new Data { SendCrashReports = false }, true, false, true, false);
+            }
+
+            if (TryReadSchemaVersion(obj, out var schemaVersion, out var invalidSchema))
+            {
+                if (invalidSchema)
+                {
+                    return (new Data { SendCrashReports = false }, true, false, true, false);
+                }
+
+                if (schemaVersion > CurrentSchemaVersion)
+                {
+                    return (new Data { SendCrashReports = false }, true, true, false, false);
+                }
+            }
+
+            var crashFailed = !TryReadBoolProperty(obj, nameof(Data.SendCrashReports), out var crashValue);
+            // Older files only held {"firstRunDone":true}; missing crash choice fails closed for safety.
+            var data = obj.Deserialize<Data>(new JsonSerializerOptions(Json) { PropertyNameCaseInsensitive = true }) ?? new Data();
+            data.SendCrashReports = !crashFailed && crashValue;
+            return (data, crashFailed, false, false, false);
+        }
+        catch (Exception e) when (e is JsonException or NotSupportedException or InvalidOperationException or FormatException)
+        {
+            return (new Data { SendCrashReports = false }, true, false, true, false);
+        }
+    }
+
+    private static bool TryReadSchemaVersion(JsonObject obj, out int version, out bool invalid)
+    {
+        version = 0;
+        invalid = false;
+        foreach (var prop in obj)
+        {
+            if (!string.Equals(prop.Key, nameof(Data.SchemaVersion), StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(prop.Key, "schema_version", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (prop.Value is JsonValue val && val.TryGetValue<int>(out var v) && v >= 1)
+            {
+                version = v;
+                return true;
+            }
+
+            invalid = true;
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool TryReadBoolProperty(JsonObject obj, string propertyName, out bool value)
+    {
+        value = false;
+        foreach (var prop in obj)
+        {
+            if (!string.Equals(prop.Key, propertyName, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (prop.Value is JsonValue val && val.TryGetValue<bool>(out var b))
+            {
+                value = b;
+                return true;
+            }
+
+            return false;
+        }
+
+        return false;
     }
 }

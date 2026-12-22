@@ -1,3 +1,4 @@
+using Portal.AiHost.CrashReports;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.Tests;
@@ -70,6 +71,102 @@ public class AppStateStoreTests : IDisposable
         store.MarkFirstRunDone();
         Assert.True(store.FirstRunDone);
         Assert.Equal("x", File.ReadAllText(blocker));
+    }
+
+    [Theory]
+    [InlineData("{not json")]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("[]")]
+    public void Damaged_app_state_with_reports_off_fails_closed_and_stays_untouched(string damaged)
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        File.WriteAllText(path, """{"FirstRunDone":true,"SendCrashReports":false}""");
+        File.WriteAllText(path, damaged);
+
+        var store = new AppStateStore(_dir);
+
+        Assert.False(store.SendCrashReports);
+        Assert.True(store.CrashReportsReadFailed);
+        Assert.Equal(damaged, File.ReadAllText(path));
+
+        var initCalls = 0;
+        CrashReporting.ApplyEnabled(store.SendCrashReports, available: true, () => { initCalls++; return null; }, _ => { });
+        Assert.Equal(0, initCalls);
+    }
+
+    [Fact]
+    public void Locked_app_state_with_reports_off_fails_closed()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        File.WriteAllText(path, """{"FirstRunDone":true,"SendCrashReports":false}""");
+        using var held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+
+        var store = new AppStateStore(_dir);
+
+        Assert.False(store.SendCrashReports);
+        Assert.True(store.CrashReportsReadFailed);
+    }
+
+    [Fact]
+    public void Newer_schema_app_state_fails_closed_and_is_not_overwritten()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string newer = """{"SchemaVersion":99,"FirstRunDone":true,"SendCrashReports":true}""";
+        File.WriteAllText(path, newer);
+
+        var store = new AppStateStore(_dir);
+
+        Assert.False(store.SendCrashReports);
+        Assert.True(store.CrashReportsReadFailed);
+        store.SaveSendCrashReports(true);
+        Assert.False(store.CrashReportsReadFailed);
+        Assert.Equal(newer, File.ReadAllText(path));
+    }
+
+    [Theory]
+    [InlineData("""{"FirstRunDone":true}""")]
+    [InlineData("""{"FirstRunDone":true,"SendCrashReports":null}""")]
+    [InlineData("""{"FirstRunDone":true,"SendCrashReports":"invalid"}""")]
+    public void Existing_app_state_missing_crash_choice_fails_closed(string json)
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        File.WriteAllText(path, json);
+
+        var store = new AppStateStore(_dir);
+
+        Assert.False(store.SendCrashReports);
+        Assert.True(store.CrashReportsReadFailed);
+    }
+
+    [Fact]
+    public void Saving_another_setting_while_crash_choice_is_unreadable_keeps_crash_reports_off_and_backs_up_corrupt_file()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        File.WriteAllText(path, "{not json");
+
+        var store = new AppStateStore(_dir);
+        Assert.True(store.CrashReportsReadFailed);
+        store.MarkFirstRunDone();
+
+        var reloaded = new AppStateStore(_dir);
+        Assert.True(reloaded.FirstRunDone);
+        Assert.False(reloaded.SendCrashReports);
+        Assert.True(reloaded.CrashReportsReadFailed);
+        Assert.Single(Directory.GetFiles(_dir, "app-state.corrupt*.bak"));
+
+        reloaded.SaveSendCrashReports(true);
+        var chosen = new AppStateStore(_dir);
+        Assert.True(chosen.SendCrashReports);
+        Assert.False(chosen.CrashReportsReadFailed);
+    }
+
+    [Fact]
+    public void Fresh_app_state_defaults_crash_reports_on()
+    {
+        var store = new AppStateStore(_dir);
+        Assert.True(store.SendCrashReports);
+        Assert.False(store.CrashReportsReadFailed);
     }
 }
 

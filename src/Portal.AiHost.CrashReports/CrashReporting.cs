@@ -128,14 +128,17 @@ public static class CrashReporting
     }
 
     /// <summary>Follows the user's choice at once: closes the connection when off, opens it when on.</summary>
-    public static void SetEnabled(bool enabled)
+    public static void SetEnabled(bool enabled) =>
+        ApplyEnabled(enabled, IsAvailable, static () => SentrySdk.Init(Configure), static sdk => sdk?.Dispose());
+
+    internal static void ApplyEnabled(bool enabled, bool available, Func<IDisposable?> initSdk, Action<IDisposable?> disposeSdk)
     {
         lock (Gate)
         {
-            _enabled = enabled && IsAvailable;
+            _enabled = enabled && available;
             if (_enabled && _sdk is null)
             {
-                _sdk = SentrySdk.Init(Configure);
+                _sdk = initSdk();
             }
             else if (!_enabled && _sdk is not null)
             {
@@ -143,7 +146,7 @@ public static class CrashReporting
                 _sdk = null;
                 try
                 {
-                    sdk.Dispose();
+                    disposeSdk(sdk);
                 }
                 catch (Exception)
                 {
