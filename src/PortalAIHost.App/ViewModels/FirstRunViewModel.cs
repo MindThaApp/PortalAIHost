@@ -250,7 +250,7 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
     });
 
     /// <summary>The pre-ticked crash-report option. Unticking is one click and takes effect at once.</summary>
-    public bool SendCrashReports => _shell.State.SendCrashReports;
+    public bool SendCrashReports => _shell.EffectiveSendCrashReports;
 
     public Task SetSendCrashReportsAsync(bool on) => _shell.SetSendCrashReportsAsync(on);
 
@@ -281,7 +281,7 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
                 CpuThreads = _settings.CpuThreads,
                 Priority = _settings.Priority,
                 PreventSleepWhileDownloading = _settings.PreventSleepWhileDownloading,
-                SendCrashReports = _shell.State.SendCrashReports,
+                SendCrashReports = _shell.EffectiveSendCrashReports,
                 BandwidthCapBytesPerSecond = _settings.BandwidthCapBytesPerSecond,
                 MutedNotifications = _settings.MutedNotifications,
                 Remote = _settings.Remote,

@@ -112,7 +112,7 @@ public sealed partial class SettingsViewModel
                 ];
 
             case SettingsSections.Privacy:
-                return [new(nameof(SendCrashReports), "SettingsCrashReports", SendCrashReports)];
+                return [new(nameof(SendCrashReports), "SettingsCrashReports", SendCrashReports && !CrashReportsReadFailed)];
 
             default:
                 return [];

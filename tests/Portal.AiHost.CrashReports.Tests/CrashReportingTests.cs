@@ -317,4 +317,35 @@ public sealed class CrashReportingTests : IDisposable
         CrashReporting.CaptureAndFlush(new InvalidOperationException("ignored"), TimeSpan.FromMilliseconds(50));
         CrashReporting.CaptureMessageAndFlush("ignored", timeout: TimeSpan.FromMilliseconds(50));
     }
+
+    [Fact]
+    public void ApplyEnabled_does_not_init_sentry_when_disabled_even_if_available()
+    {
+        var initCalls = 0;
+        var disposeCalls = 0;
+        try
+        {
+            CrashReporting.ApplyEnabled(enabled: false, available: true, () => { initCalls++; return new DummySdk(); }, _ => disposeCalls++);
+
+            Assert.False(CrashReporting.IsEnabled);
+            Assert.Equal(0, initCalls);
+
+            CrashReporting.ApplyEnabled(enabled: true, available: true, () => { initCalls++; return new DummySdk(); }, _ => disposeCalls++);
+            Assert.True(CrashReporting.IsEnabled);
+            Assert.Equal(1, initCalls);
+
+            CrashReporting.ApplyEnabled(enabled: false, available: true, () => { initCalls++; return new DummySdk(); }, _ => disposeCalls++);
+            Assert.False(CrashReporting.IsEnabled);
+            Assert.Equal(1, disposeCalls);
+        }
+        finally
+        {
+            CrashReporting.ApplyEnabled(enabled: false, available: false, static () => null, static sdk => sdk?.Dispose());
+        }
+    }
+
+    private sealed class DummySdk : IDisposable
+    {
+        public void Dispose() { }
+    }
 }

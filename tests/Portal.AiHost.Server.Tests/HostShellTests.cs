@@ -331,6 +331,45 @@ public sealed class HostShellTests
             }
         }
     }
+
+    [Theory]
+    [InlineData("{ not json")]
+    [InlineData("")]
+    [InlineData("""{"schema_version":99,"settings":{"send_crash_reports":true}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"max_memory_percent":60}}""")]
+    public async Task Damaged_or_unreadable_settings_fail_closed_in_service_and_never_init_sentry(string contents)
+    {
+        using var root = new TestRoot();
+        var settingsPath = Path.Combine(root.Path, Portal.AiHost.Core.Settings.HostSettingsFile.FileName);
+        File.WriteAllText(settingsPath, """{"schema_version":1,"settings":{"send_crash_reports":false}}""");
+        File.WriteAllText(settingsPath, contents);
+
+        await using var harness = await ShellHarness.StartAsync(root);
+        Assert.False(harness.Shell.Settings.Current.SendCrashReports);
+        Assert.True(harness.Shell.BuildControlStatus().SettingsReadFailed);
+        Assert.False(PortalAIHost.Service.Program.ShouldStartCrashReporting(
+            harness.Shell.Settings.LoadState,
+            harness.Shell.Settings.Current));
+
+        var initCalls = 0;
+        Portal.AiHost.CrashReports.CrashReporting.ApplyEnabled(
+            PortalAIHost.Service.Program.ShouldStartCrashReporting(harness.Shell.Settings.LoadState, harness.Shell.Settings.Current),
+            available: true,
+            () => { initCalls++; return null; },
+            _ => { });
+        Assert.Equal(0, initCalls);
+    }
+
+    [Theory]
+    [InlineData(Portal.AiHost.Core.Settings.SettingsLoadState.Corrupt)]
+    [InlineData(Portal.AiHost.Core.Settings.SettingsLoadState.NewerSchema)]
+    [InlineData(Portal.AiHost.Core.Settings.SettingsLoadState.Unavailable)]
+    public void ShouldStartCrashReporting_always_returns_false_when_load_state_is_failed(
+        Portal.AiHost.Core.Settings.SettingsLoadState state)
+    {
+        var settings = new Portal.AiHost.Contracts.Control.HostSettings { SendCrashReports = true };
+        Assert.False(PortalAIHost.Service.Program.ShouldStartCrashReporting(state, settings));
+    }
 }
 
 /// <summary>An in-process <see cref="HostShell"/> in a test root, with fake engines.</summary>

@@ -52,6 +52,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _dialogs = dialogs;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.RemoteChanged += OnRemoteChanged;
+        shell.CrashReportsStateChanged += OnCrashReportsStateChanged;
         if (_networkMonitor is not null)
         {
             _networkMonitor.NetworkChanged += OnRemoteChanged;
@@ -64,6 +65,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         DensityChoices = Names("Vm_Density_", "Dense", "Compact", "Comfortable", "Spacious");
         TextChoices = Names("Vm_Text_", "Normal", "Larger", "Largest");
         MotionChoices = Names("Vm_Motion_", "Follow", "Reduced", "Off");
+        _loading = true;
+        SendCrashReports = shell.EffectiveSendCrashReports;
+        CrashReportsReadFailed = shell.CrashReportsReadFailed;
+        _loading = false;
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
         InitHardwareAndMedia();
@@ -76,6 +81,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
+        _shell.CrashReportsStateChanged -= OnCrashReportsStateChanged;
         if (_networkMonitor is not null)
         {
             _networkMonitor.NetworkChanged -= OnRemoteChanged;
@@ -190,6 +196,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     [ObservableProperty] private bool _startWithWindows;
     [ObservableProperty] private bool _sendCrashReports = true;
+    [ObservableProperty] private bool _crashReportsReadFailed;
+    public string CrashReportsReadFailedText => _s.Get("Vm_CrashReportsUnreadable");
     [ObservableProperty] private bool _notifyDownloads = true;
     [ObservableProperty] private bool _notifyApprovals = true;
     [ObservableProperty] private bool _notifyProblems = true;
@@ -367,7 +375,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 StartWithWindows = startup is StartupStates.Unavailable ? s.StartWithWindows
                     : startup is StartupStates.Enabled or StartupStates.EnabledByPolicy;
                 IdleIndex = IndexFor(s);
-                SendCrashReports = _shell.State.SendCrashReports;
+                SendCrashReports = _shell.EffectiveSendCrashReports;
+                CrashReportsReadFailed = _shell.CrashReportsReadFailed;
                 NotifyDownloads = IsOn(s, NotificationKinds.Downloads);
                 NotifyApprovals = IsOn(s, NotificationKinds.Approvals);
                 NotifyProblems = IsOn(s, NotificationKinds.Problems);
@@ -449,6 +458,14 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         await SaveAsync().ConfigureAwait(false);
     }
 
+    private void OnCrashReportsStateChanged() => _ui.Post(() =>
+    {
+        _loading = true;
+        SendCrashReports = _shell.EffectiveSendCrashReports;
+        CrashReportsReadFailed = _shell.CrashReportsReadFailed;
+        _loading = false;
+    });
+
     partial void OnSendCrashReportsChanged(bool value) { if (!_loading) _ = _shell.SetSendCrashReportsAsync(value); }
 
     /// <summary>Puts the privacy choices back to their defaults (crash reports on).</summary>
@@ -480,7 +497,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             CpuThreads = _current.CpuThreads,
             Priority = _current.Priority,
             PreventSleepWhileDownloading = _current.PreventSleepWhileDownloading,
-            SendCrashReports = _shell.State.SendCrashReports,
+            SendCrashReports = _shell.EffectiveSendCrashReports,
             BandwidthCapBytesPerSecond = _current.BandwidthCapBytesPerSecond,
             BatchPauseOnBattery = BatchPauseOnBattery,
             BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy,

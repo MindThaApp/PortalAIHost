@@ -189,6 +189,80 @@ public sealed class SettingsStoreTests : IDisposable
         var again = AtomicFile.CopyToUniqueBackupOnce(path, "x.corrupt.bak", System.Text.Encoding.UTF8.GetBytes("{ not json"));
         Assert.Equal("{ not json", File.ReadAllText(again));
     }
+
+    [Theory]
+    [InlineData("{ not json")]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("""{"schema_version":1,"settings":null}""")]
+    public void Damaged_settings_with_reports_off_fails_closed(string damaged)
+    {
+        var store = HostSettingsFile.Create(_dir.Path);
+        store.Save(new HostSettings { SendCrashReports = false });
+        File.WriteAllText(store.FilePath, damaged);
+
+        var loaded = store.Load();
+
+        Assert.Equal(SettingsLoadState.Corrupt, store.LoadState);
+        Assert.False(loaded.SendCrashReports);
+        Assert.False(store.Current.SendCrashReports);
+    }
+
+    [Fact]
+    public void Unreadable_locked_settings_with_reports_off_fails_closed()
+    {
+        var store = HostSettingsFile.Create(_dir.Path);
+        store.Save(new HostSettings { SendCrashReports = false });
+
+        using (new FileStream(store.FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var reopened = HostSettingsFile.Create(_dir.Path);
+            var result = reopened.Load();
+            Assert.Equal(SettingsLoadState.Unavailable, reopened.LoadState);
+            Assert.False(result.SendCrashReports);
+        }
+    }
+
+    [Fact]
+    public void Newer_schema_settings_fails_closed()
+    {
+        var store = HostSettingsFile.Create(_dir.Path);
+        const string newer = """{"schema_version":99,"settings":{"send_crash_reports":true}}""";
+        File.WriteAllText(store.FilePath, newer);
+
+        var loaded = store.Load();
+
+        Assert.Equal(SettingsLoadState.NewerSchema, store.LoadState);
+        Assert.False(loaded.SendCrashReports);
+        Assert.Equal(newer, File.ReadAllText(store.FilePath));
+    }
+
+    [Theory]
+    [InlineData("""{"schema_version":1,"settings":{"max_memory_percent":60}}""", SettingsLoadState.Loaded)]
+    [InlineData("""{"schema_version":1,"settings":{"send_crash_reports":null}}""", SettingsLoadState.Corrupt)]
+    [InlineData("""{"schema_version":1,"settings":{"send_crash_reports":"invalid"}}""", SettingsLoadState.Corrupt)]
+    public void Existing_settings_missing_crash_choice_fails_closed(string json, SettingsLoadState expectedState)
+    {
+        var store = HostSettingsFile.Create(_dir.Path);
+        File.WriteAllText(store.FilePath, json);
+
+        var loaded = store.Load();
+
+        Assert.Equal(expectedState, store.LoadState);
+        Assert.False(loaded.SendCrashReports);
+        Assert.True(store.FailClosedTriggered);
+    }
+
+    [Fact]
+    public void Fresh_install_without_settings_file_defaults_crash_reports_on()
+    {
+        var store = HostSettingsFile.Create(_dir.Path);
+        var loaded = store.Load();
+
+        Assert.Equal(SettingsLoadState.Defaults, store.LoadState);
+        Assert.True(loaded.SendCrashReports);
+        Assert.False(store.FailClosedTriggered);
+    }
 }
 
 internal static class LetExtensions

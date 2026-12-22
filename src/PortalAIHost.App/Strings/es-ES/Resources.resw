@@ -2336,4 +2336,5 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>He comprobado el proveedor</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Comprobar de nuevo</value></data>
+  <data name="Vm_CrashReportsUnreadable" xml:space="preserve"><value>No se pudieron leer tus ajustes, así que los informes de errores están desactivados hasta que vuelvas a elegir.</value></data>
 </root>

@@ -11,9 +11,24 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE72E;" />
-                        <TextBlock x:Name="Anchor_privacy" x:Uid="SettingsPrivacyHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        <TextBlock x:Name="Anchor_privacy" x:Uid="SettingsPrivacyHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" IsTextSelectionEnabled="True" />
                     </Grid>
                 </ctl:SettingRow>
+                <InfoBar
+                    x:Name="CrashSettingsReadFailedBar"
+                    Severity="Warning"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.CrashReportsReadFailed, Mode=OneWay}"
+                    AutomationProperties.LiveSetting="Polite"
+                    AutomationProperties.Name="{x:Bind ViewModel.CrashReportsReadFailedText, Mode=OneWay}">
+                    <InfoBar.Content>
+                        <TextBlock
+                            Text="{x:Bind ViewModel.CrashReportsReadFailedText, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            IsTextSelectionEnabled="True"
+                            Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <ctl:TipRow HelpKey="SettingsCrashReportsHelp" SubjectKey="SettingsCrashReports">
                     <ToggleSwitch x:Name="Anchor_crash" x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
                 </ctl:TipRow>

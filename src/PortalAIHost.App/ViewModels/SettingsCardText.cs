@@ -49,6 +49,7 @@ public sealed record SettingsFacts
 
     // Privacy
     public bool CrashReports { get; init; } = true;
+    public bool CrashReportsReadFailed { get; init; }
 
     // Tool access and Works with
     public bool? ToolsEnabled { get; init; }
@@ -90,7 +91,7 @@ public static class SettingsCardText
             SettingsSections.Models => Models(f, s),
             SettingsSections.Devices => Devices(f, s),
             SettingsSections.Look => new CardText(s.Format("Vm_Home_Look", ThemeName(f, s), MaterialName(f, s)), null, PillKind.None, false),
-            SettingsSections.Privacy => new CardText(s.Get(f.CrashReports ? "Vm_Home_PrivacyOn" : "Vm_Home_PrivacyOff"), null, PillKind.None, false),
+            SettingsSections.Privacy => new CardText(s.Get(f.CrashReportsReadFailed ? "Vm_CrashReportsUnreadable" : f.CrashReports ? "Vm_Home_PrivacyOn" : "Vm_Home_PrivacyOff"), null, PillKind.None, false),
             SettingsSections.Tools => Tools(f, s),
             SettingsSections.WorksWith => WorksWith(f, s),
             _ => new CardText("", null, PillKind.None, false),

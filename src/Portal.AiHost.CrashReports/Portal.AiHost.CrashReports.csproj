@@ -9,6 +9,8 @@
   <ItemGroup>
     <PackageReference Include="Sentry" />
     <InternalsVisibleTo Include="Portal.AiHost.CrashReports.Tests" />
+    <InternalsVisibleTo Include="Portal.AiHost.Server.Tests" />
+    <InternalsVisibleTo Include="PortalAIHost.App.Tests" />
   </ItemGroup>
 
   <!--

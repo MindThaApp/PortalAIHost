@@ -107,6 +107,7 @@ public class SettingsHomeTests
     {
         Assert.Equal("Vm_Home_PrivacyOn", SettingsCardText.For("privacy", new SettingsFacts { CrashReports = true }, S).Sentence);
         Assert.Equal("Vm_Home_PrivacyOff", SettingsCardText.For("privacy", new SettingsFacts { CrashReports = false }, S).Sentence);
+        Assert.Equal("Vm_CrashReportsUnreadable", SettingsCardText.For("privacy", new SettingsFacts { CrashReports = false, CrashReportsReadFailed = true }, S).Sentence);
     }
 
     [Fact]

@@ -1678,6 +1678,11 @@ public sealed class ControlStatus
     /// </summary>
     [JsonPropertyName("store_problem")]
     public string? StoreProblem { get; init; }
+
+    /// <summary>True when host settings could not be read and crash reporting fell back to off.</summary>
+    [JsonPropertyName("settings_read_failed")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool SettingsReadFailed { get; init; }
 }
 
 /// <summary>Payload of models.unload. Give <see cref="Slot"/> or <see cref="ModelId"/>; the slot wins when both are set.</summary>

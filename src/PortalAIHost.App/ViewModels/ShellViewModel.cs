@@ -19,6 +19,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     private readonly Queue<PendingApproval> _queue = new();
     private readonly CancellationTokenSource _cts = new();
     private bool _pumping;
+    private bool _crashChoiceMade;
 
     public ShellViewModel(IHostControl host, IHostLauncher launcher, IUiDispatcher ui, IStrings strings, IAppState state)
     {
@@ -121,18 +122,36 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     /// <summary>Set by the app: starts or stops sending crash reports in this process at once.</summary>
     public Action<bool>? CrashReportsApplier { get; set; }
 
+    /// <summary>Raised when crash-report preference or unreadable-settings status changes.</summary>
+    public event Action? CrashReportsStateChanged;
+
+    /// <summary>True when either local app state or host settings could not be read and crash reporting fell back to off.</summary>
+    public bool CrashReportsReadFailed => State.CrashReportsReadFailed || (Snapshot.SettingsReadFailed && !_crashChoiceMade);
+
+    /// <summary>Effective crash-report setting for this run (always false when settings could not be read).</summary>
+    public bool EffectiveSendCrashReports => !CrashReportsReadFailed && State.SendCrashReports;
+
     /// <summary>Saves the person's crash-report choice, applies it here at once and tells the host. Never asks again.</summary>
     public async Task SetSendCrashReportsAsync(bool on)
     {
+        _crashChoiceMade = true;
         State.SaveSendCrashReports(on);
         CrashReportsApplier?.Invoke(on);
-        await SyncCrashReportsAsync().ConfigureAwait(false);
+        CrashReportsStateChanged?.Invoke();
+        await SyncCrashReportsAsync(force: true).ConfigureAwait(false);
         ClientLink.Poke();
     }
 
     /// <summary>Makes the host follow the window's choice. The host being away is fine: it is synced on the next connect.</summary>
-    public async Task SyncCrashReportsAsync()
+    public Task SyncCrashReportsAsync() => SyncCrashReportsAsync(force: false);
+
+    private async Task SyncCrashReportsAsync(bool force)
     {
+        if (!force && CrashReportsReadFailed)
+        {
+            return;
+        }
+
         try
         {
             var s = await _host.GetSettingsAsync(_cts.Token).ConfigureAwait(false);
@@ -212,12 +231,23 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     private void Apply(HostSnapshot s)
     {
         var wasConnected = Snapshot.Connected;
+        var prevReadFailed = CrashReportsReadFailed;
         if (!wasConnected && !s.Connected && Equals(Snapshot, s))
         {
             return;
         }
 
         Snapshot = s;
+        if (CrashReportsReadFailed && !prevReadFailed)
+        {
+            CrashReportsApplier?.Invoke(false);
+        }
+
+        if (CrashReportsReadFailed != prevReadFailed)
+        {
+            CrashReportsStateChanged?.Invoke();
+        }
+
         OnPropertyChanged(nameof(Connected));
         OnPropertyChanged(nameof(ShellStatus));
         SnapshotChanged?.Invoke();

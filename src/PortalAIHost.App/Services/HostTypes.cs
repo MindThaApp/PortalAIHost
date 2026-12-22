@@ -19,6 +19,9 @@ public sealed record HostSnapshot(bool Connected, HostStatus? Status, bool SafeM
 
     /// <summary>Why the host could not open its models folder (left untouched), or null.</summary>
     public string? StoreProblem { get; init; }
+
+    /// <summary>True when host settings could not be read and crash reporting fell back to off.</summary>
+    public bool SettingsReadFailed { get; init; }
 }
 
 /// <summary>The model list plus the storage facts the Models page shows.</summary>
@@ -508,6 +511,9 @@ public interface IAppState
     /// <summary>Send scrubbed crash reports. On unless the person turned it off.</summary>
     bool SendCrashReports { get; }
     void SaveSendCrashReports(bool on);
+
+    /// <summary>True when saved settings could not be read and crash reporting fell back to off.</summary>
+    bool CrashReportsReadFailed => false;
 
     /// <summary>Saved Fast / Balanced / Best profile tier per capability (chat, coding, vision, search).</summary>
     IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => new Dictionary<string, ModelProfileTier>(StringComparer.Ordinal);

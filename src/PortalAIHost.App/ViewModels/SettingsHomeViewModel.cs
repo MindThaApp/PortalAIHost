@@ -82,6 +82,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
         {
             nameof(SettingsViewModel.Available), nameof(SettingsViewModel.HomePaired), nameof(SettingsViewModel.HomePcName),
             nameof(SettingsViewModel.PresetChoices), nameof(SettingsViewModel.MemoryGb), nameof(SettingsViewModel.EaseOffFullscreen),
+            nameof(SettingsViewModel.CrashReportsReadFailed),
         };
         settings.PropertyChanged += OnSettingsChanged;
         shell.Host.RemoteChanged += OnRemoteChanged;
@@ -283,6 +284,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
             ThemeIndex = _settings.ThemeIndex,
             MaterialIndex = _settings.MaterialIndex,
             CrashReports = _settings.SendCrashReports,
+            CrashReportsReadFailed = _settings.CrashReportsReadFailed,
             RemoteEnabled = _hostFacts.RemoteEnabled ?? (_settings.Available && _hostFacts.Host == HostReach.Reachable ? _settings.RemoteEnabled : null),
         };
     }
