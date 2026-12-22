@@ -1,188 +1,161 @@
-using System.Runtime.InteropServices;
-
 namespace Portal.AiHost.Core.Store;
 
 /// <summary>
-/// Sends one host-owned file to the Recycle Bin. Never deletes permanently: when the file cannot be recycled
-/// (the Bin is off for that drive, the drive has no Bin, or the file is bigger than the Bin) it refuses with a
-/// <see cref="StoreSafetyException"/> and leaves the file in place. Faked in tests.
+/// Sends host-owned files to the Recycle Bin. Never deletes permanently: when a file cannot be recycled it refuses with a
+/// <see cref="RecycleBinRefusedException"/> and leaves the file in place. Faked in tests.
 /// </summary>
 public interface IFileRecycler
 {
-    /// <summary>Throws <see cref="StoreSafetyException"/> when <paramref name="fullPath"/> could not go to the Bin.</summary>
+    /// <summary>Throws <see cref="RecycleBinRefusedException"/> when <paramref name="fullPath"/> could not go to the Bin.</summary>
     void AssertCanRecycle(string fullPath, long sizeBytes);
 
-    /// <summary>Moves the file to the Recycle Bin, after the same checks as <see cref="AssertCanRecycle"/>.</summary>
+    /// <summary>
+    /// Throws <see cref="RecycleBinRefusedException"/> when the files, taken together, could not all go to the Bin (for
+    /// example each fits but together they would overfill it). Checked before any of them moves.
+    /// </summary>
+    void AssertCanRecycleAll(IReadOnlyList<(string FullPath, long SizeBytes)> files)
+    {
+        ArgumentNullException.ThrowIfNull(files);
+        foreach (var (path, size) in files)
+        {
+            AssertCanRecycle(path, size);
+        }
+    }
+
+    /// <summary>
+    /// Moves the file to the Recycle Bin, after the same checks as <see cref="AssertCanRecycle"/>. Returns only when the Bin
+    /// item is confirmed. Throws <see cref="RecycleBinRefusedException"/> when the file was kept, and
+    /// <see cref="RecycleNotConfirmedException"/> when it left its folder without a confirmed Bin item.
+    /// </summary>
     void Recycle(string fullPath, long sizeBytes);
 }
 
-/// <summary>What the Recycle Bin of the drive holding a path accepts.</summary>
-/// <param name="Enabled">False when files on that drive would be deleted at once (no Bin, or the Bin is switched off).</param>
-/// <param name="MaxBytes">Largest total the Bin holds on that drive, or null when unknown.</param>
-public readonly record struct RecycleBinState(bool Enabled, long? MaxBytes);
-
-public interface IRecycleBinPolicy
+/// <summary>The Recycle Bin could not take the file, so it was kept where it is. Nothing was removed.</summary>
+public sealed class RecycleBinRefusedException(RecycleBinRefusal refusal, string message) : StoreSafetyException(message)
 {
-    RecycleBinState Query(string fullPath);
+    public RecycleBinRefusal Refusal { get; } = refusal;
 }
 
-/// <summary>Reads the per-drive Recycle Bin settings of the signed-in user.</summary>
-public sealed class WindowsRecycleBinPolicy : IRecycleBinPolicy
-{
-    public static WindowsRecycleBinPolicy Instance { get; } = new();
-
-    private const string BitBucket = @"Software\Microsoft\Windows\CurrentVersion\Explorer\BitBucket";
-
-    public RecycleBinState Query(string fullPath)
-    {
-        if (!OperatingSystem.IsWindows())
-        {
-            return new RecycleBinState(false, null);
-        }
-
-        var root = Path.GetPathRoot(Path.GetFullPath(fullPath));
-        if (string.IsNullOrEmpty(root) || root.StartsWith(@"\\", StringComparison.Ordinal))
-        {
-            return new RecycleBinState(false, null); // network paths have no Bin
-        }
-
-        DriveInfo drive;
-        try
-        {
-            drive = new DriveInfo(root);
-            if (drive.DriveType != DriveType.Fixed)
-            {
-                return new RecycleBinState(false, null); // removable and network drives delete at once
-            }
-        }
-        catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException)
-        {
-            return new RecycleBinState(false, null);
-        }
-
-        using (var policies = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer"))
-        {
-            if (policies?.GetValue("NoRecycleFiles") is int noRecycle && noRecycle != 0)
-            {
-                return new RecycleBinState(false, null);
-            }
-        }
-
-        var volume = new char[64];
-        if (!GetVolumeNameForVolumeMountPointW(root, volume, volume.Length))
-        {
-            return new RecycleBinState(false, null);
-        }
-
-        var name = new string(volume).TrimEnd('\0');
-        var open = name.IndexOf('{');
-        var close = name.IndexOf('}');
-        long defaultMax = (long)(drive.TotalSize * 0.05); // conservative stand-in when the drive has no settings yet
-        if (open < 0 || close < open)
-        {
-            return new RecycleBinState(true, defaultMax);
-        }
-
-        using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(BitBucket + @"\Volume\" + name[open..(close + 1)]);
-        if (key is null)
-        {
-            return new RecycleBinState(true, defaultMax);
-        }
-
-        if (key.GetValue("NukeOnDelete") is int nuke && nuke != 0)
-        {
-            return new RecycleBinState(false, null);
-        }
-
-        return key.GetValue("MaxCapacity") is int megabytes && megabytes > 0
-            ? new RecycleBinState(true, megabytes * 1024L * 1024L)
-            : new RecycleBinState(true, defaultMax);
-    }
-
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetVolumeNameForVolumeMountPointW(string mountPoint, [Out] char[] volumeName, int length);
-}
+/// <summary>The file left its folder, but the shell did not confirm a Recycle Bin item for it. Never reported as recycled.</summary>
+public sealed class RecycleNotConfirmedException(string message) : IOException(message);
 
 /// <summary>
-/// Recycles through the shell. Checks the drive's Bin first, so the shell never falls back to a permanent delete.
+/// Recycles through the shell. Every file is judged by <see cref="IRecycleBinGuard"/> first (the real volume, its bin's
+/// settings and free room), and the shell's delete is vetoed unless Windows will really recycle it, then confirmed.
 /// </summary>
-public sealed class ShellRecycler(IRecycleBinPolicy policy, Action<string>? sendToBin = null) : IFileRecycler
+public sealed class ShellRecycler(IRecycleBinGuard guard, IRecycleBinShell shell) : IFileRecycler
 {
-    public static ShellRecycler Default { get; } = new(WindowsRecycleBinPolicy.Instance);
+    public static ShellRecycler Default { get; } = OperatingSystem.IsWindows()
+        ? new(new RecycleBinGuard(new WindowsVolumeInspector(), new RegistryRecycleBinSettings()), new WindowsRecycleBinShell())
+        : new(NoRecycleBin.Instance, NoRecycleBin.Instance);
 
-    private readonly Action<string> _sendToBin = sendToBin ?? SendToBin;
+    public void AssertCanRecycle(string fullPath, long sizeBytes) => AssertCanRecycleAll([(fullPath, sizeBytes)]);
 
-    public void AssertCanRecycle(string fullPath, long sizeBytes)
+    public void AssertCanRecycleAll(IReadOnlyList<(string FullPath, long SizeBytes)> files)
     {
-        var state = policy.Query(fullPath);
-        if (!state.Enabled)
+        ArgumentNullException.ThrowIfNull(files);
+        var name = files.Count == 1 ? Path.GetFileName(files[0].FullPath) : null;
+        var perVolume = new Dictionary<string, (RecycleBinProbe Probe, long Total, long Largest)>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (path, size) in files)
         {
-            throw new StoreSafetyException(
-                "The Recycle Bin is off for this drive, so removing would delete the file for good. Nothing was removed. You can delete the file from its folder yourself.");
+            var probe = guard.Probe(path);
+            if (probe.Refusal != RecycleBinRefusal.None)
+            {
+                throw Refused(probe.Refusal, name ?? Path.GetFileName(path), probe, size);
+            }
+
+            var key = probe.VolumeRoot ?? "";
+            perVolume[key] = perVolume.TryGetValue(key, out var v)
+                ? (v.Probe, v.Total + size, Math.Max(v.Largest, size))
+                : (probe, size, size);
         }
 
-        if (state.MaxBytes is { } max && sizeBytes > max)
+        foreach (var (probe, total, largest) in perVolume.Values)
         {
-            throw new StoreSafetyException(
-                "This model is bigger than the Recycle Bin of its drive, so removing would delete it for good. Nothing was removed. You can delete the file from its folder yourself.");
+            var refusal = probe.RefusalFor(total, largest);
+            if (refusal != RecycleBinRefusal.None)
+            {
+                throw Refused(refusal, name, probe, total);
+            }
         }
     }
 
     public void Recycle(string fullPath, long sizeBytes)
     {
         AssertCanRecycle(fullPath, sizeBytes);
-        _sendToBin(fullPath);
-        if (File.Exists(fullPath))
+        var name = Path.GetFileName(fullPath);
+        switch (shell.Send(fullPath))
         {
-            throw new IOException($"'{fullPath}' could not be moved to the Recycle Bin.");
+            case ShellRecycleOutcome.Recycled when !File.Exists(fullPath):
+                return;
+            case ShellRecycleOutcome.Recycled:
+            case ShellRecycleOutcome.NotMoved:
+                throw Refused(RecycleBinRefusal.ShellRefused, name, null, sizeBytes);
+            default:
+                throw new RecycleNotConfirmedException(RecycleBinText.NotConfirmed(name));
         }
     }
 
-    private static void SendToBin(string fullPath)
-    {
-        if (!OperatingSystem.IsWindows())
-        {
-            throw new StoreSafetyException("The Recycle Bin is only available on Windows.");
-        }
+    private static RecycleBinRefusedException Refused(RecycleBinRefusal refusal, string? name, RecycleBinProbe? probe, long neededBytes) =>
+        new(refusal, RecycleBinText.Refused(refusal, name, probe?.VolumeRoot, probe?.RoomBytes, neededBytes));
 
-        var op = new SHFILEOPSTRUCTW
+    /// <summary>Where there is no Windows shell: every file is refused and kept.</summary>
+    private sealed class NoRecycleBin : IRecycleBinGuard, IRecycleBinShell
+    {
+        public static NoRecycleBin Instance { get; } = new();
+
+        public RecycleBinProbe Probe(string fullPath) => new(RecycleBinRefusal.NoRecycleBin);
+
+        public ShellRecycleOutcome Send(string fullPath) => ShellRecycleOutcome.NotMoved;
+    }
+}
+
+/// <summary>The honest lines for a file the Recycle Bin did not take. Each names the cause and says the file was kept.</summary>
+public static class RecycleBinText
+{
+    /// <summary>
+    /// The line for a refusal. <paramref name="name"/> is the one file refused, or null for the files of one removal taken
+    /// together.
+    /// </summary>
+    public static string Refused(RecycleBinRefusal refusal, string? name, string? volume = null, long? roomBytes = null, long? neededBytes = null)
+    {
+        var where = string.IsNullOrWhiteSpace(volume) ? "its drive" : volume.TrimEnd('\\');
+        var cause = refusal switch
         {
-            wFunc = FO_DELETE,
-            pFrom = fullPath + "\0\0",
-            fFlags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_NOERRORUI | FOF_SILENT | FOF_NO_UI_WANTNUKEWARNING,
+            RecycleBinRefusal.NoRecycleBin => "its drive has no Recycle Bin (a network, removable or card drive), and removing it there would delete it for good",
+            RecycleBinRefusal.SubstDrive => "its drive letter is a subst of a folder and has no Recycle Bin of its own",
+            RecycleBinRefusal.MountedVolume => "it is on a drive mounted into a folder, which has no Recycle Bin",
+            RecycleBinRefusal.LinkedElsewhere => "a folder on its path is a link to another drive",
+            RecycleBinRefusal.DeletesAtOnce => $"the Recycle Bin on {where} is set to delete files at once. Turn that off in the Recycle Bin properties, or delete the files from their folder yourself",
+            RecycleBinRefusal.TooLargeForBin => $"it is larger than the Recycle Bin on {where}. Make the Recycle Bin larger in its properties",
+            RecycleBinRefusal.NotEnoughRoom when roomBytes is { } room && neededBytes is { } need =>
+                $"the Recycle Bin on {where} has room for {FormatSize(room)} and this needs {FormatSize(need)}. Empty the Recycle Bin or make it larger, then try again",
+            RecycleBinRefusal.NotEnoughRoom => $"the Recycle Bin on {where} does not have room for it. Empty the Recycle Bin or make it larger, then try again",
+            RecycleBinRefusal.Unreadable => "the Recycle Bin of its drive could not be checked",
+            RecycleBinRefusal.ShellRefused => "Windows would not put it in the Recycle Bin",
+            _ => "the Recycle Bin did not take it",
         };
-        var result = SHFileOperationW(ref op);
-        if (result != 0 || op.fAnyOperationsAborted)
-        {
-            throw new IOException($"The Recycle Bin did not take '{fullPath}' (code {result}). The file was left in place.");
-        }
+        return name is null
+            ? $"Could not move the model's files to the Recycle Bin, so all of them were kept: {cause}."
+            : $"Could not move '{name}' to the Recycle Bin, so it was kept: {cause}.";
     }
 
-    private const uint FO_DELETE = 0x0003;
-    private const ushort FOF_SILENT = 0x0004;
-    private const ushort FOF_NOCONFIRMATION = 0x0010;
-    private const ushort FOF_ALLOWUNDO = 0x0040;
-    private const ushort FOF_NOERRORUI = 0x0400;
-    private const ushort FOF_WANTNUKEWARNING = 0x4000;
+    public static string NotConfirmed(string name) =>
+        $"'{name}' left its folder, but Windows did not confirm it is in the Recycle Bin. Look for it in the Recycle Bin; the model stays listed until you remove it again.";
 
-    // With FOF_WANTNUKEWARNING the shell aborts instead of silently deleting for good if the Bin turns out to be
-    // unavailable after the checks above; the abort shows up as fAnyOperationsAborted.
-    private const ushort FOF_NO_UI_WANTNUKEWARNING = FOF_WANTNUKEWARNING;
-
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    private struct SHFILEOPSTRUCTW
+    private static string FormatSize(long bytes)
     {
-        public IntPtr hwnd;
-        public uint wFunc;
-        public string pFrom;
-        public string? pTo;
-        public ushort fFlags;
-        [MarshalAs(UnmanagedType.Bool)] public bool fAnyOperationsAborted;
-        public IntPtr hNameMappings;
-        public string? lpszProgressTitle;
-    }
+        string[] units = ["B", "KB", "MB", "GB", "TB"];
+        double value = bytes;
+        var unit = 0;
+        while (value >= 1024 && unit < units.Length - 1)
+        {
+            value /= 1024;
+            unit++;
+        }
 
-    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-    private static extern int SHFileOperationW(ref SHFILEOPSTRUCTW lpFileOp);
+        return unit == 0
+            ? $"{bytes} B"
+            : value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " " + units[unit];
+    }
 }

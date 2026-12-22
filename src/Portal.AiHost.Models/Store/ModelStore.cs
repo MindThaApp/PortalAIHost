@@ -913,17 +913,15 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
         {
             _folder.AssertDeletable(f.Path, f.State == StoredFileState.Partial || skipIdentity ? null : f.Size,
                 f.State == StoredFileState.Partial || skipIdentity ? null : f.FileId);
-            if (f.State != StoredFileState.Partial)
-            {
-                _folder.AssertRecyclable(f.Path, Recycler); // refuse before anything moves when the Bin would not keep it
-            }
-
             if (f.PartPath is { } part)
             {
                 _folder.AssertDeletable(part);
                 _folder.AssertDeletable(part + ".json");
             }
         }
+
+        // Refuse before anything moves when the Bin would not keep every finished file (each one, and all of them together).
+        _folder.AssertAllRecyclable(m.Files.Where(f => f.State != StoredFileState.Partial).Select(f => f.Path), Recycler);
 
         var deletedAny = false;
         foreach (var f in m.Files.ToList())

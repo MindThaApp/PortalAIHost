@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Portal.AiHost.Core.Store;
 
 /// <summary>Thrown when a store operation would touch something the host cannot prove it created.</summary>
-public sealed class StoreSafetyException(string message) : IOException(message);
+public class StoreSafetyException(string message) : IOException(message);
 
 /// <summary>Thrown when a folder cannot be used as a store (no marker, foreign marker, FAT32 ...).</summary>
 public class StoreRefusedException(string message) : IOException(message);
@@ -423,6 +423,28 @@ internal sealed class OwnedFolder
         if (info.Exists)
         {
             recycler.AssertCanRecycle(full, info.Length);
+        }
+    }
+
+    /// <summary>
+    /// Throws when the files at <paramref name="relativePaths"/> (inside the store), taken together, could not all go to the
+    /// Recycle Bin. Files already gone are skipped. Nothing is moved.
+    /// </summary>
+    public void AssertAllRecyclable(IEnumerable<string> relativePaths, IFileRecycler recycler)
+    {
+        var files = new List<(string FullPath, long SizeBytes)>();
+        foreach (var relativePath in relativePaths)
+        {
+            var info = new FileInfo(Resolve(relativePath));
+            if (info.Exists)
+            {
+                files.Add((info.FullName, info.Length));
+            }
+        }
+
+        if (files.Count > 0)
+        {
+            recycler.AssertCanRecycleAll(files);
         }
     }
 
