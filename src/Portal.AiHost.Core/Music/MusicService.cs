@@ -349,13 +349,17 @@ public sealed partial class MusicService : IAsyncDisposable
 
     // ---- worker errors -----------------------------------------------------------------------------
 
-    [GeneratedRegex(@"(?<![\w])(?:[A-Za-z]:[\\/]|\\\\|/)[^\s""'<>|]*", RegexOptions.CultureInvariant)]
-    private static partial Regex PathLike();
+    private static readonly CrashPrivacy.CrashReportRedactor WorkerRedactor = CrashPrivacy.CrashReportRedactor.ForThisPc();
 
-    /// <summary>A worker's own text for the Host log: anything that looks like a path is replaced, and it is cut short.</summary>
+    /// <summary>A worker's own text for the Host log: anything personal or path-like is replaced, and it is cut short.</summary>
     internal static string Redact(string? text)
     {
-        var s = PathLike().Replace(text ?? "", "<path>").ReplaceLineEndings(" ");
+        if (string.IsNullOrEmpty(text))
+        {
+            return string.Empty;
+        }
+
+        var s = WorkerRedactor.Redact(text).ReplaceLineEndings(" ");
         return s.Length > 200 ? s[..200] : s;
     }
 

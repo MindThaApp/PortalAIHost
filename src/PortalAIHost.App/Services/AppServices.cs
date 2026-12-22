@@ -123,7 +123,7 @@ public static class AppServices
             && AppOptions.StateFolder is null
             && testRoot is null)
         {
-            CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+            CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports, stateFolder);
         }
     }
 

@@ -162,7 +162,7 @@ internal static class Program
         if (!paths.TestMode)
         {
             CrashReporting.Start("host", typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
-                ShouldStartCrashReporting(shell.Settings.LoadState, shell.Settings.Current));
+                ShouldStartCrashReporting(shell.Settings.LoadState, shell.Settings.Current), paths.DataRoot);
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
 

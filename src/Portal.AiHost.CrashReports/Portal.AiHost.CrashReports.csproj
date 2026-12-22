@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Sentry" />
+    <ProjectReference Include="..\Portal.AiHost.Core\Portal.AiHost.Core.csproj" />
     <InternalsVisibleTo Include="Portal.AiHost.CrashReports.Tests" />
     <InternalsVisibleTo Include="Portal.AiHost.Server.Tests" />
     <InternalsVisibleTo Include="PortalAIHost.App.Tests" />

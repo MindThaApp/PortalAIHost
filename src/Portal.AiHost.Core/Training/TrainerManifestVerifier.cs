@@ -130,7 +130,7 @@ public static partial class TrainerManifestVerifier
         }
 
         scrubbed = CaptionLineRegex().Replace(scrubbed, "caption=<redacted>");
-        return scrubbed;
+        return CrashPrivacy.CrashReportRedactor.ForThisPc().Redact(scrubbed) ?? string.Empty;
     }
 
     private static void TryDeleteStaged(string path, bool deleteOnMismatch)

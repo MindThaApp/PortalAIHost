@@ -208,7 +208,8 @@ public sealed partial class MusicAddonInstall(string addonRoot, string? customMo
 
     private MusicAddonModel? Skip(string folder, string why)
     {
-        log?.Invoke($"Music model folder '{Path.GetFileName(folder)}' skipped: {why}.");
+        var name = CrashPrivacy.CrashReportRedactor.ForThisPc().Redact(Path.GetFileName(folder));
+        log?.Invoke($"Music model folder '{name}' skipped: {why}.");
         return null;
     }
 

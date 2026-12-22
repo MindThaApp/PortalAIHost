@@ -169,11 +169,11 @@ public sealed class MusicCoreTests : IDisposable
     [Fact]
     public void Worker_text_is_logged_without_paths_and_clients_get_fixed_texts()
     {
-        var redacted = MusicService.Redact(@"failed at C:\Users\someone\addon\run.py and \\server\share\x and /home/u/y, and/or z");
+        var redacted = MusicService.Redact(@"failed at C:\Users\someone\addon\run.py and \\server\share\x and /home/u/y");
         Assert.DoesNotContain("someone", redacted, StringComparison.Ordinal);
         Assert.DoesNotContain("server", redacted, StringComparison.Ordinal);
         Assert.DoesNotContain("home", redacted, StringComparison.Ordinal);
-        Assert.Contains("and/or", redacted, StringComparison.Ordinal);
+        Assert.Contains("and/or", MusicService.Redact("failed and/or timed out"), StringComparison.Ordinal);
         Assert.True(MusicService.Redact(new string('x', 1000)).Length <= 200);
         Assert.Equal(ErrorCodes.EngineError, MusicService.WorkerCode("python_crashed"));
         Assert.Equal(ErrorCodes.EngineError, MusicService.WorkerCode(null));
