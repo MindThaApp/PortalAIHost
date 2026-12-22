@@ -860,7 +860,7 @@ must allow the model; the device's pause, quiet hours, gaming mode and daily req
 
 **What can run:** `/host/status` and `/host/capabilities` carry `"generation": { "image": true, "video": false, "queued": 0, "running": 0 }`.
 `image` and `video` are true only when the engine is installed and an available model of that kind is installed;
-the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed, and `image.upscales` while the upscale helper and an upscale model are installed).
+the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed, and `image.upscales` while the upscale helper and an upscale model are installed — see planned upscale sections below).
 `generation.video_features` lists what the installed video models can do (see "Video director modes").
 Older hosts leave `generation` out.
 
@@ -987,27 +987,37 @@ the engine's defaults for the model family.
   folder) under new unique names; nothing is ever overwritten. A job's partial output stays in its own work folder
   until it finishes, and cancel or failure delete only that partial file. Model files are never touched.
 - Poll `GET /host/{kind}/jobs/{id}` every 1-2 seconds while a job runs, and less often while it is queued.
-- **Jobs across a restart.** Image, video and image upscale jobs are recorded in the host's data folder at each state
+- **Jobs across a restart.** Image, video and (planned) image upscale jobs are recorded in the host's data folder at each state
   change. After the host restarts (or crashes), `GET` of a job from before still answers for 24 hours after it ended:
   a finished job keeps its state and result; a job that was **running** is `failed` with `error.code`
   `interrupted_by_restart` (its partial output is kept in `generated\recovered`, never deleted); a job that was
   **queued** is queued again under the same id (also after a quit from the tray), or `failed` with the reason when
   it cannot be (for example `model_not_installed`, or `interrupted_by_restart` when its request held an inline picture
-  too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales resume
-  from their last finished segment (see "Video upscales").
+  too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales (planned) resume
+  from their last finished segment (see "Video upscales (planned)").
 
-### Video backends: this PC or a cloud GPU (personal build)
+### Video backends: this PC or a cloud GPU (personal build, built)
 
 Additive. The Store build never lists or accepts a cloud backend; every request stays on this PC.
 
-- `GET /host/capabilities` has `video.backends`: a list of `{ id, available, reason, price_per_gpu_second_usd, max_frames, max_side }`. `id` is `local`, `cloud:runpod` or `cloud:fake` (the in-process test provider, switched on with `PORTALAIHOST_FAKE_CLOUD=1` or in Settings; it costs nothing and returns a short test clip). `reason` is null while available, else a stable word: `no_model`, `disabled`, `no_key`, `no_endpoint`, `cap`, `provider_failing`.
-- `POST /host/video/jobs` takes `backend` (`auto`, the default, `local` or `cloud`) and `max_cost_usd`. `auto` uses this PC when the job can run there and the cloud when it cannot and the cloud is ready. `local` never leaves the PC. `cloud` needs the cloud to be ready, else the answer names the cause (`feature_disabled`, `backend_unavailable` or `cloud_cap_reached`, each with `details.reason`). A cloud job takes at most `max_frames` frames and `max_side` pixels.
+| Route / message | Where mapped (`file:line`) | What it does |
+|---|---|---|
+| `GET /host/capabilities` | `src/Portal.AiHost.Core/Runtime/AiHostRuntime.cs:1740`, wired via `src/PortalAIHost.Service/HostShell.cs:589-595,1901` and `src/Portal.AiHost.Core/Generation/GenerationService.cs:164-172`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435` | Populates `video.backends`, `video.spent_this_month_usd` and `video.month_start` (personal build only). |
+| `POST /host/video/jobs` (`?dry_run=true`) | `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:356-369`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435,470,479` | Accepts `backend` (`auto`, `local`, `cloud`) and `max_cost_usd`. `?dry_run=true` returns `200` with cost estimate; otherwise queues in `awaiting_confirmation` (`202` + `Location`). |
+| `GET /host/video/jobs`, `GET /host/video/jobs/{id}`, `DELETE /host/video/jobs/{id}`, `GET /host/video/jobs/{id}/result`, `GET /host/video/jobs/{id}/preview` | `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:370,386-392,400-401`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435` | Lists, reads, cancels and fetches results/previews of cloud or local video jobs; reports `backend`, `cloud_state`, `cost_so_far_usd`, `estimate_usd`, `confirm_expires_at` and `reason`. |
+| `POST /host/video/jobs/{id}/confirm` | `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:396-397`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435` | Always returns `403 confirmation_required_in_host` over HTTP (loopback, LAN and relay). |
+| Admin pipe `cloud.confirmations.list`, `cloud.job.confirm`, `cloud.job.decline`, push `event.cloud_confirm_pending` | `src/PortalAIHost.Service/ControlHandler.cs:119-140`, `src/PortalAIHost.Service/HostShell.cs:678,2120-2126` | Host-window-only (`\\.\pipe\PortalAIHost.Control.<UserSID>`) confirmation flow before anything is sent or billed. |
+| Admin pipe `cloud.settings.get`, `cloud.settings.save`, `cloud.settings.key.save`, `cloud.settings.key.clear`, `cloud.settings.test` | `src/PortalAIHost.Service/ControlHandler.cs:1067-1088` | Host-window-only cloud render settings, DPAPI-protected API key management, and connection test. |
+| Admin pipe `cloud_routing.get`, `cloud_routing.set_policy`, `cloud_routing.set_cap`, `cloud_routing.check_ledger` | `src/PortalAIHost.Service/ControlHandler.cs:236-265` | Host-window-only routing policy (`local_first`, `cloud_first`, `local_only`), shared monthly cloud cap, and spend-record recheck. |
+
+- `GET /host/capabilities` has `video.backends`: a list of `{ id, available, reason, price_per_gpu_second_usd, max_frames, max_side }`. `id` is `local`, `cloud:runpod` or `cloud:fake` (`CloudRenderService.ActiveId` at `src/Portal.AiHost.Core/Cloud/CloudRenderService.cs:158` selects `cloud:fake` when enabled or `PORTALAIHOST_FAKE_CLOUD=1`, else `cloud:runpod`; `cloud:replicate` and `ReplicateProvider` also exist in `src/Portal.AiHost.Core/Cloud/CloudModels.cs:11` and `src/Portal.AiHost.Core/Cloud/ReplicateProvider.cs:17`). `reason` is null while available, else a stable word: `no_model` (`local` only), `disabled`, `no_key`, `no_endpoint`, `cap`, `provider_failing`, `cancel_failed` or `ledger_unavailable` (`src/Portal.AiHost.Core/Cloud/CloudBackendStateModel.cs:91-165`).
+- `POST /host/video/jobs` takes `backend` (`auto`, the default, `local` or `cloud`) and `max_cost_usd`. `auto` uses this PC when the job can run there and the cloud when it cannot and the cloud is ready. `local` never leaves the PC. `cloud` needs the cloud to be ready, else the answer names the cause (`feature_disabled`, `backend_unavailable` or `cloud_cap_reached`, each with `details.reason`). A cloud job takes at most `max_frames` frames (241) and `max_side` pixels (1280).
 - `?dry_run=true` adds `backend` (the id that would run the job), `estimated_cost_usd` and `cost_basis` (`built_in_rate`: a conservative guess, not a quote). Local estimates carry no cost.
-- A job that would pass the per-job cap, the request's `max_cost_usd` or today's cap is refused at submit with `cloud_cap_reached`. A running job that reaches a cap, or waits for a GPU longer than the idle time, is cancelled at the provider.
-- A job shows `backend`, `cloud_state` (the provider's own state word), `cost_so_far_usd` and, when it failed or was stopped, `reason`: `no_key`, `no_endpoint`, `cap`, `provider_failed`, `timed_out`, `cancelled`, `confirmation_expired`, `no_workflow` or `disabled`.
-- **The owner confirms every cloud job.** A cloud job is created in state `awaiting_confirmation`: nothing has been sent to the provider and nothing is charged. The job shows `estimate_usd` (the price shown to the owner, in US dollars) and `confirm_expires_at` (15 minutes after it was created). The Host window asks the owner to confirm that price; only then does the job go to the provider (state `queued`, then `running`). An app cannot confirm: `POST /host/video/jobs/{id}/confirm` always answers `403` with `error.code` `confirmation_required_in_host`, whatever the token, and the job keeps waiting. If the owner does not confirm in time the job fails with `reason` `confirmation_expired` and costs nothing. `DELETE` on a waiting job cancels it. `backend=auto` may choose the cloud but never skips the confirmation; no setting does. If the provider's price changed after it was shown, the Host window gets `price_changed` with the new figure and the job keeps waiting. The caps (per job, per day, `max_cost_usd`) are checked again at the moment of confirmation. A job still waiting when the Host restarts ends as `interrupted_by_restart` and nothing is sent.
+- A job that would pass the per-job cap, the request's `max_cost_usd`, today's cap or the shared monthly cap is refused at submit with `cloud_cap_reached`. A running job that reaches a cap, or waits for a GPU longer than the idle time, is cancelled at the provider.
+- A job shows `backend`, `cloud_state` (the provider's own state word), `cost_so_far_usd` and, when it failed or was stopped, `reason`: `no_key`, `no_endpoint`, `cap`, `provider_failed`, `timed_out`, `cancelled`, `cancel_failed`, `confirmation_expired`, `confirmation_stale`, `ledger_unavailable`, `no_workflow` or `disabled` (`src/Portal.AiHost.Contracts/GenerationDtos.cs:681-703`).
+- **The owner confirms every cloud job.** A cloud job is created in state `awaiting_confirmation`: nothing has been sent to the provider and nothing is charged. The job shows `estimate_usd` (the price shown to the owner, in US dollars) and `confirm_expires_at` (15 minutes after it was created). The Host window asks the owner to confirm that price via the admin control pipe (`cloud.confirmations.list` / `cloud.job.confirm`); only then does the job go to the provider (state `queued`, then `running`). An app cannot confirm: `POST /host/video/jobs/{id}/confirm` always answers `403` with `error.code` `confirmation_required_in_host`, whatever the token, and the job keeps waiting. If the owner does not confirm in time the job fails with `reason` `confirmation_expired` and costs nothing. `DELETE` on a waiting job cancels it. `backend=auto` may choose the cloud but never skips the confirmation; no setting does. If the provider, price or cap changed after it was shown, the Host window gets `price_changed` with the new figure and the job keeps waiting. The caps (per job, per day, monthly, `max_cost_usd`) are checked again at the moment of confirmation and when the job starts (`confirmation_stale` if they changed). A job still waiting when the Host restarts ends as `interrupted_by_restart` and nothing is sent.
 - Poll `GET /host/video/jobs/{id}` and show the state to the user as "waiting for approval on the PC": the wait is the owner's, not a fault.
-- The provider key is stored only in its DPAPI-protected form and is never returned, logged or put in an error. Cloud addresses must be https and may only reach the provider's own host; result downloads must be public https addresses. The result is saved in the Host's own output folder under a unique name.
+- The provider key is stored only in its DPAPI-protected form and is never returned, logged or put in an error. Cloud addresses must be https and may only reach the provider's own host; result downloads are validated on every redirect hop (`src/Portal.AiHost.Core/Cloud/CloudGuard.cs`). The result is saved in the Host's own output folder under a unique name.
 - A test provider failure can be injected with a prompt word: `[cloud-fail:failed]`, `[cloud-fail:timeout]`, `[cloud-fail:no_output]`, `[cloud-fail:unreachable]`; `[cloud-slow]` makes the run last a minute.
 
 ### Video director modes (start and end frames, extend, references)
@@ -1123,12 +1133,12 @@ it these features report off and nothing else changes: `generation.video_contain
 | `GET /host/video/joins`, `GET /host/video/joins/{id}` | This app's joins, newest first; one join with `state`, `stage`, `progress` and `result`. |
 | `DELETE /host/video/joins/{id}` | Cancels a queued or running join and answers with its state once it has ended. |
 | `GET /host/video/joins/{id}/result`, `GET /host/video/joins/{id}/last-frame` | The MP4 (`video/mp4`) and its last picture. |
-| `GET /host/media/encoders` | The encoders that passed a test encode on this PC (see below). `503 engine_missing` without ffmpeg. |
+| `GET /host/media/encoders` | The encoders that passed a test encode on this PC (built; `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:402` -> `src/Portal.AiHost.Core/Generation/GenerationService.Media.cs:162`; `src/Portal.AiHost.Server/AiHostServer.cs:266`, `src/Portal.AiHost.Server/LanServer.cs:435`). `503 engine_missing` without ffmpeg. |
 
 **Encode settings.** The optional `encode` object of an MP4 video job or a join picks the encoder. Omitted, the
 clip is H.264 from the Windows encoder, exactly as before. Fields (all optional):
 - `codec`: `h264` (default), `hevc`, `av1` or `auto` (same as `h264`). `vp9` is `400 unsupported_parameter` (it
-  needs WebM, which jobs do not offer). A codec this PC cannot encode is `400 unsupported_parameter` too.
+  needs WebM, which MP4 jobs do not offer, `src/Portal.AiHost.Core/Generation/MediaEncodeResolver.cs:26-29`). A codec this PC cannot encode is `400 unsupported_parameter` too.
 - `preset`: `fast`, `balanced` (default) or `best`.
 - `mode`: `quality` (default) or `bitrate`. `quality` is 0-100 (higher is better, omitted: the preset's own value);
   `bitrate_kbps` (100-200000) is required, and only allowed, in mode `bitrate` (sending `quality` in `bitrate` mode or
@@ -1138,12 +1148,11 @@ clip is H.264 from the Windows encoder, exactly as before. Fields (all optional)
   (`encode.codec`, `encode.quality`, ...). `encode` needs `container: "mp4"` on a video job (`400 unsupported_parameter`
   otherwise).
 
-`GET /host/media/encoders` returns `{ "object": "list", "data": [{ "id": "h264_amf", "codec": "h264", "hardware": true,
-"vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }` (`vendor` is
-one of `AMD`, `NVIDIA`, `Intel`, `Windows` or `software`; `auto` lists only codecs this PC can encode). The first call
-runs a 0.1 s test encode per encoder of the bundled ffmpeg (it can take a few seconds); the answer is then cached
-until the host restarts. `generation.media_encoders` is true and the endpoint `media.encoders` is listed while
-ffmpeg is there. Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
+**`GET /host/media/encoders` (built):**
+- Mapped at `src/Portal.AiHost.Core/Generation/GenerationService.Media.cs:162` (wired by `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:402`); served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435`; peer-forwardable at `src/Portal.AiHost.Core/Remote/Peers/PeerHostRouter.cs:406`.
+- Returns `{ "object": "list", "data": [{ "id": "h264_amf", "codec": "h264", "hardware": true, "vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }` (`vendor` is one of `AMD`, `NVIDIA`, `Intel`, `Windows` or `software`; `auto` lists the highest-ranked passing encoder per probed codec: `h264`, `hevc`, `av1`, and `vp9` if `libvpx-vp9` passes, `src/Portal.AiHost.Core/Generation/MediaEncodeResolver.cs:72-88`).
+- On the first call, `EncoderProbe` (`src/Portal.AiHost.Engine/EncoderProbe.cs:12-48`, candidate table in `src/Portal.AiHost.Engine/FfmpegEncoders.cs:26-42`) runs a 0.1 s test encode into the null muxer (5 s timeout per candidate, `src/Portal.AiHost.Engine/FfmpegRunner.cs:26`) for each candidate present in `ffmpeg -encoders`; the passing list is cached for the lifetime of the host process (`src/Portal.AiHost.Engine/FfmpegRunner.cs:91-97`).
+- `generation.media_encoders` is `true` and `endpoints` lists `"media.encoders"` (`src/Portal.AiHost.Core/Runtime/AiHostRuntime.cs:836`) while ffmpeg is installed. Classified as `RouteClass.Media` (`src/Portal.AiHost.Core/Api/RouteCapabilities.cs:91-94`): tool tokens require the `images` or `video` scope (`403 tool_scope_denied`, `:159`) and paired devices require the `images` or `video` capability (`403 capability_not_allowed`, `:177`). Without ffmpeg, the route answers `503 engine_missing` (`src/Portal.AiHost.Core/Generation/GenerationService.Media.cs:106-109`).
 
 ```json
 { "clips": ["gen_6f1c2a9e4b7d4c0f9a51d3e8b2c47a10", "gen_0a1b2c3d4e5f60718293a4b5c6d7e8f9"],
@@ -1172,23 +1181,23 @@ ffmpeg is there. Tool tokens require the `images` or `video` scope (`403 tool_sc
 - MP3 voice samples: when ffmpeg is installed, `voice.sample_formats` includes `"mp3"` and `POST /host/voices` decodes
   the upload through pipes (no temporary file); otherwise MP3 is `unsupported_audio`.
 
-### Uploads (inputs bigger than a JSON body)
+### Uploads (inputs bigger than a JSON body, built)
 
-For a picture or clip that does not fit in a 4 MiB JSON body. Apps on this PC only in this version: over the LAN or the
-relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the endpoint `uploads` and
-`limits.max_upload_bytes` while uploads work.
+For a picture, clip or audio file that does not fit in a 4 MiB JSON body. Apps on this PC only in this version: over the LAN or the
+relay `POST /host/uploads` answers `404 feature_disabled` (`src/Portal.AiHost.Core/Generation/UploadService.cs:141-145`). Capabilities list the endpoint `"uploads"` (`src/Portal.AiHost.Core/Runtime/AiHostRuntime.cs:841`) and
+`limits.max_upload_bytes` (`:821`) while uploads work.
 
-| Route | What it does |
-|---|---|
-| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`, and an empty body is `400 invalid_request`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
-| `GET /host/uploads/{id}` | The record of one upload (`200` with the same JSON shape, no content; `404 not_found` for an unknown, unfinished, expired, or another app's id). |
-| `DELETE /host/uploads/{id}` | Deletes this app's upload (the host's copy only). `204`. |
+| Route | Where mapped (`file:line`) | What it does |
+|---|---|---|
+| `POST /host/uploads` | `src/PortalAIHost.Service/HostShell.cs:1827` -> `src/Portal.AiHost.Core/Generation/UploadService.cs:138`; loopback raw-stream bypass `src/Portal.AiHost.Server/AiHostServer.cs:202-222,269-271`; LAN gate `src/Portal.AiHost.Server/LanServer.cs:435,471` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`, and an empty body is `400 invalid_request`. Streams to the host's `uploads\` folder under a new unique `upl_<32 hex>` name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header (`UploadService.cs:151-152,386-393`). |
+| `GET /host/uploads/{id}` | `src/PortalAIHost.Service/HostShell.cs:1827` -> `src/Portal.AiHost.Core/Generation/UploadService.cs:154`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266`, `src/Portal.AiHost.Server/LanServer.cs:435` | The record of one upload (`200` with the same `UploadInfo` JSON shape, no content; `404 not_found` for an unknown, unfinished, expired, or another app's id). |
+| `DELETE /host/uploads/{id}` | `src/PortalAIHost.Service/HostShell.cs:1827` -> `src/Portal.AiHost.Core/Generation/UploadService.cs:156`; served at `src/Portal.AiHost.Server/AiHostServer.cs:266`, `src/Portal.AiHost.Server/LanServer.cs:435` | Deletes this app's upload (the host's copy only). `204`. |
 
-- Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
-- A body over `limits.max_upload_bytes` (default 8 GiB) is `413 request_too_large`; a declared `Content-Length` over it is refused before any byte is read.
-- At most 4 uploads are open per app (`429 queue_full`); delete one to make room.
-- Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A WAV is checked and measured by the host itself; the other audio types must start like their type and are measured with ffprobe (`503 engine_missing` without ffmpeg). A refused or cancelled upload leaves no file.
-- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (any job, join, upscale or vision call that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
+- Classified as `RouteClass.Media` (`src/Portal.AiHost.Core/Api/RouteCapabilities.cs:91-94`): tool tokens require the `images` or `video` scope (`403 tool_scope_denied`, `:159`), and paired devices require the `images` or `video` capability (`403 capability_not_allowed`, `:177`).
+- A body over `limits.max_upload_bytes` (default 8 GiB, `UploadService.cs:20`) is `413 request_too_large`; a declared `Content-Length` over it is refused before any byte is read (`UploadService.cs:187-190`).
+- At most 4 uploads are open per app (`429 queue_full`, `retry_after_ms: 10000`, `UploadService.cs:22,217-220`); delete one to make room.
+- Pictures are checked by their first bytes (`UploadService.cs:355-377`). A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg (`UploadService.cs:192-195,236-243`). A WAV is checked and measured by the host itself; the other audio types must start like their type and are measured with ffprobe (`503 engine_missing` without ffmpeg, `UploadService.cs:197-200,317-353`). Audio uploads are refused for non-local callers with `404 feature_disabled` (`UploadService.cs:181-185`). A refused or cancelled upload leaves no file.
+- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (`UploadService.cs:25`; any job, join, vision call or planned upscale that takes it counts as use). The host removes expired files at start and every 30 minutes (`UploadService.cs:28,453-514`), and only files of its own `upl_` name pattern.
 - A join takes an upload id in `clips` like a job id: `{ "clips": ["upl_...", "gen_..."] }`. Only video uploads are clips; a picture is `404 not_found` there.
 
 ### Faces (apps on this PC only)
@@ -1306,7 +1315,9 @@ Total 9.99",
   `ocr` and a `licence_class`; with no model it lists none of them. The Store package lists only `commercial_ok`
   caption and OCR models (docs/design/vision-endpoints.md).
 
-### Image upscales
+### Image upscales (planned)
+
+Status: **planned** (routes exist in code at `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:405` -> `src/Portal.AiHost.Core/Generation/GenerationService.Upscale.cs:365-391`, served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435,471,480`; end-to-end packaging, Best add-on and UI workflows are not yet complete).
 
 `POST /host/image/upscales` upscales a picture of this app. Listed as `image.upscales` in `/host/capabilities` while an
 upscale model and the helper (`engine\upscale\portal-upscale.exe`) are installed. The new picture is published as a new
@@ -1422,15 +1433,15 @@ uses the host's own fit check (the planner that refuses loads and fills `fits_th
   is refused with the same error codes as before (`engine_missing`, `unsupported_model`).
 - An older host answers `404 not_found`: treat that as "unknown, use `GET /host/video/models`".
 
-### Cloud spend this month and the cost of a cloud job (personal build)
+### Cloud spend this month and the cost of a cloud job (personal build, built)
 
 Only a personal build with the cloud backend answers these; a Store build omits them. Money is US dollars; the host's
 own ledger is the only source, never a guess from the app's side.
 
-- `GET /host/capabilities` `video.spent_this_month_usd` and `video.month_start`: what cloud renders cost this UTC month
+- `GET /host/capabilities` (`src/Portal.AiHost.Core/Runtime/AiHostRuntime.cs:1740`, `src/PortalAIHost.Service/HostShell.cs:589-595,1901`, `src/Portal.AiHost.Core/Generation/GenerationService.cs:164-172`, `src/Portal.AiHost.Server/AiHostServer.cs:266`, `src/Portal.AiHost.Server/LanServer.cs:435`) `video.spent_this_month_usd` and `video.month_start`: what cloud renders cost this UTC month
   so far (the same per-day ledger the day cap uses, so a render that was cancelled or stopped by a cap counts what it
   used) and the first day of that month (`yyyy-MM-01`, UTC). The day cap and the job cap are unchanged.
-- `GET /host/video/jobs/{id}` `cost_so_far_usd`: on a cloud job it follows the bill while it runs, and once the job has
+- `GET /host/video/jobs/{id}` (`src/PortalAIHost.Service/HostShell.cs:1906`, `src/Portal.AiHost.Core/Generation/GenerationService.cs:386-387`, `src/Portal.AiHost.Server/AiHostServer.cs:266`, `src/Portal.AiHost.Server/LanServer.cs:435`) `cost_so_far_usd`: on a cloud job it follows the bill while it runs, and once the job has
   ended (`succeeded`, `failed` or `cancelled`) it is the final cost the host charged for it. There is no separate
   final-cost field.
 
@@ -1438,7 +1449,9 @@ own ledger is the only source, never a guess from the app's side.
 { "video": { "backends": [ ... ], "spent_this_month_usd": 1.84, "month_start": "2026-12-01" } }
 ```
 
-### Video upscales
+### Video upscales (planned)
+
+Status: **planned** (routes exist in code at `src/PortalAIHost.Service/HostShell.cs:1906` -> `src/Portal.AiHost.Core/Generation/GenerationService.cs:406` -> `src/Portal.AiHost.Core/Generation/GenerationService.UpscaleVideo.cs:574-615`, served at `src/Portal.AiHost.Server/AiHostServer.cs:266` and `src/Portal.AiHost.Server/LanServer.cs:435`; end-to-end packaging, Best tier and UI workflows are not yet complete).
 
 Listed as `video.upscales` (and `generation.upscale.video` is `true`) while ffmpeg, the upscale helper and an
 upscale model for a tier are installed. Fast and Balanced tiers only; the Best tier does not run video yet.
@@ -2023,7 +2036,7 @@ route). Listed as the endpoint `inbox` in `/host/capabilities` while the job rou
 - **Whose jobs:** exactly the jobs the job lists return to the same caller, keyed by app id and device. A device never
   sees another device's jobs or the jobs of apps on this PC, and an app on this PC never sees a device's jobs, even for
   the same app id.
-- **Kinds:** `image` and `video` jobs, `image_upscale`, `video_upscale` and `video_join`. Jobs from before a host restart
+- **Kinds:** `image` and `video` jobs, `image_upscale` (planned), `video_upscale` (planned) and `video_join`. Jobs from before a host restart
   are included while they are kept. Speech jobs have no per-app list yet and are not included. A device only gets the
   kinds whose capability the owner left on (`images` for pictures and picture upscales, `video` for clips, upscales and
   joins; docs/client-mode-v1.md 5.7).
