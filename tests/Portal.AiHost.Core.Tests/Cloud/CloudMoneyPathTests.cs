@@ -112,13 +112,17 @@ public sealed class CloudMoneyPathTests
         using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) // readable, but no write reaches it
         {
             Assert.False(routing.TryRecord("gpu", 3m));
-            Assert.Equal(0m, routing.SpentThisMonth()); // nothing added: the caller still owes it
+            Assert.Equal(0m, routing.SpentThisMonthRecorded()); // nothing added to the record: the caller still owes it
+            Assert.Equal(3m, routing.SpentThisMonth()); // but every figure counts it, once
+            Assert.False(routing.TryRecord("gpu", 3m)); // the caller passes its whole owed total again: still once
+            Assert.Equal(3m, routing.SpentThisMonth());
 
             Assert.False(routing.Record("chat", 1m)); // a plain record says so too, and keeps counting it for this run
-            Assert.Equal(1m, routing.SpentThisMonth());
+            Assert.Equal(4m, routing.SpentThisMonth());
         }
 
         Assert.True(routing.TryRecord("gpu", 3m));
+        Assert.Equal(4m, routing.SpentThisMonth()); // on disk now: no longer held as owed on top
         Assert.Equal(4m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).SpentThisMonth());
     }
 
@@ -137,11 +141,51 @@ public sealed class CloudMoneyPathTests
             Assert.Equal(3, rig.Spend.OwedToMonth(), 6);
             Assert.Equal(3, new CloudSpendStore(rig.Root, rig.Time).OwedToMonth(), 6);
             Assert.Equal(3, service.Facts().SpentMonthUsd, 6); // counted once, not in both records
+            Assert.Equal(3m, routing.SpentThisMonth()); // and the other cloud features see it too
         }
 
         Assert.True(service.RecheckLedger());
         Assert.Equal(0, rig.Spend.OwedToMonth(), 6);
         Assert.Equal(3m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).SpentThisMonth());
+        Assert.Equal(3m, routing.SpentThisMonth());
+        Assert.Equal(3, service.Facts().SpentMonthUsd, 6);
+    }
+
+    [Fact]
+    public void A_video_amount_the_shared_record_could_not_write_still_counts_for_every_cloud_feature()
+    {
+        using var rig = new CloudRig();
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        Assert.True(routing.SetMonthlyCap(10));
+        Assert.True(routing.Record("openai", 6m)); // text spend, on disk
+        rig.Spend.Add(3); // video spend, owed to the month
+        var path = Path.Combine(rig.Root, Portal.AiHost.Core.Routing.CloudSpendStore.FileName);
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            var service = ServiceOver(rig, rig.Spend, routing); // passing it on fails
+            Assert.Equal(3, rig.Spend.OwedToMonth(), 6);
+            Assert.Equal(9m, routing.SpentThisMonth()); // what the text planner checks against the cap
+            Assert.Equal(3m, routing.SpentThisMonth(CloudBackendIds.GpuVideoLedger));
+            Assert.Equal(3m, routing.PerProviderThisMonth()[CloudBackendIds.GpuVideoLedger]);
+            Assert.Equal(Portal.AiHost.Core.Routing.SpendLevel.Warning, routing.Level); // 9 of 10
+            Assert.Equal(9, service.Facts().SpentMonthUsd, 6); // the video side counts it once
+        }
+    }
+
+    [Fact]
+    public async Task A_budget_that_throws_before_a_cancel_does_not_cancel_the_job_twice()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.01; });
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        rig.Budget.OnRecord = () => throw new ArgumentException("budget refused");
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.Empty(rig.Spend.UnresolvedCancels()); // the cancel worked: no false "check the provider" card
+        Assert.Equal(0.02, rig.Spend.SpentToday(), 6);
+        Assert.Equal(0.02, rig.Spend.OwedToMonth(), 6); // still owed, passed on later
     }
 
     /// <summary>A clock the test moves by hand.</summary>
@@ -267,6 +311,42 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(day, rig.Service.Settings.MaxDayUsd);
         Assert.Equal(job, rig.Service.Settings.MaxJobUsd);
         Assert.Equal(day, new CloudRenderStore(rig.Root).Snapshot().MaxDayUsd);
+    }
+
+    private sealed class NoKeys : Portal.AiHost.Core.Routing.ICloudKeyAvailability
+    {
+        public bool HasKey(string id) => false;
+    }
+
+    [Fact]
+    public void A_cap_that_cannot_be_written_is_an_error_and_the_old_cap_and_settings_stay()
+    {
+        using var rig = new CloudRig();
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        Assert.True(routing.SetMonthlyCap(10));
+        var shared = new Portal.AiHost.Core.Routing.CloudRoutingService(routing, new NoKeys(),
+            () => new Portal.AiHost.Core.Dashboard.CloudPriceLoad(false, true, null, false, null));
+        var service = ServiceOver(rig, rig.Spend, routing);
+        var day = service.Settings.MaxDayUsd;
+        var path = Path.Combine(rig.Root, Portal.AiHost.Core.Routing.CloudSpendStore.FileName);
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) // readable, but no write reaches it
+        {
+            Assert.False(routing.SetMonthlyCap(40));
+            Assert.Equal(10m, routing.MonthlyCap);
+            var policy = routing.Policy;
+            Assert.False(routing.SetPolicy(Portal.AiHost.Core.Routing.RoutingPolicy.LocalOnly)); // a policy is not reported saved either
+            Assert.Equal(policy, routing.Policy);
+
+            var ex = Assert.Throws<ApiException>(() => CloudSettingsApi.Save(service,
+                new CloudSettingsSaveCommand { MaxDayUsd = 33, MonthlyCapUsd = 40 }, shared.SetMonthlyCap));
+            Assert.NotEqual(ErrorCodes.InvalidRequest, ex.Code); // not reported as a wrong amount
+            Assert.Contains("could not be saved", ex.Message, StringComparison.Ordinal);
+        }
+
+        Assert.Equal(10m, routing.MonthlyCap);
+        Assert.Equal(10, service.Facts().MaxMonthUsd, 6); // the old cap is the one enforced
+        Assert.Equal(day, service.Settings.MaxDayUsd);
+        Assert.Equal(10m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).MonthlyCap);
     }
 
     [Fact]

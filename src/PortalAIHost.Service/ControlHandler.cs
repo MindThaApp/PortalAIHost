@@ -248,7 +248,7 @@ internal sealed class ControlHandler(HostShell shell)
                 if (!routing.SetPolicy(policy))
                 {
                     throw new ApiException(ErrorCodes.CloudRoutingBlocked,
-                        "The routing policy was not changed. " + (routing.LedgerBlockedLine ?? "The cloud spend record cannot be used."),
+                        "The routing policy was not changed. " + (routing.LedgerBlockedLine ?? "The cloud spend record could not be saved. Close any program that has the Host's data folder open and try again."),
                         Portal.AiHost.Core.Routing.CloudLedgerText.ErrorParam);
                 }
                 return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);

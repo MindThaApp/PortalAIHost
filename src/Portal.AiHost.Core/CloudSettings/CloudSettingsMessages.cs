@@ -183,10 +183,17 @@ public static class CloudSettingsApi
             {
                 setMonthlyCap!(cap); // the routing service still refuses with its own line if the record became unreadable meanwhile
             }
-            catch (Exception)
+            catch (Exception refused)
             {
-                RestoreSettings(service, cmd, endpoint, before);
-                throw;
+                if (RestoreSettings(service, cmd, endpoint, before) || refused is not ApiException api)
+                {
+                    throw;
+                }
+
+                // The cap was refused and the settings changed above could not be put back: say so, never silently.
+                throw new ApiException(api.Code,
+                    api.Message + " The other cloud settings in this change were saved and could not be put back: check them and save again.",
+                    api.Param);
             }
         }
 
@@ -198,8 +205,8 @@ public static class CloudSettingsApi
         return Answer(service);
     }
 
-    /// <summary>Puts back the values this command changed (only those), after a later step refused.</summary>
-    private static void RestoreSettings(CloudRenderService service, CloudSettingsSaveCommand cmd, string? endpoint, CloudRenderSettings before)
+    /// <summary>Puts back the values this command changed (only those), after a later step refused. False when that write failed.</summary>
+    private static bool RestoreSettings(CloudRenderService service, CloudSettingsSaveCommand cmd, string? endpoint, CloudRenderSettings before)
     {
         try
         {
@@ -211,10 +218,11 @@ public static class CloudSettingsApi
                 if (cmd.MaxDayUsd is not null) s.MaxDayUsd = before.MaxDayUsd;
                 if (cmd.IdleCancelSeconds is not null) s.IdleCancelSeconds = before.IdleCancelSeconds;
             });
+            return true;
         }
         catch (ApiException)
         {
-            // The settings file refused the write back: the cap's refusal is still the answer the caller gets.
+            return false; // the settings file refused the write back: the caller's error says so
         }
     }
 

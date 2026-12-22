@@ -56,6 +56,12 @@ public interface IMonthlyCloudBudget
     decimal SpentThisMonth();
 
     /// <summary>
+    /// <see cref="SpentThisMonth()"/> without the amounts a <see cref="TryRecord"/> caller still owes because their write failed:
+    /// that caller counts those itself, so it adds this figure to what it owes.
+    /// </summary>
+    decimal SpentThisMonthRecorded();
+
+    /// <summary>
     /// Adds <paramref name="usd"/> under <paramref name="providerId"/> and writes the record. True only when it reached the disk;
     /// on false nothing was added, so the caller keeps owing the amount and tries again later.
     /// </summary>
@@ -133,7 +139,7 @@ public sealed class CloudRenderService
     private double MonthCap() => _o.Budget is { } b ? (b.MonthlyCap <= 0 ? 0.0000001 : (double)b.MonthlyCap) : 0; // a cap of zero pauses, it never switches the cap off
 
     /// <summary>Everything spent this month: the shared ledger when there is one, else this ledger's own month.</summary>
-    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() + _spend.OwedToMonth() : _spend.SpentThisMonth();
+    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonthRecorded() + _spend.OwedToMonth() : _spend.SpentThisMonth();
 
     private bool UsesFake(CloudRenderSettings s) => PersonalBuild && (s.FakeEnabled || _o.FakeFromEnvironment());
 
@@ -409,10 +415,14 @@ public sealed class CloudRenderService
             {
                 CountCost();
             }
-            finally
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                await CancelOrFlagAsync(provider, id, () => cost).ConfigureAwait(false); // the job is stopped whatever the count did
+                // The day ledger holds the cost (and still owes it to the month): the cancel goes out once, here, whatever the
+                // monthly budget did. Rethrowing would make the caller cancel a second time.
+                _o.Log?.Invoke("Cloud spend could not be passed on before the cancel: " + ex.GetType().Name);
             }
+
+            await CancelOrFlagAsync(provider, id, () => cost).ConfigureAwait(false);
         }
 
         try
