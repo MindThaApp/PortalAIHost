@@ -101,4 +101,50 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(0.0008, during.SpentMonthUsd, 6);
         Assert.Equal(0.0008, rig.Service.Facts().SpentTodayUsd, 6);
     }
+
+    [Fact]
+    public void A_routing_record_that_cannot_be_written_says_so_and_the_owed_amount_adds_nothing()
+    {
+        using var rig = new CloudRig(); // only its temp folder is used
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        Assert.True(routing.SetMonthlyCap(10));
+        var path = Path.Combine(rig.Root, Portal.AiHost.Core.Routing.CloudSpendStore.FileName);
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) // readable, but no write reaches it
+        {
+            Assert.False(routing.TryRecord("gpu", 3m));
+            Assert.Equal(0m, routing.SpentThisMonth()); // nothing added: the caller still owes it
+
+            Assert.False(routing.Record("chat", 1m)); // a plain record says so too, and keeps counting it for this run
+            Assert.Equal(1m, routing.SpentThisMonth());
+        }
+
+        Assert.True(routing.TryRecord("gpu", 3m));
+        Assert.Equal(4m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).SpentThisMonth());
+    }
+
+    [Fact]
+    public void Spend_stays_owed_while_the_shared_monthly_record_cannot_be_written()
+    {
+        using var rig = new CloudRig();
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        Assert.True(routing.SetMonthlyCap(10));
+        rig.Spend.Add(3); // counted today, owed to the month
+        var path = Path.Combine(rig.Root, Portal.AiHost.Core.Routing.CloudSpendStore.FileName);
+        CloudRenderService service;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            service = ServiceOver(rig, rig.Spend, routing); // the start tries to pass it on; the write fails
+            Assert.Equal(3, rig.Spend.OwedToMonth(), 6);
+            Assert.Equal(3, new CloudSpendStore(rig.Root, rig.Time).OwedToMonth(), 6);
+            Assert.Equal(3, service.Facts().SpentMonthUsd, 6); // counted once, not in both records
+        }
+
+        Assert.True(service.RecheckLedger());
+        Assert.Equal(0, rig.Spend.OwedToMonth(), 6);
+        Assert.Equal(3m, new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root).SpentThisMonth());
+    }
+
+    private static CloudRenderService ServiceOver(CloudRig rig, CloudSpendStore spend, IMonthlyCloudBudget budget) =>
+        new(rig.Store, spend, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
+            new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1), Budget = budget });
 }

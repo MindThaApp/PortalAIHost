@@ -205,10 +205,11 @@ internal sealed class TestBudget : IMonthlyCloudBudget
     /// <summary>Called before an amount is recorded (a test can look at the disk then, or throw).</summary>
     public Action? OnRecord { get; set; }
 
-    public void Record(string providerId, decimal usd)
+    public bool TryRecord(string providerId, decimal usd)
     {
         OnRecord?.Invoke();
         Recorded.Add((providerId, usd));
+        return true;
     }
 }
 

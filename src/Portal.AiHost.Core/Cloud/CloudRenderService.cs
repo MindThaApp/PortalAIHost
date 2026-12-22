@@ -55,8 +55,11 @@ public interface IMonthlyCloudBudget
     /// <summary>Everything spent in the cloud this UTC month, all providers together.</summary>
     decimal SpentThisMonth();
 
-    /// <summary>Adds the cost of a finished cloud job under <paramref name="providerId"/>.</summary>
-    void Record(string providerId, decimal usd);
+    /// <summary>
+    /// Adds <paramref name="usd"/> under <paramref name="providerId"/> and writes the record. True only when it reached the disk;
+    /// on false nothing was added, so the caller keeps owing the amount and tries again later.
+    /// </summary>
+    bool TryRecord(string providerId, decimal usd);
 }
 
 /// <summary>What one cloud run needs.</summary>
@@ -102,7 +105,12 @@ public sealed class CloudRenderService
         if (owed <= 0 || _o.Budget is not { LedgerUsable: true } budget) return;
         try
         {
-            budget.Record(CloudBackendIds.GpuVideoLedger, (decimal)owed);
+            if (!budget.TryRecord(CloudBackendIds.GpuVideoLedger, (decimal)owed))
+            {
+                _o.Log?.Invoke("Cloud spend could not be written to the monthly budget; it stays owed.");
+                return; // the day ledger keeps owing it: the next settle tries again
+            }
+
             _spend.SettledToMonth(owed); // told first, cleared second: a crash between counts it twice, never zero times
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or OverflowException)

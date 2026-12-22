@@ -126,26 +126,54 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         get { lock (_gate) return SpendCapMath.Level(SpentThisMonth(), _state.MonthlyCap); }
     }
 
-    /// <summary>Records the cost of a finished cloud call. Negative or non-finite amounts are ignored.</summary>
-    public void Record(string providerId, decimal amount)
+    /// <summary>
+    /// Records the cost of a finished cloud call. Negative or non-finite amounts are ignored. The amount stays counted in memory
+    /// for this run even when the write fails; false then says it did not reach the disk.
+    /// </summary>
+    public bool Record(string providerId, decimal amount) => Record(providerId, amount, undoWhenNotSaved: false);
+
+    /// <summary>
+    /// Records an amount the caller still holds as owed (the cloud video day ledger): true only when it reached the disk. On
+    /// false nothing was added, so the amount is never counted both here and as still owed.
+    /// </summary>
+    public bool TryRecord(string providerId, decimal usd) => Record(providerId, usd, undoWhenNotSaved: true);
+
+    private bool Record(string providerId, decimal amount, bool undoWhenNotSaved)
     {
-        if (string.IsNullOrWhiteSpace(providerId) || amount <= 0m) return;
+        if (string.IsNullOrWhiteSpace(providerId)) return false;
+        if (amount <= 0m) return true; // nothing to add
+        bool saved;
         lock (_gate)
         {
+            if (undoWhenNotSaved && UnusableReason is not null) return false;
             var key = MonthKey();
-            if (!_state.Spend.TryGetValue(key, out var month))
+            var newMonth = !_state.Spend.TryGetValue(key, out var month);
+            if (newMonth)
             {
                 month = new Dictionary<string, decimal>(StringComparer.Ordinal);
                 _state.Spend[key] = month;
             }
-            month[providerId] = (month.TryGetValue(providerId, out var v) ? v : 0m) + amount;
-            foreach (var old in _state.Spend.Keys.OrderBy(k => k, StringComparer.Ordinal).SkipLast(MonthsKept).ToList())
+            var had = month!.TryGetValue(providerId, out var v);
+            month[providerId] = (had ? v : 0m) + amount;
+            var trimmed = _state.Spend.Keys.OrderBy(k => k, StringComparer.Ordinal).SkipLast(MonthsKept)
+                .Select(k => (Key: k, Month: _state.Spend[k])).ToList();
+            foreach (var old in trimmed)
             {
-                _state.Spend.Remove(old);
+                _state.Spend.Remove(old.Key);
             }
-            Save();
+            saved = Save();
+            if (!saved && undoWhenNotSaved)
+            {
+                // Back to exactly what was there: the caller keeps owing the amount and passes it on later.
+                foreach (var old in trimmed) _state.Spend[old.Key] = old.Month;
+                if (had) month[providerId] = v;
+                else month.Remove(providerId);
+                if (newMonth) _state.Spend.Remove(key);
+                return false;
+            }
         }
         Changed?.Invoke();
+        return saved;
     }
 
     private string MonthKey() => _now().UtcDateTime.ToString("yyyy-MM", CultureInfo.InvariantCulture);
@@ -157,17 +185,20 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         _ => RoutingPolicy.LocalFirst,
     };
 
-    private void Save()
+    /// <summary>Writes the record; false when it did not reach the disk (unusable file, or the write failed).</summary>
+    private bool Save()
     {
-        if (UnusableReason is not null) return; // the file on disk is never overwritten while it cannot be understood
+        if (UnusableReason is not null) return false; // the file on disk is never overwritten while it cannot be understood
         try
         {
             var bytes = JsonSerializer.SerializeToUtf8Bytes(_state, RoutingJsonContext.Default.RoutingStateFile);
             AtomicFile.WriteAllBytes(_path, bytes);
+            return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // The in-memory state stays correct for this run; the next change tries the write again.
+            return false;
         }
     }
 
