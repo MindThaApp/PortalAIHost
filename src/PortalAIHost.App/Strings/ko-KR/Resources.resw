@@ -364,7 +364,7 @@ F1: 정보</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Portal AI Host 정보</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host 버전 {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>무료예요. 계정이나 구매가 필요 없어요.</value></data>
-  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>개인용 빌드 · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>버전을 복사했어요.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>버전 복사</value></data>
@@ -1090,49 +1090,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>모든 종류의 모델 표시</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>전체</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>채팅</value></data>
-  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
-  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
-  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
-  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
-  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
-  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
-  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
-  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
-  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
-  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
-  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
-  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>나만의 스타일 학습</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>로컬 LoRA 학습</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>스타일 이름</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>기본 모델</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>사전 설정</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>스타일</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>사물</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>캐릭터</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>트리거 단어</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>폴더 선택</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>이미지 {0}장 선택됨</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>로컬에서 자동 캡션 생성</value></data>
   <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>학습 완료 시 복사된 데이터셋 자동 삭제</value></data>
-  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>동의 및 개인 정보</value></data>
   <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>이 이미지들은 본인 소유이거나 이미지에 등장하는 모든 사람으로부터 명시적인 허락을 받았습니다.</value></data>
   <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>학습은 이 PC에서 완전히 로컬로 실행된다는 점을 이해합니다. 이미지, 개인 얼굴 및 학습 데이터셋은 절대 업로드되지 않습니다.</value></data>
   <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>미성년자, 동의 없는 실존 인물 및 노골적인 묘사는 포함되지 않습니다.</value></data>
-  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
-  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
-  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
-  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
-  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
-  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
-  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
-  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
-  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
-  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
-  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
-  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
-  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>지금 학습</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>야간 대기열에 추가</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>일시 중지</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>취소</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>트레이너 설치</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>대기 중</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>작업 공간 준비 중</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>로컬에서 캡션 생성 중</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>학습 중</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>일시 중지됨</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>LoRA 내보내는 중</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>학습 완료</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>취소됨</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>학습 실패</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>로컬 학습 준비 완료</value></data>
   <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>로컬 LoRA 트레이너 런타임이 아직 설치되지 않았습니다.</value></data>
-  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
-  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
-  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
-  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>이미지가 10~50장 포함된 폴더를 선택하세요.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>학습 작업 공간 삭제</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>플레이그라운드에서 사용해 보기</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>모델 &gt; LoRA에서 열기</value></data>
   <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>로컬 LoRA 학습을 위해서는 지원되는 NVIDIA CUDA GPU(VRAM 8 GB 이상)가 필요합니다.</value></data>
   <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>로컬 LoRA 학습은 Personal 빌드에서만 사용할 수 있습니다.</value></data>
-  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>사용자 학습</value></data>
   <data name="TrainLora_TipOverfit" xml:space="preserve"><value>LoRAs에서 강도를 0.5-0.7로 낮추거나 더 적은 스텝으로 다시 학습하세요.</value></data>
   <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>조명이 선명하고 다양한 15~30장의 이미지를 사용하고 프롬프트에 트리거 단어를 포함하세요.</value></data>
-  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>조정된 설정으로 다시 학습</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>코딩</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>추론</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>비전</value></data>
@@ -2294,46 +2294,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="About_Action_Refresh" xml:space="preserve"><value>새로 고침</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>폴더 열기</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>앱 데이터 폴더가 아직 존재하지 않습니다.</value></data>
-  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
-  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
-  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
-  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
-  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
-  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
-  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
-  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
-  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
-  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
-  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
-  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
-  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
-  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
-  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
-  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
-  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
-  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
-  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
-  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
-  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
-  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
-  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
-  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
-  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
-  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
-  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
-  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>클라우드 렌더링</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>임대한 클라우드 GPU에서 동영상 작업을 실행합니다.</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API 키</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>키 저장</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>키 지우기</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod 엔드포인트 ID</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>엔드포인트 저장</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>작업당 최대 한도(USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>일일 최대 한도(USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>모든 클라우드 기능 월 한도(USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>대기 후 취소(초)</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>한도 저장</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>연결 테스트</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>클라우드 설정을 읽는 중...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>키 저장됨</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>저장된 키 없음</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>먼저 키를 입력하세요.</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>저장된 키가 없습니다.</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>변경된 내용이 없습니다.</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>영문자, 숫자, -, _만 사용할 수 있습니다.</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>0.01 이상 및 30~3600초를 입력하세요.</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>동영상 작업에 클라우드 GPU를 사용합니다.</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>키를 붙여넣으세요. 화면에는 표시되지 않습니다.</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>키를 보호하여 저장합니다.</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>저장된 키를 제거합니다.</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>RunPod 엔드포인트의 ID입니다.</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>엔드포인트 ID를 저장합니다.</value></data>
   <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>채팅, 이미지, 동영상이 함께 쓰는 월 한도 하나입니다. Hub에서도 같은 값을 보고 바꿀 수 있습니다.</value></data>
-  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
-  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
-  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
-  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
-  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
-  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
-  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
-  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>지출 및 대기 한도입니다.</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>세 가지 한도를 저장합니다.</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>공급업체에 한 번 확인합니다. 비용은 들지 않습니다.</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>위에 표시된 다음 단계를 실행합니다.</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>켜기</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>키 입력</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>엔드포인트 입력</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>한도 높이기</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>연결 테스트</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>공급업체를 확인했습니다</value></data>
-  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>다시 저장</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>다시 확인</value></data>
 </root>

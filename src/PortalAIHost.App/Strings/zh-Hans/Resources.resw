@@ -364,7 +364,7 @@ F1: 关于</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>关于 Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host 版本 {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>免费。无需账户或购买。</value></data>
-  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>个人版 · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>版本号已复制。</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>复制版本号</value></data>
@@ -1090,49 +1090,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>显示所有类型的模型</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>全部</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>聊天</value></data>
-  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
-  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
-  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
-  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
-  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
-  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
-  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
-  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
-  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
-  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
-  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
-  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>训练你的专属风格</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>训练本地 LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>风格名称</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>基础模型</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>预设</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>风格</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>物体</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>角色</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>触发词</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>选择文件夹</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>已选择 {0} 张图像</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>本地自动生成描述</value></data>
   <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>训练完成后自动删除复制的数据集</value></data>
-  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>同意与隐私</value></data>
   <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>这些图像归我所有，或者我已获得图像中每个人的明确许可。</value></data>
   <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>我了解训练完全在此电脑本地运行。我的图像、个人面部和训练数据集绝不会被上传。</value></data>
   <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>不包含未成年人、未经同意的真实人物以及露骨内容。</value></data>
-  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
-  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
-  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
-  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
-  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
-  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
-  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
-  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
-  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
-  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
-  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
-  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
-  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>立即训练</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>加入夜间队列</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>暂停</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>取消</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>安装训练器</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>已排队</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>正在准备工作区</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>正在本地生成描述</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>正在训练</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>正在导出 LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>训练完成</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>训练失败</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>已准备好本地训练</value></data>
   <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>本地 LoRA 训练器运行时尚未安装。</value></data>
-  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
-  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
-  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
-  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>请选择包含 10 到 50 张图像的文件夹。</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>删除训练工作区</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>在演练场试用</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>在“模型 &gt; LoRA”中打开</value></data>
   <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>本地 LoRA 训练需要受支持的 NVIDIA CUDA GPU（8 GB+ 显存）。</value></data>
   <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>本地 LoRA 训练仅在 Personal 版本中可用。</value></data>
-  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>用户训练</value></data>
   <data name="TrainLora_TipOverfit" xml:space="preserve"><value>在 LoRAs 中将强度降低至 0.5-0.7，或减少步数重新训练。</value></data>
   <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>使用 15-30 张光线清晰、角度多样的图像，并在提示词中包含触发词。</value></data>
-  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>使用调整后的设置重新训练</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>编码</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>推理</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>视觉</value></data>
@@ -2294,46 +2294,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="About_Action_Refresh" xml:space="preserve"><value>刷新</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>打开文件夹</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>应用数据文件夹尚不存在。</value></data>
-  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
-  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
-  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
-  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
-  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
-  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
-  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
-  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
-  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
-  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
-  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
-  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
-  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
-  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
-  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
-  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
-  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
-  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
-  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
-  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
-  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
-  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
-  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
-  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
-  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
-  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
-  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
-  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>云端渲染</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>在租用的云端 GPU 上运行视频任务。</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API 密钥</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>保存密钥</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>清除密钥</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod 端点 ID</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>保存端点</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>单任务上限 (USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>每日上限 (USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>所有云端功能月度上限 (USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>等待超时后取消（秒）</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>保存上限</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>测试连接</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>正在读取云端设置...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>密钥已保存</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>未保存密钥</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>请先输入密钥。</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>没有已保存的密钥。</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>没有任何更改。</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>仅限字母、数字、- 和 _。</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>请使用 0.01 或更大值，以及 30 到 3600 秒。</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>使用云端 GPU 处理视频任务。</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>粘贴你的密钥；它绝不会明文显示。</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>保护密钥并保存。</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>移除已保存的密钥。</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>你的 RunPod 端点 ID。</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>保存端点 ID。</value></data>
   <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>聊天、图像和视频共用一个月度上限。Hub 显示和修改的是同一个值。</value></data>
-  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
-  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
-  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
-  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
-  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
-  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
-  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
-  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>支出与等待时间限制。</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>保存这三项上限。</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>向服务商发起一次查询。不会产生费用。</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>执行上方显示的下一步。</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>开启</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>输入密钥</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>输入端点</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>提高上限</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>测试连接</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已检查服务商</value></data>
-  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>再次保存</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新检查</value></data>
 </root>

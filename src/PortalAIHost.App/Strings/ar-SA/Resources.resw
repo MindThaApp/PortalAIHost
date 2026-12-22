@@ -338,7 +338,7 @@ F1: حول</value></data>
   <data name="Vm_Theme_Light" xml:space="preserve"><value>فاتح</value></data>
   <data name="Vm_Theme_Dark" xml:space="preserve"><value>داكن</value></data>
   <data name="Vm_Material_Mica" xml:space="preserve"><value>Mica (افتراضي)</value></data>
-  <data name="Vm_Material_Acrylic" xml:space="preserve"><value>Acrylic</value></data>
+  <data name="Vm_Material_Acrylic" xml:space="preserve"><value>أكريليك</value></data>
   <data name="Vm_Material_Solid" xml:space="preserve"><value>صلب</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>مستدير (افتراضي)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>مربع</value></data>
@@ -364,7 +364,7 @@ F1: حول</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>حول Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>إصدار Portal AI Host {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>مجاني. لا حاجة إلى حساب أو عملية شراء.</value></data>
-  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>الإصدار الشخصي · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>تم نسخ الإصدار.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>نسخ الإصدار</value></data>
@@ -1090,49 +1090,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>عرض نماذج كل الأنواع</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>الكل</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>الدردشة</value></data>
-  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
-  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
-  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
-  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
-  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
-  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
-  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
-  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
-  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
-  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
-  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
-  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>درّب أسلوبك الخاص</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>تدريب LoRA محليًا</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>اسم الأسلوب</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>النموذج الأساسي</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>الإعداد المسبق</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>أسلوب</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>عنصر</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>شخصية</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>كلمة التفعيل</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>اختيار مجلد</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>تم تحديد {0} صورة</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>وصف تلقائي محليًا</value></data>
   <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>حذف مجموعة البيانات المنسوخة تلقائياً عند انتهاء التدريب</value></data>
-  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>الموافقة والخصوصية</value></data>
   <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>هذه الصور ملكي، أو لدي إذن صريح من كل شخص يظهر فيها.</value></data>
   <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>أفهم أن التدريب يعمل محلياً بالكامل على هذا الكمبيوتر. لا يتم رفع صوري أو الوجوه الشخصية أو مجموعات بيانات التدريب أبداً.</value></data>
   <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>لا يوجد قاصرون، ولا أي شخص حقيقي دون موافقته، ولا أي محتوى صريح.</value></data>
-  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
-  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
-  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
-  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
-  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
-  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
-  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
-  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
-  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
-  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
-  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
-  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
-  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>تدريب الآن</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>جدولة ليليًا</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>تثبيت المدرّب</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>جارٍ تحضير مساحة العمل</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>جارٍ الوصف محليًا</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>قيد التدريب</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>جارٍ تصدير LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>اكتمل التدريب</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>فشل التدريب</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>جاهز للتدريب محليًا</value></data>
   <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>بيئة تشغيل مدرّب LoRA المحلي غير مثبّتة بعد.</value></data>
-  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
-  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
-  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
-  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>اختر مجلدًا يحتوي على 10 إلى 50 صورة.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>حذف مساحة عمل التدريب</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>تجربة في ساحة التجربة</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>فتح في النماذج &gt; LoRA</value></data>
   <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>يلزم وجود بطاقة رسوميات NVIDIA CUDA مدعومة (8 غيغابايت VRAM أو أكثر) لتدريب LoRA المحلي.</value></data>
   <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>تدريب LoRA المحلي متاح فقط في الإصدارات الشخصية.</value></data>
-  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>مدرَّب من المستخدم</value></data>
   <data name="TrainLora_TipOverfit" xml:space="preserve"><value>اخفض القوة إلى 0.5-0.7 في LoRAs، أو أعد التدريب بعدد خطوات أقل.</value></data>
   <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>استخدم 15-30 صورة متنوعة بإضاءة واضحة وضمّن كلمة التفعيل في الأمر.</value></data>
-  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>إعادة التدريب بإعدادات معدّلة</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>البرمجة</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>الاستدلال</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>الرؤية</value></data>
@@ -2294,46 +2294,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="About_Action_Refresh" xml:space="preserve"><value>تحديث</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>فتح المجلد</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>مجلد بيانات التطبيق غير موجود بعد.</value></data>
-  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
-  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
-  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
-  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
-  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
-  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
-  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
-  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
-  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
-  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
-  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
-  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
-  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
-  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
-  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
-  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
-  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
-  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
-  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
-  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
-  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
-  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
-  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
-  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
-  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
-  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
-  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
-  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>التصيير السحابي</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>تشغيل مهام الفيديو على وحدة معالجة رسومات سحابية مستأجرة.</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>مفتاح RunPod API</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>مسح المفتاح</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>معرّف نقطة نهاية RunPod</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>حفظ نقطة النهاية</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>الحد الأقصى لكل مهمة (USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>الحد الأقصى يوميًا (USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>الحد الشهري لجميع الميزات السحابية (USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>إلغاء بعد الانتظار (ث)</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>حفظ الحدود</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>اختبار الاتصال</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>جارٍ قراءة إعدادات السحابة...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>تم حفظ المفتاح</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>لا يوجد مفتاح محفوظ</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>اكتب المفتاح أولًا.</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>لا يوجد مفتاح محفوظ.</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>لم يتغير شيء.</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>أحرف وأرقام و - و _ فقط.</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>استخدم 0.01 أو أكثر، ومن 30 إلى 3600 ثانية.</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>استخدم بطاقة رسوميات سحابية لمهام الفيديو.</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>الصق مفتاحك؛ لن يتم عرضه أبدًا.</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>احمِ المفتاح واحفظه.</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>أزل المفتاح المحفوظ.</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>معرّف نقطة نهاية RunPod الخاصة بك.</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>احفظ معرّف نقطة النهاية.</value></data>
   <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>سقف شهري واحد مشترك بين المحادثة والصور والفيديو. يعرض Hub القيمة نفسها ويغيّرها.</value></data>
-  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
-  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
-  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
-  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
-  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
-  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
-  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
-  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
-  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>حدود الإنفاق والانتظار.</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>احفظ الحدود الثلاثة.</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>اسأل المزوّد مرة واحدة. بدون أي تكلفة.</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>ينفّذ الخطوة التالية المعروضة أعلاه.</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>أدخل المفتاح</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>أدخل نقطة النهاية</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>رفع الحد</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>اختبار الاتصال</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>لقد تحققت من المزوّد</value></data>
-  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
+  <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>حفظ مرة أخرى</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>تحقق مرة أخرى</value></data>
 </root>
