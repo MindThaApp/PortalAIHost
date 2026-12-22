@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Settings;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -37,6 +38,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly LanNetworkMonitor? _networkMonitor;
     private HostSettings _current = new();
     private bool _loading;
+    private bool _settingsLoaded;
     private bool _appearanceLoading;
 
     public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null, IModelFilePicker? picker = null, LanNetworkMonitor? networkMonitor = null)
@@ -265,33 +267,47 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         MessageInRemote = true;
     }
 
+    private enum AppearanceField { Theme, Material, Corners, Density, TextStep, Motion }
+
     private void ShowAppearance(AppearancePrefs p)
     {
         _appearanceLoading = true;
-        ThemeIndex = (int)p.Theme;
-        MaterialIndex = (int)p.Material;
-        CornersIndex = (int)p.Corners;
-        DensityIndex = (int)p.Density;
-        TextIndex = Math.Clamp(p.TextStep, 0, 2);
-        MotionIndex = (int)p.Motion;
+        ThemeIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay((int)p.Theme, 2);
+        MaterialIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay((int)p.Material, 2);
+        CornersIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay((int)p.Corners, 2);
+        DensityIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay((int)p.Density, 3);
+        TextIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay(p.TextStep, 2);
+        MotionIndex = SettingsSelectionPolicy.MapEnumIndexToDisplay((int)p.Motion, 2);
         _appearanceLoading = false;
     }
 
-    private AppearancePrefs ReadAppearance() => new()
+    private void ApplyAppearanceField(AppearanceField field, int chosenIndex)
     {
-        Theme = (ThemeChoice)Math.Clamp(ThemeIndex, 0, 2),
-        Material = (MaterialChoice)Math.Clamp(MaterialIndex, 0, 2),
-        Corners = (CornerChoice)Math.Clamp(CornersIndex, 0, 2),
-        Density = (DensityChoice)Math.Clamp(DensityIndex, 0, 3),
-        DensityVersion = AppearancePrefs.CurrentDensityVersion,
-        TextStep = Math.Clamp(TextIndex, 0, 2),
-        Motion = (MotionChoice)Math.Clamp(MotionIndex, 0, 2),
-    };
+        var saved = _shell.State.Appearance;
+        var (maxIndex, currentVal) = field switch
+        {
+            AppearanceField.Theme => (2, (int)saved.Theme),
+            AppearanceField.Material => (2, (int)saved.Material),
+            AppearanceField.Corners => (2, (int)saved.Corners),
+            AppearanceField.Density => (3, (int)saved.Density),
+            AppearanceField.TextStep => (2, saved.TextStep),
+            AppearanceField.Motion => (2, (int)saved.Motion),
+            _ => throw new ArgumentOutOfRangeException(nameof(field)),
+        };
 
-    private void AppearanceEdited()
-    {
-        if (_appearanceLoading) return;
-        var prefs = ReadAppearance();
+        var decision = SettingsSelectionPolicy.DecideAppearanceIndexChange(!_appearanceLoading, chosenIndex, maxIndex, currentVal);
+        if (!decision.ShouldWrite) return;
+
+        var prefs = field switch
+        {
+            AppearanceField.Theme => saved with { Theme = (ThemeChoice)decision.ValueToWrite },
+            AppearanceField.Material => saved with { Material = (MaterialChoice)decision.ValueToWrite },
+            AppearanceField.Corners => saved with { Corners = (CornerChoice)decision.ValueToWrite },
+            AppearanceField.Density => saved with { Density = (DensityChoice)decision.ValueToWrite, DensityVersion = AppearancePrefs.CurrentDensityVersion },
+            AppearanceField.TextStep => saved with { TextStep = decision.ValueToWrite },
+            AppearanceField.Motion => saved with { Motion = (MotionChoice)decision.ValueToWrite },
+            _ => saved,
+        };
         _shell.State.SaveAppearance(prefs);
         DensityPreference.Set(prefs.Density);
         _applier?.Apply(prefs);
@@ -306,12 +322,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _appearanceLoading = false;
     }
 
-    partial void OnThemeIndexChanged(int value) => AppearanceEdited();
-    partial void OnMaterialIndexChanged(int value) => AppearanceEdited();
-    partial void OnCornersIndexChanged(int value) => AppearanceEdited();
-    partial void OnDensityIndexChanged(int value) => AppearanceEdited();
-    partial void OnTextIndexChanged(int value) => AppearanceEdited();
-    partial void OnMotionIndexChanged(int value) => AppearanceEdited();
+    partial void OnThemeIndexChanged(int value) => ApplyAppearanceField(AppearanceField.Theme, value);
+    partial void OnMaterialIndexChanged(int value) => ApplyAppearanceField(AppearanceField.Material, value);
+    partial void OnCornersIndexChanged(int value) => ApplyAppearanceField(AppearanceField.Corners, value);
+    partial void OnDensityIndexChanged(int value) => ApplyAppearanceField(AppearanceField.Density, value);
+    partial void OnTextIndexChanged(int value) => ApplyAppearanceField(AppearanceField.TextStep, value);
+    partial void OnMotionIndexChanged(int value) => ApplyAppearanceField(AppearanceField.Motion, value);
 
     /// <summary>Puts every appearance choice back to the design defaults.</summary>
     [RelayCommand]
@@ -399,8 +415,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 PauseMediaWhileGaming = s.PauseMediaJobsWhileGaming;
                 BatchOvernightStartHour = Math.Clamp(s.BatchOvernightStartHour, 0, 23);
                 BatchOvernightEndHour = Math.Clamp(s.BatchOvernightEndHour, 0, 23);
+                SyncBatchPerformanceBaseline(s);
                 Available = true;
                 Message = "";
+                _settingsLoaded = true;
                 _loading = false;
             });
             await RefreshRemoteAsync().ConfigureAwait(false);
@@ -503,15 +521,19 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             GpuMemoryLimitBytes = _current.GpuMemoryLimitBytes,
             CpuThreads = _current.CpuThreads,
             Priority = _current.Priority,
+            CpuCeilingPercent = _current.CpuCeilingPercent,
+            EaseOff = _current.EaseOff is { } easeOff ? [.. easeOff] : [.. EaseOffReasons.Defaults],
+            ContextTokensOverride = _current.ContextTokensOverride,
+            ParallelSlotsOverride = _current.ParallelSlotsOverride,
             PreventSleepWhileDownloading = _current.PreventSleepWhileDownloading,
             SendCrashReports = _shell.EffectiveSendCrashReports,
             BandwidthCapBytesPerSecond = _current.BandwidthCapBytesPerSecond,
-            BatchPauseOnBattery = BatchPauseOnBattery,
-            BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy,
-            BatchOvernightOnly = BatchOvernightOnly,
-            PauseMediaJobsWhileGaming = PauseMediaWhileGaming,
-            BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23),
-            BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23),
+            BatchPauseOnBattery = _current.BatchPauseOnBattery,
+            BatchPauseWhenGpuBusy = _current.BatchPauseWhenGpuBusy,
+            BatchOvernightOnly = _current.BatchOvernightOnly,
+            PauseMediaJobsWhileGaming = _current.PauseMediaJobsWhileGaming,
+            BatchOvernightStartHour = _current.BatchOvernightStartHour,
+            BatchOvernightEndHour = _current.BatchOvernightEndHour,
             MutedNotifications = MutedKinds(),
             Remote = new RemoteSettings
             {

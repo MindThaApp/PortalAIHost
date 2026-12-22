@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Settings;
 
 namespace PortalAIHost.App.ViewModels;
 
@@ -12,9 +13,21 @@ namespace PortalAIHost.App.ViewModels;
 public sealed partial class SettingsViewModel
 {
     private bool _llamaLoading;
-    private bool _llamaTouched;
+    private bool _llamaLoaded;
+    private readonly HashSet<LlamaField> _llamaDirty = [];
+    private LlamaFeatureSettings _savedLlama = new();
     private readonly List<string> _draftModelIds = [""];
     private int _missingDraftIndex = -1;
+
+    private enum LlamaField
+    {
+        VisionProjector,
+        ToolCallingAndGrammar,
+        EmbeddingsAndRerank,
+        RouterMode,
+        SpeculativeDecoding,
+        DraftModelId,
+    }
 
     public ObservableCollection<string> DraftModelChoices { get; } = [];
 
@@ -87,25 +100,25 @@ public sealed partial class SettingsViewModel
             }
         }
 
-        var draftIdx = string.IsNullOrWhiteSpace(llama.DraftModelId)
-            ? 0
-            : _draftModelIds.FindIndex(id => string.Equals(id, llama.DraftModelId, StringComparison.Ordinal));
-        if (!string.IsNullOrWhiteSpace(llama.DraftModelId) && draftIdx < 0)
+        var draftResolution = SettingsSelectionPolicy.ResolveCustomStringChoice(
+            llama.DraftModelId,
+            _draftModelIds,
+            StringComparison.Ordinal);
+        if (draftResolution.AddedCustom && llama.DraftModelId is not null)
         {
-            _draftModelIds.Add(llama.DraftModelId);
             DraftModelChoices.Add(_s.Format("Vm_LlamaDraft_Missing", llama.DraftModelId));
-            _missingDraftIndex = _draftModelIds.Count - 1;
-            DraftModelIndex = _missingDraftIndex;
+            _missingDraftIndex = draftResolution.SelectedIndex;
             LlamaDraftMissingNote = _s.Format("Vm_LlamaDraftMissingNote", llama.DraftModelId);
             HasLlamaDraftMissingNote = true;
         }
         else
         {
             _missingDraftIndex = -1;
-            DraftModelIndex = draftIdx >= 0 ? draftIdx : 0;
             LlamaDraftMissingNote = "";
             HasLlamaDraftMissingNote = false;
         }
+
+        DraftModelIndex = draftResolution.SelectedIndex;
 
         var anyUnsupported = !LlamaVisionSupported
             || !LlamaToolsGrammarSupported
@@ -116,68 +129,99 @@ public sealed partial class SettingsViewModel
         HasLlamaFeaturesUnsupportedNote = anyUnsupported;
 
         OnPropertyChanged(nameof(ShowDraftModelPicker));
-        _llamaTouched = false;
+        _savedLlama = CloneLlama(llama);
+        _llamaDirty.Clear();
+        _llamaLoaded = true;
         _llamaLoading = false;
     }
 
-    partial void OnLlamaVisionEnabledChanged(bool value) => LlamaFeatureEdited();
-    partial void OnLlamaToolsGrammarEnabledChanged(bool value) => LlamaFeatureEdited();
-    partial void OnLlamaEmbeddingsRerankEnabledChanged(bool value) => LlamaFeatureEdited();
-    partial void OnLlamaRouterModeEnabledChanged(bool value) => LlamaFeatureEdited();
-    partial void OnLlamaSpeculativeEnabledChanged(bool value) => LlamaFeatureEdited();
-    partial void OnDraftModelIndexChanged(int value)
-    {
-        if (!_llamaLoading && value >= 0)
-        {
-            if (_missingDraftIndex >= 0 && value != _missingDraftIndex)
-            {
-                LlamaDraftMissingNote = "";
-                HasLlamaDraftMissingNote = false;
-            }
+    private bool IsLlamaReady => _llamaLoaded && !_llamaLoading && !_loading;
 
-            LlamaFeatureEdited();
-        }
+    partial void OnLlamaVisionEnabledChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsLlamaReady, _savedLlama.VisionProjector, value);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.VisionProjector = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.VisionProjector);
+        _ = SaveAsync();
     }
 
-    private void LlamaFeatureEdited()
+    partial void OnLlamaToolsGrammarEnabledChanged(bool value)
     {
-        if (_llamaLoading) return;
-        _llamaTouched = true;
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsLlamaReady, _savedLlama.ToolCallingAndGrammar, value);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.ToolCallingAndGrammar = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.ToolCallingAndGrammar);
+        _ = SaveAsync();
+    }
+
+    partial void OnLlamaEmbeddingsRerankEnabledChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsLlamaReady, _savedLlama.EmbeddingsAndRerank, value);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.EmbeddingsAndRerank = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.EmbeddingsAndRerank);
+        _ = SaveAsync();
+    }
+
+    partial void OnLlamaRouterModeEnabledChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsLlamaReady, _savedLlama.RouterMode, value);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.RouterMode = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.RouterMode);
+        _ = SaveAsync();
+    }
+
+    partial void OnLlamaSpeculativeEnabledChanged(bool value)
+    {
+        var decision = SettingsSelectionPolicy.DecideBoolChange(IsLlamaReady, _savedLlama.SpeculativeDecoding, value);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.SpeculativeDecoding = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.SpeculativeDecoding);
+        _ = SaveAsync();
+    }
+
+    partial void OnDraftModelIndexChanged(int value)
+    {
+        if (!_llamaLoading && value >= 0 && _missingDraftIndex >= 0 && value != _missingDraftIndex)
+        {
+            LlamaDraftMissingNote = "";
+            HasLlamaDraftMissingNote = false;
+        }
+
+        var decision = SettingsSelectionPolicy.DecideLlamaDraftModelChange(IsLlamaReady, _savedLlama.DraftModelId, value, _draftModelIds);
+        if (!decision.ShouldWrite) return;
+        _savedLlama.DraftModelId = decision.ValueToWrite;
+        _llamaDirty.Add(LlamaField.DraftModelId);
         _ = SaveAsync();
     }
 
     private void WriteLlamaFeatures(HostSettings next)
     {
-        if (_llamaTouched)
+        var result = CloneLlama(_current.Llama);
+        if (_llamaDirty.Contains(LlamaField.VisionProjector)) result.VisionProjector = _savedLlama.VisionProjector;
+        if (_llamaDirty.Contains(LlamaField.ToolCallingAndGrammar)) result.ToolCallingAndGrammar = _savedLlama.ToolCallingAndGrammar;
+        if (_llamaDirty.Contains(LlamaField.EmbeddingsAndRerank)) result.EmbeddingsAndRerank = _savedLlama.EmbeddingsAndRerank;
+        if (_llamaDirty.Contains(LlamaField.RouterMode)) result.RouterMode = _savedLlama.RouterMode;
+        if (_llamaDirty.Contains(LlamaField.SpeculativeDecoding)) result.SpeculativeDecoding = _savedLlama.SpeculativeDecoding;
+        if (_llamaDirty.Contains(LlamaField.DraftModelId)) result.DraftModelId = _savedLlama.DraftModelId;
+        next.Llama = result;
+    }
+
+    private static LlamaFeatureSettings CloneLlama(LlamaFeatureSettings? source)
+    {
+        var cur = source ?? new LlamaFeatureSettings();
+        return new LlamaFeatureSettings
         {
-            var draftId = DraftModelIndex > 0 && DraftModelIndex < _draftModelIds.Count
-                ? _draftModelIds[DraftModelIndex]
-                : null;
-            next.Llama = new LlamaFeatureSettings
-            {
-                VisionProjector = LlamaVisionEnabled,
-                ToolCallingAndGrammar = LlamaToolsGrammarEnabled,
-                EmbeddingsAndRerank = LlamaEmbeddingsRerankEnabled,
-                RouterMode = LlamaRouterModeEnabled,
-                RouterMaxModels = Math.Clamp(_current.Llama?.RouterMaxModels ?? 2, 1, 8),
-                SpeculativeDecoding = LlamaSpeculativeEnabled,
-                DraftModelId = string.IsNullOrWhiteSpace(draftId) ? null : draftId,
-            };
-        }
-        else
-        {
-            var cur = _current.Llama ?? new LlamaFeatureSettings();
-            next.Llama = new LlamaFeatureSettings
-            {
-                VisionProjector = cur.VisionProjector,
-                ToolCallingAndGrammar = cur.ToolCallingAndGrammar,
-                EmbeddingsAndRerank = cur.EmbeddingsAndRerank,
-                RouterMode = cur.RouterMode,
-                RouterMaxModels = Math.Clamp(cur.RouterMaxModels, 1, 8),
-                SpeculativeDecoding = cur.SpeculativeDecoding,
-                DraftModelId = cur.DraftModelId,
-            };
-        }
+            VisionProjector = cur.VisionProjector,
+            ToolCallingAndGrammar = cur.ToolCallingAndGrammar,
+            EmbeddingsAndRerank = cur.EmbeddingsAndRerank,
+            RouterMode = cur.RouterMode,
+            RouterMaxModels = Math.Clamp(cur.RouterMaxModels, 1, 8),
+            SpeculativeDecoding = cur.SpeculativeDecoding,
+            DraftModelId = cur.DraftModelId,
+        };
     }
 
     private async Task ResetLlamaFeaturesAsync()
@@ -193,7 +237,8 @@ public sealed partial class SettingsViewModel
         LlamaDraftMissingNote = "";
         HasLlamaDraftMissingNote = false;
         _llamaLoading = false;
-        _llamaTouched = true;
+        _savedLlama = new LlamaFeatureSettings();
+        _llamaDirty.UnionWith(Enum.GetValues<LlamaField>());
         OnPropertyChanged(nameof(ShowDraftModelPicker));
         await SaveAsync().ConfigureAwait(false);
     }
