@@ -25,9 +25,17 @@ public sealed class AppStateStore : IAppState
     private bool _wasCorrupt;
     private bool _wasUnavailable;
     private bool _pendingOptOut;
+    private readonly Func<string, string> _backup;
 
     public AppStateStore(string folder)
+        : this(folder, static path => AtomicFile.CopyToUniqueBackupOnce(path, "app-state.corrupt.bak"))
     {
+    }
+
+    /// <param name="backup">Copies a damaged file aside before it is written over; a failure leaves the file untouched.</param>
+    public AppStateStore(string folder, Func<string, string> backup)
+    {
+        _backup = backup;
         _path = Path.Combine(folder, FileName);
         Apply(Read());
     }
@@ -192,11 +200,16 @@ public sealed class AppStateStore : IAppState
             {
                 try
                 {
-                    AtomicFile.CopyToUniqueBackupOnce(_path, "app-state.corrupt.bak");
+                    _backup(_path);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
+                    // No copy of the damaged file could be made: it stays exactly as it is, and nothing is written this time.
+                    SaveRefused = true;
+                    SaveRefusedChanged?.Invoke();
+                    return;
                 }
+
                 _wasCorrupt = false;
                 _wasUnavailable = false;
             }

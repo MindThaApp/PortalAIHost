@@ -203,6 +203,27 @@ public class AppStateStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_damaged_file_is_not_written_over_when_its_backup_cannot_be_made()
+    {
+        var path = Path.Combine(_dir, AppStateStore.FileName);
+        const string damaged = "{ this is not json";
+        File.WriteAllText(path, damaged);
+        var store = new AppStateStore(_dir, _ => throw new IOException("disk full"));
+
+        store.SaveLanguage("fr-FR");
+
+        Assert.Equal(damaged, File.ReadAllText(path));
+        Assert.True(store.SaveRefused);
+        Assert.Equal(new[] { AppStateStore.FileName }, Directory.GetFiles(_dir).Select(Path.GetFileName).ToArray());
+
+        // Once a backup works, the next change is written and the damaged copy is kept aside.
+        var again = new AppStateStore(_dir);
+        again.SaveLanguage("fr-FR");
+        Assert.Equal("fr-FR", new AppStateStore(_dir).Language);
+        Assert.Contains(Directory.GetFiles(_dir), f => Path.GetFileName(f).StartsWith("app-state.corrupt", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Newer_schema_app_state_fails_closed_and_is_not_overwritten()
     {
         var path = Path.Combine(_dir, AppStateStore.FileName);
