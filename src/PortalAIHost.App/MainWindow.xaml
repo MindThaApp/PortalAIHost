@@ -80,6 +80,7 @@
         <Grid Grid.Row="1">
         <NavigationView
             x:Name="Nav"
+            x:Uid="MainNav"
             PaneDisplayMode="Auto"
             CompactModeThresholdWidth="640"
             ExpandedModeThresholdWidth="900"
@@ -113,7 +114,7 @@
                          AutomationProperties.LiveSetting="Polite" Closed="OnFallbackBarClosed">
                     <InfoBar.Content>
                         <StackPanel Spacing="10" Margin="0,0,0,8">
-                            <TextBlock x:Name="FallbackPromptBody" TextWrapping="Wrap" />
+                            <TextBlock x:Name="FallbackPromptBody" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" />
                             <ctl:ChipWrap Spacing="8">
                                 <Button x:Name="FallbackPromptLocalBtn" AutomationProperties.AutomationId="FallbackPromptLocalBtn"
                                         Style="{StaticResource AccentButtonStyle}" Click="OnFallbackLocalClick" />
@@ -138,6 +139,7 @@
 
             <!-- Non-modal Side Pane Host (no backdrop dim, never blocks navigation) -->
             <Border x:Name="SidePaneHost" AutomationProperties.AutomationId="SidePaneHost"
+                    TabFocusNavigation="Cycle"
                     Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Stretch"
                     Margin="12,8,12,12" Width="400" CornerRadius="8" BorderThickness="1"
                     BorderBrush="{ThemeResource AppCardStrokeBrush}"
@@ -196,6 +198,7 @@
 
             <!-- Non-modal light-dismiss selectable-text info flyout -->
             <Border x:Name="InfoFlyoutHost" AutomationProperties.AutomationId="InfoFlyoutHost"
+                    TabFocusNavigation="Cycle"
                     Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top"
                     Margin="12,8,12,12" MaxWidth="440" MaxHeight="520" CornerRadius="8" BorderThickness="1"
                     BorderBrush="{ThemeResource AppCardStrokeBrush}"
@@ -239,7 +242,7 @@
         <!-- Command Palette (Ctrl+K / Ctrl+Shift+P) -->
         <Grid x:Name="PaletteScrim" Grid.RowSpan="2" Visibility="{x:Bind Palette.IsOpen, Mode=OneWay}"
               Background="{ThemeResource PaletteScrimBrush}" PointerPressed="OnPaletteScrimPressed">
-            <Border x:Name="PaletteCard" MaxWidth="640" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+            <Border x:Name="PaletteCard" TabFocusNavigation="Cycle" MaxWidth="640" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                     Margin="24,72,24,24" CornerRadius="8" Padding="12"
                     Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource AppCardStrokeBrush}" BorderThickness="1"
@@ -279,7 +282,7 @@
                     </ListView>
                     <TextBlock Text="{x:Bind Palette.NoMatchText, Mode=OneWay}" Visibility="{x:Bind Palette.HasNoMatch, Mode=OneWay}"
                                Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                               Margin="8,4" TextWrapping="Wrap" />
+                               Margin="8,4" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <TextBlock Text="{x:Bind Palette.FooterTip, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="4,0" TextWrapping="Wrap" />
                 </StackPanel>

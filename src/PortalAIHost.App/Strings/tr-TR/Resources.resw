@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>Modeller klasörü kullanılamıyor</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>Önceki klasör</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>Önceki bir modeller klasöründe: {0}. Yer açmak için kaldırın.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>Ana bilgisayar beklenmedik şekilde birden fazla kez kapandığı için dikkatli ayarlarla başladı. Uygulamalarınız hâlâ çalışıyor. Bu sürerse bilgisayarınızı yeniden başlatın.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>Ana bilgisayar beklenmedik şekilde birden fazla kez kapandığı için dikkatli ayarlarla başladı. Uygulamalarınız hâlâ çalışıyor. Bu sürerse bilgisayarınızı yeniden başlatın.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Portal AI Host'u başlat</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Portal AI Host'u başlat</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>Bu PC için daha iyi bir model var. Yeni model hazır olana kadar mevcut modeliniz kullanılmaya devam eder.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>Bu modeli kullan</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>Kaldır</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>Model listesi kullanılamıyor</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>Ana bilgisayar güvenilir bir model listesi yükleyemedi, bu yüzden şu an yeni modeller indirilemiyor. Bu PC'de zaten bulunan modeller çalışmaya devam eder.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>Ana bilgisayar güvenilir bir model listesi yükleyemedi, bu yüzden şu an yeni modeller indirilemiyor. Bu PC'de zaten bulunan modeller çalışmaya devam eder.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>Cihazlar ve uygulamalar</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>Yanıtınız bekleniyor</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>Yapay zekâ ana bilgisayarınızı kullanabilen uygulamalar</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>Bu PC'de özel yapay zekânızı kurun</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host, bu PC'de bir yapay zekâ modeli tutar ve bunu Portal uygulamalarınızla paylaşır; böylece her uygulamanın ayrı bir kopyaya ihtiyacı olmaz. Her şey burada çalışır: sözcükleriniz bu PC'den çıkmaz ve bulut hesabı gerekmez.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>Model listesi kullanılamıyor</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>Ana bilgisayar güvenilir bir model listesi yükleyemedi, bu yüzden şu an önerilecek bir şey yok. İnternet bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>Ana bilgisayar güvenilir bir model listesi yükleyemedi, bu yüzden şu an önerilecek bir şey yok. İnternet bağlantınızı kontrol edip tekrar deneyin.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>Yeniden dene</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>BU PC İÇİN ÖNERİLEN</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Yeterli disk alanı yok</value></data>
@@ -1466,7 +1466,7 @@ Diğer modelleriniz etkilenmez.</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Yapay zekanızı daha hızlı ve yetenekli yapan ek motorlar. İstediklerinizi indirin; her biri kullanılmadan önce denetlenir ve var olan bir dosyanın yerine asla geçmez.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>İndir</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA kartı bulundu</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>NVIDIA ekran kartınız daha hızlı bir motoru çalıştırabilir. Daha hızlı yanıtlar ve görseller için indirin.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>NVIDIA ekran kartınız daha hızlı bir motoru çalıştırabilir. Daha hızlı yanıtlar ve görseller için indirin.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Sohbet motoru</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Görüntü motoru</value></data>
@@ -2336,4 +2336,19 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Sağlayıcıyı kontrol ettim</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Yeniden denetle</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ana gezinme</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Komutlar, Ayarlar, yoğunluk ve Hakkında için uygulama menüsünü açın.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cihazlar yükleniyor</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hesaplama hedefi</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamanın otomatik olarak mı, yalnızca GPU'da mı yoksa yalnızca sistem RAM'inde mi çalışacağını seçin.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamanın otomatik olarak mı, yalnızca GPU'da mı yoksa yalnızca sistem RAM'inde mi çalışacağını seçin.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>Konuşma ve sese izin ver</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Konuşma ve sese izin ver</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu cihazın bu bilgisayarda konuşma ve ses modellerini kullanmasına izin verin.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu cihazın bu bilgisayarda konuşma ve ses modellerini kullanmasına izin verin.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>Görsel oluşturmaya izin ver</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Görsel oluşturmaya izin ver</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu cihazın bu bilgisayarda görsel oluşturmasına izin verin.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu cihazın bu bilgisayarda görsel oluşturmasına izin verin.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ayarlar'a dön</value></data>
 </root>

@@ -11,7 +11,10 @@
             IsClosable="False"
             IsOpen="{x:Bind Home.Unreachable, Mode=OneWay}"
             Title="{x:Bind Home.UnreachableTitle, Mode=OneWay}"
-            Message="{x:Bind Home.UnreachableDetail, Mode=OneWay}">
+            AutomationProperties.Name="{x:Bind Home.UnreachableDetail, Mode=OneWay}">
+            <InfoBar.Content>
+                <TextBlock Text="{x:Bind Home.UnreachableDetail, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            </InfoBar.Content>
             <InfoBar.ActionButton>
                 <Button x:Uid="SettingsHomeRetry" Command="{x:Bind Home.RetryCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsHomeRetryText}">
                     <StackPanel Orientation="Horizontal" Spacing="8">

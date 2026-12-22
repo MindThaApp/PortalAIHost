@@ -7,10 +7,10 @@
     <ScrollViewer IsTabStop="False">
         <StackPanel Padding="32,24" Spacing="16">
             <TextBlock x:Uid="HomeLabTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Name="HomeLabSummary" Text="{x:Bind ViewModel.SummaryLine, Mode=OneWay}" TextWrapping="Wrap"
+            <TextBlock x:Name="HomeLabSummary" Text="{x:Bind ViewModel.SummaryLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                        Visibility="{x:Bind ViewModel.HasServices, Mode=OneWay}"
                        AutomationProperties.LiveSetting="Polite" />
-            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" TextWrapping="Wrap"
+            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                        AutomationProperties.LiveSetting="Assertive" />
             <ctl:ChipWrap Spacing="8">
                 <Button x:Name="RetryButton" x:Uid="SettingsHomeRetry" Command="{x:Bind ViewModel.RetryCommand}"
@@ -43,7 +43,7 @@
                                          Visibility="{x:Bind ViewModel.Draft.ShowExpectText, Mode=OneWay}" />
                                 <CheckBox x:Uid="HomeLabFieldOutside" IsChecked="{x:Bind ViewModel.Draft.OutsideHome, Mode=TwoWay}" />
                                 <TextBlock Text="{x:Bind ViewModel.DraftError, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasDraftError, Mode=OneWay}"
-                                           TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Assertive" />
+                                           TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Assertive" />
                                 <ctl:ChipWrap Spacing="8">
                                     <Button x:Uid="HomeLabSave" Click="OnSave" Style="{StaticResource AccentButtonStyle}">
                                         <StackPanel Orientation="Horizontal" Spacing="8">

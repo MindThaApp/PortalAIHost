@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>無法使用模型資料夾</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>先前的資料夾</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>位於先前的模型資料夾:{0}。移除即可釋放空間。</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>主機多次意外關閉，因此已使用保守設定啟動。您的應用程式仍可正常使用。如果持續發生，請重新啟動電腦。</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>主機多次意外關閉，因此已使用保守設定啟動。您的應用程式仍可正常使用。如果持續發生，請重新啟動電腦。</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>啟動 Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>啟動 Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>有更適合您電腦的模型。在新模型就緒之前，會繼續使用目前的模型。</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>使用此模型</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>移除</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>無法使用模型清單</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>主機無法載入受信任的模型清單，因此目前無法下載新模型。此電腦上已有的模型仍可使用。</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>主機無法載入受信任的模型清單，因此目前無法下載新模型。此電腦上已有的模型仍可使用。</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>裝置與應用程式</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>等候您的回應</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>可使用您 AI 主機的應用程式</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>在此電腦上設定您的私人 AI</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host 會在此電腦上保留一個 AI 模型，並與您的 Portal 應用程式共用，因此各應用程式不需要各自的複本。一切都在本機執行: 您的文字絕不會離開此電腦，也不需要雲端帳戶。</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>無法使用模型清單</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>主機無法載入受信任的模型清單，因此目前沒有可建議的項目。請檢查您的網際網路連線，然後再試一次。</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>主機無法載入受信任的模型清單，因此目前沒有可建議的項目。請檢查您的網際網路連線，然後再試一次。</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>重試</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>為此電腦推薦</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>磁碟空間不足</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>讓你的 AI 更快或更強的額外引擎。依需求下載；每個引擎在使用前都會經過驗證，也不會取代你已有的檔案。</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>下載</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>發現 NVIDIA 顯示卡</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>你的 NVIDIA 顯示卡可以執行更快的引擎。下載後回答和圖片都會更快。</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>你的 NVIDIA 顯示卡可以執行更快的引擎。下載後回答和圖片都會更快。</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>查看</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>聊天引擎</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>影像引擎</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已檢查服務商</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新檢查</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>主導覽</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟應用程式選單以使用命令、設定、密度與關於。</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正在載入裝置</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>計算目標</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇此應用程式要自動執行、僅在 GPU 上執行，或僅在系統 RAM 上執行。</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選擇此應用程式要自動執行、僅在 GPU 上執行，或僅在系統 RAM 上執行。</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>允許語音與聲音</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允許語音與聲音</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許此裝置使用此電腦上的語音與聲音模型。</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允許此裝置使用此電腦上的語音與聲音模型。</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>允許影像產生</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允許影像產生</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許此裝置在此電腦上產生影像。</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允許此裝置在此電腦上產生影像。</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>返回設定</value></data>
 </root>

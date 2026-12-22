@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>モデル フォルダーを利用できません</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>以前のフォルダー</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>以前のモデル フォルダーにあります: {0}。空き領域を増やすには削除してください。</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>ホストが複数回予期せず終了したため、慎重な設定で起動しました。アプリは引き続き使用できます。この状態が続く場合は、PC を再起動してください。</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>ホストが複数回予期せず終了したため、慎重な設定で起動しました。アプリは引き続き使用できます。この状態が続く場合は、PC を再起動してください。</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Portal AI Host を開始</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Portal AI Host を開始</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>お使いの PC に適したモデルが利用可能です。新しいモデルの準備ができるまで、現在のモデルは維持されます。</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>このモデルを使う</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>削除</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>モデル一覧を利用できません</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>ホストが信頼できるモデル一覧を読み込めなかったため、現在は新しいモデルをダウンロードできません。この PC にあるモデルは引き続き使用できます。</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>ホストが信頼できるモデル一覧を読み込めなかったため、現在は新しいモデルをダウンロードできません。この PC にあるモデルは引き続き使用できます。</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>デバイスとアプリ</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>応答を待っています</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>AI ホストを使用できるアプリ</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>この PC にプライベート AI をセットアップ</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host は、この PC に AI モデルを 1 つ保持し、Portal アプリ間で共有するため、アプリごとにコピーを用意する必要がありません。すべてこの PC 上で実行されるので、入力内容が PC の外に出ることはなく、クラウド アカウントも不要です。</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>モデル一覧を利用できません</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>ホストが信頼できるモデル一覧を読み込めなかったため、現在は推奨できるものがありません。インターネット接続を確認して、もう一度お試しください。</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>ホストが信頼できるモデル一覧を読み込めなかったため、現在は推奨できるものがありません。インターネット接続を確認して、もう一度お試しください。</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>再試行</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>この PC のおすすめ</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>ディスクの空き容量が不足しています</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>AI をより速く、より高性能にする追加エンジンです。必要なものをダウンロードしてください。各エンジンは使う前に検証され、既にあるファイルを置き換えることはありません。</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>ダウンロード</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA カードが見つかりました</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>お使いの NVIDIA グラフィックスカードで、より高速なエンジンを使えます。回答も画像も速くなります。</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>お使いの NVIDIA グラフィックスカードで、より高速なエンジンを使えます。回答も画像も速くなります。</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>チャットエンジン</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>画像エンジン</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>プロバイダーを確認しました</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>もう一度確認</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>メイン ナビゲーション</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>コマンド、設定、表示密度、バージョン情報などのアプリ メニューを開きます。</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>デバイスを読み込んでいます</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>計算先</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリを自動、GPU のみ、またはシステム RAM のみのどれで実行するか選択します。</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリを自動、GPU のみ、またはシステム RAM のみのどれで実行するか選択します。</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>音声とボイスを許可</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>音声とボイスを許可</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このデバイスがこの PC 上の音声およびボイス モデルを使用できるようにします。</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このデバイスがこの PC 上の音声およびボイス モデルを使用できるようにします。</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>画像生成を許可</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>画像生成を許可</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このデバイスがこの PC で画像を生成できるようにします。</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このデバイスがこの PC で画像を生成できるようにします。</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>設定に戻る</value></data>
 </root>

@@ -47,7 +47,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         ToolTipService.SetToolTip(never, _s.Get("Vm_ToolFieldNeverHelp"));
         AutomationProperties.SetHelpText(never, _s.Get("Vm_ToolFieldNeverHelp"));
 
-        var summary = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = false };
+        var summary = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         AutomationProperties.SetLiveSetting(summary, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         AutomationProperties.SetName(summary, _s.Get("Vm_ToolSummaryName"));
         var summaryCard = new Border
@@ -62,6 +62,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         var problem = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
         };
 
@@ -144,7 +145,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
     {
         if (!TryGetLiveRoot(out _)) return false;
 
-        var note = new TextBlock { Text = _s.Get("Vm_ToolTokenOnce"), TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
+        var note = new TextBlock { Text = _s.Get("Vm_ToolTokenOnce"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
         var box = new TextBox
         {
             Text = token,
@@ -161,6 +162,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         var copied = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["SystemFillColorSuccessBrush"],
         };
         AutomationProperties.SetAutomationId(copied, "ToolTokenCopiedStatus");
@@ -169,7 +171,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
         var panel = new StackPanel { Spacing = 12, FlowDirection = UiDirection.Current };
         foreach (var child in new UIElement[]
         {
-            new TextBlock { Text = _s.Format("Vm_ToolTokenFor", name), TextWrapping = TextWrapping.Wrap },
+            new TextBlock { Text = _s.Format("Vm_ToolTokenFor", name), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             box,
             note,
             copied,

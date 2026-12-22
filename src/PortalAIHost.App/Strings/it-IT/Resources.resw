@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>Cartella dei modelli non disponibile</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>Cartella precedente</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>In una cartella di modelli precedente: {0}. Rimuovila per liberare spazio.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>L'host si è chiuso in modo imprevisto più di una volta, quindi è stato avviato con impostazioni prudenti. Le tue app continuano a funzionare. Se succede ancora, riavvia il PC.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>L'host si è chiuso in modo imprevisto più di una volta, quindi è stato avviato con impostazioni prudenti. Le tue app continuano a funzionare. Se succede ancora, riavvia il PC.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Avvia Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Avvia Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>È disponibile un modello migliore per il tuo PC. Il modello attuale resta attivo finché quello nuovo non è pronto.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>Usa questo modello</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>Rimuovi</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>Elenco modelli non disponibile</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>L'host non è riuscito a caricare un elenco di modelli attendibile, quindi al momento non è possibile scaricarne di nuovi. I modelli già presenti su questo PC continuano a funzionare.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>L'host non è riuscito a caricare un elenco di modelli attendibile, quindi al momento non è possibile scaricarne di nuovi. I modelli già presenti su questo PC continuano a funzionare.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>Dispositivi e app</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>In attesa della tua risposta</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>App che possono usare il tuo host AI</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>Configura la tua AI privata su questo PC</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host tiene un modello AI su questo PC e lo condivide con le tue app Portal, così ogni app non ha bisogno di una copia propria. Tutto viene eseguito qui: le tue parole non lasciano mai questo PC e non serve un account cloud.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>Elenco modelli non disponibile</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>L'host non è riuscito a caricare un elenco di modelli attendibile, quindi al momento non c'è nulla da consigliare. Controlla la connessione a Internet e riprova.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>L'host non è riuscito a caricare un elenco di modelli attendibile, quindi al momento non c'è nulla da consigliare. Controlla la connessione a Internet e riprova.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>Riprova</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>CONSIGLIATO PER QUESTO PC</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Spazio su disco insufficiente</value></data>
@@ -1466,7 +1466,7 @@ Gli altri modelli non vengono toccati.</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Motori aggiuntivi che rendono la tua IA più veloce o più capace. Scarica quelli che vuoi; ognuno viene controllato prima dell'uso e non sostituisce mai un file che hai già.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Scarica</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Scheda NVIDIA trovata</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>La tua scheda grafica NVIDIA può usare un motore più veloce. Scaricalo per risposte e immagini più rapide.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>La tua scheda grafica NVIDIA può usare un motore più veloce. Scaricalo per risposte e immagini più rapide.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Mostra</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Motore chat</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Motore immagini</value></data>
@@ -2336,4 +2336,19 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Ho controllato il fornitore</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Controlla di nuovo</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Navigazione principale</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Apri il menu dell'app per comandi, Impostazioni, densità e Informazioni.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Caricamento dispositivi</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Destinazione di calcolo</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli se questa app viene eseguita automaticamente, solo su GPU o solo su RAM di sistema.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scegli se questa app viene eseguita automaticamente, solo su GPU o solo su RAM di sistema.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>Consenti parlato e voce</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Consenti parlato e voce</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Consenti a questo dispositivo di usare i modelli di parlato e voce su questo PC.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Consenti a questo dispositivo di usare i modelli di parlato e voce su questo PC.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>Consenti generazione immagini</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Consenti generazione immagini</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Consenti a questo dispositivo di generare immagini su questo PC.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Consenti a questo dispositivo di generare immagini su questo PC.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Torna alle impostazioni</value></data>
 </root>

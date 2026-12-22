@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
-    <ScrollViewer>
+    <ScrollViewer IsTabStop="False">
         <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
             <TextBlock x:Name="HeaderBar" x:Uid="HomeTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
             <Button x:Name="HomeDownloadsChip"
@@ -29,13 +29,21 @@
                 x:Uid="HomeSafeModeBar"
                 Severity="Warning"
                 IsClosable="False"
-                IsOpen="{x:Bind ViewModel.SafeMode, Mode=OneWay}" />
+                IsOpen="{x:Bind ViewModel.SafeMode, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock x:Uid="HomeSafeModeBarMessage" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Uid="HomeStoreProblemBar"
                 Severity="Error"
                 IsClosable="False"
-                Message="{x:Bind ViewModel.StoreProblem, Mode=OneWay}"
-                IsOpen="{x:Bind ViewModel.HasStoreProblem, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.StoreProblem, Mode=OneWay}"
+                IsOpen="{x:Bind ViewModel.HasStoreProblem, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.StoreProblem, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <!-- Health: one line when all is well, the checks and one-click fixes behind the expander. -->
             <Expander x:Uid="HomeHealthExpander"
@@ -78,7 +86,7 @@
                                         </Grid>
                                         <StackPanel Grid.Column="1" Spacing="2">
                                             <ctl:ChipWrap Spacing="8">
-                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                 <TextBlock x:Uid="HealthWordOk" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind IsOk}" />
                                                 <TextBlock x:Uid="HealthWordWarn" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"
@@ -86,7 +94,7 @@
                                                 <TextBlock x:Uid="HealthWordFail" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind IsFail}" />
                                             </ctl:ChipWrap>
-                                            <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                         </StackPanel>
                                     </Grid>
                                     <Button Content="{x:Bind FixLabel}" Command="{x:Bind FixCommand}"
@@ -95,8 +103,12 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <InfoBar x:Uid="HealthFixErrorBar" Severity="Error" Message="{x:Bind ViewModel.Health.Error, Mode=OneWay}"
-                             IsOpen="{x:Bind ViewModel.Health.HasError, Mode=TwoWay}" />
+                    <InfoBar x:Uid="HealthFixErrorBar" Severity="Error" AutomationProperties.Name="{x:Bind ViewModel.Health.Error, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Health.HasError, Mode=TwoWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Health.Error, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ctl:ChipWrap Spacing="12">
                         <Button x:Uid="HealthCheckAgainButton" Command="{x:Bind ViewModel.Health.CheckAgainCommand}"
                                 IsEnabled="{x:Bind ViewModel.Health.CanCheck, Mode=OneWay}" />
@@ -108,9 +120,13 @@
             </Expander>
 
             <!-- A new device paired, or one connected from away. -->
-            <InfoBar Severity="Informational" IsClosable="True" Message="{x:Bind ViewModel.Shell.DeviceNotice, Mode=OneWay}"
+            <InfoBar Severity="Informational" IsClosable="True" AutomationProperties.Name="{x:Bind ViewModel.Shell.DeviceNotice, Mode=OneWay}"
                      IsOpen="{x:Bind ViewModel.Shell.HasDeviceNotice, Mode=OneWay}" CloseButtonClick="OnDeviceNoticeClosed"
-                     AutomationProperties.LiveSetting="Polite" />
+                     AutomationProperties.LiveSetting="Polite">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.Shell.DeviceNotice, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <!-- Client mode: the home PC, how it is reached, and a way back. -->
             <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.Link.IsClientMode, Mode=OneWay}">
@@ -124,13 +140,21 @@
                         <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.Link.ChipText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
                                    AutomationProperties.LiveSetting="Polite" AutomationProperties.HeadingLevel="Level2" />
                     </Grid>
-                    <TextBlock Text="{x:Bind ViewModel.Link.DetailText, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.Link.DetailText, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <TextBlock Text="{x:Bind ViewModel.Link.LastSeenText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                    <InfoBar Severity="Warning" IsClosable="False" Message="{x:Bind ViewModel.Link.AttentionText, Mode=OneWay}"
-                             IsOpen="{x:Bind ViewModel.Link.NeedsAttention, Mode=OneWay}" />
-                    <InfoBar Severity="Informational" IsClosable="False" Message="{x:Bind ViewModel.Link.UsingLaptopText, Mode=OneWay}"
-                             IsOpen="{x:Bind ViewModel.Link.UsingLaptopModel, Mode=OneWay}" />
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <InfoBar Severity="Warning" IsClosable="False" AutomationProperties.Name="{x:Bind ViewModel.Link.AttentionText, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Link.NeedsAttention, Mode=OneWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Link.AttentionText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
+                    <InfoBar Severity="Informational" IsClosable="False" AutomationProperties.Name="{x:Bind ViewModel.Link.UsingLaptopText, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Link.UsingLaptopModel, Mode=OneWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Link.UsingLaptopText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <TextBlock x:Uid="HomeClientEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Visibility="{x:Bind ViewModel.Link.HideLocalModel, Mode=OneWay}" />
                     <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}">
@@ -154,13 +178,13 @@
             <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.NoHost, Mode=OneWay}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                    <TextBlock Text="{x:Bind ViewModel.StatusDetail, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{x:Bind ViewModel.StatusDetail, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <Button
                         x:Uid="HomeStartButton"
                         Style="{StaticResource DensityAccentButtonStyle}"
                         Command="{x:Bind ViewModel.StartHostCommand}"
                         IsEnabled="{x:Bind ViewModel.CanStart, Mode=OneWay}" />
-                    <TextBlock Text="{x:Bind ViewModel.StartMessage, Mode=OneWay}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.StartMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
 
@@ -178,6 +202,9 @@
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="{x:Bind ViewModel.CatalogueUnavailable, Mode=OneWay}">
+                    <InfoBar.Content>
+                        <TextBlock x:Uid="HomeCatalogueBarMessage" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
                     <InfoBar.ActionButton>
                         <Button x:Uid="HomeTryAgainButton" Command="{x:Bind ViewModel.TryAgainCommand}" />
                     </InfoBar.ActionButton>
@@ -190,8 +217,8 @@
                             <TextBlock Text="{x:Bind ViewModel.RecName, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
                                        FlowDirection="LeftToRight" HorizontalAlignment="Left" AutomationProperties.HeadingLevel="Level2" />
                             <TextBlock Text="{x:Bind ViewModel.RecSize, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       FlowDirection="LeftToRight" HorizontalAlignment="Left" />
-                            <TextBlock Text="{x:Bind ViewModel.RecReason, Mode=OneWay}" TextWrapping="Wrap" />
+                                       FlowDirection="LeftToRight" HorizontalAlignment="Left" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind ViewModel.RecReason, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <Button x:Uid="HomeSeeAllModelsBtn" Style="{StaticResource DensityAccentButtonStyle}" Click="OnSeeModels" />
@@ -210,7 +237,7 @@
                 <StackPanel Spacing="12">
                     <StackPanel Spacing="2">
                         <TextBlock Text="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock Text="{x:Bind ViewModel.StatusDetail, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.StatusDetail, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <StackPanel Spacing="4">
                         <ctl:ChipWrap Spacing="8">
@@ -227,21 +254,21 @@
                                 </StackPanel>
                             </Border>
                         </ctl:ChipWrap>
-                        <TextBlock Text="{x:Bind ViewModel.ModelName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                        <TextBlock Text="{x:Bind ViewModel.ModelName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                    FlowDirection="LeftToRight" HorizontalAlignment="Left" />
-                        <TextBlock Text="{x:Bind ViewModel.ModelLine, Mode=OneWay}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.IdleLine, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ModelLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <TextBlock Text="{x:Bind ViewModel.IdleLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                     <StackPanel Spacing="2">
                         <TextBlock x:Uid="HomeAppsLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.AppsLine, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.AppsLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <HyperlinkButton x:Uid="HomeSeeAppsLink" Click="OnSeeApps" Padding="0,2" />
                     </StackPanel>
                     <Button x:Uid="HomeTryItButton" Click="OnTryIt" HorizontalAlignment="Left"
                             IsEnabled="{x:Bind ViewModel.CanTryIt, Mode=OneWay}" />
                     <StackPanel Spacing="2">
                         <TextBlock x:Uid="HomeRequestsLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.QueueLine, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.QueueLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -250,26 +277,27 @@
                 <StackPanel Spacing="12">
                     <TextBlock x:Uid="HomeLiveTitle" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.HeadingLevel="Level2" />
                     <StackPanel Spacing="2">
-                        <TextBlock Text="{x:Bind ViewModel.Live.ActivityTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.SpeedLine, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.Live.HasSpeed, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.QueueLine, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.ActivityTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.SpeedLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="{x:Bind ViewModel.Live.HasSpeed, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.QueueLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind ViewModel.Live.GpuMemorySummary, Mode=OneWay}"
                                    Visibility="{x:Bind ViewModel.Live.HasGpuMemorySummary, Mode=OneWay}"
                                    Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   TextWrapping="Wrap" />
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.HasMemory, Mode=OneWay}">
                         <TextBlock x:Uid="HomeRamLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <ProgressBar Value="{x:Bind ViewModel.Live.RamPercent, Mode=OneWay}" Maximum="100"
                                      AutomationProperties.Name="{x:Bind ViewModel.Live.RamName, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.RamLine, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.RamLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.HasVram, Mode=OneWay}">
                         <TextBlock x:Uid="HomeVramLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <ProgressBar Value="{x:Bind ViewModel.Live.VramPercent, Mode=OneWay}" Maximum="100"
                                      AutomationProperties.Name="{x:Bind ViewModel.Live.VramName, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.VramLine, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.VramLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <StackPanel Spacing="6">
                         <ctl:ChipWrap Spacing="12">
@@ -279,7 +307,7 @@
                             <ProgressRing IsActive="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}" Width="20" Height="20"
                                           Visibility="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}"
                                           AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
+                            <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                        Visibility="{x:Bind ViewModel.Live.ShowPendingText, Mode=OneWay}" />
                         </ctl:ChipWrap>
                         <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.IsLoadingModel, Mode=OneWay}">
@@ -291,21 +319,32 @@
                                        Style="{StaticResource CaptionTextBlockStyle}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        TextWrapping="Wrap"
+                                       IsTextSelectionEnabled="True"
                                        AutomationProperties.LiveSetting="Polite" />
                         </StackPanel>
                     </StackPanel>
                     <InfoBar x:Name="HomeTeardownStalledBar" x:Uid="TeardownStalledBar" Severity="Warning"
-                             Message="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
-                             IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}" />
+                             AutomationProperties.Name="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <InfoBar x:Name="HomeDesktopReserveBar" x:Uid="DesktopReserveBar" Severity="Warning"
-                             Message="{x:Bind ViewModel.Live.DesktopReserveWarningMessage, Mode=OneWay}"
+                             AutomationProperties.Name="{x:Bind ViewModel.Live.DesktopReserveWarningMessage, Mode=OneWay}"
                              IsOpen="{x:Bind ViewModel.Live.HasDesktopReserveWarning, Mode=TwoWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Live.DesktopReserveWarningMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
                         <InfoBar.ActionButton>
                             <Button x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.Live.UseSafeSettingsCommand}" />
                         </InfoBar.ActionButton>
                     </InfoBar>
-                    <InfoBar x:Uid="HomeActionErrorBar" Severity="Error" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
+                    <InfoBar x:Uid="HomeActionErrorBar" Severity="Error" AutomationProperties.Name="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
                              IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                        </InfoBar.Content>
                         <InfoBar.ActionButton>
                             <Button x:Uid="HomeCopyDetailsButton" Command="{x:Bind ViewModel.Live.CopyErrorDetailsCommand}"
                                     Visibility="{x:Bind ViewModel.Live.HasCopyDetails, Mode=OneWay}" />
@@ -313,13 +352,13 @@
                     </InfoBar>
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="HomeTodayLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.TodayEmptyText, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.Live.NoToday, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.Live.TodayEmptyText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="{x:Bind ViewModel.Live.NoToday, Mode=OneWay}" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.Live.Today}" Visibility="{x:Bind ViewModel.Live.HasToday, Mode=OneWay}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TodayRow">
                                     <StackPanel Margin="0,2">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -362,7 +401,11 @@
                         <TextBlock x:Uid="HomeCompanionTitle" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <HyperlinkButton Grid.Column="1" x:Uid="HomeCompanionSeeAllLink" Click="OnSeeSuiteApps" Padding="0,2" VerticalAlignment="Center" />
                     </Grid>
-                    <InfoBar Severity="Warning" IsClosable="True" IsOpen="{x:Bind ViewModel.HasCompanionError, Mode=TwoWay}" Message="{x:Bind ViewModel.CompanionError, Mode=OneWay}" />
+                    <InfoBar Severity="Warning" IsClosable="True" IsOpen="{x:Bind ViewModel.HasCompanionError, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ViewModel.CompanionError, Mode=OneWay}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.CompanionError, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ItemsControl ItemsSource="{x:Bind ViewModel.CompanionApps}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
@@ -374,8 +417,8 @@
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Grid.Column="0" Glyph="{x:Bind IconGlyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                     <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind Tagline}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" ToolTipService.ToolTip="{x:Bind Tagline}" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind Tagline}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" IsTextSelectionEnabled="True" ToolTipService.ToolTip="{x:Bind Tagline}" />
                                     </StackPanel>
                                     <Button Grid.Column="2"
                                             Content="{x:Bind ActionLabel, Mode=OneWay}"

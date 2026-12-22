@@ -8,7 +8,11 @@
             Severity="Warning"
             IsClosable="True"
             IsOpen="{x:Bind Suggestions.HasError, Mode=TwoWay}"
-            Message="{x:Bind Suggestions.ErrorMessage, Mode=OneWay}" />
+            AutomationProperties.Name="{x:Bind Suggestions.ErrorMessage, Mode=OneWay}">
+            <InfoBar.Content>
+                <TextBlock Text="{x:Bind Suggestions.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            </InfoBar.Content>
+        </InfoBar>
         <ItemsControl ItemsSource="{x:Bind Suggestions.Items}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
@@ -42,6 +46,7 @@
                                     Style="{StaticResource InfoTipButtonStyle}"
                                     Command="{x:Bind DismissCommand}"
                                     AutomationProperties.Name="{x:Bind DismissAutomationName}"
+                                    AutomationProperties.HelpText="{x:Bind DismissLabel}"
                                     ToolTipService.ToolTip="{x:Bind DismissLabel}"
                                     VerticalAlignment="Center">
                                 <FontIcon Glyph="&#xE711;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />

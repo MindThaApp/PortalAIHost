@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>Map voor modellen niet beschikbaar</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>Eerdere map</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>In een eerdere modellenmap: {0}. Verwijder die om ruimte vrij te maken.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>De host is meer dan één keer onverwacht gesloten, dus hij is gestart met voorzichtige instellingen. Je apps werken nog steeds. Als dit blijft gebeuren, start je pc opnieuw.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>De host is meer dan één keer onverwacht gesloten, dus hij is gestart met voorzichtige instellingen. Je apps werken nog steeds. Als dit blijft gebeuren, start je pc opnieuw.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Portal AI Host starten</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Portal AI Host starten</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>Er is een beter model beschikbaar voor je pc. Je huidige model blijft tot het nieuwe klaar is.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>Dit model gebruiken</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>Verwijderen</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>Modellijst niet beschikbaar</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>De host kon geen vertrouwde modellijst laden, dus er kunnen nu geen nieuwe modellen worden gedownload. Modellen die al op deze pc staan, werken nog steeds.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>De host kon geen vertrouwde modellijst laden, dus er kunnen nu geen nieuwe modellen worden gedownload. Modellen die al op deze pc staan, werken nog steeds.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>Apparaten en apps</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>Wacht op je antwoord</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>Apps die je AI-host mogen gebruiken</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>Stel je privé-AI op deze pc in</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host houdt één AI-model op deze pc en deelt het met je Portal-apps, zodat elke app geen eigen kopie nodig heeft. Alles draait hier: wat je typt verlaat deze pc nooit en er is geen cloudaccount nodig.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>Modellijst niet beschikbaar</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>De host kon geen vertrouwde modellijst laden, dus er is nu niets aan te bevelen. Controleer je internetverbinding en probeer het opnieuw.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>De host kon geen vertrouwde modellijst laden, dus er is nu niets aan te bevelen. Controleer je internetverbinding en probeer het opnieuw.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>Opnieuw proberen</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>AANBEVOLEN VOOR DEZE PC</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Niet genoeg schijfruimte</value></data>
@@ -1466,7 +1466,7 @@ Je andere modellen worden niet aangeraakt.</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra engines die je AI sneller of slimmer maken. Download wat je wilt; elke engine wordt gecontroleerd voor gebruik en vervangt nooit een bestand dat je al hebt.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Downloaden</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA-kaart gevonden</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Je NVIDIA-videokaart kan een snellere engine draaien. Haal hem op voor snellere antwoorden en afbeeldingen.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>Je NVIDIA-videokaart kan een snellere engine draaien. Haal hem op voor snellere antwoorden en afbeeldingen.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Toon</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chat-engine</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Beeld-engine</value></data>
@@ -2336,4 +2336,19 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Ik heb de aanbieder gecontroleerd</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Opnieuw controleren</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hoofdnavigatie</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open het app-menu voor opdrachten, Instellingen, dichtheid en Over.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apparaten laden</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rekendoel</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies of deze app automatisch, alleen op GPU of alleen op systeem-RAM draait.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies of deze app automatisch, alleen op GPU of alleen op systeem-RAM draait.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>Spraak en stem toestaan</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Spraak en stem toestaan</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta toe dat dit apparaat spraak- en stemmodellen op deze pc gebruikt.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sta toe dat dit apparaat spraak- en stemmodellen op deze pc gebruikt.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>Beeldgeneratie toestaan</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Beeldgeneratie toestaan</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta toe dat dit apparaat afbeeldingen op deze pc genereert.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sta toe dat dit apparaat afbeeldingen op deze pc genereert.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Terug naar Instellingen</value></data>
 </root>

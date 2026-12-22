@@ -27,7 +27,7 @@
                     LostFocus="OnFolderLostFocus"
                     KeyDown="OnFolderKeyDown" />
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.MoveOfferVisible, Mode=OneWay}">
-                    <TextBlock Text="{x:Bind ViewModel.MoveOfferText, Mode=OneWay}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.MoveOfferText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <ctl:ChipWrap Spacing="8">
                         <Button x:Uid="SettingsMoveButton" Command="{x:Bind ViewModel.MoveCommand}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.LabeledBy="{x:Bind SettingsMoveButtonText}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -146,7 +146,7 @@
                                 AutomationProperties.HelpText="{x:Bind ViewModel.MusicPillHelp, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="{x:Bind ViewModel.MusicPillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock Text="{x:Bind ViewModel.MusicPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                                <TextBlock Text="{x:Bind ViewModel.MusicPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                             </StackPanel>
                         </Border>
                     </ctl:SettingRow>
@@ -157,12 +157,12 @@
                                 AutomationProperties.HelpText="{x:Bind ViewModel.StemsPillHelp, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="{x:Bind ViewModel.StemsPillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock Text="{x:Bind ViewModel.StemsPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                                <TextBlock Text="{x:Bind ViewModel.StemsPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                             </StackPanel>
                         </Border>
                     </ctl:SettingRow>
                 </StackPanel>
-                <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                 <ctl:ChipWrap x:Name="MusicActions" Spacing="8">
                     <Button x:Uid="SettingsMusicClearBtn" Command="{x:Bind ViewModel.ClearMusicResultsCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsMusicClearText}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -188,7 +188,11 @@
                         <TextBlock x:Name="Anchor_appmodels" x:Uid="SettingsAppModelsHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level3" />
                         <ctl:InfoTip HelpKey="SettingsAppModelsHelp" SubjectKey="SettingsAppModelsHeader" />
                     </ctl:ChipWrap>
-                    <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False" />
+                    <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" AutomationProperties.Name="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind AppModels.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ItemsControl ItemsSource="{x:Bind AppModels.Rows}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:AppModelRowViewModel">
@@ -220,7 +224,7 @@
                                 Minimum="1" Maximum="100"
                                 Value="{x:Bind ViewModel.MediaQualityValue, Mode=TwoWay}"
                                 StepFrequency="1" SmallChange="1" LargeChange="10" />
-                            <TextBlock Text="{x:Bind ViewModel.MediaQualityLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.MediaQualityLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.MediaBitrateVisible, Mode=OneWay}">
                             <NumberBox
@@ -231,7 +235,7 @@
                                 SmallChange="500" LargeChange="2000"
                                 MinWidth="200" MaxWidth="260"
                                 HorizontalAlignment="Left" />
-                            <TextBlock Text="{x:Bind ViewModel.MediaBitrateLabel, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                            <TextBlock Text="{x:Bind ViewModel.MediaBitrateLabel, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </StackPanel>
                 </ContentControl>

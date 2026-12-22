@@ -242,6 +242,13 @@ public static class AppearanceMath
     /// <summary>True when slides and fades should be skipped: the user asked for it, or Windows has animations off.</summary>
     public static bool ReducedMotion(MotionChoice choice, bool windowsAnimationsOn) =>
         choice != MotionChoice.FollowWindows || !windowsAnimationsOn;
+
+    /// <summary>
+    /// Theme-aware opaque RGB for inactive title-bar caption buttons, matching WinUI TextFillColorSecondary
+    /// composited over Mica/Solid base (#F3F3F3 light / #202020 dark) with &gt;= 4.5:1 contrast.
+    /// </summary>
+    public static (byte R, byte G, byte B) InactiveCaptionForegroundRgb(bool dark) =>
+        dark ? ((byte)0xC5, (byte)0xC5, (byte)0xC5) : ((byte)0x5D, (byte)0x5D, (byte)0x5D);
 }
 
 /// <summary>

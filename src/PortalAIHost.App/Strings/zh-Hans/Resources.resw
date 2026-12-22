@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>模型文件夹不可用</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>旧文件夹</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>位于旧的模型文件夹中：{0}。删除它可释放空间。</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>主机多次意外关闭，因此已使用保守设置启动。你的应用仍可正常使用。如果问题持续出现，请重启电脑。</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>主机多次意外关闭，因此已使用保守设置启动。你的应用仍可正常使用。如果问题持续出现，请重启电脑。</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>启动 Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>启动 Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>有更适合你电脑的模型可用。在新模型准备好之前，将继续使用当前模型。</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>使用此模型</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>移除</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>模型列表不可用</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>主机无法加载受信任的模型列表，因此目前无法下载新模型。这台电脑上已有的模型仍可使用。</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>主机无法加载受信任的模型列表，因此目前无法下载新模型。这台电脑上已有的模型仍可使用。</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>设备和应用</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>等待你的回复</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>可使用你的 AI 主机的应用</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>在这台电脑上设置你的私人 AI</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host 在这台电脑上保存一个 AI 模型，并与你的 Portal 应用共享，因此每个应用无需各自保存一份副本。一切都在本机运行：你的内容绝不会离开这台电脑，也无需云账户。</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>模型列表不可用</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>主机无法加载受信任的模型列表，因此目前没有可推荐的内容。请检查你的网络连接，然后重试。</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>主机无法加载受信任的模型列表，因此目前没有可推荐的内容。请检查你的网络连接，然后重试。</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>重试</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>为这台电脑推荐</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>磁盘空间不足</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>让你的 AI 更快或更强的额外引擎。按需下载；每个引擎在使用前都会经过校验，也不会替换你已有的文件。</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>下载</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>发现 NVIDIA 显卡</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>你的 NVIDIA 显卡可以运行更快的引擎。下载后回答和图片都会更快。</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>你的 NVIDIA 显卡可以运行更快的引擎。下载后回答和图片都会更快。</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>查看</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>聊天引擎</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>图像引擎</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已检查服务商</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新检查</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>主导航</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>打开应用菜单以访问命令、设置、密度和关于。</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正在加载设备</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>计算目标</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择此应用是自动运行、仅在 GPU 上运行，还是仅在系统内存上运行。</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>选择此应用是自动运行、仅在 GPU 上运行，还是仅在系统内存上运行。</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>允许语音和声音</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允许语音和声音</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许此设备使用此电脑上的语音和声音模型。</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许此设备使用此电脑上的语音和声音模型。</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>允许生成图像</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允许生成图像</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许此设备在此电脑上生成图像。</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许此设备在此电脑上生成图像。</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>返回设置</value></data>
 </root>

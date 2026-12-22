@@ -16,10 +16,14 @@ public sealed partial class MainWindow : INonModalDialogHost
     private SidePaneSpec? _activeSidePane;
     private bool _sidePaneBusy;
     private Storyboard? _sidePaneBoard;
+    private Control? _infoFlyoutOpener;
+    private Control? _sidePaneOpener;
 
     public Task ShowInfoFlyoutAsync(string title, string body, string closeText)
     {
-        DismissInfoFlyout(false);
+        var existingOpener = _infoFlyoutOpener;
+        DismissInfoFlyout(false, restoreFocus: false);
+        _infoFlyoutOpener = existingOpener ?? CaptureFocusOpener(InfoFlyoutHost);
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _infoFlyoutTcs = tcs;
 
@@ -27,9 +31,8 @@ public sealed partial class MainWindow : INonModalDialogHost
         InfoFlyoutBody.Text = body;
         InfoFlyoutCloseButton.Content = closeText;
         AutomationProperties.SetName(InfoFlyoutHost, title);
-        AutomationProperties.SetName(InfoFlyoutCloseButton, closeText);
-        AutomationProperties.SetName(InfoFlyoutHeaderCloseButton, closeText);
-        ToolTipService.SetToolTip(InfoFlyoutHeaderCloseButton, closeText);
+        SetButtonA11y(InfoFlyoutCloseButton, closeText);
+        SetButtonA11y(InfoFlyoutHeaderCloseButton, closeText);
 
         InfoFlyoutHost.Visibility = Visibility.Visible;
         UpdateNonModalLayout(Root.ActualWidth);
@@ -54,8 +57,8 @@ public sealed partial class MainWindow : INonModalDialogHost
         FallbackPromptLocalBtn.Content = primaryText;
         FallbackPromptNoneBtn.Content = secondaryText;
         AutomationProperties.SetName(FallbackPromptBar, title);
-        AutomationProperties.SetName(FallbackPromptLocalBtn, primaryText);
-        AutomationProperties.SetName(FallbackPromptNoneBtn, secondaryText);
+        SetButtonA11y(FallbackPromptLocalBtn, primaryText);
+        SetButtonA11y(FallbackPromptNoneBtn, secondaryText);
 
         UpdateNonModalLayout(Root.ActualWidth);
         FallbackPromptBar.IsOpen = true;
@@ -64,7 +67,9 @@ public sealed partial class MainWindow : INonModalDialogHost
 
     public async Task<bool> ShowSidePaneAsync(SidePaneSpec spec)
     {
-        CloseActiveSidePane(false);
+        var existingOpener = _sidePaneOpener;
+        CloseActiveSidePane(false, restoreFocus: false);
+        _sidePaneOpener = existingOpener ?? CaptureFocusOpener(SidePaneHost);
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _sidePaneTcs = tcs;
         _activeSidePane = spec;
@@ -83,9 +88,8 @@ public sealed partial class MainWindow : INonModalDialogHost
         var closeLabel = AppServices.Strings.Get("Vm_Close");
         AutomationProperties.SetAutomationId(SidePaneHost, spec.AutomationId);
         AutomationProperties.SetName(SidePaneHost, spec.Title);
-        AutomationProperties.SetName(SidePaneCloseButton, closeLabel);
-        ToolTipService.SetToolTip(SidePaneCloseButton, closeLabel);
-        AutomationProperties.SetName(SidePaneCancelButton, spec.CloseText);
+        SetButtonA11y(SidePaneCloseButton, closeLabel);
+        SetButtonA11y(SidePaneCancelButton, spec.CloseText);
 
         RefreshSidePaneButtons();
         UpdateNonModalLayout(Root.ActualWidth);
@@ -135,9 +139,9 @@ public sealed partial class MainWindow : INonModalDialogHost
         SidePanePrimaryButton.Content = primaryText ?? "";
         SidePanePrimaryButton.Visibility = hasPrimary ? Visibility.Visible : Visibility.Collapsed;
         SidePanePrimaryButton.IsEnabled = hasPrimary && !_sidePaneBusy && (spec.CanPrimary?.Invoke() ?? true);
-        if (hasPrimary)
+        if (hasPrimary && primaryText is not null)
         {
-            AutomationProperties.SetName(SidePanePrimaryButton, primaryText);
+            SetButtonA11y(SidePanePrimaryButton, primaryText);
         }
 
         var secondaryText = spec.GetSecondaryText?.Invoke() ?? spec.SecondaryText;
@@ -145,9 +149,9 @@ public sealed partial class MainWindow : INonModalDialogHost
         SidePaneSecondaryButton.Content = secondaryText ?? "";
         SidePaneSecondaryButton.Visibility = hasSecondary ? Visibility.Visible : Visibility.Collapsed;
         SidePaneSecondaryButton.IsEnabled = hasSecondary && !_sidePaneBusy && (spec.CanSecondary?.Invoke() ?? true);
-        if (hasSecondary)
+        if (hasSecondary && secondaryText is not null)
         {
-            AutomationProperties.SetName(SidePaneSecondaryButton, secondaryText);
+            SetButtonA11y(SidePaneSecondaryButton, secondaryText);
         }
 
         // Keep button grid strictly symmetric with equal widths and single 8 px gaps.
@@ -225,7 +229,7 @@ public sealed partial class MainWindow : INonModalDialogHost
         board.Begin();
     }
 
-    private void CloseActiveSidePane(bool primaryAccepted)
+    private void CloseActiveSidePane(bool primaryAccepted, bool restoreFocus = true)
     {
         var tcs = _sidePaneTcs;
         _sidePaneTcs = null;
@@ -238,6 +242,8 @@ public sealed partial class MainWindow : INonModalDialogHost
         }
         SidePaneBody.Content = null;
         SidePaneHost.Visibility = Visibility.Collapsed;
+        if (restoreFocus) RestoreFocusOpener(ref _sidePaneOpener);
+        else _sidePaneOpener = null;
         tcs?.TrySetResult(primaryAccepted);
     }
 
@@ -252,11 +258,13 @@ public sealed partial class MainWindow : INonModalDialogHost
         tcs?.TrySetResult(useLaptop);
     }
 
-    private void DismissInfoFlyout(bool accepted)
+    private void DismissInfoFlyout(bool accepted, bool restoreFocus = true)
     {
         var tcs = _infoFlyoutTcs;
         _infoFlyoutTcs = null;
         InfoFlyoutHost.Visibility = Visibility.Collapsed;
+        if (restoreFocus) RestoreFocusOpener(ref _infoFlyoutOpener);
+        else _infoFlyoutOpener = null;
         tcs?.TrySetResult(accepted);
     }
 
@@ -264,8 +272,36 @@ public sealed partial class MainWindow : INonModalDialogHost
     {
         if (InfoFlyoutHost.Visibility != Visibility.Visible) return;
         if (e.OriginalSource is DependencyObject source && IsDescendantOf(source, InfoFlyoutHost)) return;
-        DismissInfoFlyout(false);
+        DismissInfoFlyout(false, restoreFocus: false);
     }
+
+    private Control? CaptureFocusOpener(DependencyObject overlay)
+    {
+        if (Root.XamlRoot is null) return null;
+        return FocusManager.GetFocusedElement(Root.XamlRoot) is Control focused
+            && !IsDescendantOf(focused, overlay)
+            ? focused
+            : null;
+    }
+
+    private void RestoreFocusOpener(ref Control? opener, bool fallbackToContent = false)
+    {
+        var target = opener;
+        opener = null;
+        if (_closed || Root.XamlRoot is null) return;
+        if (target is { IsLoaded: true, IsEnabled: true, Visibility: Visibility.Visible })
+        {
+            target.Focus(FocusState.Programmatic);
+            return;
+        }
+
+        if (fallbackToContent)
+        {
+            ContentFrame.Focus(FocusState.Programmatic);
+        }
+    }
+
+    private static void SetButtonA11y(Button button, string text) => WindowShow.SetButtonA11y(button, text);
 
     private static bool IsDescendantOf(DependencyObject node, DependencyObject ancestor)
     {

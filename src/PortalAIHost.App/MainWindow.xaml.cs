@@ -26,13 +26,14 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private bool _allowClose;
     private bool _initializing = true;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
+    private Control? _paletteOpener;
 
     public CommandPaletteViewModel Palette { get; }
 
     public MainWindow()
     {
         Palette = new CommandPaletteViewModel(AppServices.Strings, BuildPaletteItems);
-        Palette.Closed += () => ContentFrame.Focus(FocusState.Programmatic);
+        Palette.Closed += () => RestoreFocusOpener(ref _paletteOpener, fallbackToContent: true);
         InitializeComponent();
         Bindings?.Initialize();
         _hwnd = WindowNative.GetWindowHandle(this);
@@ -167,37 +168,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     }
 
     /// <summary>Makes the caption buttons match the app theme (and follow it when it changes).</summary>
-    private void ApplyTitleBarColours()
-    {
-        if (!AppWindowTitleBar.IsCustomizationSupported()) return;
-        var tb = AppWindow.TitleBar;
-        if (_access.HighContrast)
-        {
-            // High contrast: leave the caption buttons to the system colours.
-            tb.ButtonBackgroundColor = null;
-            tb.ButtonInactiveBackgroundColor = null;
-            tb.ButtonForegroundColor = null;
-            tb.ButtonInactiveForegroundColor = null;
-            tb.ButtonHoverBackgroundColor = null;
-            tb.ButtonHoverForegroundColor = null;
-            tb.ButtonPressedBackgroundColor = null;
-            tb.ButtonPressedForegroundColor = null;
-            return;
-        }
-        var dark = Root.ActualTheme == ElementTheme.Dark;
-        var fg = dark ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
-        var hover = dark ? Windows.UI.Color.FromArgb(0x20, 255, 255, 255) : Windows.UI.Color.FromArgb(0x18, 0, 0, 0);
-        var press = dark ? Windows.UI.Color.FromArgb(0x38, 255, 255, 255) : Windows.UI.Color.FromArgb(0x30, 0, 0, 0);
-        var inactive = dark ? Windows.UI.Color.FromArgb(0xFF, 0x9A, 0x9A, 0x9A) : Windows.UI.Color.FromArgb(0xFF, 0x70, 0x70, 0x70);
-        tb.ButtonBackgroundColor = Microsoft.UI.Colors.Transparent;
-        tb.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
-        tb.ButtonForegroundColor = fg;
-        tb.ButtonInactiveForegroundColor = inactive;
-        tb.ButtonHoverBackgroundColor = hover;
-        tb.ButtonHoverForegroundColor = fg;
-        tb.ButtonPressedBackgroundColor = press;
-        tb.ButtonPressedForegroundColor = fg;
-    }
+    private void ApplyTitleBarColours() =>
+        WindowShow.ApplyTitleBarColours(AppWindow, Root.ActualTheme, _access.HighContrast);
 
     private void DismissMainTransientPopups(bool dismissTrayFlyouts, FlyoutDismissReason reason)
     {
@@ -354,9 +326,13 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             tag => AppServices.Ui.Post(() => SelectPage(tag)),
             ShowShortcutsDialogAsync);
 
-    private void TogglePalette()
+    private void TogglePalette(Control? explicitOpener = null)
     {
         FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
+        if (!Palette.IsOpen)
+        {
+            _paletteOpener = explicitOpener ?? CaptureFocusOpener(PaletteScrim);
+        }
         Palette.Toggle();
         if (Palette.IsOpen)
         {
@@ -366,7 +342,11 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private void OnMenuPalette(object sender, RoutedEventArgs e)
     {
-        if (!_shell.ShowFirstRun) TogglePalette();
+        if (!_shell.ShowFirstRun)
+        {
+            var opener = sender is MenuFlyoutItem ? AppMenuButton : sender as Control;
+            TogglePalette(opener);
+        }
     }
 
     private void OnPaletteScrimPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e) => Palette.Close();

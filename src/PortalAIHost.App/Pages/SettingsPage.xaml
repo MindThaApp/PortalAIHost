@@ -58,14 +58,18 @@
                 </AutoSuggestBox>
                 </Grid>
                 <TextBlock x:Name="SearchStatus" Text="{x:Bind Home.Announcement, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                            AutomationProperties.LiveSetting="Polite" />
             </StackPanel>
             <InfoBar
                 x:Name="ResultBar"
                 IsOpen="{x:Bind ViewModel.HasPageMessage, Mode=OneWay}"
-                Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-                IsClosable="False" />
+                AutomationProperties.Name="{x:Bind ViewModel.Message, Mode=OneWay}"
+                IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <ContentControl x:Name="HomeHost" HorizontalContentAlignment="Stretch" IsTabStop="False" />
 

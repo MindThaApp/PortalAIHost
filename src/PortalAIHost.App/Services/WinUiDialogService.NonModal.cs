@@ -71,7 +71,7 @@ public sealed partial class WinUiDialogService
                     Content = closeText,
                     HorizontalAlignment = HorizontalAlignment.Right,
                 };
-                AutomationProperties.SetName(closeButton, closeText);
+                WindowShow.SetButtonA11y(closeButton, closeText);
                 closeButton.Click += (_, _) => tcs.TrySetResult(false);
 
                 var panel = new StackPanel { Spacing = 12, MaxWidth = 420 };
@@ -113,19 +113,21 @@ public sealed partial class WinUiDialogService
                     Content = primaryText,
                     Style = (Style)Application.Current.Resources["AccentButtonStyle"],
                 };
-                AutomationProperties.SetName(primary, primaryText);
+                WindowShow.SetButtonA11y(primary, primaryText);
                 primary.Click += (_, _) => tcs.TrySetResult(true);
 
                 var secondary = new Button { Content = secondaryText };
-                AutomationProperties.SetName(secondary, secondaryText);
+                WindowShow.SetButtonA11y(secondary, secondaryText);
                 secondary.Click += (_, _) => tcs.TrySetResult(false);
 
                 var actions = new Controls.ChipWrap { Spacing = 8 };
                 actions.Children.Add(primary);
                 actions.Children.Add(secondary);
 
+                var bodyText = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+                AutomationProperties.SetLiveSetting(bodyText, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
                 var content = new StackPanel { Spacing = 10 };
-                content.Children.Add(new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap });
+                content.Children.Add(bodyText);
                 content.Children.Add(actions);
 
                 var bar = new InfoBar
@@ -137,6 +139,7 @@ public sealed partial class WinUiDialogService
                     Content = content,
                     MaxWidth = 480,
                 };
+                AutomationProperties.SetName(bar, title);
                 bar.Closed += (_, _) => tcs.TrySetResult(false);
                 return bar;
             }, lightDismiss: false);
@@ -220,16 +223,20 @@ public sealed partial class WinUiDialogService
             }
             var secondaryBtn = new Button { HorizontalAlignment = HorizontalAlignment.Stretch };
             var cancelBtn = new Button { Content = spec.CloseText, HorizontalAlignment = HorizontalAlignment.Stretch };
+            WindowShow.SetButtonA11y(cancelBtn, spec.CloseText);
 
             void Refresh()
             {
                 if (spec.GetPrimaryText is { } gp) primaryBtn.Content = gp();
-                primaryBtn.Visibility = string.IsNullOrEmpty(primaryBtn.Content as string) ? Visibility.Collapsed : Visibility.Visible;
+                var primText = primaryBtn.Content as string;
+                primaryBtn.Visibility = string.IsNullOrEmpty(primText) ? Visibility.Collapsed : Visibility.Visible;
                 primaryBtn.IsEnabled = spec.CanPrimary?.Invoke() ?? true;
+                if (!string.IsNullOrEmpty(primText)) WindowShow.SetButtonA11y(primaryBtn, primText);
                 var secText = spec.GetSecondaryText?.Invoke() ?? spec.SecondaryText;
                 secondaryBtn.Content = secText ?? "";
                 secondaryBtn.Visibility = string.IsNullOrEmpty(secText) ? Visibility.Collapsed : Visibility.Visible;
                 secondaryBtn.IsEnabled = spec.CanSecondary?.Invoke() ?? true;
+                if (!string.IsNullOrEmpty(secText)) WindowShow.SetButtonA11y(secondaryBtn, secText);
             }
 
             var session = new FallbackPaneSession(Refresh, ok => tcs.TrySetResult(ok));

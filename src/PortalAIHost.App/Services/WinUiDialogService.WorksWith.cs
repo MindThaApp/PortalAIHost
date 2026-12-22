@@ -51,11 +51,13 @@ public sealed partial class WinUiDialogService : IBackendDialogs
         {
             Text = _s.Get("Vm_WwAddPrivacy"),
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
         };
         var problem = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
         };
         AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
@@ -175,6 +177,7 @@ public sealed partial class WinUiDialogService : IBackendDialogs
         var problem = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
         };
         AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);

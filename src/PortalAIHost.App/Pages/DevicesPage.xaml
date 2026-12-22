@@ -10,13 +10,19 @@
             <InfoBar x:Name="DevicesPublicNetworkBar"
                      IsOpen="{x:Bind ViewModel.HasPublicNetworkWarning, Mode=OneWay}"
                      Severity="Warning"
-                     Message="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
+                     AutomationProperties.Name="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
                      IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button x:Name="DevicesOpenNetworkSettingsBtn" x:Uid="OpenNetworkSettingsBtn" Command="{x:Bind ViewModel.OpenNetworkSettingsCommand}" />
                 </InfoBar.ActionButton>
             </InfoBar>
-            <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False">
+            <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Severity="Warning" AutomationProperties.Name="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button x:Name="DevicesRetryBtn" x:Uid="WelcomeRetry" Command="{x:Bind ViewModel.RetryCommand}" Visibility="{x:Bind ViewModel.ShowRetry, Mode=OneWay}" />
                 </InfoBar.ActionButton>
@@ -27,13 +33,13 @@
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="DevicesGamingTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock x:Uid="DevicesGamingText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.GamingStatusText, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCautionBrush}" TextWrapping="Wrap" MinHeight="20" />
+                        <TextBlock Text="{x:Bind ViewModel.GamingStatusText, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCautionBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" MinHeight="20" />
                     </StackPanel>
                     <ToggleSwitch x:Uid="DevicesGaming" IsOn="{x:Bind ViewModel.GamingMode, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.CanToggleGamingMode, Mode=OneWay}" VerticalAlignment="Center" />
                 </ctl:SettingRow>
             </Border>
 
-            <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" />
+            <ProgressRing x:Uid="DevicesLoadingRing" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" />
             <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.ShowEmpty, Mode=OneWay}">
                 <TextBlock x:Uid="DevicesNone" TextWrapping="Wrap" />
                 <Button x:Uid="DevicesPair" Click="OnPair" Style="{StaticResource DensityAccentButtonStyle}" HorizontalAlignment="Left">
@@ -52,7 +58,7 @@
                                 <ctl:SettingRow TextMinWidth="180" Spacing="12">
                                     <StackPanel Spacing="2">
                                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
+                                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True">
                                             <Run Text="{x:Bind StatusText, Mode=OneWay}" /><Run Text=" - " /><Run Text="{x:Bind RouteText, Mode=OneWay}" /><Run Text=" - " /><Run Text="{x:Bind LastSeenText, Mode=OneWay}" />
                                         </TextBlock>
                                     </StackPanel>
@@ -82,9 +88,9 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel>
-                                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                    <TextBlock Text="{x:Bind TodayText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                                    <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" TextWrapping="Wrap" MinHeight="20" />
+                                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                    <TextBlock Text="{x:Bind TodayText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                    <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" MinHeight="20" />
                                                 </StackPanel>
                                                 <ItemsControl Grid.Column="1" ItemsSource="{x:Bind Bars, Mode=OneWay}" VerticalAlignment="Bottom">
                                                     <ItemsControl.ItemsPanel>
@@ -110,9 +116,9 @@
                                 </ItemsControl>
 
                                 <StackPanel Spacing="2">
-                                    <TextBlock Text="{x:Bind ModelText, Mode=OneWay}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" TextWrapping="Wrap" MinHeight="20" />
-                                    <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind ModelText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                    <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" MinHeight="20" />
+                                    <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <Button x:Uid="DevicesTakeBack" Command="{x:Bind TakeBackCommand}" Visibility="{x:Bind HasLoaded, Mode=OneWay}" AutomationProperties.Name="{x:Bind TakeBackAutomation, Mode=OneWay}">
                                         <StackPanel Style="{StaticResource DensityButtonStack}">
                                             <FontIcon Glyph="&#xE777;" Style="{StaticResource DensityButtonIcon}" />
@@ -145,8 +151,8 @@
                                             <Flyout>
                                                 <StackPanel Spacing="10" Width="300">
                                                     <ToggleSwitch x:Uid="DevicesPriorityEqual" IsOn="{x:Bind PriorityEqual, Mode=TwoWay}" />
-                                                    <ToggleSwitch Header="Allow speech &amp; voice" IsOn="{x:Bind AllowVoice, Mode=TwoWay}" AutomationProperties.Name="Allow speech and voice" />
-                                                    <ToggleSwitch Header="Allow image generation" IsOn="{x:Bind AllowImages, Mode=TwoWay}" AutomationProperties.Name="Allow image generation" />
+                                                    <ToggleSwitch x:Uid="DevicesAllowVoice" IsOn="{x:Bind AllowVoice, Mode=TwoWay}" />
+                                                    <ToggleSwitch x:Uid="DevicesAllowImages" IsOn="{x:Bind AllowImages, Mode=TwoWay}" />
                                                     <NumberBox x:Uid="DevicesRequestLimit" Value="{x:Bind RequestLimit, Mode=TwoWay}" Minimum="1" SpinButtonPlacementMode="Hidden" PlaceholderText="-" />
                                                     <NumberBox x:Uid="DevicesTokenLimit" Value="{x:Bind TokenLimit, Mode=TwoWay}" Minimum="1" SpinButtonPlacementMode="Hidden" PlaceholderText="-" />
                                                     <ToggleSwitch x:Uid="DevicesQuiet" IsOn="{x:Bind QuietEnabled, Mode=TwoWay}" />

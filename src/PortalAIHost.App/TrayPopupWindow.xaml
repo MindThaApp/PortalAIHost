@@ -18,12 +18,12 @@
         <StackPanel Grid.Row="0" Spacing="2">
             <TextBlock x:Name="HeaderText" Text="{x:Bind ViewModel.Header, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}"
                        TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock Text="{x:Bind ViewModel.LinkLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasLinkLine, Mode=OneWay}" TextWrapping="Wrap"
+            <TextBlock Text="{x:Bind ViewModel.LinkLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasLinkLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                        Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <!-- Scrollable middle tiles (20 px tray tile radius per portal-design.md 4.4) -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer Grid.Row="1" IsTabStop="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="10">
                 <!-- Live active job row (shown only while generating; zero clutter when idle) -->
                 <Border CornerRadius="20" Padding="16,14"
@@ -37,9 +37,9 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
                             <TextBlock x:Uid="TrayActiveJobLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                            <TextBlock Text="{x:Bind ViewModel.ActiveJobTitle, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" />
+                            <TextBlock Text="{x:Bind ViewModel.ActiveJobTitle, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" IsTextSelectionEnabled="True" />
                             <TextBlock Text="{x:Bind ViewModel.ActiveJobDetail, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                             <Button x:Name="TrayPauseJobButton"
@@ -79,7 +79,7 @@
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="TrayModelLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind ViewModel.ModelName, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2"
-                                       FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                       FlowDirection="LeftToRight" HorizontalAlignment="Left" IsTextSelectionEnabled="True"
                                        ToolTipService.ToolTip="{x:Bind ViewModel.ModelName, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
@@ -89,6 +89,7 @@
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="TrayMemoryLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind ViewModel.MemoryLine, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2"
+                                       IsTextSelectionEnabled="True"
                                        ToolTipService.ToolTip="{x:Bind ViewModel.MemoryLine, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
@@ -98,6 +99,7 @@
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="TrayLastLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind ViewModel.LastRequestLine, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" MaxLines="2"
+                                       IsTextSelectionEnabled="True"
                                        ToolTipService.ToolTip="{x:Bind ViewModel.LastRequestLine, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
@@ -107,14 +109,19 @@
                         <StackPanel Spacing="4">
                             <TextBlock x:Uid="TrayQueueLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind ViewModel.QueueLine, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" MaxLines="2"
+                                       IsTextSelectionEnabled="True"
                                        ToolTipService.ToolTip="{x:Bind ViewModel.QueueLine, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
                 </Grid>
 
                 <InfoBar x:Name="TrayTeardownStalledBar" x:Uid="TeardownStalledBar" Severity="Warning" IsClosable="True"
-                         Message="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
-                         IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}" />
+                         AutomationProperties.Name="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
+                         IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.IsLoadingModel, Mode=OneWay}">
                     <ProgressBar Value="{x:Bind ViewModel.Live.LoadProgressPercent, Mode=OneWay}"
                                  IsIndeterminate="{x:Bind ViewModel.Live.IsLoadIndeterminate, Mode=OneWay}"
@@ -124,10 +131,15 @@
                                Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                TextWrapping="Wrap"
+                               IsTextSelectionEnabled="True"
                                AutomationProperties.LiveSetting="Polite" />
                 </StackPanel>
-                <InfoBar x:Uid="TrayActionErrorBar" Severity="Error" IsClosable="True" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
+                <InfoBar x:Uid="TrayActionErrorBar" Severity="Error" IsClosable="True"
+                         AutomationProperties.Name="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
                          IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                    </InfoBar.Content>
                     <InfoBar.ActionButton>
                         <Button x:Uid="TrayCopyDetailsButton" Command="{x:Bind ViewModel.Live.CopyErrorDetailsCommand}"
                                 Visibility="{x:Bind ViewModel.Live.HasCopyDetails, Mode=OneWay}" />
@@ -164,6 +176,7 @@
                           Visibility="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}"
                           AutomationProperties.AccessibilityView="Raw" />
             <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
+                       IsTextSelectionEnabled="True"
                        Visibility="{x:Bind ViewModel.Live.ShowPendingText, Mode=OneWay}" />
         </ctl:ChipWrap>
     </Grid>

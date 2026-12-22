@@ -10,19 +10,19 @@
                 <ctl:SettingRow TextMinWidth="180" Spacing="12">
                     <StackPanel Spacing="6">
                         <ctl:ChipWrap Spacing="8">
-                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
                             <Border Style="{StaticResource StatusPill}" VerticalAlignment="Center">
-                                <TextBlock Text="{x:Bind StatusLabel, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                                <TextBlock Text="{x:Bind StatusLabel, Mode=OneWay}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                             </Border>
                         </ctl:ChipWrap>
                         <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" AutomationProperties.Name="{x:Bind Name}" />
                         <ctl:ChipWrap Spacing="12">
-                            <TextBlock Text="{x:Bind PercentText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" Visibility="{x:Bind HasSpeed, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind EtaText, Mode=OneWay}" Visibility="{x:Bind HasEta, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind PercentText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" Visibility="{x:Bind HasSpeed, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind EtaText, Mode=OneWay}" Visibility="{x:Bind HasEta, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                         </ctl:ChipWrap>
-                        <TextBlock Text="{x:Bind ErrorMessage, Mode=OneWay}" Visibility="{x:Bind HasError, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                        <TextBlock Text="{x:Bind ErrorMessage, Mode=OneWay}" Visibility="{x:Bind HasError, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                     </StackPanel>
                     <ctl:ChipWrap Spacing="6" VerticalAlignment="Center">
                         <Button x:Uid="DownloadMoveUpBtn" AutomationProperties.Name="{x:Bind AutoMoveUp, Mode=OneWay}" Command="{x:Bind MoveUpCommand}" IsEnabled="{x:Bind CanMoveUp, Mode=OneWay}" Visibility="{x:Bind CanReorder, Mode=OneWay}" MinWidth="32" Padding="6,4">
@@ -63,8 +63,8 @@
             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8">
                 <ctl:SettingRow TextMinWidth="180" Spacing="12">
                     <StackPanel Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
-                        <TextBlock Text="{x:Bind DetailText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" IsTextSelectionEnabled="True" />
+                        <TextBlock Text="{x:Bind DetailText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <ctl:ChipWrap Spacing="6" VerticalAlignment="Center">
                         <Button x:Uid="ModelResumeBtn" AutomationProperties.Name="{x:Bind AutoResume, Mode=OneWay}" Command="{x:Bind ResumeCommand}">
@@ -106,7 +106,7 @@
                         <TextBlock Text="{x:Bind Label}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind TargetModelText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"
-                                   FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                   FlowDirection="LeftToRight" HorizontalAlignment="Left" IsTextSelectionEnabled="True"
                                    ToolTipService.ToolTip="{x:Bind TargetModelText, Mode=OneWay}" />
                     </StackPanel>
                 </Grid>
@@ -140,14 +140,14 @@
                 <ctl:SettingRow TextMinWidth="180" Spacing="16">
                     <StackPanel Spacing="4">
                         <ctl:ChipWrap Spacing="10">
-                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" IsTextSelectionEnabled="True" />
                         </ctl:ChipWrap>
                         <ctl:ChipWrap Spacing="12">
-                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </ctl:ChipWrap>
-                        <TextBlock x:Uid="RemoteModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="RemoteModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                     <StackPanel Spacing="6" VerticalAlignment="Center" MinWidth="150">
                         <ComboBox x:Uid="RemoteModelPlacement" ItemsSource="{x:Bind PlacementChoices}" SelectedIndex="{x:Bind PlacementIndex, Mode=TwoWay}" IsEnabled="{x:Bind CanLoad, Mode=OneWay}" HorizontalAlignment="Stretch" />
@@ -176,40 +176,40 @@
                 <ctl:SettingRow TextMinWidth="200" Spacing="16">
                     <StackPanel Spacing="4">
                         <ctl:ChipWrap Spacing="8">
-                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
                             <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind IsLinked, Mode=OneWay}" VerticalAlignment="Center">
-                                <TextBlock Text="{x:Bind LinkedBadgeText}" Style="{StaticResource StatusPillText}" />
+                                <TextBlock Text="{x:Bind LinkedBadgeText}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                             </Border>
                             <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
-                                <TextBlock Text="{x:Bind SourceBadge}" Style="{StaticResource StatusPillText}" />
+                                <TextBlock Text="{x:Bind SourceBadge}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                             </Border>
                         </ctl:ChipWrap>
-                        <TextBlock Text="{x:Bind Reason}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind Reason}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <ctl:ChipWrap Spacing="12">
-                            <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind QualityText}" AutomationProperties.Name="{x:Bind QualityName}" FlowDirection="LeftToRight" />
-                            <TextBlock Text="{x:Bind LastUsedText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind QualityText}" AutomationProperties.Name="{x:Bind QualityName}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind LastUsedText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </ctl:ChipWrap>
                         <TextBlock Text="{x:Bind FilePath, Mode=OneWay}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis"
                                    FlowDirection="LeftToRight" HorizontalAlignment="Left"
                                    ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind MissingPartsText, Mode=OneWay}" Visibility="{x:Bind HasMissingParts, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                        <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                        <TextBlock Text="{x:Bind SharedMemoryWarningText}" Visibility="{x:Bind UsesSharedMemory}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" ToolTipService.ToolTip="{x:Bind FitBadgeTooltip}" AutomationProperties.HelpText="{x:Bind FitBadgeTooltip}" />
-                        <TextBlock Text="{x:Bind DiskSpaceHint, Mode=OneWay}" Visibility="{x:Bind NotEnoughDiskSpace, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                        <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ShowProgress, Mode=OneWay}" IsIndeterminate="{x:Bind Removing, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ProgressText, Mode=OneWay}" Visibility="{x:Bind ShowProgress, Mode=OneWay}" TextWrapping="Wrap" />
-                        <ProgressBar Value="{x:Bind CheckPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind Checking, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind CheckText, Mode=OneWay}" Visibility="{x:Bind HasCheckText, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind MissingPartsText, Mode=OneWay}" Visibility="{x:Bind HasMissingParts, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <TextBlock Text="{x:Bind SharedMemoryWarningText}" Visibility="{x:Bind UsesSharedMemory}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCautionBrush}" ToolTipService.ToolTip="{x:Bind FitBadgeTooltip}" AutomationProperties.HelpText="{x:Bind FitBadgeTooltip}" />
+                        <TextBlock Text="{x:Bind DiskSpaceHint, Mode=OneWay}" Visibility="{x:Bind NotEnoughDiskSpace, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ShowProgress, Mode=OneWay}" IsIndeterminate="{x:Bind Removing, Mode=OneWay}" AutomationProperties.Name="{x:Bind ProgressText, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ProgressText, Mode=OneWay}" Visibility="{x:Bind ShowProgress, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <ProgressBar Value="{x:Bind CheckPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind Checking, Mode=OneWay}" AutomationProperties.Name="{x:Bind CheckText, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind CheckText, Mode=OneWay}" Visibility="{x:Bind HasCheckText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <Expander x:Uid="ModelDetails" Margin="0,6,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
                             <StackPanel Spacing="6">
-                                <TextBlock Text="{x:Bind AdviceText}" Visibility="{x:Bind HasAdvice}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind QualityName}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind SizeText}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind MemoryText}" Visibility="{x:Bind HasMemory}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind AdviceText}" Visibility="{x:Bind HasAdvice}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind QualityName}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind SizeText}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind MemoryText}" Visibility="{x:Bind HasMemory}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                 <HyperlinkButton Content="{x:Bind LicenceText}" NavigateUri="{x:Bind LicenceUri}" Visibility="{x:Bind HasLicence}" Padding="0" />
                             </StackPanel>
                         </Expander>
@@ -362,7 +362,7 @@
             <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsDownloadsTab, Mode=OneWay}">
                 <Border Style="{StaticResource CardBorder}">
                     <ctl:SettingRow TextMinWidth="180" Spacing="12">
-                        <TextBlock Text="{x:Bind ViewModel.DownloadsSummaryLine, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.DownloadsSummaryLine, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" VerticalAlignment="Center">
                             <Button x:Name="ModelsPauseAllBtn" x:Uid="ModelsPauseAllBtn" Command="{x:Bind ViewModel.PauseAllDownloadsCommand}" IsEnabled="{x:Bind ViewModel.CanPauseAll, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind ModelsPauseAllLabel}">
 <StackPanel Style="{StaticResource DensityButtonStack}">
@@ -422,70 +422,88 @@
                     <StackPanel Spacing="8" Opacity="{x:Bind Budget.BarOpacity, Mode=OneWay}">
                         <TextBlock x:Uid="ModelsMemoryTitle" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                         <StackPanel Spacing="2">
-                            <TextBlock Text="{x:Bind Budget.Ram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Budget.Ram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                             <Grid>
                                 <ProgressBar Value="{x:Bind Budget.Ram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" />
                                 <ProgressBar Value="{x:Bind Budget.Ram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" AutomationProperties.Name="{x:Bind Budget.Ram.Text, Mode=OneWay}" />
                             </Grid>
                         </StackPanel>
                         <StackPanel Spacing="2" Visibility="{x:Bind Budget.Vram.Visible, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind Budget.Vram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Budget.Vram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                             <Grid>
                                 <ProgressBar Value="{x:Bind Budget.Vram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" />
                                 <ProgressBar Value="{x:Bind Budget.Vram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" AutomationProperties.Name="{x:Bind Budget.Vram.Text, Mode=OneWay}" />
                             </Grid>
                         </StackPanel>
-                        <TextBlock Text="{x:Bind Budget.GpuSummaryText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowDiscreteGpuSummary, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind Budget.GpuSummaryText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowDiscreteGpuSummary, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <StackPanel Spacing="2" Visibility="{x:Bind Budget.ShowVariableGraphicsMemory, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryHint, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryHint, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
-                        <TextBlock Text="{x:Bind Budget.SharedMemoryWarningText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowSharedMemoryWarning, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind Budget.SharedMemoryWarningText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowSharedMemoryWarning, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     </StackPanel>
                 </Grid>
             </Border>
-            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" TextWrapping="Wrap" />
+            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
             <InfoBar
                 x:Uid="ModelsRemoveFailedBar"
                 Severity="Error"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasRemoveFailure, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.RemoveFailure, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.RemoveFailure, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.RemoveFailure, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Name="ModelsRemoveNoticeBar"
                 x:Uid="ModelsRemoveNoticeBar"
                 Severity="Informational"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasRemoveNotice, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.RemoveNotice, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.RemoveNotice, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.RemoveNotice, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Name="ModelsSpillWarningBar"
                 Title="{x:Bind ViewModel.SpillPromptTitle, Mode=OneWay}"
-                Message="{x:Bind ViewModel.SpillPromptMessage, Mode=OneWay}"
+                AutomationProperties.Name="{x:Bind ViewModel.SpillPromptMessage, Mode=OneWay}"
                 Severity="Warning"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasSpillPrompt, Mode=TwoWay}">
                 <InfoBar.Content>
-                    <ctl:ChipWrap Spacing="8" Margin="0,0,0,12">
-                        <Button x:Name="ModelsSpillLoadAnywayBtn" x:Uid="ModelsSpillLoadAnywayBtn" Command="{x:Bind ViewModel.LoadWithSpillAnywayCommand}" />
-                        <Button x:Name="ModelsSpillPickSmallerBtn" x:Uid="ModelsSpillPickSmallerBtn" Command="{x:Bind ViewModel.PickSmallerOptionCommand}" />
-                    </ctl:ChipWrap>
+                    <StackPanel Spacing="10" Margin="0,0,0,8">
+                        <TextBlock Text="{x:Bind ViewModel.SpillPromptMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" />
+                        <ctl:ChipWrap Spacing="8">
+                            <Button x:Name="ModelsSpillLoadAnywayBtn" x:Uid="ModelsSpillLoadAnywayBtn" Command="{x:Bind ViewModel.LoadWithSpillAnywayCommand}" />
+                            <Button x:Name="ModelsSpillPickSmallerBtn" x:Uid="ModelsSpillPickSmallerBtn" Command="{x:Bind ViewModel.PickSmallerOptionCommand}" />
+                        </ctl:ChipWrap>
+                    </StackPanel>
                 </InfoBar.Content>
             </InfoBar>
             <InfoBar
                 x:Name="ModelsSystemDrivePagefileBar"
                 Title="{x:Bind ViewModel.SystemDrivePagefileWarningTitle, Mode=OneWay}"
-                Message="{x:Bind ViewModel.SystemDrivePagefileWarningMessage, Mode=OneWay}"
+                AutomationProperties.Name="{x:Bind ViewModel.SystemDrivePagefileWarningMessage, Mode=OneWay}"
                 Severity="Warning"
                 IsClosable="True"
-                IsOpen="{x:Bind ViewModel.HasSystemDrivePagefileWarning, Mode=TwoWay}" />
+                IsOpen="{x:Bind ViewModel.HasSystemDrivePagefileWarning, Mode=TwoWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.SystemDrivePagefileWarningMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Name="ModelsDesktopReserveBar"
                 x:Uid="DesktopReserveBar"
                 Severity="Warning"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasDesktopReserveWarning, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.DesktopReserveWarningMessage, Mode=OneWay}">
+                AutomationProperties.Name="{x:Bind ViewModel.DesktopReserveWarningMessage, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.DesktopReserveWarningMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button x:Name="ModelsUseSafeSettingsBtn" x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.UseSafeSettingsCommand}" />
                 </InfoBar.ActionButton>
@@ -495,7 +513,10 @@
                 Severity="Error"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasLoadFailure, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.LoadFailureMessage, Mode=OneWay}">
+                AutomationProperties.Name="{x:Bind ViewModel.LoadFailureMessage, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.LoadFailureMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button x:Uid="ModelsCopyDetailsButton" Command="{x:Bind ViewModel.CopyLoadDetailsCommand}"
                             Visibility="{x:Bind ViewModel.HasLoadFailureDetails, Mode=OneWay}" />
@@ -505,26 +526,41 @@
                 x:Uid="ModelsCatalogueBar"
                 Severity="Warning"
                 IsClosable="False"
-                IsOpen="{x:Bind ViewModel.CatalogueUnavailable, Mode=OneWay}" />
+                IsOpen="{x:Bind ViewModel.CatalogueUnavailable, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock x:Uid="ModelsCatalogueBarMessage" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Uid="ModelsExistingBar"
                 Severity="Success"
                 IsClosable="False"
                 IsOpen="{x:Bind ViewModel.HasExisting, Mode=OneWay}"
-                Message="{x:Bind ViewModel.ExistingCopyLine, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.ExistingCopyLine, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.ExistingCopyLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Uid="ModelsUpgradeBar"
                 Severity="Informational"
                 IsClosable="False"
                 IsOpen="{x:Bind ViewModel.HasUpgrade, Mode=OneWay}"
-                Message="{x:Bind ViewModel.UpgradeLine, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.UpgradeLine, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.UpgradeLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
             <InfoBar
                 x:Name="ModelsOrphanSplitBar"
                 x:Uid="ModelsOrphanSplitBar"
                 Severity="Warning"
                 IsClosable="False"
                 IsOpen="{x:Bind ViewModel.HasOrphanSplits, Mode=OneWay}"
-                Message="{x:Bind ViewModel.OrphanSplitLine, Mode=OneWay}">
+                AutomationProperties.Name="{x:Bind ViewModel.OrphanSplitLine, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.OrphanSplitLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button
                         x:Name="ModelsFixOrphanSplitBtn"
@@ -539,7 +575,11 @@
                 Severity="Success"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasOrphanSplitFixed, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.OrphanSplitFixedLine, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.OrphanSplitFixedLine, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.OrphanSplitFixedLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="8">
@@ -592,15 +632,15 @@
                                 <TextBlock x:Name="ModelsDiscoveryCancelLabel" x:Uid="ModelsDiscoveryCancelLabel" />
                             </StackPanel>
                         </Button>
-                        <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.DiscoveryLine, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.DiscoveryLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" />
                     </Grid>
-                    <TextBlock Text="{x:Bind ViewModel.DiscoveryResultLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasDiscoveryResult, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{x:Bind ViewModel.DiscoveryResultLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasDiscoveryResult, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <ProgressBar Value="{x:Bind ViewModel.StoreBusyPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" />
-                    <TextBlock Text="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <Button x:Uid="ModelsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" />
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.CleanupOpen, Mode=OneWay}">
                         <TextBlock x:Uid="ModelsCleanupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock Text="{x:Bind ViewModel.CleanupLine, Mode=OneWay}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.CleanupLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.CleanupHasPartial, Mode=OneWay}">
                             <TextBlock x:Uid="ModelsCleanupPartialHeader" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <ItemsControl ItemsSource="{x:Bind ViewModel.CleanupPartial}" ItemTemplate="{StaticResource CleanupItemTemplate}" />
@@ -641,13 +681,25 @@
 
             <StackPanel Spacing="8" Visibility="{x:Bind Remote.IsClientMode, Mode=OneWay}">
                 <TextBlock Text="{x:Bind Remote.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-                <TextBlock Text="{x:Bind Link.ChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" AutomationProperties.LiveSetting="Polite" />
-                <InfoBar Severity="Informational" IsClosable="False" Message="{x:Bind Link.UsingLaptopText, Mode=OneWay}" IsOpen="{x:Bind Link.UsingLaptopModel, Mode=OneWay}" />
-                <InfoBar Severity="Warning" IsClosable="False" Message="{x:Bind Link.AttentionText, Mode=OneWay}" IsOpen="{x:Bind Link.NeedsAttention, Mode=OneWay}" />
+                <TextBlock Text="{x:Bind Link.ChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" />
+                <InfoBar Severity="Informational" IsClosable="False" AutomationProperties.Name="{x:Bind Link.UsingLaptopText, Mode=OneWay}" IsOpen="{x:Bind Link.UsingLaptopModel, Mode=OneWay}">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind Link.UsingLaptopText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <InfoBar Severity="Warning" IsClosable="False" AutomationProperties.Name="{x:Bind Link.AttentionText, Mode=OneWay}" IsOpen="{x:Bind Link.NeedsAttention, Mode=OneWay}">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind Link.AttentionText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <TextBlock x:Uid="ModelsLocalNote" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <InfoBar IsOpen="{x:Bind Remote.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind Remote.Message, Mode=OneWay}" IsClosable="False" />
+                <InfoBar IsOpen="{x:Bind Remote.HasMessage, Mode=OneWay}" Severity="Warning" AutomationProperties.Name="{x:Bind Remote.Message, Mode=OneWay}" IsClosable="False">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind Remote.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <ProgressRing IsActive="{x:Bind Remote.IsLoading, Mode=OneWay}" Visibility="{x:Bind Remote.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" AutomationProperties.AccessibilityView="Raw" />
-                <TextBlock Text="{x:Bind Remote.EmptyText, Mode=OneWay}" Visibility="{x:Bind Remote.ShowEmpty, Mode=OneWay}" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Bind Remote.EmptyText, Mode=OneWay}" Visibility="{x:Bind Remote.ShowEmpty, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                 <ItemsControl ItemsSource="{x:Bind Remote.Rows}" ItemTemplate="{StaticResource RemoteModelRowTemplate}" Opacity="{x:Bind Remote.ListOpacity, Mode=OneWay}" ctl:ListWrapNavigation.IsEnabled="True">
                     <ItemsControl.OpacityTransition>
                         <ScalarTransition />

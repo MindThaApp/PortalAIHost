@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>Папка моделей недоступна</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>Прежняя папка</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>В прежней папке моделей: {0}. Удалите её, чтобы освободить место.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>Хост неожиданно закрывался несколько раз, поэтому он запустился с осторожными параметрами. Ваши приложения по-прежнему работают. Если это повторяется, перезагрузите компьютер.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>Хост неожиданно закрывался несколько раз, поэтому он запустился с осторожными параметрами. Ваши приложения по-прежнему работают. Если это повторяется, перезагрузите компьютер.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Запустить Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Запустить Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>Для вашего ПК доступна более подходящая модель. Текущая модель останется, пока новая не будет готова.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>Использовать эту модель</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>Удалить</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>Список моделей недоступен</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>Хост не смог загрузить проверенный список моделей, поэтому новые модели сейчас нельзя скачать. Модели, которые уже есть на этом ПК, продолжают работать.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>Хост не смог загрузить проверенный список моделей, поэтому новые модели сейчас нельзя скачать. Модели, которые уже есть на этом ПК, продолжают работать.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>Устройства и приложения</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>Ждут вашего ответа</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>Приложения, которые могут использовать ваш ИИ-хост</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>Настройте личный ИИ на этом ПК</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host хранит одну модель ИИ на этом ПК и делится ею с приложениями Portal, поэтому каждому приложению не нужна своя копия. Всё работает здесь: ваши слова никогда не покидают этот ПК, и облачная учётная запись не нужна.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>Список моделей недоступен</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>Хост не смог загрузить проверенный список моделей, поэтому рекомендовать сейчас нечего. Проверьте подключение к интернету и попробуйте снова.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>Хост не смог загрузить проверенный список моделей, поэтому рекомендовать сейчас нечего. Проверьте подключение к интернету и попробуйте снова.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>Повторить</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>РЕКОМЕНДОВАНО ДЛЯ ЭТОГО ПК</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Недостаточно места на диске</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Дополнительные движки, которые делают ваш ИИ быстрее или способнее. Скачивайте нужные; каждый проверяется перед использованием и никогда не заменяет уже имеющийся файл.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Скачать</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Найдена видеокарта NVIDIA</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Ваша видеокарта NVIDIA может работать с более быстрым движком. Скачайте его, чтобы ответы и картинки появлялись быстрее.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>Ваша видеокарта NVIDIA может работать с более быстрым движком. Скачайте его, чтобы ответы и картинки появлялись быстрее.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Движок чата</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Движок изображений</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Я проверил провайдера</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Проверить снова</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Основная навигация</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть меню приложения для команд, Настроек, плотности и сведений О программе.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Загрузка устройств</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Цель вычислений</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите, запускается ли приложение автоматически, только на GPU или только в системной ОЗУ.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Выберите, запускается ли приложение автоматически, только на GPU или только в системной ОЗУ.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>Разрешить речь и голос</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Разрешить речь и голос</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить этому устройству использовать модели речи и голоса на этом ПК.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Разрешить этому устройству использовать модели речи и голоса на этом ПК.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>Разрешить генерацию изображений</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Разрешить генерацию изображений</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить этому устройству создавать изображения на этом ПК.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Разрешить этому устройству создавать изображения на этом ПК.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Назад к параметрам</value></data>
 </root>

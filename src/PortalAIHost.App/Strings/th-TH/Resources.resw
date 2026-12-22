@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>ไม่พบโฟลเดอร์โมเดล</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>โฟลเดอร์ก่อนหน้า</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>อยู่ในโฟลเดอร์โมเดลก่อนหน้า: {0} ลบออกเพื่อเพิ่มพื้นที่ว่าง</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>โฮสต์ปิดโดยไม่คาดคิดมากกว่าหนึ่งครั้ง จึงเริ่มทำงานด้วยการตั้งค่าแบบระมัดระวัง แอปของคุณยังใช้งานได้ตามปกติ หากยังเกิดขึ้นอีก ให้รีสตาร์ท PC</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>โฮสต์ปิดโดยไม่คาดคิดมากกว่าหนึ่งครั้ง จึงเริ่มทำงานด้วยการตั้งค่าแบบระมัดระวัง แอปของคุณยังใช้งานได้ตามปกติ หากยังเกิดขึ้นอีก ให้รีสตาร์ท PC</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>เริ่ม Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เริ่ม Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>มีโมเดลที่เหมาะกับ PC ของคุณมากกว่า โมเดลปัจจุบันจะยังคงใช้งานได้จนกว่าโมเดลใหม่จะพร้อม</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>ใช้โมเดลนี้</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>ลบ</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>ไม่มีรายการโมเดล</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>โฮสต์ไม่สามารถโหลดรายการโมเดลที่เชื่อถือได้ จึงยังดาวน์โหลดโมเดลใหม่ไม่ได้ในตอนนี้ โมเดลที่มีอยู่ใน PC เครื่องนี้ยังใช้งานได้</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>โฮสต์ไม่สามารถโหลดรายการโมเดลที่เชื่อถือได้ จึงยังดาวน์โหลดโมเดลใหม่ไม่ได้ในตอนนี้ โมเดลที่มีอยู่ใน PC เครื่องนี้ยังใช้งานได้</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>อุปกรณ์และแอป</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>กำลังรอคำตอบของคุณ</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>แอปที่ใช้โฮสต์ AI ของคุณได้</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>ตั้งค่า AI ส่วนตัวของคุณบน PC เครื่องนี้</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host เก็บโมเดล AI หนึ่งโมเดลไว้บน PC เครื่องนี้และใช้ร่วมกับแอป Portal ของคุณ แต่ละแอปจึงไม่ต้องมีสำเนาของตัวเอง ทุกอย่างทำงานที่นี่ ข้อความของคุณจะไม่ออกจาก PC เครื่องนี้ และไม่ต้องมีบัญชีคลาวด์</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>ไม่มีรายการโมเดล</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>โฮสต์ไม่สามารถโหลดรายการโมเดลที่เชื่อถือได้ จึงยังไม่มีโมเดลให้แนะนำในตอนนี้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>โฮสต์ไม่สามารถโหลดรายการโมเดลที่เชื่อถือได้ จึงยังไม่มีโมเดลให้แนะนำในตอนนี้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>แนะนำสำหรับ PC เครื่องนี้</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>พื้นที่ดิสก์ไม่พอ</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>เอนจินเสริมที่ทำให้ AI ของคุณเร็วขึ้นหรือเก่งขึ้น ดาวน์โหลดเฉพาะที่ต้องการ ทุกเอนจินจะถูกตรวจสอบก่อนใช้งานและไม่เขียนทับไฟล์ที่คุณมีอยู่</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>ดาวน์โหลด</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>พบการ์ด NVIDIA</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>การ์ดจอ NVIDIA ของคุณใช้เอนจินที่เร็วกว่าได้ ดาวน์โหลดเพื่อให้คำตอบและรูปภาพออกมาเร็วขึ้น</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>การ์ดจอ NVIDIA ของคุณใช้เอนจินที่เร็วกว่าได้ ดาวน์โหลดเพื่อให้คำตอบและรูปภาพออกมาเร็วขึ้น</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>แสดง</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>เอนจินแชต</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>เอนจินภาพ</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>ฉันตรวจสอบผู้ให้บริการแล้ว</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การนำทางหลัก</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดเมนูแอปสำหรับคำสั่ง การตั้งค่า ความหนาแน่น และเกี่ยวกับ</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>กำลังโหลดอุปกรณ์</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เป้าหมายการประมวลผล</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกว่าจะให้แอปนี้ทำงานโดยอัตโนมัติ เฉพาะบน GPU หรือเฉพาะบน RAM ของระบบ</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกว่าจะให้แอปนี้ทำงานโดยอัตโนมัติ เฉพาะบน GPU หรือเฉพาะบน RAM ของระบบ</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>อนุญาตคำพูดและเสียง</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>อนุญาตคำพูดและเสียง</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์นี้ใช้โมเดลคำพูดและเสียงบนพีซีเครื่องนี้</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้อุปกรณ์นี้ใช้โมเดลคำพูดและเสียงบนพีซีเครื่องนี้</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>อนุญาตการสร้างรูปภาพ</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>อนุญาตการสร้างรูปภาพ</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์นี้สร้างรูปภาพบนพีซีเครื่องนี้</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้อุปกรณ์นี้สร้างรูปภาพบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
 </root>

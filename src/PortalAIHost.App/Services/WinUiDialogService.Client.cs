@@ -26,7 +26,7 @@ public sealed partial class WinUiDialogService
         if (!TryGetLiveRoot(out _)) return false;
 
         var paired = false;
-        var intro = new TextBlock { Text = _s.Get("Vm_PairIntro"), TextWrapping = TextWrapping.Wrap };
+        var intro = new TextBlock { Text = _s.Get("Vm_PairIntro"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         var linkBox = new TextBox
         {
             PlaceholderText = _s.Get("Vm_PairLinkPlaceholder"),
@@ -37,7 +37,7 @@ public sealed partial class WinUiDialogService
         AutomationProperties.SetName(linkBox, _s.Get("Vm_PairLinkName"));
 
         var paste = PasteButton(vm);
-        var pcText = new TextBlock { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        var pcText = new TextBlock { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         var fingerprint = new TextBlock { IsTextSelectionEnabled = true, TextWrapping = TextWrapping.Wrap };
         var nameBox = new TextBox { Header = _s.Get("Vm_PairDeviceName"), MaxLength = 64 };
         AutomationProperties.SetAutomationId(nameBox, "PairingDeviceNameBox");
@@ -47,11 +47,12 @@ public sealed partial class WinUiDialogService
         var ring = new ProgressRing { IsActive = true, Width = 20, Height = 20 };
         AutomationProperties.SetAccessibilityView(ring, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         progress.Children.Add(ring);
-        progress.Children.Add(new TextBlock { Text = _s.Get("Vm_PairWorking"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        progress.Children.Add(new TextBlock { Text = _s.Get("Vm_PairWorking"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
 
         var error = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
         };
         AutomationProperties.SetLiveSetting(error, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);

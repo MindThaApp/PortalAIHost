@@ -398,7 +398,7 @@ public sealed partial class WinUiDialogService : IDialogService
                 var dialog = new ContentDialog
                 {
                     Title = safeTitle,
-                    Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
+                    Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
                     PrimaryButtonText = safeConfirm,
                     CloseButtonText = safeCancel,
                     DefaultButton = defaultConfirm ? ContentDialogButton.Primary : ContentDialogButton.Close,
@@ -491,15 +491,16 @@ public sealed partial class WinUiDialogService : IDialogService
             _ =>
             {
                 var panel = new StackPanel { Spacing = 10 };
-                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap });
+                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 if (!string.IsNullOrWhiteSpace(a.Reason))
-                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap });
+                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 if (ApprovalText.PublisherLine(_s, a) is { Length: > 0 } publisher)
-                    panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap });
+                    panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 panel.Children.Add(new TextBlock
                 {
                     Text = ApprovalText.IdentityShort(_s, a),
                     TextWrapping = TextWrapping.Wrap,
+                    IsTextSelectionEnabled = true,
                     FontWeight = a.CallerVerified ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold,
                 });
                 if (ApprovalText.IsPortalApp(a) && !string.IsNullOrWhiteSpace(a.CallerIdentity))

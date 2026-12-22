@@ -5,7 +5,11 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="16">
-        <InfoBar x:Name="ResultBar" IsOpen="{x:Bind WorksWith.HasMessage, Mode=OneWay}" Message="{x:Bind WorksWith.Message, Mode=OneWay}" IsClosable="False" />
+        <InfoBar x:Name="ResultBar" IsOpen="{x:Bind WorksWith.HasMessage, Mode=OneWay}" AutomationProperties.Name="{x:Bind WorksWith.Message, Mode=OneWay}" IsClosable="False">
+            <InfoBar.Content>
+                <TextBlock Text="{x:Bind WorksWith.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            </InfoBar.Content>
+        </InfoBar>
 
         <!-- Header card: the title names the apps found or added, then the main switch. -->
         <Border Style="{StaticResource SettingsCard}">
@@ -17,7 +21,7 @@
                 </Grid>
                 <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsWwEnable" IsOn="{x:Bind WorksWith.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}" />
                 <TextBlock x:Uid="SettingsWwEnableHelp" Style="{StaticResource SettingsCardDescription}" />
-                <TextBlock x:Uid="SettingsWwOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind WorksWith.IsOff, Mode=OneWay}" />
+                <TextBlock x:Uid="SettingsWwOffNote" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind WorksWith.IsOff, Mode=OneWay}" />
                 <ToggleSwitch x:Name="Anchor_fallback" x:Uid="SettingsWwFallback" IsOn="{x:Bind WorksWith.FallbackToLocal, Mode=TwoWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}" />
                 <TextBlock x:Uid="SettingsWwFallbackHelp" Style="{StaticResource SettingsCardDescription}" />
             </StackPanel>
@@ -63,7 +67,7 @@
                             </Button>
                         </StackPanel>
                     </Grid>
-                    <TextBlock Text="{x:Bind WorksWith.DetectedNote, Mode=OneWay}" Visibility="{x:Bind WorksWith.ShowDetectedNote, Mode=OneWay}" TextWrapping="Wrap"
+                    <TextBlock Text="{x:Bind WorksWith.DetectedNote, Mode=OneWay}" Visibility="{x:Bind WorksWith.ShowDetectedNote, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <ItemsRepeater ItemsSource="{x:Bind WorksWith.Detected}" Visibility="{x:Bind WorksWith.HasDetected, Mode=OneWay}">
                         <ItemsRepeater.Layout>
@@ -79,8 +83,8 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Spacing="2" VerticalAlignment="Center">
-                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                            <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                            <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                         </StackPanel>
                                         <Button Grid.Column="1" x:Uid="SettingsWwChipAdd" Tag="{x:Bind Address}" Click="OnAddDetected" Visibility="{x:Bind CanAdd}"
                                                 AutomationProperties.Name="{x:Bind AddAutomation}" VerticalAlignment="Center">
@@ -103,7 +107,7 @@
                 <TextBlock x:Uid="SettingsWwEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </Border>
 
-            <ItemsControl x:Name="BackendList" ItemsSource="{x:Bind WorksWith.Backends}" IsTabStop="False">
+            <ItemsControl x:Name="BackendList" ItemsSource="{x:Bind WorksWith.Backends}" IsTabStop="False" ctl:ListWrapNavigation.IsEnabled="True">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <StackPanel Spacing="12" />
@@ -129,15 +133,15 @@
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
                                             <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
-                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                             </Border>
                                             <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
-                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                             </Border>
                                             <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
-                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                             </Border>
-                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                                        Text="{x:Bind DetailText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                         </Grid>
                                     </StackPanel>
@@ -180,7 +184,7 @@
                                 <!-- Optional API key: write-only. Once saved it is never shown again, only "Key saved". -->
                                 <StackPanel Spacing="8">
                                     <PasswordBox x:Uid="SettingsWwKey" KeyDown="OnKeyBoxKeyDown" Tag="{x:Bind}" AutomationProperties.Name="{x:Bind AutoKey, Mode=OneWay}" />
-                                    <TextBlock Text="{x:Bind KeyStateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                    <TextBlock Text="{x:Bind KeyStateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <Grid ColumnSpacing="8">
                                         <Grid.ColumnDefinitions>
@@ -223,7 +227,7 @@
                                         <FontIcon Grid.Column="1" Glyph="&#xE70D;" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                     </Grid>
                                 </ToggleButton>
-                                <TextBlock Text="{x:Bind NoModelsText, Mode=OneWay}" Visibility="{x:Bind ShowNoModels, Mode=OneWay}" TextWrapping="Wrap"
+                                <TextBlock Text="{x:Bind NoModelsText, Mode=OneWay}" Visibility="{x:Bind ShowNoModels, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 <ItemsControl x:Name="ModelList" ItemsSource="{x:Bind Models}" x:Load="{x:Bind ModelsExpanded, Mode=OneWay}" IsTabStop="False">
                                     <ItemsControl.ItemsPanel>
@@ -244,10 +248,10 @@
                                                             <ctl:ChipWrap Spacing="8">
                                                                 <TextBlock Text="{x:Bind DisplayId, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" FlowDirection="LeftToRight" />
                                                                 <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind IsOffline, Mode=OneWay}">
-                                                                    <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                                    <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                                                                 </Border>
                                                             </ctl:ChipWrap>
-                                                            <TextBlock Text="{x:Bind KindText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                            <TextBlock Text="{x:Bind KindText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                         </StackPanel>
                                                         <CheckBox Grid.Column="1" x:Uid="SettingsWwShow" IsChecked="{x:Bind ShowToApps, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Top"
                                                                   AutomationProperties.Name="{x:Bind ShowAutomation, Mode=OneWay}">
@@ -262,7 +266,7 @@
                                                                         <ColumnDefinition Width="*" />
                                                                         <ColumnDefinition Width="Auto" />
                                                                     </Grid.ColumnDefinitions>
-                                                                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}">
                                                                         <Run Text="{x:Bind Label}" FontWeight="SemiBold" /><Run Text=": " /><Run Text="{x:Bind StateText, Mode=OneWay}" />
                                                                     </TextBlock>
                                                                     <CheckBox Grid.Column="1" x:Uid="SettingsWwTick" IsChecked="{x:Bind Ticked, Mode=TwoWay}" Visibility="{x:Bind CanTick, Mode=OneWay}" MinWidth="0"
@@ -318,7 +322,7 @@
                     <TextBlock x:Uid="SettingsPeerEmpty" Visibility="{x:Bind WorksWith.ShowNoPeers, Mode=OneWay}" TextWrapping="Wrap"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
-                    <ItemsControl x:Name="PeerHostList" ItemsSource="{x:Bind WorksWith.PeerHosts}" IsTabStop="False">
+                    <ItemsControl x:Name="PeerHostList" ItemsSource="{x:Bind WorksWith.PeerHosts}" IsTabStop="False" ctl:ListWrapNavigation.IsEnabled="True">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Spacing="10" />
@@ -343,7 +347,7 @@
                                                 <ctl:ChipWrap Spacing="8">
                                                     <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
                                                     <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind IsOffline, Mode=OneWay}">
-                                                        <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                        <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                                                     </Border>
                                                 </ctl:ChipWrap>
                                                 <TextBlock Text="{x:Bind Address, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"
@@ -354,15 +358,15 @@
                                                         <ColumnDefinition Width="*" />
                                                     </Grid.ColumnDefinitions>
                                                     <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
-                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                     </Border>
                                                     <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
-                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                     </Border>
                                                     <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
-                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                     </Border>
-                                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                                                Text="{x:Bind CapabilitiesText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 </Grid>
                                             </StackPanel>
@@ -429,8 +433,12 @@
                             <Button x:Uid="SettingsComfyTest" Click="OnComfyTest" IsEnabled="{x:Bind WorksWith.ComfyUi.CanTest, Mode=OneWay}" />
                         </ctl:ChipWrap>
                     </ctl:SettingRow>
-                    <TextBlock Text="{x:Bind WorksWith.ComfyUi.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <InfoBar IsOpen="{x:Bind WorksWith.ComfyUi.HasError, Mode=OneWay}" Message="{x:Bind WorksWith.ComfyUi.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False" />
+                    <TextBlock Text="{x:Bind WorksWith.ComfyUi.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <InfoBar IsOpen="{x:Bind WorksWith.ComfyUi.HasError, Mode=OneWay}" AutomationProperties.Name="{x:Bind WorksWith.ComfyUi.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind WorksWith.ComfyUi.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
 
                     <TextBlock x:Uid="SettingsComfyWorkflowsHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level3" />
                     <TextBlock x:Uid="SettingsComfyNoWorkflows" Visibility="{x:Bind WorksWith.ComfyUi.ShowNoWorkflows, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
@@ -439,8 +447,8 @@
                             <DataTemplate x:DataType="vm:ComfyUiWorkflowRow">
                                 <ctl:SettingRow TextMinWidth="160" Spacing="12" Margin="0,4">
                                     <StackPanel Spacing="2">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind ModelId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind ModelId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                     </StackPanel>
                                     <Button x:Uid="SettingsComfyRemoveWorkflow" Tag="{x:Bind Id}" Click="OnComfyRemoveWorkflow" VerticalAlignment="Center" />
                                 </ctl:SettingRow>
@@ -489,13 +497,17 @@
                     </Grid>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Padding="10,3" CornerRadius="10" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind WorksWith.A1111.StatusIsGood, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                         <Border Padding="10,3" CornerRadius="10" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind WorksWith.A1111.StatusIsQuiet, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                     </StackPanel>
-                    <InfoBar IsOpen="{x:Bind WorksWith.A1111.HasError, Mode=OneWay}" Message="{x:Bind WorksWith.A1111.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False" />
+                    <InfoBar IsOpen="{x:Bind WorksWith.A1111.HasError, Mode=OneWay}" AutomationProperties.Name="{x:Bind WorksWith.A1111.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind WorksWith.A1111.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Assertive" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
 
                     <TextBlock x:Uid="SettingsA1111ModelsLabel" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level3" />
                     <TextBlock x:Uid="SettingsA1111NoModels" Visibility="{x:Bind WorksWith.A1111.ShowNoModels, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
@@ -531,7 +543,7 @@
 
                     <!-- The one honest status line, and the one button that fixes it. -->
                     <ctl:SettingRow TextMinWidth="180" Spacing="8">
-                        <TextBlock Text="{x:Bind Cloud.Card.StatusLine, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock Text="{x:Bind Cloud.Card.StatusLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
                         <Button x:Name="CloudPrimaryButton" Click="OnCloudPrimary" Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind Cloud.ShowPrimary, Mode=OneWay}"
                                 IsEnabled="{x:Bind Cloud.CanRunPrimary, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.PrimaryTip}" AutomationProperties.HelpText="{x:Bind Cloud.PrimaryTip}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -540,7 +552,11 @@
                             </StackPanel>
                         </Button>
                     </ctl:SettingRow>
-                    <InfoBar x:Name="CloudResultBar" IsOpen="{x:Bind Cloud.HasMessage, Mode=OneWay}" Message="{x:Bind Cloud.Message, Mode=OneWay}" IsClosable="False" />
+                    <InfoBar x:Name="CloudResultBar" IsOpen="{x:Bind Cloud.HasMessage, Mode=OneWay}" AutomationProperties.Name="{x:Bind Cloud.Message, Mode=OneWay}" IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind Cloud.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ProgressBar IsIndeterminate="True" Visibility="{x:Bind Cloud.Busy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
 
                     <!-- Key: write-only. Once saved it is never shown again, only "Key saved". -->
@@ -548,7 +564,7 @@
                         <StackPanel Spacing="4">
                             <PasswordBox x:Name="CloudKeyBox" x:Uid="SettingsCloudKey" PasswordChanged="OnCloudKeyChanged" KeyDown="OnCloudKeyKeyDown" IsEnabled="{x:Bind Cloud.KeyBoxEnabled, Mode=OneWay}"
                                          ToolTipService.ToolTip="{x:Bind Cloud.KeyTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.KeyTip, Mode=OneWay}" />
-                            <TextBlock Text="{x:Bind Cloud.Card.KeyStatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind Cloud.Card.KeyStatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ctl:ChipWrap Spacing="8" VerticalAlignment="Top">
                             <Button x:Name="CloudSaveKeyButton" Click="OnCloudSaveKey" IsEnabled="{x:Bind Cloud.CanSaveKey, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.SaveKeyTip, Mode=OneWay}"

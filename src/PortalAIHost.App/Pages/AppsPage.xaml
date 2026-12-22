@@ -4,18 +4,24 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
-    <ScrollViewer>
+    <ScrollViewer IsTabStop="False">
         <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
             <StackPanel.KeyboardAccelerators>
                 <KeyboardAccelerator Key="Z" Modifiers="Control" Invoked="OnUndoKey" />
             </StackPanel.KeyboardAccelerators>
             <TextBlock x:Name="HeaderBar" x:Uid="AppsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
-            <InfoBar IsOpen="{x:Bind ViewModel.HasUndo, Mode=OneWay}" Message="{x:Bind ViewModel.RevokedLine, Mode=OneWay}" Severity="Informational" IsClosable="False">
+            <InfoBar IsOpen="{x:Bind ViewModel.HasUndo, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.RevokedLine, Mode=OneWay}" Severity="Informational" IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.RevokedLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button x:Uid="AppsUndo" Command="{x:Bind ViewModel.UndoCommand}" AutomationProperties.Name="{x:Bind ViewModel.UndoLabel, Mode=OneWay}" />
                 </InfoBar.ActionButton>
             </InfoBar>
-            <InfoBar IsOpen="{x:Bind ViewModel.ShowStateStatusBar, Mode=OneWay}" Message="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" Severity="Warning" IsClosable="False">
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowStateStatusBar, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" Severity="Warning" IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button Content="{x:Bind ViewModel.StatePrimaryActionLabel, Mode=OneWay}" Command="{x:Bind ViewModel.RetryCommand}" Visibility="{x:Bind ViewModel.CanRetry, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
                 </InfoBar.ActionButton>
@@ -28,8 +34,8 @@
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
                                 <ctl:SettingRow TextMinWidth="180" Spacing="16">
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind IdentityText}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind IdentityText}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
                                     <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" VerticalAlignment="Center">
                                         <Button x:Uid="AppAllow" AutomationProperties.Name="{x:Bind AutoAllow}" Command="{x:Bind AllowCommand}" Style="{StaticResource DensityAccentButtonStyle}" />
@@ -62,13 +68,13 @@
                                 <ctl:SettingRow TextMinWidth="180" Spacing="16">
                                     <StackPanel Spacing="4">
                                         <ctl:ChipWrap Spacing="8">
-                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                            <TextBlock Text="{x:Bind PausedBadge}" Visibility="{x:Bind IsPaused, Mode=OneWay}" Foreground="{ThemeResource SystemFillColorCautionBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                            <TextBlock Text="{x:Bind PausedBadge}" Visibility="{x:Bind IsPaused, Mode=OneWay}" IsTextSelectionEnabled="True" Foreground="{ThemeResource SystemFillColorCautionBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                         </ctl:ChipWrap>
-                                        <TextBlock Text="{x:Bind AddedText}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <TextBlock Text="{x:Bind LastUsedText}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <TextBlock Text="{x:Bind TodayText}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                        <TextBlock Text="{x:Bind PausedHint}" Visibility="{x:Bind IsPaused, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind AddedText}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind LastUsedText}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind TodayText}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind PausedHint}" Visibility="{x:Bind IsPaused, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
                                     <Button x:Uid="AppRevoke" AutomationProperties.Name="{x:Bind AutoRevoke}" Command="{x:Bind RevokeCommand}" VerticalAlignment="Center" />
                                 </ctl:SettingRow>
@@ -77,13 +83,20 @@
                                     <Button Content="{x:Bind PauseLabel, Mode=OneWay}" AutomationProperties.Name="{x:Bind PauseAutomation, Mode=OneWay}" Command="{x:Bind TogglePauseCommand}" VerticalAlignment="Bottom" />
                                 </ctl:ChipWrap>
                                 <ToggleSwitch x:Uid="AppUseExternal" IsOn="{x:Bind UseExternalModels, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ExternalAutomation}" />
-                                <ComboBox MinWidth="180" ItemsSource="{x:Bind ComputeTargetOptions}" SelectedIndex="{x:Bind ComputeTargetIndex, Mode=TwoWay}" AutomationProperties.Name="Compute target" />
-                                <InfoBar IsOpen="{x:Bind HasComputeWarning, Mode=OneWay}" Severity="Warning" IsClosable="False" Message="{x:Bind ComputeStatusText, Mode=OneWay}">
+                                <ComboBox x:Uid="AppComputeTarget" MinWidth="180" ItemsSource="{x:Bind ComputeTargetOptions}" SelectedIndex="{x:Bind ComputeTargetIndex, Mode=TwoWay}" />
+                                <InfoBar IsOpen="{x:Bind HasComputeWarning, Mode=OneWay}" Severity="Warning" IsClosable="False" AutomationProperties.Name="{x:Bind ComputeStatusText, Mode=OneWay}">
+                                    <InfoBar.Content>
+                                        <TextBlock Text="{x:Bind ComputeStatusText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                                    </InfoBar.Content>
                                     <InfoBar.ActionButton>
                                         <Button Content="{x:Bind ComputePrimaryActionLabel, Mode=OneWay}" Command="{x:Bind ConfirmComputeOverrideCommand}" />
                                     </InfoBar.ActionButton>
                                 </InfoBar>
-                                <InfoBar IsOpen="{x:Bind HasGpuBusyNote, Mode=OneWay}" Severity="Informational" IsClosable="False" Message="{x:Bind GpuBusyNote, Mode=OneWay}" />
+                                <InfoBar IsOpen="{x:Bind HasGpuBusyNote, Mode=OneWay}" Severity="Informational" IsClosable="False" AutomationProperties.Name="{x:Bind GpuBusyNote, Mode=OneWay}">
+                                    <InfoBar.Content>
+                                        <TextBlock Text="{x:Bind GpuBusyNote, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                                    </InfoBar.Content>
+                                </InfoBar>
                             </StackPanel>
                         </Border>
                     </DataTemplate>

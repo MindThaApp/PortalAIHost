@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>Modellmappen är inte tillgänglig</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>Tidigare mapp</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>I en tidigare modellmapp: {0}. Ta bort den för att frigöra utrymmet.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>Värden stängdes oväntat mer än en gång, så den startade med försiktiga inställningar. Dina appar fungerar fortfarande. Om detta fortsätter, starta om datorn.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>Värden stängdes oväntat mer än en gång, så den startade med försiktiga inställningar. Dina appar fungerar fortfarande. Om detta fortsätter, starta om datorn.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Starta Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Starta Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>En bättre modell finns för din dator. Din nuvarande modell används tills den nya är klar.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>Använd den här modellen</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>Ta bort</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>Modelllistan är inte tillgänglig</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>Värden kunde inte läsa in en betrodd modelllista, så nya modeller kan inte hämtas just nu. Modeller som redan finns på datorn fungerar fortfarande.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>Värden kunde inte läsa in en betrodd modelllista, så nya modeller kan inte hämtas just nu. Modeller som redan finns på datorn fungerar fortfarande.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>Enheter och appar</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>Väntar på ditt svar</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>Appar som kan använda din AI-värd</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>Ställ in din privata AI på den här datorn</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host håller en AI-modell på den här datorn och delar den med dina Portal-appar, så varje app behöver inte en egen kopia. Allt körs här: dina ord lämnar aldrig datorn, och inget molnkonto behövs.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>Modelllistan är inte tillgänglig</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>Värden kunde inte läsa in en betrodd modelllista, så det finns inget att rekommendera just nu. Kontrollera internetanslutningen och försök igen.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>Värden kunde inte läsa in en betrodd modelllista, så det finns inget att rekommendera just nu. Kontrollera internetanslutningen och försök igen.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>Försök igen</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>REKOMMENDERAD FÖR DEN HÄR DATORN</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>För lite diskutrymme</value></data>
@@ -1466,7 +1466,7 @@ Dina andra modeller berörs inte.</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra motorer som gör din AI snabbare eller smartare. Ladda ner de du vill ha; varje motor kontrolleras före användning och ersätter aldrig en fil du redan har.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Ladda ner</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA-kort hittat</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Ditt NVIDIA-grafikkort kan köra en snabbare motor. Hämta den för snabbare svar och bilder.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>Ditt NVIDIA-grafikkort kan köra en snabbare motor. Hämta den för snabbare svar och bilder.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Visa</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chattmotor</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Bildmotor</value></data>
@@ -2336,4 +2336,19 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Jag har kontrollerat leverantören</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kontrollera igen</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Huvudnavigering</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna appmenyn för kommandon, Inställningar, täthet och Om.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Läser in enheter</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Beräkningsmål</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj om den här appen ska köras automatiskt, endast på GPU eller endast i systemets RAM.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Välj om den här appen ska köras automatiskt, endast på GPU eller endast i systemets RAM.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>Tillåt tal och röst</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillåt tal och röst</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att den här enheten använder tal- och röstmodeller på den här datorn.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tillåt att den här enheten använder tal- och röstmodeller på den här datorn.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>Tillåt bildgenerering</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillåt bildgenerering</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att den här enheten skapar bilder på den här datorn.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tillåt att den här enheten skapar bilder på den här datorn.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
 </root>

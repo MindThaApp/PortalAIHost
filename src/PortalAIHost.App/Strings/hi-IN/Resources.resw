@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>मॉडल फ़ोल्डर उपलब्ध नहीं है</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>पिछला फ़ोल्डर</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>पिछले मॉडल फ़ोल्डर में: {0}। जगह खाली करने के लिए इसे हटाएँ।</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>होस्ट एक से अधिक बार अचानक बंद हो गया, इसलिए यह सावधानी वाली सेटिंग के साथ शुरू हुआ। आपके ऐप्स अब भी काम करते हैं। अगर यह बार-बार हो, तो अपना पीसी रीस्टार्ट करें।</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>होस्ट एक से अधिक बार अचानक बंद हो गया, इसलिए यह सावधानी वाली सेटिंग के साथ शुरू हुआ। आपके ऐप्स अब भी काम करते हैं। अगर यह बार-बार हो, तो अपना पीसी रीस्टार्ट करें।</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>Portal AI Host शुरू करें</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Portal AI Host शुरू करें</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>आपके पीसी के लिए एक बेहतर मॉडल उपलब्ध है। नया मॉडल तैयार होने तक आपका मौजूदा मॉडल बना रहेगा।</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>यह मॉडल उपयोग करें</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>हटाएँ</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>मॉडल सूची उपलब्ध नहीं है</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>होस्ट एक भरोसेमंद मॉडल सूची लोड नहीं कर सका, इसलिए अभी नए मॉडल डाउनलोड नहीं हो सकते। इस पीसी पर मौजूद मॉडल अब भी काम करते हैं।</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>होस्ट एक भरोसेमंद मॉडल सूची लोड नहीं कर सका, इसलिए अभी नए मॉडल डाउनलोड नहीं हो सकते। इस पीसी पर मौजूद मॉडल अब भी काम करते हैं।</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>डिवाइस और ऐप्स</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>आपके उत्तर की प्रतीक्षा है</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>वे ऐप्स जो आपके AI होस्ट का उपयोग कर सकते हैं</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>इस पीसी पर अपना निजी AI सेट अप करें</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>Portal AI Host इस पीसी पर एक AI मॉडल रखता है और उसे आपके Portal ऐप्स के साथ साझा करता है, ताकि हर ऐप को अपनी प्रति की ज़रूरत न पड़े। सब कुछ यहीं चलता है: आपके शब्द इस पीसी से बाहर कभी नहीं जाते और किसी क्लाउड खाते की ज़रूरत नहीं है।</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>मॉडल सूची उपलब्ध नहीं है</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>होस्ट एक भरोसेमंद मॉडल सूची लोड नहीं कर सका, इसलिए अभी सुझाने के लिए कुछ नहीं है। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>होस्ट एक भरोसेमंद मॉडल सूची लोड नहीं कर सका, इसलिए अभी सुझाने के लिए कुछ नहीं है। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>फिर कोशिश करें</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>इस पीसी के लिए सुझाया गया</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>डिस्क में पर्याप्त जगह नहीं है</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>अतिरिक्त इंजन जो आपके AI को तेज़ या ज़्यादा सक्षम बनाते हैं। जो चाहें डाउनलोड करें; हर इंजन उपयोग से पहले जाँचा जाता है और आपकी मौजूदा फ़ाइल को कभी नहीं बदलता।</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>डाउनलोड करें</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA कार्ड मिला</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>आपका NVIDIA ग्राफ़िक्स कार्ड तेज़ इंजन चला सकता है। तेज़ जवाबों और इमेज के लिए इसे लें।</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>आपका NVIDIA ग्राफ़िक्स कार्ड तेज़ इंजन चला सकता है। तेज़ जवाबों और इमेज के लिए इसे लें।</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>दिखाएँ</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>चैट इंजन</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>इमेज इंजन</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>मैंने प्रदाता जाँच लिया है</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>फिर से जाँचें</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मुख्य नेविगेशन</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>कमांड, सेटिंग्स, घनत्व और परिचय के लिए ऐप मेनू खोलें।</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>डिवाइस लोड हो रहे हैं</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कंप्यूट लक्ष्य</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>चुनें कि यह ऐप स्वचालित रूप से, केवल GPU पर, या केवल सिस्टम RAM पर चले।</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>चुनें कि यह ऐप स्वचालित रूप से, केवल GPU पर, या केवल सिस्टम RAM पर चले।</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>वाक् और आवाज़ की अनुमति दें</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>वाक् और आवाज़ की अनुमति दें</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस डिवाइस को इस पीसी पर वाक् और आवाज़ मॉडल का उपयोग करने की अनुमति दें।</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस डिवाइस को इस पीसी पर वाक् और आवाज़ मॉडल का उपयोग करने की अनुमति दें।</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>छवि निर्माण की अनुमति दें</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>छवि निर्माण की अनुमति दें</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस डिवाइस को इस पीसी पर छवियाँ बनाने की अनुमति दें।</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस डिवाइस को इस पीसी पर छवियाँ बनाने की अनुमति दें।</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सेटिंग पर वापस जाएँ</value></data>
 </root>

@@ -5,7 +5,11 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="16">
-        <InfoBar x:Name="ToolsResultBar" IsOpen="{x:Bind Tools.HasMessage, Mode=OneWay}" Message="{x:Bind Tools.Message, Mode=OneWay}" IsClosable="False" />
+        <InfoBar x:Name="ToolsResultBar" IsOpen="{x:Bind Tools.HasMessage, Mode=OneWay}" AutomationProperties.Name="{x:Bind Tools.Message, Mode=OneWay}" IsClosable="False">
+            <InfoBar.Content>
+                <TextBlock Text="{x:Bind Tools.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            </InfoBar.Content>
+        </InfoBar>
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="12">
                 <Grid ColumnSpacing="12">
@@ -15,7 +19,7 @@
                 </Grid>
                 <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsToolsEnable" IsOn="{x:Bind Tools.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind Tools.Available, Mode=OneWay}" />
                 <TextBlock x:Uid="SettingsToolsEnableHelp" Style="{StaticResource SettingsCardDescription}" />
-                <TextBlock x:Uid="SettingsToolsOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind Tools.IsOff, Mode=OneWay}" />
+                <TextBlock x:Uid="SettingsToolsOffNote" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind Tools.IsOff, Mode=OneWay}" />
             </StackPanel>
         </Border>
 
@@ -48,7 +52,7 @@
                     </Button>
                     <HyperlinkButton x:Uid="SettingsMcpGuide" NavigateUri="{x:Bind GuideUri}" />
                 </ctl:ChipWrap>
-                <TextBlock Text="{x:Bind Mcp.CopyNote, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                <TextBlock Text="{x:Bind Mcp.CopyNote, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Border>
@@ -67,7 +71,7 @@
             <TextBlock x:Uid="SettingsToolsEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </Border>
 
-        <ItemsControl x:Name="TokenList" ItemsSource="{x:Bind Tools.Tokens}" IsTabStop="False">
+        <ItemsControl x:Name="TokenList" ItemsSource="{x:Bind Tools.Tokens}" IsTabStop="False" ctl:ListWrapNavigation.IsEnabled="True">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Spacing="8" />
@@ -78,15 +82,15 @@
                     <Border Style="{StaticResource SettingsCard}" Opacity="{x:Bind RowOpacity}">
                         <ctl:SettingRow TextMinWidth="180" Spacing="12">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}" Visibility="{x:Bind IsActive}" />
-                                <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
+                                <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind IsInactive}" />
-                                <TextBlock Text="{x:Bind ScopesText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind LimitsText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind ExpiryText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind LastUsedText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind ScopesText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind LimitsText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind ExpiryText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind LastUsedText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                             </StackPanel>
                             <Button x:Uid="SettingsToolsRevoke" Tag="{x:Bind TokenId}" Click="OnRevoke" Visibility="{x:Bind CanRevoke}"
                                     AutomationProperties.Name="{x:Bind RevokeAutomation}" VerticalAlignment="Center">

@@ -19,7 +19,7 @@
   <data name="HomeStoreProblemBar.Title" xml:space="preserve"><value>مجلد النماذج غير متاح</value></data>
   <data name="Vm_OldFolderBadge" xml:space="preserve"><value>مجلد سابق</value></data>
   <data name="Vm_OldFolderRow" xml:space="preserve"><value>في مجلد نماذج سابق: {0}. أزله لتحرير المساحة.</value></data>
-  <data name="HomeSafeModeBar.Message" xml:space="preserve"><value>أُغلق المضيف بشكل غير متوقع أكثر من مرة، لذا بدأ بإعدادات حذرة. ما زالت تطبيقاتك تعمل. إذا استمر ذلك، فأعد تشغيل الكمبيوتر.</value></data>
+  <data name="HomeSafeModeBarMessage.Text" xml:space="preserve"><value>أُغلق المضيف بشكل غير متوقع أكثر من مرة، لذا بدأ بإعدادات حذرة. ما زالت تطبيقاتك تعمل. إذا استمر ذلك، فأعد تشغيل الكمبيوتر.</value></data>
   <data name="HomeStartButton.Content" xml:space="preserve"><value>بدء Portal AI Host</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>بدء Portal AI Host</value></data>
   <data name="HomeUpgradeText.Text" xml:space="preserve"><value>يتوفر نموذج أفضل لجهاز الكمبيوتر هذا. يبقى نموذجك الحالي إلى أن يصبح الجديد جاهزًا.</value></data>
@@ -36,7 +36,7 @@
   <data name="ModelUse.Content" xml:space="preserve"><value>استخدام هذا النموذج</value></data>
   <data name="ModelRemove.Content" xml:space="preserve"><value>إزالة</value></data>
   <data name="ModelsCatalogueBar.Title" xml:space="preserve"><value>قائمة النماذج غير متاحة</value></data>
-  <data name="ModelsCatalogueBar.Message" xml:space="preserve"><value>تعذّر على المضيف تحميل قائمة نماذج موثوقة، لذا لا يمكن تنزيل نماذج جديدة الآن. ما زالت النماذج الموجودة على هذا الكمبيوتر تعمل.</value></data>
+  <data name="ModelsCatalogueBarMessage.Text" xml:space="preserve"><value>تعذّر على المضيف تحميل قائمة نماذج موثوقة، لذا لا يمكن تنزيل نماذج جديدة الآن. ما زالت النماذج الموجودة على هذا الكمبيوتر تعمل.</value></data>
   <data name="AppsTitle.Text" xml:space="preserve"><value>الأجهزة والتطبيقات</value></data>
   <data name="AppsWaitingHeader.Text" xml:space="preserve"><value>في انتظار ردك</value></data>
   <data name="AppsApprovedHeader.Text" xml:space="preserve"><value>التطبيقات التي يمكنها استخدام مضيف الذكاء الاصطناعي</value></data>
@@ -233,7 +233,7 @@
   <data name="HomeWelcomeTitle.Text" xml:space="preserve"><value>إعداد الذكاء الاصطناعي الخاص بك على هذا الكمبيوتر</value></data>
   <data name="HomeWelcomeBody.Text" xml:space="preserve"><value>يحتفظ Portal AI Host بنموذج ذكاء اصطناعي واحد على هذا الكمبيوتر ويشاركه مع تطبيقات Portal، فلا يحتاج كل تطبيق إلى نسخته الخاصة. كل شيء يعمل هنا: لا تغادر كلماتك هذا الكمبيوتر، ولا حاجة إلى حساب سحابي.</value></data>
   <data name="HomeCatalogueBar.Title" xml:space="preserve"><value>قائمة النماذج غير متاحة</value></data>
-  <data name="HomeCatalogueBar.Message" xml:space="preserve"><value>تعذّر على المضيف تحميل قائمة نماذج موثوقة، لذا لا توجد توصية الآن. تحقق من اتصالك بالإنترنت وحاول مجددًا.</value></data>
+  <data name="HomeCatalogueBarMessage.Text" xml:space="preserve"><value>تعذّر على المضيف تحميل قائمة نماذج موثوقة، لذا لا توجد توصية الآن. تحقق من اتصالك بالإنترنت وحاول مجددًا.</value></data>
   <data name="HomeTryAgainButton.Content" xml:space="preserve"><value>إعادة المحاولة</value></data>
   <data name="HomeRecommendedLabel.Text" xml:space="preserve"><value>موصى به لهذا الكمبيوتر</value></data>
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>مساحة القرص غير كافية</value></data>
@@ -1466,7 +1466,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>محركات إضافية تجعل الذكاء الاصطناعي لديك أسرع أو أقدر. نزّل ما تريده؛ يُفحص كل محرك قبل استخدامه ولا يستبدل أبدًا ملفًا موجودًا لديك.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>تنزيل</value></data>
   <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>تم العثور على بطاقة NVIDIA</value></data>
-  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>يمكن لبطاقة الرسومات NVIDIA لديك تشغيل محرك أسرع. احصل عليه لإجابات وصور أسرع.</value></data>
+  <data name="SettingsNvidiaTipMessage.Text" xml:space="preserve"><value>يمكن لبطاقة الرسومات NVIDIA لديك تشغيل محرك أسرع. احصل عليه لإجابات وصور أسرع.</value></data>
   <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>أرني</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>محرك الدردشة</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>محرك الصور</value></data>
@@ -2336,4 +2336,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>لقد تحققت من المزوّد</value></data>
   <data name="Vm_CloudPrimarySaveAgain" xml:space="preserve"><value>Save again</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>تحقق مرة أخرى</value></data>
+  <data name="MainNav.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>افتح قائمة التطبيق للأوامر والإعدادات والكثافة وحول.</value></data>
+  <data name="DevicesLoadingRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>جارٍ تحميل الأجهزة</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>هدف الحوسبة</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر ما إذا كان هذا التطبيق يعمل تلقائياً، أو على GPU فقط، أو على ذاكرة النظام RAM فقط.</value></data>
+  <data name="AppComputeTarget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر ما إذا كان هذا التطبيق يعمل تلقائياً، أو على GPU فقط، أو على ذاكرة النظام RAM فقط.</value></data>
+  <data name="DevicesAllowVoice.Header" xml:space="preserve"><value>السماح بالكلام والصوت</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السماح بالكلام والصوت</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اسمح لهذا الجهاز باستخدام نماذج الكلام والصوت على هذا الكمبيوتر.</value></data>
+  <data name="DevicesAllowVoice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اسمح لهذا الجهاز باستخدام نماذج الكلام والصوت على هذا الكمبيوتر.</value></data>
+  <data name="DevicesAllowImages.Header" xml:space="preserve"><value>السماح بإنشاء الصور</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السماح بإنشاء الصور</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اسمح لهذا الجهاز بإنشاء الصور على هذا الكمبيوتر.</value></data>
+  <data name="DevicesAllowImages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اسمح لهذا الجهاز بإنشاء الصور على هذا الكمبيوتر.</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
 </root>

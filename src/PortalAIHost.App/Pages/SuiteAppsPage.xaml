@@ -24,7 +24,11 @@
                 Severity="Warning"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasError, Mode=TwoWay}"
-                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+                AutomationProperties.Name="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <ItemsControl x:Name="SuiteAppsList" ItemsSource="{x:Bind ViewModel.Apps}">
                 <ItemsControl.ItemTemplate>
@@ -47,8 +51,8 @@
                                     <FontIcon Glyph="{x:Bind IconGlyph}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{x:Bind Tagline}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                    <TextBlock Text="{x:Bind Tagline}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
                                 <Button Grid.Column="2"
                                         Content="{x:Bind ActionLabel, Mode=OneWay}"

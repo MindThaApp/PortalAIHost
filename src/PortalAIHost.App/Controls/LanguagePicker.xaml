@@ -34,7 +34,7 @@
             </ComboBox.ItemTemplate>
         </ComboBox>
         <ctl:ChipWrap x:Name="RestartRow" Spacing="12" Visibility="Collapsed">
-            <TextBlock x:Uid="LanguageRestartNote" VerticalAlignment="Center" TextWrapping="Wrap"
+            <TextBlock x:Uid="LanguageRestartNote" VerticalAlignment="Center" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             <Button x:Uid="LanguageRestartButton" Click="OnRestart">
                 <StackPanel Orientation="Horizontal" Spacing="8">

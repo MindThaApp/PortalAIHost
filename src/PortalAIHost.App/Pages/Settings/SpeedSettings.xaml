@@ -19,17 +19,22 @@
                     <InfoBar
                         x:Name="PerformanceResultBar"
                         IsOpen="{x:Bind ViewModel.HasPerformanceMessage, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
-                        IsClosable="False" />
+                        AutomationProperties.Name="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
+                        IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <ComboBox
                         x:Name="Anchor_preset" x:Uid="SettingsPreset"
                         ItemsSource="{x:Bind ViewModel.PresetChoices}"
                         SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
                         MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                    <TextBlock Text="{x:Bind ViewModel.PresetHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                    <TextBlock Text="{x:Bind ViewModel.PresetHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                     <TextBlock
                         Text="{x:Bind ViewModel.FitText, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasFit, Mode=OneWay}"
+                        IsTextSelectionEnabled="True"
                         Style="{StaticResource SettingsCardTitle}" />
                 </StackPanel>
             </ContentControl>
@@ -53,7 +58,11 @@
                         x:Name="GpuBusyBar" x:Uid="SettingsGpuBusyBar"
                         Severity="Informational" IsClosable="False"
                         IsOpen="{x:Bind ViewModel.HasGpuBusyNote, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.GpuBusyNote}" />
+                        AutomationProperties.Name="{x:Bind ViewModel.GpuBusyNote}">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.GpuBusyNote}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <CheckBox x:Uid="SettingsEaseOffFullscreen" IsChecked="{x:Bind ViewModel.EaseOffFullscreen, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffBattery" IsChecked="{x:Bind ViewModel.EaseOffBattery, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffAppBusy" IsChecked="{x:Bind ViewModel.EaseOffAppBusy, Mode=TwoWay}" />
@@ -90,38 +99,49 @@
                     <InfoBar
                         x:Name="SacBlockedBar"
                         IsOpen="{x:Bind ViewModel.SmartAppControlBlocked, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.SmartAppControlMessage, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.SmartAppControlMessage, Mode=OneWay}"
                         Severity="Warning"
-                        IsClosable="False" />
+                        IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.SmartAppControlMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
                     <InfoBar
                         x:Name="NvidiaOfferBar"
                         x:Uid="SettingsNvidiaOfferBar"
                         IsOpen="{x:Bind ViewModel.NvidiaOfferOpen, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.NvidiaOfferMessage, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.NvidiaOfferMessage, Mode=OneWay}"
                         Severity="Informational"
                         IsClosable="False">
                         <InfoBar.Content>
-                            <ctl:ChipWrap Spacing="8" Margin="0,0,0,12">
-                                <Button x:Uid="SettingsNvidiaDownload" Command="{x:Bind ViewModel.DownloadNvidiaCudaCommand}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.LabeledBy="{x:Bind SettingsNvidiaDownloadText}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <FontIcon Glyph="&#xE896;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                        <TextBlock x:Name="SettingsNvidiaDownloadText" x:Uid="SettingsNvidiaDownloadText" />
-                                    </StackPanel>
-                                </Button>
-                                <Button x:Uid="SettingsNvidiaNotNow" Command="{x:Bind ViewModel.DismissNvidiaOfferCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsNvidiaNotNowText}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                        <TextBlock x:Name="SettingsNvidiaNotNowText" x:Uid="SettingsNvidiaNotNowText" />
-                                    </StackPanel>
-                                </Button>
-                            </ctl:ChipWrap>
+                            <StackPanel Spacing="10" Margin="0,0,0,8">
+                                <TextBlock Text="{x:Bind ViewModel.NvidiaOfferMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" />
+                                <ctl:ChipWrap Spacing="8">
+                                    <Button x:Uid="SettingsNvidiaDownload" Command="{x:Bind ViewModel.DownloadNvidiaCudaCommand}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.LabeledBy="{x:Bind SettingsNvidiaDownloadText}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE896;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                            <TextBlock x:Name="SettingsNvidiaDownloadText" x:Uid="SettingsNvidiaDownloadText" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Uid="SettingsNvidiaNotNow" Command="{x:Bind ViewModel.DismissNvidiaOfferCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsNvidiaNotNowText}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                            <TextBlock x:Name="SettingsNvidiaNotNowText" x:Uid="SettingsNvidiaNotNowText" />
+                                        </StackPanel>
+                                    </Button>
+                                </ctl:ChipWrap>
+                            </StackPanel>
                         </InfoBar.Content>
                     </InfoBar>
                     <InfoBar
                         IsOpen="{x:Bind ViewModel.HasHardwareMessage, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.HardwareMessage, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.HardwareMessage, Mode=OneWay}"
                         Severity="Warning"
-                        IsClosable="False" />
+                        IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock Text="{x:Bind ViewModel.HardwareMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                        </InfoBar.Content>
+                    </InfoBar>
 
                     <StackPanel Spacing="4">
                         <TextBlock x:Name="Anchor_cards" x:Uid="SettingsDetectedCardsHeader" Style="{StaticResource SettingsGroupLabel}" AutomationProperties.HeadingLevel="Level3" />
@@ -130,8 +150,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:GpuRow">
                                     <StackPanel Spacing="2" Margin="0,2">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SettingsCardDescription}" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -146,8 +166,8 @@
                                                             <DataTemplate x:DataType="vm:EngineFlavourRow">
                                                                 <ctl:SettingRow TextMinWidth="180" Spacing="12" Margin="0,4">
                                                                     <StackPanel Spacing="4" VerticalAlignment="Center">
-                                                                        <TextBlock Text="{x:Bind DisplayName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                                        <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                                                        <TextBlock Text="{x:Bind DisplayName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                                        <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                                         <ProgressBar Value="{x:Bind ProgressPercent}" Maximum="100" Visibility="{x:Bind Downloading}" AutomationProperties.Name="{x:Bind DisplayName}" />
                                                                     </StackPanel>
                                                                     <Button
@@ -176,6 +196,9 @@
         <InfoBar x:Uid="SettingsNvidiaTip" Severity="Success" IsClosable="True" IsOpen="{x:Bind ViewModel.ShowNvidiaTip, Mode=OneWay}"
                  Closed="OnNvidiaTipClosed">
             <InfoBar.IconSource><FontIconSource Glyph="&#xE945;" /></InfoBar.IconSource>
+            <InfoBar.Content>
+                <TextBlock x:Uid="SettingsNvidiaTipMessage" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+            </InfoBar.Content>
             <InfoBar.ActionButton>
                 <Button Click="OnNvidiaTipShow" AutomationProperties.LabeledBy="{x:Bind SettingsNvidiaTipShowText}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -213,9 +236,9 @@
                                                         <FontIcon Glyph="{x:Bind StateGlyph, Mode=OneWay}" FontSize="20" VerticalAlignment="Center"
                                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                                                         <StackPanel Grid.Column="1" Spacing="2">
-                                                            <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                                            <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                            <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                                             <ProgressBar Visibility="{x:Bind IsBusy, Mode=OneWay}" IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
                                                                          Value="{x:Bind Progress, Mode=OneWay}" Maximum="100" Margin="0,4,0,0" AutomationProperties.Name="{x:Bind Title}" />
                                                         </StackPanel>
@@ -252,6 +275,7 @@
                     <TextBlock Text="{x:Bind ViewModel.LlamaFeaturesUnsupportedNote, Mode=OneWay}"
                                Visibility="{x:Bind ViewModel.HasLlamaFeaturesUnsupportedNote, Mode=OneWay}"
                                Style="{StaticResource SettingsCardDescription}"
+                               IsTextSelectionEnabled="True"
                                Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                     <ctl:TipRow HelpKey="SettingsLlamaVisionHelp" SubjectKey="SettingsLlamaVision">
                         <ToggleSwitch x:Name="Anchor_llamavision" x:Uid="SettingsLlamaVision"
@@ -307,8 +331,8 @@
                                 Maximum="{x:Bind ViewModel.MemoryMaxGb, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.MemoryGb, Mode=TwoWay}"
                                 StepFrequency="1" SmallChange="1" LargeChange="4" />
-                            <TextBlock Text="{x:Bind ViewModel.MemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock Text="{x:Bind ViewModel.MemoryRangeText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                            <TextBlock Text="{x:Bind ViewModel.MemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock Text="{x:Bind ViewModel.MemoryRangeText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </ctl:TipRow>
 
@@ -320,7 +344,7 @@
                                 Maximum="{x:Bind ViewModel.KeepFreeMaxGb, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.KeepFreeGb, Mode=TwoWay}"
                                 StepFrequency="1" SmallChange="1" LargeChange="4" />
-                            <TextBlock Text="{x:Bind ViewModel.KeepFreeLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.KeepFreeLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </ctl:TipRow>
 
@@ -333,8 +357,8 @@
                             SelectedIndex="{x:Bind ViewModel.RunOnIndex, Mode=TwoWay}"
                             IsEnabled="{x:Bind ViewModel.RunOnEnabled, Mode=OneWay}"
                             MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                        <TextBlock Text="{x:Bind ViewModel.RunOnHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
-                        <TextBlock Text="{x:Bind ViewModel.GpuNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasGpuNote, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.RunOnHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
+                        <TextBlock Text="{x:Bind ViewModel.GpuNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasGpuNote, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     </StackPanel>
 
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.GpuMemoryVisible, Mode=OneWay}">
@@ -344,7 +368,7 @@
                             Maximum="{x:Bind ViewModel.GpuMemoryMaxGb, Mode=OneWay}"
                             Value="{x:Bind ViewModel.GpuMemoryGb, Mode=TwoWay}"
                             StepFrequency="0.5" SmallChange="0.5" LargeChange="2" />
-                        <TextBlock Text="{x:Bind ViewModel.GpuMemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.GpuMemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                     </StackPanel>
 
                     <Border Style="{StaticResource SettingsDivider}" />
@@ -364,13 +388,16 @@
                                 SelectedIndex="{x:Bind ViewModel.ParallelChoiceIndex, Mode=TwoWay}"
                                 MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
                         </ctl:TipRow>
-                        <TextBlock Text="{x:Bind ViewModel.ContextMemoryCostText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.ContextMemoryCostText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <InfoBar x:Name="SpeedDesktopReserveBar"
                                  x:Uid="DesktopReserveBar"
                                  Severity="Warning"
                                  IsClosable="False"
                                  IsOpen="{x:Bind ViewModel.HasDesktopReserveWarning, Mode=OneWay}"
-                                 Message="{x:Bind ViewModel.DesktopReserveWarningText, Mode=OneWay}">
+                                 AutomationProperties.Name="{x:Bind ViewModel.DesktopReserveWarningText, Mode=OneWay}">
+                            <InfoBar.Content>
+                                <TextBlock Text="{x:Bind ViewModel.DesktopReserveWarningText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                            </InfoBar.Content>
                             <InfoBar.ActionButton>
                                 <Button x:Name="SpeedUseSafeSettingsBtn" x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.UseSafeSettingsCommand}" />
                             </InfoBar.ActionButton>
@@ -385,7 +412,7 @@
                                 Maximum="{x:Bind ViewModel.CoresMax, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.CoresValue, Mode=TwoWay}"
                                 StepFrequency="1" SmallChange="1" LargeChange="2" />
-                            <TextBlock Text="{x:Bind ViewModel.CoresLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.CoresLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </ctl:TipRow>
 
@@ -395,7 +422,7 @@
                             ItemsSource="{x:Bind ViewModel.PriorityChoices}"
                             SelectedIndex="{x:Bind ViewModel.PriorityIndex, Mode=TwoWay}"
                             MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                        <TextBlock Text="{x:Bind ViewModel.PriorityHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                        <TextBlock Text="{x:Bind ViewModel.PriorityHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                     </StackPanel>
 
                     <ctl:TipRow HelpKey="SettingsCeilingHelp" SubjectKey="SettingsCeiling">
@@ -405,7 +432,7 @@
                                 Minimum="20" Maximum="100"
                                 Value="{x:Bind ViewModel.CeilingValue, Mode=TwoWay}"
                                 StepFrequency="5" SmallChange="5" LargeChange="10" />
-                            <TextBlock Text="{x:Bind ViewModel.CeilingLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.CeilingLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </ctl:TipRow>
 

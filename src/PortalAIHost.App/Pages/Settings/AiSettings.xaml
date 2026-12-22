@@ -18,7 +18,7 @@
                     x:Name="Anchor_startup" x:Uid="SettingsStartWithWindows"
                     IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}"
                     IsEnabled="{x:Bind ViewModel.StartupChangeable, Mode=OneWay}" />
-                <TextBlock Text="{x:Bind ViewModel.StartupNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <TextBlock Text="{x:Bind ViewModel.StartupNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                 <Border Style="{StaticResource SettingsDivider}" />
                 <ctl:TipRow HelpKey="SettingsIdleHelp" SubjectKey="SettingsIdle">
                     <ComboBox
@@ -65,16 +65,20 @@
                 <ComboBox x:Uid="SettingsHomeMode" ItemsSource="{x:Bind ViewModel.ModeChoices}" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}"
                           IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                 <StackPanel Spacing="2" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
-                    <TextBlock Text="{x:Bind ViewModel.HomePcName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                    <TextBlock Text="{x:Bind ViewModel.HomeRouteText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                    <TextBlock Text="{x:Bind ViewModel.HomeLastSeenText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                    <TextBlock Text="{x:Bind ViewModel.HomePcName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBlock Text="{x:Bind ViewModel.HomeRouteText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBlock Text="{x:Bind ViewModel.HomeLastSeenText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                 </StackPanel>
                 <ComboBox x:Uid="SettingsHomeFallback" ItemsSource="{x:Bind ViewModel.FallbackChoices}" SelectedIndex="{x:Bind ViewModel.FallbackIndex, Mode=TwoWay}"
                           IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                 <ComboBox x:Uid="SettingsHomeRelayMode" ItemsSource="{x:Bind ViewModel.RelayModeChoices}" SelectedIndex="{x:Bind ViewModel.RelayModeIndex, Mode=TwoWay}"
                           IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                 <ToggleSwitch x:Uid="SettingsHomeUseRelay" IsOn="{x:Bind ViewModel.UseRelay, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ShowUseRelay, Mode=OneWay}" />
-                <InfoBar IsOpen="{x:Bind ViewModel.HasHomeMessage, Mode=OneWay}" Message="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" Severity="Warning" IsClosable="False" />
+                <InfoBar IsOpen="{x:Bind ViewModel.HasHomeMessage, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" Severity="Warning" IsClosable="False">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <ctl:ChipWrap Spacing="8">
                     <Button x:Uid="SettingsHomePair" Command="{x:Bind ViewModel.PairHomePcCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="8">

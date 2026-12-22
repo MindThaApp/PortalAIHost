@@ -20,17 +20,28 @@
                 </ctl:TipRow>
                 <InfoBar x:Name="RemotePublicNetworkBar"
                          IsOpen="{x:Bind ViewModel.HasPublicNetworkWarning, Mode=OneWay}"
-                         Message="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
+                         AutomationProperties.Name="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
                          Severity="Warning"
                          IsClosable="False">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
                     <InfoBar.ActionButton>
                         <Button x:Name="RemoteOpenNetworkSettingsBtn" x:Uid="OpenNetworkSettingsBtn" Command="{x:Bind ViewModel.OpenNetworkSettingsCommand}" />
                     </InfoBar.ActionButton>
                 </InfoBar>
-                <InfoBar IsOpen="{x:Bind ViewModel.HasRemoteProblem, Mode=OneWay}" Message="{x:Bind ViewModel.RemoteProblem, Mode=OneWay}" Severity="Warning" IsClosable="False" />
-                <TextBlock Text="{x:Bind ViewModel.RemoteAddressText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
-                <TextBlock x:Name="RemoteFirewallStatusText" Text="{x:Bind ViewModel.FirewallStatusText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasFirewallStatus, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
-                <InfoBar x:Name="RemoteResultBar" IsOpen="{x:Bind ViewModel.HasRemoteMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
+                <InfoBar IsOpen="{x:Bind ViewModel.HasRemoteProblem, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.RemoteProblem, Mode=OneWay}" Severity="Warning" IsClosable="False">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.RemoteProblem, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <TextBlock Text="{x:Bind ViewModel.RemoteAddressText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
+                <TextBlock x:Name="RemoteFirewallStatusText" Text="{x:Bind ViewModel.FirewallStatusText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasFirewallStatus, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                <InfoBar x:Name="RemoteResultBar" IsOpen="{x:Bind ViewModel.HasRemoteMessage, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False">
+                    <InfoBar.Content>
+                        <TextBlock Text="{x:Bind ViewModel.Message, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -59,7 +70,7 @@
                             </StackPanel>
                         </Button>
                     </ctl:ChipWrap>
-                    <TextBlock Text="{x:Bind ViewModel.PairingExpiryText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                    <TextBlock Text="{x:Bind ViewModel.PairingExpiryText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                     <TextBlock Text="{x:Bind ViewModel.PairingFingerprintText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </StackPanel>
@@ -76,7 +87,7 @@
                     </Grid>
                 </ctl:SettingRow>
                 <StackPanel x:Name="NoDevicesState" Spacing="8" HorizontalAlignment="Center" Padding="0,12" Visibility="{x:Bind ViewModel.NoDevices, Mode=OneWay}">
-                    <FontIcon Glyph="&#xE772;" FontSize="48" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    <FontIcon Glyph="&#xE772;" FontSize="48" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                               AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsNoDevices" Style="{StaticResource SettingsGroupLabel}" TextAlignment="Center" HorizontalAlignment="Center" />
                     <Button x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
@@ -92,8 +103,8 @@
                         <DataTemplate x:DataType="vm:DeviceRow">
                             <ctl:SettingRow Margin="0,4">
                                 <StackPanel Spacing="2">
-                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{x:Bind LastSeenText}" Style="{StaticResource SettingsCardDescription}" />
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                    <TextBlock Text="{x:Bind LastSeenText}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                                     <ToggleSwitch x:Uid="SettingsDeviceModelControl" IsOn="{x:Bind ModelControl}" Tag="{x:Bind DeviceId}" Toggled="OnModelControlToggled"
                                                   AutomationProperties.Name="{x:Bind ModelControlAutomation}" />
                                     <Border Background="Transparent" ToolTipService.ToolTip="{x:Bind ExternalModelsTooltip}">
@@ -103,7 +114,7 @@
                                                       AutomationProperties.HelpText="{x:Bind ExternalModelsTooltip}" />
                                     </Border>
                                     <ctl:ChipWrap Spacing="8" Visibility="{x:Bind HasLoaded}">
-                                        <TextBlock Text="{x:Bind LoadedByText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <TextBlock Text="{x:Bind LoadedByText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
                                         <Button x:Uid="SettingsTakeBack" Tag="{x:Bind TakeBackKind}" Click="OnTakeBack" AutomationProperties.Name="{x:Bind TakeBackAutomation}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <FontIcon Glyph="&#xE7A7;" FontSize="14" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
@@ -149,7 +160,7 @@
                     </StackPanel>
                 </Button>
                 <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind ViewModel.HasRelayStatus, Mode=OneWay}">
-                    <TextBlock Text="{x:Bind ViewModel.RelayStatusText, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                    <TextBlock Text="{x:Bind ViewModel.RelayStatusText, Mode=OneWay}" Style="{StaticResource StatusPillText}" IsTextSelectionEnabled="True" />
                 </Border>
                 <Border Style="{StaticResource SettingsDivider}" />
                 <ctl:TipRow HelpKey="SettingsAllowReplaceHelp" SubjectKey="SettingsAllowReplace">

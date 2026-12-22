@@ -141,28 +141,8 @@ public sealed partial class WelcomeWindow : Window
     }
 
     /// <summary>Caption buttons follow the app theme, as in the main window.</summary>
-    private void ApplyTitleBarColours()
-    {
-        if (!AppWindowTitleBar.IsCustomizationSupported()) return;
-        var tb = AppWindow.TitleBar;
-        if (new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast)
-        {
-            tb.ButtonBackgroundColor = null; tb.ButtonInactiveBackgroundColor = null; tb.ButtonForegroundColor = null;
-            tb.ButtonInactiveForegroundColor = null; tb.ButtonHoverBackgroundColor = null; tb.ButtonHoverForegroundColor = null;
-            tb.ButtonPressedBackgroundColor = null; tb.ButtonPressedForegroundColor = null;
-            return;
-        }
-        var dark = Root.ActualTheme == ElementTheme.Dark;
-        var fg = dark ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black;
-        tb.ButtonBackgroundColor = Microsoft.UI.Colors.Transparent;
-        tb.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
-        tb.ButtonForegroundColor = fg;
-        tb.ButtonInactiveForegroundColor = dark ? Windows.UI.Color.FromArgb(0xFF, 0x9A, 0x9A, 0x9A) : Windows.UI.Color.FromArgb(0xFF, 0x70, 0x70, 0x70);
-        tb.ButtonHoverBackgroundColor = dark ? Windows.UI.Color.FromArgb(0x20, 255, 255, 255) : Windows.UI.Color.FromArgb(0x18, 0, 0, 0);
-        tb.ButtonHoverForegroundColor = fg;
-        tb.ButtonPressedBackgroundColor = dark ? Windows.UI.Color.FromArgb(0x38, 255, 255, 255) : Windows.UI.Color.FromArgb(0x30, 0, 0, 0);
-        tb.ButtonPressedForegroundColor = fg;
-    }
+    private void ApplyTitleBarColours() =>
+        WindowShow.ApplyTitleBarColours(AppWindow, Root.ActualTheme, new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast);
 
     private void OnFooterSizeChanged(object sender, SizeChangedEventArgs e) => LayoutFooter();
 

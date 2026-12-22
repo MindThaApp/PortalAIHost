@@ -10,8 +10,11 @@
                 x:Name="AboutStateBar"
                 IsOpen="{x:Bind ViewModel.StatusBarVisible, Mode=OneWay}"
                 Severity="Informational"
-                Message="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                AutomationProperties.Name="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                 IsClosable="False">
+                <InfoBar.Content>
+                    <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8" />
+                </InfoBar.Content>
                 <InfoBar.ActionButton>
                     <Button
                         Content="{x:Bind ViewModel.StatusPrimaryActionLabel, Mode=OneWay}"
@@ -25,12 +28,12 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.VersionLine}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <TextBlock Text="{x:Bind ViewModel.BuildLine}" Visibility="{x:Bind ViewModel.HasBuildLine}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                    <TextBlock Text="{x:Bind ViewModel.LicenceState}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{x:Bind ViewModel.LicenceState}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" Margin="0,8,0,0">
                         <Button x:Uid="AboutCopyVersion" Command="{x:Bind ViewModel.CopyVersionCommand}" IsEnabled="{x:Bind ViewModel.CopyVersionEnabled, Mode=OneWay}" />
                         <Button x:Uid="AboutWhatsNew" Click="OnWhatsNew" />
                     </ctl:ChipWrap>
-                    <TextBlock Text="{x:Bind ViewModel.CopyNote, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{x:Bind ViewModel.CopyNote, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite" />
                 </StackPanel>
             </Border>
 
