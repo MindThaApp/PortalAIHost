@@ -21,8 +21,6 @@ public static partial class CrashScrubber
     public const string FileMark = "[file]";
     public const int MaxMessageLength = 200;
 
-    private const string DefaultFingerprint = "{{ default }}";
-
     private static readonly HashSet<string> RuntimeContexts = new(StringComparer.Ordinal)
     {
         "app", "device", "os", "runtime", "trace", "Memory Info", "ThreadPool Info", ".NET Framework", "Dynamic Code",
@@ -132,6 +130,25 @@ public static partial class CrashScrubber
         s = RemoveName(s, Environment.UserName);
         s = RemoveName(s, Environment.MachineName);
         return s.Length > MaxMessageLength ? s[..MaxMessageLength] + "..." : s;
+    }
+
+    /// <summary>Redacts only paths and user/machine names from code identifiers (exception Type, Module, frame Package).</summary>
+    public static string? ScrubPathsAndNames(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return text;
+        }
+
+        var s = text;
+        s = EscapedUncPath().Replace(s, PathMark);
+        s = UncPath().Replace(s, PathMark);
+        s = EnvProfilePath().Replace(s, PathMark);
+        s = DrivePath().Replace(s, PathMark);
+        s = RootedPath().Replace(s, PathMark);
+        s = RemoveName(s, Environment.UserName);
+        s = RemoveName(s, Environment.MachineName);
+        return s;
     }
 
     private static string ReplaceBareFile(Match m)
@@ -290,11 +307,6 @@ public static partial class CrashScrubber
             }
         }
 
-        if (e.Fingerprint is { Count: > 0 } fingerprint && !fingerprint.All(static p => string.Equals(p, DefaultFingerprint, StringComparison.Ordinal)))
-        {
-            e.Fingerprint = [];
-        }
-
         foreach (var image in e.DebugImages ?? [])
         {
             image.CodeFile = ScrubKnownModuleFile(image.CodeFile);
@@ -305,6 +317,8 @@ public static partial class CrashScrubber
         {
             // Error text can echo a request (prompt, JSON, engine output), so it is never sent. The type, module,
             // HResult and our own stack frames stay. Inner exceptions are separate entries in this list.
+            ex.Type = string.IsNullOrEmpty(ex.Type) ? ex.Type : ScrubPathsAndNames(ex.Type);
+            ex.Module = string.IsNullOrEmpty(ex.Module) ? ex.Module : ScrubPathsAndNames(ex.Module);
             ex.Value = RemovedText;
             if (ex.Mechanism is { } mechanism)
             {
@@ -407,7 +421,7 @@ public static partial class CrashScrubber
         {
             f.AbsolutePath = null;
             f.FileName = ScrubFrameFileName(f.FileName);
-            f.Package = string.IsNullOrWhiteSpace(f.Package) ? null : ScrubText(f.Package);
+            f.Package = string.IsNullOrWhiteSpace(f.Package) ? null : ScrubPathsAndNames(f.Package);
             f.ContextLine = null;
             f.PreContext.Clear();
             f.PostContext.Clear();

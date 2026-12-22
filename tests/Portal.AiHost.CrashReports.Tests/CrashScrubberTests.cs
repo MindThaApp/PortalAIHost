@@ -254,7 +254,7 @@ public class CrashScrubberTests
         Assert.False(scrubbed.Tags.ContainsKey("user_prompt"));
         Assert.False(scrubbed.Contexts.ContainsKey("browser"));
         Assert.False(scrubbed.Contexts.ContainsKey("custom_secret"));
-        Assert.Empty(scrubbed.Fingerprint);
+        Assert.Equal(["{{ default }}", "UserFile.pdf"], scrubbed.Fingerprint);
         Assert.Equal("PortalAIHost.App.dll", scrubbed.DebugImages![0].CodeFile);
         Assert.Null(scrubbed.DebugImages[0].DebugFile);
         Assert.Null(scrubbed.DebugImages[1].CodeFile);
@@ -354,5 +354,44 @@ public class CrashScrubberTests
         CrashReporting.Start("app", "1.0.11", enabled: true);
         Assert.False(CrashReporting.IsAvailable);
         Assert.False(CrashReporting.IsEnabled);
+    }
+
+    [Fact]
+    public void Scrub_preserves_type_module_package_fingerprint_and_auto_session_tracking()
+    {
+        var opts = new SentryOptions();
+        CrashReporting.Configure(opts);
+        Assert.False(opts.AutoSessionTracking);
+
+        var e = new SentryEvent
+        {
+            SentryExceptions =
+            [
+                new SentryException
+                {
+                    Type = "System.Text.Json.JsonException",
+                    Module = "System.Text.Json",
+                    Value = "secret",
+                    Stacktrace = new SentryStackTrace
+                    {
+                        Frames =
+                        [
+                            new SentryStackFrame { Package = "Newtonsoft.Json" },
+                            new SentryStackFrame { Package = @"C:\Users\Alice\lib\Custom.dll" },
+                        ],
+                    },
+                },
+            ],
+        };
+        e.Fingerprint = ["{{ default }}", "custom-group"];
+        e.SetExtra("drop", "me");
+
+        var scrubbed = CrashScrubber.Scrub(e)!;
+        var ex = Assert.Single(scrubbed.SentryExceptions!);
+        Assert.Equal("System.Text.Json.JsonException", ex.Type);
+        Assert.Equal("System.Text.Json", ex.Module);
+        Assert.Equal("Newtonsoft.Json", ex.Stacktrace!.Frames[0].Package);
+        Assert.DoesNotContain("Alice", ex.Stacktrace.Frames[1].Package ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(["{{ default }}", "custom-group"], scrubbed.Fingerprint);
     }
 }
