@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Generation;
 using Portal.AiHost.Core.Overnight;
@@ -405,6 +406,24 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         Assert.Equal(OvernightItemStatuses.Completed, (await run.WaitAsync(TimeSpan.FromSeconds(20))).Status);
         Assert.DoesNotContain(ids, id => id != Id(10));
         Assert.Single(_engine.Launches);
+    }
+
+    [Fact]
+    public async Task AnOvernightItemDoesNotReplaceAJobThatIsUnknownAtTheProvider()
+    {
+        var record = Record(Id(11), GenerationJobStore.KindImage, GenerationJobStates.Failed);
+        record["error_code"] = ErrorCodes.CloudJobUnknown;
+        record["settled"] = true;
+        record["snapshot"]!["error"] = new JsonObject { ["code"] = ErrorCodes.CloudJobUnknown, ["message"] = "Unknown." };
+        WriteStore(record);
+        var item = new OvernightQueueItem { Id = "ovn_3", Kind = OvernightJobKinds.ImageRender, ServiceJobId = Id(11) };
+
+        var result = await new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20))
+            .RunAsync(item, OvernightPayload(), _ => { }, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(OvernightItemStatuses.Failed, result.Status);
+        Assert.Equal(ErrorCodes.CloudJobUnknown, result.ErrorCode);
+        Assert.Empty(_engine.Launches);
     }
 
     [Fact]

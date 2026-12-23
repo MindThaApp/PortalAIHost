@@ -77,6 +77,9 @@ public sealed class FakeExecutor(FakeSleepBlocker sleep) : IOvernightJobExecutor
 
     public bool BlockUntilCancelled { get; set; }
 
+    /// <summary>The run waits for its token before it has a job.</summary>
+    public bool BlockBeforeSubmit { get; set; }
+
     public TaskCompletionSource Started { get; private set; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public Dictionary<string, OvernightJobProbe?> Probes { get; } = new(StringComparer.Ordinal);
@@ -97,6 +100,12 @@ public sealed class FakeExecutor(FakeSleepBlocker sleep) : IOvernightJobExecutor
 
         try
         {
+            if (BlockBeforeSubmit)
+            {
+                Started.TrySetResult();
+                await Task.Delay(Timeout.Infinite, ct);
+            }
+
             submitted("job_" + item.Id);
             Started.TrySetResult();
             if (BlockUntilCancelled)

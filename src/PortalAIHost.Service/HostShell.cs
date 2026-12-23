@@ -1783,6 +1783,12 @@ public sealed partial class HostShell : IAsyncDisposable
             Task.Run(async () =>
             {
                 await runner.RecoverAsync(published).ConfigureAwait(false);
+                if (queue.Items().Any(i => i.Status == OvernightItemStatuses.Queued && i.ServiceJobId is { Length: > 0 }))
+                {
+                    // An earlier job may still be there. Waiting here, not inside a run, does not keep the PC awake.
+                    await Generation.WhenRestoredAsync().ConfigureAwait(false);
+                }
+
                 runner.Start();
             }).Observe("overnight.start");
         }

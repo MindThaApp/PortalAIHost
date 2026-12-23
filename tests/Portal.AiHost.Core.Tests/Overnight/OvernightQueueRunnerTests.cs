@@ -193,9 +193,58 @@ public sealed class OvernightQueueRunnerTests : IAsyncDisposable
         var item = _queue.Find(a.Id)!;
         Assert.Equal(OvernightItemStatuses.Queued, item.Status);
         Assert.Equal(0, item.AttemptCount);
+        Assert.Null(item.ServiceJobId); // this run's own job was cancelled
         Assert.Equal(0, _sleep.Active);
         Assert.False(await _runner.StepAsync());
         Assert.Equal(OvernightQueueStates.PausedUser, _runner.State);
+    }
+
+    [Theory]
+    [InlineData("pause")]
+    [InlineData("shutdown")]
+    [InlineData("game")]
+    public async Task AStopBeforeTheRunHasAJob_KeepsTheEarlierJob(string stop)
+    {
+        var a = Add("A");
+        _queue.SetServiceJobId(a.Id, "job_earlier");
+        _exec.BlockBeforeSubmit = true;
+        var step = _runner.StepAsync();
+        await _exec.Started.Task.WaitAsync(Wait);
+        switch (stop)
+        {
+            case "pause":
+                _runner.Pause(stopCurrent: true);
+                break;
+            case "shutdown":
+                await _runner.DisposeAsync().AsTask().WaitAsync(Wait);
+                break;
+            default:
+                _sensors.Fullscreen = true;
+                _time.Advance(Poll);
+                break;
+        }
+
+        await step.WaitAsync(Wait);
+        var item = _queue.Find(a.Id)!;
+        Assert.Equal(OvernightItemStatuses.Queued, item.Status);
+        Assert.Equal("job_earlier", item.ServiceJobId); // else the next run would start a second one
+        Assert.Equal(0, item.AttemptCount);
+    }
+
+    [Fact]
+    public async Task Recovery_DoesNotStartACloudJobAgainThatIsUnknownAtTheProvider()
+    {
+        var a = Add("A");
+        _queue.MarkRunning(a.Id);
+        _queue.SetServiceJobId(a.Id, "job_unknown");
+        _exec.Probes["job_unknown"] = new OvernightJobProbe(GenerationJobStates.Failed, null, ErrorCodes.CloudJobUnknown);
+
+        await _runner.RecoverAsync([]);
+        var item = _queue.Find(a.Id)!;
+        Assert.Equal(OvernightItemStatuses.Failed, item.Status);
+        Assert.Equal(ErrorCodes.CloudJobUnknown, item.ErrorCode);
+        Assert.False(await _runner.StepAsync());
+        Assert.Empty(_exec.Order);
     }
 
     [Fact]

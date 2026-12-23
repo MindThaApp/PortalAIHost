@@ -29,7 +29,7 @@ public sealed class OvernightQueueOptions
 }
 
 /// <summary>What the generation service says about an earlier job of an item (crash recovery and re-attach).</summary>
-public sealed record OvernightJobProbe(string State, string? OutputPath);
+public sealed record OvernightJobProbe(string State, string? OutputPath, string? ErrorCode = null);
 
 /// <summary>
 /// The persisted overnight queue (overnight-queue.json, schema_version 1). Every change is saved at once, only through
@@ -369,15 +369,20 @@ public sealed class OvernightQueueService
     /// <summary>
     /// Puts a stopped item back at the front of the queue. <paramref name="preempted"/>: stopped for a game, the graphics card,
     /// an app or the battery (resume_count + 1). <paramref name="undoAttempt"/>: the stop was not the job's fault (shutdown,
-    /// pause), so it does not count against the retries.
+    /// pause), so it does not count against the retries. <paramref name="keepJob"/>: the run was stopped before it had a job of
+    /// its own, so an earlier job may still be there and the next run must look for it first.
     /// </summary>
-    public OvernightQueueItem Requeue(string id, bool preempted, bool undoAttempt)
+    public OvernightQueueItem Requeue(string id, bool preempted, bool undoAttempt, bool keepJob = false)
     {
         return Mutate(id, item =>
         {
             item.Status = OvernightItemStatuses.Queued;
             item.StartedAt = null;
-            item.ServiceJobId = null;
+            if (!keepJob)
+            {
+                item.ServiceJobId = null;
+            }
+
             if (preempted)
             {
                 item.ResumeCount++;
@@ -428,7 +433,7 @@ public sealed class OvernightQueueService
     /// Start-up crash recovery for items left "running" (spec 5.1). In order: an output the crash sweep published for the
     /// item's job marks it completed; a job the generation service still has as succeeded marks it completed with its file;
     /// one the service still has queued or running is put back to be re-attached (not submitted twice); anything else is
-    /// queued again while attempt_count &lt; <paramref name="maxAutoRetries"/>, else skipped with interrupted_by_crash.
+    /// queued again (except a cloud job that is unknown at the provider, which fails) while attempt_count &lt; <paramref name="maxAutoRetries"/>, else skipped with interrupted_by_crash.
     /// Returns the items changed.
     /// </summary>
     public async Task<IReadOnlyList<OvernightQueueItem>> RecoverAfterCrashAsync(IReadOnlyCollection<string> sweptPublished,
@@ -470,6 +475,11 @@ public sealed class OvernightQueueService
                     i.Status = OvernightItemStatuses.Queued;
                     i.StartedAt = null;
                 }));
+            }
+            else if (found is { ErrorCode: ErrorCodes.CloudJobUnknown })
+            {
+                // It may have run and cost money at the provider: never start it again by itself.
+                changed.Add(Finish(item.Id, OvernightItemStatuses.Failed, null, ErrorCodes.CloudJobUnknown));
             }
             else if (item.AttemptCount < maxAutoRetries)
             {
