@@ -14,6 +14,10 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
     public ConcurrentQueue<string> Statuses { get; } = new();
     public string FinalStatus { get; set; } = "COMPLETED";
     public double ExecutionMsPerStatus { get; set; } = 1000;
+    /// <summary>False: a job that still works does not name its work time.</summary>
+    public bool NamesTimeWhileWorking { get; set; } = true;
+    /// <summary>Called when a status request arrives, before it is answered.</summary>
+    public Func<string, CancellationToken, Task>? OnStatus { get; set; }
     public string? OutputJson { get; set; }
     /// <summary>Called when the result file is downloaded (a request to a host other than the API).</summary>
     public Action? OnDownload { get; set; }
@@ -71,8 +75,14 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
             var n = Interlocked.Increment(ref _polls);
             var status = Statuses.TryDequeue(out var s) ? s : FinalStatus;
             var exec = status == "IN_QUEUE" ? 0 : ExecutionMsPerStatus * n;
+            if (OnStatus is { } onStatus)
+            {
+                await onStatus(status, ct);
+            }
+
             var output = status == "COMPLETED" ? OutputJson ?? "null" : "null";
-            return Json(HttpStatusCode.OK, $$"""{"id":"job-1","status":"{{status}}","executionTime":{{exec.ToString(System.Globalization.CultureInfo.InvariantCulture)}},"output":{{output}}}""");
+            var time = status == "IN_PROGRESS" && !NamesTimeWhileWorking ? "" : $"\"executionTime\":{exec.ToString(System.Globalization.CultureInfo.InvariantCulture)},";
+            return Json(HttpStatusCode.OK, $$"""{"id":"job-1","status":"{{status}}",{{time}}"output":{{output}}}""");
         }
 
         return Json(HttpStatusCode.NotFound, "{}");
@@ -192,6 +202,8 @@ internal sealed class AutoAdvanceTime : TimeProvider
 
     public override DateTimeOffset GetUtcNow() => new(Interlocked.Read(ref _ticks), TimeSpan.Zero);
 
+    public void Advance(TimeSpan by) => Interlocked.Add(ref _ticks, by.Ticks);
+
     public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
     {
         Interlocked.Add(ref _ticks, dueTime.Ticks);
@@ -247,7 +259,7 @@ internal sealed class CloudRig : IDisposable
     public HttpClient Http { get; }
 
     public CloudRig(bool personal = true, bool fakeEnv = false, bool enable = true, string key = "rpa_TESTKEY_1234", string endpoint = "ep123",
-        Action<CloudRenderSettings>? tweak = null)
+        Action<CloudRenderSettings>? tweak = null, TimeSpan? startAllowance = null, TimeSpan? stopAllowance = null)
     {
         Directory.CreateDirectory(Root);
         Store = new CloudRenderStore(Root);
@@ -260,6 +272,8 @@ internal sealed class CloudRig : IDisposable
             PersonalBuild = () => personal,
             FakeFromEnvironment = () => fakeEnv,
             PollInterval = TimeSpan.FromSeconds(1),
+            StartAllowance = startAllowance ?? TimeSpan.Zero, // most tests count exact seconds; the margin has its own tests
+            StopAllowance = stopAllowance ?? TimeSpan.Zero,
             Time = Time,
             Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromSeconds(2), RunDelay = TimeSpan.FromSeconds(2), Time = Time },
         });

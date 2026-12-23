@@ -17,6 +17,18 @@ public sealed class CloudRenderOptions
 
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(3);
 
+    /// <summary>
+    /// Billed time the Host cannot see at the start: the provider bills a worker while it loads the model, and may still
+    /// call the job queued then.
+    /// </summary>
+    public TimeSpan StartAllowance { get; init; } = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// How long a job may go on billing after the Host decides to stop it: the last status call (5 s), the cancel (15 s) and
+    /// the worker's idle time after a job (5 s by default).
+    /// </summary>
+    public TimeSpan StopAllowance { get; init; } = TimeSpan.FromSeconds(25);
+
     /// <summary>The one monthly cloud budget (the Hub's cap and ledger). Null: no monthly cap.</summary>
     public IMonthlyCloudBudget? Budget { get; init; }
 
@@ -270,16 +282,37 @@ public sealed class CloudRenderService
         return requestMaxUsd is > 0 ? Math.Min(requestMaxUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
     }
 
-    /// <summary>Refuses a job at submit when its estimated cost is over a cap.</summary>
+    /// <summary>What the start and the stop of a job can cost at <paramref name="price"/>: kept free under every cap.</summary>
+    private double ReserveUsd(double price) => (_o.StartAllowance + _o.StopAllowance).TotalSeconds * price;
+
+    /// <summary>What a run may cost in all before it passes the first of its caps. Read fresh: other cloud spend moves it.</summary>
+    private double LimitUsd(Guid runId, double jobCap, double dayCap)
+    {
+        var others = _spend.InFlightTotal(runId);
+        var limit = Math.Min(jobCap, dayCap - _spend.SpentToday() - others);
+        return MonthCap() > 0 ? Math.Min(limit, MonthCap() - MonthSpent() - others) : limit;
+    }
+
+    private static bool IsPrice(double price) => double.IsFinite(price) && price > 0;
+
+    private const string NoPriceMessage = "No price per GPU second is set, so the cost of a cloud job cannot be watched. Set the price first.";
+
+    /// <summary>Refuses a job at submit when its estimated cost, with its start and stop, is over a cap.</summary>
     public void CheckCaps(double? estimatedUsd, double? requestMaxUsd)
     {
         var s = _store.Snapshot();
-        var cost = estimatedUsd ?? 0;
+        var price = ActiveProviderPrice();
+        if (price is { } known && !IsPrice(known))
+        {
+            throw new ApiException(ErrorCodes.CloudCapReached, NoPriceMessage) { Details = Detail(CloudFailureReasons.Cap) };
+        }
+
+        var cost = (estimatedUsd ?? 0) + ReserveUsd(price ?? 0);
         var jobCap = requestMaxUsd is > 0 ? Math.Min(requestMaxUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
         if (cost > jobCap)
         {
             throw new ApiException(ErrorCodes.CloudCapReached,
-                $"The job would cost about {CloudBackendStateModel.Usd(cost)}, above the per-job cap of {CloudBackendStateModel.Usd(jobCap)}.")
+                $"The job could cost up to about {CloudBackendStateModel.Usd(cost)} with its start and stop, above the per-job cap of {CloudBackendStateModel.Usd(jobCap)}.")
             { Details = Detail(CloudFailureReasons.Cap) };
         }
 
@@ -390,6 +423,12 @@ public sealed class CloudRenderService
         }
 
         var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
+        if (!IsPrice(price))
+        {
+            throw new CloudProviderException(CloudFailureReasons.Cap, NoPriceMessage) { NotAccepted = true };
+        }
+
+        var reserve = ReserveUsd(price);
         // Cloud jobs run one at a time: the check and the start are one step, so two jobs can never pass the caps together.
         var runId = _spend.TryBeginExclusiveRun(jobCap) ??
             throw new CloudProviderException(CloudFailureReasons.Cap, "Another cloud job is still running. Cloud jobs run one at a time.");
@@ -398,6 +437,16 @@ public sealed class CloudRenderService
         string? remote = null;
         var finished = false;
         var costRecorded = false;
+        var lastRaw = "";
+        var maxRunSeconds = 0;
+        // The job was last known not to work at this moment. Everything after it may be billed.
+        var notWorkingAt = started;
+
+        // The provider may name the work time only once the job has ended, so the Host's own clock counts as well.
+        double ClockSeconds() => Math.Max(0, (_o.Time.GetUtcNow() - notWorkingAt).TotalSeconds);
+
+        // For the ledger. The provider ends the job at maxRunSeconds, so hours of sleep of this PC are not counted as work.
+        double ClockCost() => Math.Min(ClockSeconds(), maxRunSeconds + reserve / price) * price;
 
         // The cost so far goes into the day ledger (and through it the month) once. It is counted before every cancel, so a
         // kill during or after the cancel can only count too much, never too little.
@@ -409,10 +458,26 @@ public sealed class CloudRenderService
             SettleOwedToMonth();
         }
 
+        // The cancel is answered: what the job cost while it was being stopped is added, and the final figure is reported.
+        void CountStop()
+        {
+            var final = Math.Max(cost, ClockCost());
+            var more = final - cost;
+            cost = final;
+            if (more > 0)
+            {
+                _spend.Add(more);
+                SettleOwedToMonth();
+            }
+
+            onUpdate(new CloudRunUpdate(lastRaw, cost, null));
+        }
+
         async Task CountThenCancelAsync(string id)
         {
             try
             {
+                cost = Math.Max(cost, ClockCost());
                 CountCost();
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -422,7 +487,15 @@ public sealed class CloudRenderService
                 _o.Log?.Invoke("Cloud spend could not be passed on before the cancel: " + ex.GetType().Name);
             }
 
-            await CancelOrFlagAsync(provider, id, () => cost).ConfigureAwait(false);
+            await CancelOrFlagAsync(provider, id, () => cost, CountStop).ConfigureAwait(false);
+        }
+
+        async Task<CloudProviderException> StopAtCapAsync(string id)
+        {
+            await CountThenCancelAsync(id).ConfigureAwait(false);
+            finished = true;
+            return new CloudProviderException(CloudFailureReasons.Cap,
+                $"The job was stopped so that it does not pass a spend cap. It cost about {CloudBackendStateModel.Usd(cost)}.");
         }
 
         try
@@ -431,6 +504,16 @@ public sealed class CloudRenderService
             {
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed, "A cloud job's cancel failed meanwhile. New cloud jobs wait until you have checked the provider.");
             }
+
+            var headroom = LimitUsd(runId, jobCap, s.MaxDayUsd) - reserve;
+            if (!(headroom > 0))
+            {
+                throw new CloudProviderException(CloudFailureReasons.Cap,
+                    $"Starting and stopping a cloud job alone can cost about {CloudBackendStateModel.Usd(reserve)}, which would pass a spend cap. Nothing was sent.")
+                { NotAccepted = true };
+            }
+
+            maxRunSeconds = (int)Math.Clamp(Math.Floor(headroom / price), 5, 3600);
 
             // Saved before the request leaves: a power cut during the upload leaves this entry, and the next start holds new jobs.
             var placeholder = "submit in progress " + runId.ToString("N");
@@ -445,7 +528,7 @@ public sealed class CloudRenderService
 
             try
             {
-                remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+                remote = await provider.SubmitAsync(input.Request with { MaxRunSeconds = maxRunSeconds }, ct).ConfigureAwait(false);
                 _spend.MarkPending(remote, jobCap);
                 _spend.ClearPending(placeholder);
             }
@@ -465,10 +548,13 @@ public sealed class CloudRenderService
             }
 
             var lastChange = started;
-            var lastRaw = "";
             while (true)
             {
-                await Task.Delay(_o.PollInterval, _o.Time, ct).ConfigureAwait(false);
+                // Seconds until the job, with its start and stop, reaches the first cap.
+                double SecondsLeft() => (LimitUsd(runId, jobCap, s.MaxDayUsd) - reserve - Math.Max(cost, ClockSeconds() * price)) / price;
+
+                var wait = TimeSpan.FromSeconds(Math.Clamp(SecondsLeft(), 0.001, _o.PollInterval.TotalSeconds));
+                await Task.Delay(wait, _o.Time, ct).ConfigureAwait(false);
                 var now = _o.Time.GetUtcNow();
                 if (now - started > _o.MaxRun)
                 {
@@ -477,8 +563,37 @@ public sealed class CloudRenderService
                     throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
                 }
 
-                var st = await provider.GetStatusAsync(remote, ct).ConfigureAwait(false);
-                cost = Math.Max(cost, (st.ExecutionSeconds ?? 0) * price);
+                // A status call that hangs must not carry the job past the cap. A last short look is always taken: the job may be done.
+                CloudRenderStatus st;
+                using (var look = new CancellationTokenSource(TimeSpan.FromSeconds(Math.Clamp(SecondsLeft(), 5, 3600))))
+                using (var either = CancellationTokenSource.CreateLinkedTokenSource(ct, look.Token))
+                {
+                    try
+                    {
+                        st = await provider.GetStatusAsync(remote, either.Token).ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (look.IsCancellationRequested && !ct.IsCancellationRequested &&
+                                               ex is OperationCanceledException or CloudProviderException)
+                    {
+                        throw await StopAtCapAsync(remote).ConfigureAwait(false);
+                    }
+                }
+
+                var reported = st.ExecutionSeconds is { } sec && double.IsFinite(sec) && sec > 0 ? sec * price : (double?)null;
+                if (st.State == CloudJobState.Queued)
+                {
+                    notWorkingAt = now;
+                    cost = Math.Max(cost, reported ?? 0);
+                }
+                else if (st.State == CloudJobState.Running)
+                {
+                    cost = Math.Max(cost, Math.Max(reported ?? 0, ClockCost()));
+                }
+                else
+                {
+                    cost = reported ?? Math.Max(cost, ClockCost()); // the provider's own figure for an ended job is the better one
+                }
+
                 _spend.Progress(runId, cost);
                 if (!string.Equals(st.RawState, lastRaw, StringComparison.Ordinal))
                 {
@@ -509,13 +624,9 @@ public sealed class CloudRenderService
                 }
 
                 // The day and month figures are read fresh each poll and include every other cloud run in progress.
-                var others = _spend.InFlightTotal(runId);
-                if (cost > jobCap || _spend.SpentToday() + others + cost > s.MaxDayUsd ||
-                    (MonthCap() > 0 && MonthSpent() + others + cost > MonthCap()))
+                if (!(SecondsLeft() > 0.001)) // the shortest wait above
                 {
-                    await CountThenCancelAsync(remote).ConfigureAwait(false);
-                    finished = true;
-                    throw new CloudProviderException(CloudFailureReasons.Cap, "The job reached a spend cap and was cancelled.");
+                    throw await StopAtCapAsync(remote).ConfigureAwait(false);
                 }
 
                 if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
@@ -605,12 +716,21 @@ public sealed class CloudRenderService
     /// Cancels the provider job. A cancel that fails is never swallowed: the job id is kept in the ledger, new cloud jobs
     /// wait until the owner has checked the provider, and the run ends with <see cref="CloudFailureReasons.CancelFailed"/>.
     /// </summary>
-    private async Task CancelOrFlagAsync(ICloudRenderProvider provider, string remote, Func<double> costSoFar)
+    private async Task CancelOrFlagAsync(ICloudRenderProvider provider, string remote, Func<double> costSoFar, Action stopped)
     {
         try
         {
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15)); // part of CloudRenderOptions.StopAllowance
             await provider.CancelAsync(remote, cts.Token).ConfigureAwait(false);
+            try
+            {
+                stopped(); // before the pending entry goes: a kill in between then counts the ceiling, never too little
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                _o.Log?.Invoke("The cost of stopping a cloud job could not be passed on: " + ex.GetType().Name);
+            }
+
             _spend.ClearPending(remote);
         }
         catch (Exception ex)
