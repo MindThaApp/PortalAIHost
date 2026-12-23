@@ -1,0 +1,356 @@
+using System.Net;
+using System.Text.Json;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Backends;
+using Portal.AiHost.Core.Cloud;
+using Portal.AiHost.Core.Generation;
+using Portal.AiHost.Core.Remote.Client;
+using Portal.AiHost.FakeEngine;
+
+namespace Portal.AiHost.Server.Tests;
+
+/// <summary>
+/// The app's own id for a job (docs/api-v1.md, "client_ref"): a repeat finds the job, and a cloud job that was sent is never
+/// sent again. Only the in-process <c>cloud:fake</c> provider (no network, no cost). A crash is a second service on a job
+/// store whose record still says running.
+/// </summary>
+public sealed class ClientRefTests : IAsyncLifetime
+{
+    private const string AppId = "com.mindthaapp.voiceportal";
+    private const string Ref = "ref-0123456789_ABCDEF";
+    private static readonly (string AppId, string DeviceId) Owner = (AppId, ClientPrincipal.LocalDevice);
+
+    private TestHost _host = null!;
+    private CloudRenderService _cloud = null!;
+    private GenerationJobStore _store = null!;
+    private GenerationService _service = null!;
+    private readonly List<GenerationService> _services = [];
+
+    public async ValueTask InitializeAsync()
+    {
+        _host = await TestHost.StartAsync(withModels: false);
+        var data = Path.Combine(_host.RootPath, "cloud-data");
+        Directory.CreateDirectory(data);
+        _cloud = new CloudRenderService(new CloudRenderStore(data), new CloudSpendStore(data), new BackendStore(data, new PlainProtector()),
+            new HttpClient(), FindFfmpeg, new CloudRenderOptions
+            {
+                PersonalBuild = () => true,
+                FakeFromEnvironment = () => true,
+                PollInterval = TimeSpan.FromMilliseconds(20),
+                Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromMilliseconds(20), RunDelay = TimeSpan.FromMilliseconds(40) },
+            });
+        _store = new GenerationJobStore(StorePath("first"));
+        _service = Start(_store);
+        _service.MapRoutes(_host.Runtime.Pipeline);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        foreach (var s in _services)
+        {
+            await s.DisposeAsync();
+        }
+
+        await _host.DisposeAsync();
+    }
+
+    private sealed class PlainProtector : ISecretProtector
+    {
+        public byte[] Protect(byte[] plaintext) => [.. plaintext];
+
+        public byte[] Unprotect(byte[] protectedData) => [.. protectedData];
+    }
+
+    private static string? FindFfmpeg() => (Environment.GetEnvironmentVariable("PATH") ?? "")
+        .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(d => Path.Combine(d.Trim('"'), "ffmpeg.exe")).FirstOrDefault(File.Exists);
+
+    private string StorePath(string name) => Path.Combine(_host.RootPath, "jobs-" + name, GenerationJobStore.FileName);
+
+    private GenerationService Start(GenerationJobStore? store)
+    {
+        var service = new GenerationService(new GenerationServiceOptions
+        {
+            Runtime = _host.Runtime,
+            Scheduler = _host.Scheduler,
+            Engine = new FakeGenerationEngine(),
+            Models = new FakeGenerationModels(Path.Combine(_host.RootPath, "models")),
+            Output = new GenerationOutputFolder(Path.Combine(_host.RootPath, "generated")),
+            Cloud = _cloud,
+            CancelWait = TimeSpan.FromSeconds(5),
+            JobStore = store,
+            LostJobPoll = TimeSpan.FromMilliseconds(5),
+        });
+        _services.Add(service);
+        return service;
+    }
+
+    private static GenerationJobRequest Request(string prompt = "a small clip", string? clientRef = Ref) => new()
+    {
+        Prompt = prompt, Width = 512, Height = 512, Steps = 8, Frames = 33, Seed = 7, Backend = "cloud", ClientRef = clientRef,
+    };
+
+    private static string Body(string prompt = "a small clip", string clientRef = Ref) =>
+        $$"""{ "prompt": "{{prompt}}", "width": 512, "height": 512, "steps": 8, "frames": 33, "seed": 7, "backend": "cloud", "client_ref": "{{clientRef}}" }""";
+
+    private async Task<(HttpStatusCode Status, JsonElement Body)> PostAsync(string token, string body, string query = "")
+    {
+        using var response = await _host.Http.SendAsync(_host.Authed(HttpMethod.Post, Routes.VideoJobs + query, token, body));
+        return (response.StatusCode, JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement.Clone());
+    }
+
+    private static string IdOf(JsonElement job) => job.GetProperty("id").GetString()!;
+
+    private static string CodeOf(JsonElement body) => body.GetProperty("error").GetProperty("code").GetString()!;
+
+    private static int JobsOf(GenerationService service) => service.List(ModelKinds.Video, Owner).Data.Count;
+
+    private static async Task<GenerationJob> WaitAsync(GenerationService service, string id, Func<GenerationJob, bool> done)
+    {
+        var job = service.Get(ModelKinds.Video, Owner, id);
+        for (var i = 0; i < 400 && !done(job); i++)
+        {
+            await Task.Delay(25);
+            job = service.Get(ModelKinds.Video, Owner, id);
+        }
+
+        Assert.True(done(job), $"Job {id} is {job.State}: {job.Error?.Code} {job.Reason}");
+        return job;
+    }
+
+    private async Task ConfirmAsync(string id)
+    {
+        var waiting = await WaitAsync(_service, id, j => j.State == GenerationJobStates.AwaitingConfirmation);
+        _service.ConfirmCloudJob(id, waiting.EstimateUsd!.Value);
+    }
+
+    /// <summary>Sends one job to the provider, waits for its end, and gives back its record as a crash in the middle would have left it.</summary>
+    private async Task<StoredJob> SentThenCrashedAsync(string prompt)
+    {
+        var job = await _service.CreateAsync(ModelKinds.Video, Owner, Request(prompt), default);
+        await ConfirmAsync(job.Id);
+        await WaitAsync(_service, job.Id, j => GenerationJobStates.IsFinal(j.State));
+        var record = _store.Get(job.Id)!;
+        Assert.Equal(1, _cloud.Fake.Submitted);
+        Assert.NotNull((string?)record.Cloud!["remote_id"]);
+        record.State = GenerationJobStates.Running;
+        record.ErrorCode = null;
+        record.ResultPath = null;
+        record.Snapshot!["state"] = GenerationJobStates.Running;
+        record.Snapshot.Remove("error");
+        record.Snapshot.Remove("reason");
+        record.Snapshot.Remove("finished_at");
+        return record;
+    }
+
+    private GenerationService Restart(StoredJob record, string name)
+    {
+        var store = new GenerationJobStore(StorePath(name));
+        Assert.True(store.Put(record));
+        return Start(new GenerationJobStore(StorePath(name)));
+    }
+
+    [Fact]
+    public async Task The_capabilities_announce_client_ref_only_with_a_job_store()
+    {
+        var on = _service.Availability();
+        Assert.True(on.ClientRef);
+        Assert.Equal(24, on.ClientRefHours);
+
+        var without = Start(null);
+        Assert.False(without.Availability().ClientRef);
+        Assert.Null(without.Availability().ClientRefHours);
+        var refused = await Assert.ThrowsAsync<ApiException>(() => without.CreateAsync(ModelKinds.Video, Owner, Request(), default));
+        Assert.Equal(ErrorCodes.UnsupportedParameter, refused.Code);
+    }
+
+    [Theory]
+    [InlineData("short")]
+    [InlineData("0123456789 0123456789")]
+    [InlineData("0123456789abcdef/../x")]
+    [InlineData("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0")]
+    public async Task A_ref_of_another_form_is_refused(string clientRef)
+    {
+        var token = await _host.GetTokenAsync();
+        foreach (var query in new[] { "", "?dry_run=true" })
+        {
+            var (status, body) = await PostAsync(token, Body(clientRef: clientRef), query);
+            Assert.Equal(HttpStatusCode.BadRequest, status);
+            Assert.Equal(ErrorCodes.InvalidRequest, CodeOf(body));
+        }
+
+        Assert.Equal(0, JobsOf(_service));
+    }
+
+    [Fact]
+    public async Task A_dry_run_does_not_use_up_the_ref()
+    {
+        var token = await _host.GetTokenAsync();
+        Assert.Equal(HttpStatusCode.OK, (await PostAsync(token, Body("one"), "?dry_run=true")).Status);
+        Assert.Equal(HttpStatusCode.Accepted, (await PostAsync(token, Body("two"))).Status);
+    }
+
+    [Fact]
+    public async Task The_same_ref_returns_the_same_job_and_starts_nothing()
+    {
+        var token = await _host.GetTokenAsync();
+        var (first, made) = await PostAsync(token, Body());
+        Assert.Equal(HttpStatusCode.Accepted, first);
+        Assert.Equal(Ref, made.GetProperty("client_ref").GetString());
+
+        var (again, same) = await PostAsync(token, Body());
+        Assert.Equal(HttpStatusCode.OK, again);
+        Assert.Equal(IdOf(made), IdOf(same));
+        Assert.Equal(Ref, Assert.Single(_service.List(ModelKinds.Video, Owner).Data).ClientRef);
+
+        // Also after it ran: still one job at the provider.
+        await ConfirmAsync(IdOf(made));
+        await WaitAsync(_service, IdOf(made), j => GenerationJobStates.IsFinal(j.State));
+        Assert.Equal(IdOf(made), IdOf((await PostAsync(token, Body())).Body));
+        Assert.Equal(1, JobsOf(_service));
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task Requests_that_arrive_together_make_one_job()
+    {
+        var token = await _host.GetTokenAsync();
+        var answers = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => PostAsync(token, Body())));
+        Assert.Equal(1, answers.Count(a => a.Status == HttpStatusCode.Accepted));
+        Assert.Equal(7, answers.Count(a => a.Status == HttpStatusCode.OK));
+        Assert.Single(answers.Select(a => IdOf(a.Body)).Distinct());
+        Assert.Equal(1, JobsOf(_service));
+    }
+
+    [Fact]
+    public async Task The_same_ref_with_other_content_is_a_conflict()
+    {
+        var token = await _host.GetTokenAsync();
+        await PostAsync(token, Body());
+        var (status, body) = await PostAsync(token, Body("another clip"));
+        Assert.Equal(HttpStatusCode.Conflict, status);
+        Assert.Equal(ErrorCodes.ClientRefConflict, CodeOf(body));
+        Assert.Equal(1, JobsOf(_service));
+    }
+
+    [Fact]
+    public async Task Another_app_or_device_with_the_same_ref_gets_its_own_job()
+    {
+        var mine = await _service.CreateAsync(ModelKinds.Video, Owner, Request(), default);
+        var app = await _service.CreateAsync(ModelKinds.Video, ("com.test.other", Owner.DeviceId), Request("another clip"), default);
+        var device = await _service.CreateAsync(ModelKinds.Video, (AppId, "dev_other"), Request("a third clip"), default);
+        Assert.Equal(3, new[] { mine.Id, app.Id, device.Id }.Distinct().Count());
+        Assert.Equal(1, JobsOf(_service));
+    }
+
+    [Fact]
+    public async Task A_job_that_cannot_be_saved_is_not_started_and_can_be_sent_again()
+    {
+        var token = await _host.GetTokenAsync();
+        _store.WriteFault = () => throw new IOException("disk full");
+        var (status, body) = await PostAsync(token, Body());
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Equal(ErrorCodes.JobNotSaved, CodeOf(body));
+        Assert.Equal(0, JobsOf(_service));
+        Assert.Empty(_service.PendingCloudConfirmations());
+
+        _store.WriteFault = null;
+        Assert.Equal(HttpStatusCode.Accepted, (await PostAsync(token, Body())).Status);
+    }
+
+    [Theory]
+    [InlineData(Ref)]
+    [InlineData(null)]
+    public async Task A_cloud_job_that_cannot_be_marked_as_sent_is_not_sent(string? clientRef)
+    {
+        var job = await _service.CreateAsync(ModelKinds.Video, Owner, Request(clientRef: clientRef), default);
+        await WaitAsync(_service, job.Id, j => j.State == GenerationJobStates.AwaitingConfirmation);
+        _store.WriteFault = () => throw new IOException("disk full");
+        await ConfirmAsync(job.Id);
+        var failed = await WaitAsync(_service, job.Id, j => GenerationJobStates.IsFinal(j.State));
+        Assert.Equal(GenerationJobStates.Failed, failed.State);
+        Assert.Equal(CloudFailureReasons.LedgerUnavailable, failed.Reason);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task After_a_crash_the_provider_is_asked_and_the_job_is_not_sent_again()
+    {
+        var record = await SentThenCrashedAsync("x [cloud-fail:failed]");
+        var second = Restart(record, "failed");
+        await second.LookUpCompletion;
+
+        var job = second.Get(ModelKinds.Video, Owner, record.Id);
+        Assert.Equal(GenerationJobStates.Failed, job.State);
+        Assert.Equal(CloudFailureReasons.ProviderFailed, job.Reason);
+        Assert.Equal(ErrorCodes.BackendUnavailable, job.Error!.Code);
+
+        var (same, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request("x [cloud-fail:failed]"), default);
+        Assert.True(existing);
+        Assert.Equal(record.Id, same.Id);
+        Assert.Equal(Ref, same.ClientRef);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_job_that_finished_at_the_provider_after_the_crash_gives_its_result()
+    {
+        Assert.SkipWhen(FindFfmpeg() is null, "The test provider makes its clip with ffmpeg.");
+        var record = await SentThenCrashedAsync("a small clip");
+        var second = Restart(record, "done");
+        await second.LookUpCompletion;
+
+        var (job, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request(), default);
+        Assert.True(existing);
+        Assert.Equal(GenerationJobStates.Succeeded, job.State);
+        Assert.Null(job.Reason);
+        Assert.Equal(33, job.Result!.Frames);
+        Assert.True(job.Result.Bytes > 0);
+        Assert.True(File.Exists(new GenerationJobStore(StorePath("done")).Load().Single().ResultPath));
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Theory]
+    [InlineData(null)] // the crash came before the provider's answer
+    [InlineData("fake-999")] // the provider no longer knows it
+    public async Task A_job_the_provider_cannot_be_asked_about_is_unknown_and_not_sent_again(string? remoteId)
+    {
+        var record = await SentThenCrashedAsync("x [cloud-fail:failed]");
+        record.Cloud!["remote_id"] = remoteId;
+        var second = Restart(record, "unknown");
+        await second.LookUpCompletion;
+
+        var (job, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request("x [cloud-fail:failed]"), default);
+        Assert.True(existing);
+        Assert.Equal(record.Id, job.Id);
+        Assert.Equal(GenerationJobStates.Failed, job.State);
+        Assert.Equal(ErrorCodes.CloudJobUnknown, job.Error!.Code);
+        Assert.Equal(CloudFailureReasons.UnknownAtProvider, job.Reason);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+
+        // A third start changes nothing: the answer was saved.
+        var third = Start(new GenerationJobStore(StorePath("unknown")));
+        await third.LookUpCompletion;
+        Assert.Equal(ErrorCodes.CloudJobUnknown, third.Get(ModelKinds.Video, Owner, record.Id).Error!.Code);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_job_that_waited_for_its_confirmation_was_never_sent()
+    {
+        var job = await _service.CreateAsync(ModelKinds.Video, Owner, Request(), default);
+        await WaitAsync(_service, job.Id, j => j.State == GenerationJobStates.AwaitingConfirmation);
+        var record = _store.Get(job.Id)!;
+        Assert.Null(record.Cloud);
+        Assert.DoesNotContain(Ref, record.ClientRefHash!, StringComparison.Ordinal);
+
+        record.State = GenerationJobStates.AwaitingConfirmation;
+        var second = Restart(record, "waiting");
+        var (same, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request(), default);
+        Assert.True(existing);
+        Assert.Equal(job.Id, same.Id);
+        Assert.Equal(ErrorCodes.InterruptedByRestart, same.Error!.Code);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+}

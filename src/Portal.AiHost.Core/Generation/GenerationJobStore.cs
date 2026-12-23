@@ -32,10 +32,21 @@ public sealed class StoredJob
     /// <summary>Only while queued: the request, to queue the job again after a restart. Dropped once the job starts.</summary>
     public JsonNode? Rerun { get; set; }
 
+    /// <summary>The app's own id for the job, and a hash of the request it came with (to tell a repeat from a different job).</summary>
+    public string? ClientRef { get; set; }
+    public string? ClientRefHash { get; set; }
+
+    /// <summary>
+    /// Set before a cloud job is sent: the backend, the provider's job id once it is known, and the clip's size. A record that is
+    /// still open and has this may have been charged, so it is never started again.
+    /// </summary>
+    public JsonObject? Cloud { get; set; }
+
     internal StoredJob Clone() => new()
     {
         Id = Id, Kind = Kind, AppId = AppId, DeviceId = DeviceId, State = State, CreatedAt = CreatedAt, UpdatedAt = UpdatedAt,
         ErrorCode = ErrorCode, Snapshot = Snapshot?.DeepClone() as JsonObject, ResultPath = ResultPath, Rerun = Rerun?.DeepClone(),
+        ClientRef = ClientRef, ClientRefHash = ClientRefHash, Cloud = Cloud?.DeepClone() as JsonObject,
     };
 }
 
@@ -102,31 +113,31 @@ public sealed class GenerationJobStore
         }
     }
 
-    // A write never starts from an unread file: the records already on disk are kept.
+    // A write never starts from an unread file: the records already on disk are kept. A file another program holds is tried
+    // again at the next call; until it was read, nothing is written.
     private void EnsureLoadedLocked()
     {
         if (!_loaded)
         {
-            _loaded = true;
-            LoadLocked();
+            _loaded = LoadLocked();
         }
     }
 
-    private void LoadLocked()
+    /// <summary>False when the file is there but could neither be read nor set aside.</summary>
+    private bool LoadLocked()
     {
         byte[] bytes;
         try
         {
             if (!File.Exists(Path))
             {
-                return;
+                return true;
             }
 
             var length = new FileInfo(Path).Length;
             if (length > (long)MaxFileBytes * 2)
             {
-                SetAside("too large");
-                return;
+                return SetAside("too large");
             }
 
             bytes = File.ReadAllBytes(Path);
@@ -134,7 +145,7 @@ public sealed class GenerationJobStore
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Log?.Invoke("Job store not readable: " + e.GetType().Name);
-            return; // Left in place: it may be readable next time, and it is never written over while unread.
+            return false; // Left in place: it may be readable next time, and it is never written over while unread.
         }
 
         try
@@ -142,26 +153,29 @@ public sealed class GenerationJobStore
             var root = JsonNode.Parse(bytes) as JsonObject;
             if (root is null || (int?)root["version"] != FormatVersion || root["jobs"] is not JsonArray jobs)
             {
-                SetAside("unknown format");
-                return;
+                return SetAside("unknown format");
             }
 
+            var read = new List<StoredJob>();
             foreach (var node in jobs)
             {
                 if (FromNode(node as JsonObject) is { } job)
                 {
-                    _records[job.Id] = job;
+                    read.Add(job);
                 }
             }
+
+            // What was kept in memory while the file could not be read is newer.
+            read.ForEach(job => _records.TryAdd(job.Id, job));
+            return true;
         }
         catch (Exception e) when (e is JsonException or FormatException or InvalidOperationException or InvalidCastException or ArgumentException)
         {
-            _records.Clear();
-            SetAside("not readable");
+            return SetAside("not readable");
         }
     }
 
-    private void SetAside(string why)
+    private bool SetAside(string why)
     {
         try
         {
@@ -170,10 +184,12 @@ public sealed class GenerationJobStore
             var target = AtomicFile.UniquePath(dir, System.IO.Path.GetFileNameWithoutExtension(Path) + ".unreadable-" + stamp + ".json");
             File.Move(Path, target, overwrite: false); // Kept for a look by hand; a new store starts beside it.
             Log?.Invoke("Job store set aside (" + why + "); starting empty.");
+            return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Log?.Invoke("Job store set aside failed: " + e.GetType().Name);
+            return false;
         }
     }
 
@@ -186,8 +202,31 @@ public sealed class GenerationJobStore
         }
     }
 
-    /// <summary>Adds or replaces a record (a copy is kept), prunes and writes the file. Write failures are logged, never thrown.</summary>
-    public void Put(StoredJob job)
+    /// <summary>A copy of the job this app and device made with this ref, or null.</summary>
+    public StoredJob? FindByClientRef(string appId, string deviceId, string clientRef)
+    {
+        lock (_lock)
+        {
+            EnsureLoadedLocked();
+            return _records.Values.FirstOrDefault(r => r.ClientRef is not null && string.Equals(r.ClientRef, clientRef, StringComparison.Ordinal) &&
+                r.AppId == appId && r.DeviceId == deviceId)?.Clone();
+        }
+    }
+
+    /// <summary>Drops a record that was never started because it could not be written.</summary>
+    public void Forget(string id)
+    {
+        lock (_lock)
+        {
+            _records.Remove(id);
+        }
+    }
+
+    /// <summary>
+    /// Adds or replaces a record (a copy is kept), prunes and writes the file. Write failures are logged, never thrown: false
+    /// means the record is in memory only.
+    /// </summary>
+    public bool Put(StoredJob job)
     {
         ArgumentNullException.ThrowIfNull(job);
         lock (_lock)
@@ -204,7 +243,7 @@ public sealed class GenerationJobStore
             }
 
             _records[copy.Id] = copy;
-            SaveLocked();
+            return SaveLocked();
         }
     }
 
@@ -229,8 +268,13 @@ public sealed class GenerationJobStore
         }
     }
 
-    private void SaveLocked()
+    private bool SaveLocked()
     {
+        if (!_loaded)
+        {
+            return false; // The file on disk was never read: writing now would lose what it holds.
+        }
+
         Prune();
         var bytes = Serialize();
         while (bytes.Length > MaxFileBytes && DropOne())
@@ -256,7 +300,7 @@ public sealed class GenerationJobStore
                     stream.Write(bytes, bytes.Length / 2, bytes.Length - (bytes.Length / 2));
                 });
                 _writeFailureLogged = false;
-                return;
+                return true;
             }
             catch (IOException) when (attempt < 3)
             {
@@ -271,10 +315,13 @@ public sealed class GenerationJobStore
                     Log?.Invoke("Job store not written: " + e.GetType().Name);
                 }
 
-                return;
+                return false;
             }
         }
     }
+
+    // Which finished record goes first: the plain ones, then those an app may still ask for by its ref, the paid ones last.
+    private static int Worth(StoredJob r) => r.ClientRef is null ? 0 : r.Cloud is null ? 1 : 2;
 
     /// <summary>Finished records past the retention go, then the oldest finished ones over the count cap.</summary>
     private void Prune()
@@ -288,7 +335,7 @@ public sealed class GenerationJobStore
         var over = _records.Count - MaxRecords;
         if (over > 0)
         {
-            foreach (var r in _records.Values.Where(IsFinal).OrderBy(r => r.UpdatedAt).Take(over).ToList())
+            foreach (var r in _records.Values.Where(IsFinal).OrderBy(Worth).ThenBy(r => r.UpdatedAt).Take(over).ToList())
             {
                 _records.Remove(r.Id);
             }
@@ -298,7 +345,7 @@ public sealed class GenerationJobStore
     // Over the size cap: the oldest finished record goes; with none left, the largest re-run request is dropped.
     private bool DropOne()
     {
-        if (_records.Values.Where(IsFinal).OrderBy(r => r.UpdatedAt).FirstOrDefault() is { } oldest)
+        if (_records.Values.Where(IsFinal).OrderBy(Worth).ThenBy(r => r.UpdatedAt).FirstOrDefault() is { } oldest)
         {
             _records.Remove(oldest.Id);
             return true;
@@ -343,6 +390,9 @@ public sealed class GenerationJobStore
             ["result_path"] = r.ResultPath,
             ["snapshot"] = r.Snapshot?.DeepClone(),
             ["rerun"] = r.Rerun?.DeepClone(),
+            ["client_ref"] = r.ClientRef,
+            ["client_ref_hash"] = r.ClientRefHash,
+            ["cloud"] = r.Cloud?.DeepClone(),
         };
     }
 
@@ -369,6 +419,9 @@ public sealed class GenerationJobStore
             ResultPath = (string?)o["result_path"],
             Snapshot = o["snapshot"]?.DeepClone() as JsonObject,
             Rerun = o["rerun"]?.DeepClone(),
+            ClientRef = (string?)o["client_ref"],
+            ClientRefHash = (string?)o["client_ref_hash"],
+            Cloud = o["cloud"]?.DeepClone() as JsonObject,
         };
     }
 }

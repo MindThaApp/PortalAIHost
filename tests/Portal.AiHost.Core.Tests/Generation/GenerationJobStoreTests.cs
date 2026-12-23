@@ -116,6 +116,53 @@ public sealed class GenerationJobStoreTests : IDisposable
     }
 
     [Fact]
+    public void ARefIsFoundAfterARestartForItsOwnAppAndDeviceOnly()
+    {
+        var job = Job("gen_1", GenerationJobStates.Running);
+        (job.ClientRef, job.ClientRefHash, job.Cloud) = ("ref-0123456789abc", "HASH", new JsonObject { ["remote_id"] = "r1" });
+        Assert.True(Store().Put(job));
+
+        var store = Store();
+        var found = store.FindByClientRef("com.test.app", "local", "ref-0123456789abc")!;
+        Assert.Equal(("gen_1", "HASH", "r1"), (found.Id, found.ClientRefHash, (string?)found.Cloud!["remote_id"]));
+        Assert.Null(store.FindByClientRef("com.test.other", "local", "ref-0123456789abc"));
+        Assert.Null(store.FindByClientRef("com.test.app", "dev_2", "ref-0123456789abc"));
+        Assert.Null(store.FindByClientRef("com.test.app", "local", "REF-0123456789ABC"));
+    }
+
+    [Fact]
+    public void AFileInUseIsNeverReplacedByAStoreThatCouldNotReadIt()
+    {
+        Store().Put(Job("gen_old", GenerationJobStates.Succeeded));
+        var store = Store();
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.Delete))
+        {
+            Assert.Empty(store.Load());
+            Assert.False(store.Put(Job("gen_new", GenerationJobStates.Queued)));
+        }
+
+        Assert.Equal("gen_old", Assert.Single(Store().Load()).Id);
+        Assert.True(store.Put(Job("gen_newer", GenerationJobStates.Queued)));
+        Assert.Equal(["gen_new", "gen_newer", "gen_old"], Store().Load().Select(j => j.Id).Order());
+    }
+
+    [Fact]
+    public void JobsWithARefAreDroppedLastWhenTheStoreIsFull()
+    {
+        var store = Store(maxRecords: 2);
+        var named = Job("gen_ref", GenerationJobStates.Succeeded);
+        named.ClientRef = "ref-0123456789abc";
+        store.Put(named);
+        for (var i = 0; i < 3; i++)
+        {
+            _time.Advance(TimeSpan.FromMinutes(1));
+            store.Put(Job("gen_f" + i, GenerationJobStates.Succeeded));
+        }
+
+        Assert.Equal(["gen_f2", "gen_ref"], Store().Load().Select(j => j.Id).Order());
+    }
+
+    [Fact]
     public void FinishedRecordsAreForgottenAfterTheRetentionButOpenOnesStay()
     {
         var store = Store();

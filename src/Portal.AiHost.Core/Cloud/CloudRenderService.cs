@@ -89,6 +89,9 @@ public sealed record CloudRunInput(CloudRenderRequest Request, double EstimatedC
     /// <summary>What the owner confirmed: when set, the run is refused unless the active provider and its price per GPU second are exactly these.</summary>
     public string? ExpectedBackend { get; init; }
     public double? ExpectedPricePerGpuSecondUsd { get; init; }
+
+    /// <summary>Told the provider's job id as soon as the provider took the job. Must not throw.</summary>
+    public Action<string>? OnAccepted { get; init; }
 }
 
 /// <summary>
@@ -179,6 +182,16 @@ public sealed class CloudRenderService
         }
 
         return UsesFake(s) ? _fake : CreateRunPod(s);
+    }
+
+    /// <summary>
+    /// The provider to ask about a job that was sent before a restart, or null when another one is set up now. Also given while
+    /// new jobs are held (that is the usual case after a crash): asking costs nothing.
+    /// </summary>
+    public ICloudRenderProvider? ProviderForLookUp(string? backendId)
+    {
+        var s = _store.Snapshot();
+        return !PersonalBuild || ActiveId != backendId ? null : UsesFake(s) ? _fake : CreateRunPod(s);
     }
 
     private RunPodServerlessProvider CreateRunPod(CloudRenderSettings s) =>
@@ -572,6 +585,7 @@ public sealed class CloudRenderService
                     "The provider did not answer the submit, so a job may be running and billing without being listed here. Check the provider's dashboard.");
             }
 
+            input.OnAccepted?.Invoke(remote);
             var lastChange = started;
             while (true)
             {

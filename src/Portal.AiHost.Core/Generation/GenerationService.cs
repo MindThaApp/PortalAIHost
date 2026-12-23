@@ -127,6 +127,9 @@ public sealed class GenerationServiceOptions
     /// </summary>
     public GenerationJobStore? JobStore { get; init; }
 
+    /// <summary>How often the provider is asked about a cloud job a crash left behind.</summary>
+    public TimeSpan LostJobPoll { get; init; } = TimeSpan.FromSeconds(10);
+
     public TimeProvider Time { get; init; } = TimeProvider.System;
 
     /// <summary>How long a cloud job waits for the owner's confirmation before it expires (nothing was sent, nothing is charged).</summary>
@@ -215,6 +218,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             InitUpload = image,
             Inpaint = image,
             InpaintFill = false,
+            ClientRef = _o.JobStore is not null,
+            ClientRefHours = _o.JobStore is { } store ? (int)store.Retention.TotalHours : null,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
             Detail = new GenerationDetail { Image = Detail(image), Video = Detail(video) },
@@ -363,9 +368,9 @@ public sealed partial class GenerationService : IAsyncDisposable
                     return;
                 }
 
-                var job = await CreateAsync(kind, Owner(c), body, c.Aborted).ConfigureAwait(false);
+                var (job, existing) = await CreateOrFindAsync(kind, Owner(c), body, c.Aborted).ConfigureAwait(false);
                 c.ResponseHeaders["Location"] = root + "/" + job.Id;
-                await c.WriteJsonAsync(202, job, json.GenerationJob).ConfigureAwait(false);
+                await c.WriteJsonAsync(existing ? 200 : 202, job, json.GenerationJob).ConfigureAwait(false);
             });
             pipeline.Map("GET", root, c => c.WriteJsonAsync(200, List(kind, Owner(c)), json.GenerationJobList));
             if (kind == ModelKinds.Video)
@@ -592,14 +597,15 @@ public sealed partial class GenerationService : IAsyncDisposable
     // ---- create ------------------------------------------------------------------------------------
 
     /// <summary>Checks the request, engine, model, device rights and memory, then queues the job.</summary>
-    public Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
-        CancellationToken ct) => CreateCoreAsync(kind, owner, request, ct, null, null);
+    public async Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct) => (await CreateOrFindAsync(kind, owner, request, ct).ConfigureAwait(false)).Job;
 
     /// <summary>Creates a job; after a restart, a queued job from before is created again under its own id and time.</summary>
     private async Task<GenerationJob> CreateCoreAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
-        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt, bool dryRun = false)
+        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt, bool dryRun = false, string? refHash = null)
     {
         ArgumentNullException.ThrowIfNull(request);
+        ValidateClientRef(request.ClientRef);
         if (_o.Runtime.IsStopping || Volatile.Read(ref _disposed) != 0)
         {
             throw new ApiException(ErrorCodes.HostStopping, "Portal AI Host is quitting.");
@@ -887,6 +893,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             EstimateUsd = cloudEstimate,
             FallbackFromModel = fallbackFromModel,
             FallbackReason = fallbackReason,
+            ClientRef = request.ClientRef,
+            ClientRefHash = refHash ?? (restoredId is null ? null : _o.JobStore?.Get(restoredId)?.ClientRefHash),
         };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
@@ -905,9 +913,17 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw new ApiException(ErrorCodes.InternalError, "The input pictures could not be stored on this PC.");
         }
 
-        _jobs[job.Id] = job;
         request.Seed = settings.Seed; // Queued again after a restart, the job makes the same picture.
-        Track(job, request);
+        if (!Track(job, request) && job.ClientRef is not null && restoredId is null)
+        {
+            // A repeat after a restart would not find this job and start a second one: it is not started at all.
+            _trackedState.TryRemove(job.Id, out _);
+            _o.JobStore!.Forget(job.Id);
+            Guard(() => _o.Output.CleanWorkFolder(work));
+            throw new ApiException(ErrorCodes.JobNotSaved, "The job could not be saved on this PC, so it was not started. Send it again with the same client_ref.");
+        }
+
+        _jobs[job.Id] = job;
         Prune();
         job.Task = Task.Run(() => RunAsync(job));
         Raise(job);
@@ -1294,7 +1310,15 @@ public sealed partial class GenerationService : IAsyncDisposable
         {
             ExpectedBackend = job.ConfirmedBackend,
             ExpectedPricePerGpuSecondUsd = job.ConfirmedPricePerSecondUsd,
+            OnAccepted = id => SaveSent(job, id),
         };
+        if (!SaveSent(job, null))
+        {
+            // After a crash the Host would not know that this job was sent, and could send it again.
+            job.Update(j => j.CloudReason = CloudFailureReasons.LedgerUnavailable);
+            throw new ApiException(ErrorCodes.BackendUnavailable, "The job could not be saved on this PC, so it was not sent and nothing was charged.");
+        }
+
         try
         {
             return await cloud.RunAsync(input, u => job.Update(j =>
@@ -2046,7 +2070,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         await _lifetime.CancelAsync().ConfigureAwait(false);
-        var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).Concat(RunningVideoUpscaleTasks()).ToArray();
+        var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).Concat(RunningVideoUpscaleTasks()).Append(LookUpCompletion).ToArray();
         await Task.WhenAny(Task.WhenAll(running), Task.Delay(_o.CancelWait)).ConfigureAwait(false);
         _lifetime.Dispose();
     }
@@ -2109,6 +2133,12 @@ public sealed partial class GenerationService : IAsyncDisposable
         public string? CloudState { get; set; }
         public double? CostSoFarUsd { get; set; }
         public string? CloudReason { get; set; }
+
+        /// <summary>Set once the job is about to be sent to the provider, see <see cref="StoredJob.Cloud"/>.</summary>
+        public System.Text.Json.Nodes.JsonObject? CloudSent { get; set; }
+
+        public string? ClientRef { get; init; }
+        public string? ClientRefHash { get; init; }
 
         /// <summary>extend_from: the id given, and the file of that clip (read only; the new part is joined after it).</summary>
         public string? ExtendFromId { get; set; }
@@ -2214,6 +2244,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                     Reason = CloudBackend is null ? null : CloudReason,
                     FallbackFromModel = FallbackFromModel,
                     FallbackReason = FallbackReason,
+                    ClientRef = ClientRef,
                 };
             }
         }
