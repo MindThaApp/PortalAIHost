@@ -86,6 +86,9 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     private bool _starting;
 
     [ObservableProperty]
+    private bool _connecting;
+
+    [ObservableProperty]
     private string _startMessage = "";
 
     /// <summary>True until first-run setup has been finished or skipped.</summary>
@@ -97,13 +100,15 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     /// <summary>Explicit state model snapshot for the shell window.</summary>
     public ShellStatus ShellStatus => ShellStateModel.Evaluate(
         hostConnected: Connected,
-        starting: Starting,
-        hasStartError: !Starting && !Connected && !string.IsNullOrWhiteSpace(StartMessage),
+        starting: Starting || Connecting,
+        hasStartError: !Starting && !Connecting && !Connected && !string.IsNullOrWhiteSpace(StartMessage),
         showFirstRun: ShowFirstRun,
         pendingApprovalCount: PendingCount,
         hasDeviceNotice: HasDeviceNotice);
 
     partial void OnStartingChanged(bool value) => OnPropertyChanged(nameof(ShellStatus));
+
+    partial void OnConnectingChanged(bool value) => OnPropertyChanged(nameof(ShellStatus));
 
     partial void OnStartMessageChanged(string value) => OnPropertyChanged(nameof(ShellStatus));
 
@@ -164,14 +169,29 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         }
     }
 
+    /// <summary>Marks the shell as connecting before background initialization starts, so first paint does not show "host stopped".</summary>
+    public void BeginInitializing() => _ui.Post(() => Connecting = true);
+
     public async Task InitializeAsync()
     {
-        await RefreshAsync().ConfigureAwait(false);
-        if (!Snapshot.Connected)
-            await StartHostAsync().ConfigureAwait(false);
-        await SyncCrashReportsAsync().ConfigureAwait(false);
-        _ui.Post(() => ShowFirstRun = !State.FirstRunDone && NeedsSetup(Snapshot));
-        _ = PollAsync();
+        _ui.Post(() => Connecting = true);
+        try
+        {
+            await RefreshAsync().ConfigureAwait(false);
+            if (!Snapshot.Connected)
+                await StartHostAsync().ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                Connecting = false;
+                ShowFirstRun = !State.FirstRunDone && NeedsSetup(Snapshot);
+            });
+            _ = SyncCrashReportsAsync().Observe("shell.sync_crash_reports");
+            _ = PollAsync();
+        }
+        finally
+        {
+            _ui.Post(() => Connecting = false);
+        }
     }
 
     private static bool NeedsSetup(HostSnapshot s) =>

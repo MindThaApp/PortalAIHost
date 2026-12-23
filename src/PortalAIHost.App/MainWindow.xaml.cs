@@ -20,6 +20,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private WindowLifecycleSubclass? _lifecycle;
     private bool _firstRunShown;
     private readonly CancellationTokenSource _updateCts = new();
+    private readonly StartupDeferral _startupDeferral = new();
+    private readonly TaskCompletionSource _loadedTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _updateStarted;
     private string? _updateVersion;
     private bool _closed;
@@ -44,7 +46,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
-        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateTitleBarLayout(); UpdateCaptionRegions(); };
+        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateTitleBarLayout(); UpdateCaptionRegions(); _loadedTcs.TrySetResult(); };
         Root.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         TitleBarArea.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
@@ -111,6 +113,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             try { Task.Run(_shell.FlushAsync).Wait(TimeSpan.FromSeconds(3)); }
             catch (AggregateException) { }
             _updateCts.Cancel();
+            _startupDeferral.Dispose();
+            _loadedTcs.TrySetCanceled();
             _shell.Dispose();
         };
         AppWindow.Resize(new Windows.Graphics.SizeInt32(
@@ -123,6 +127,16 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         {
             if (e.PropertyName == nameof(ShellViewModel.ShowFirstRun)) ApplyFirstRun();
         };
+        AppServices.FilePicker.WindowHandle = _hwnd;
+        _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
+        _shell.CloudConfirm.Presenter = AppServices.Dialogs.ShowCloudConfirmAsync;
+        _shell.CloudConfirm.ConfirmFailed += reason => _ = AppServices.Dialogs.ShowInfoAsync(
+            AppServices.Strings.Get("Vm_CloudConfirmFailedTitle"), AppServices.Strings.Format("Vm_CloudConfirmFailedBody", reason), AppServices.Strings.Get("Vm_Close"));
+        _shell.CloudConfirm.ConfirmUncertain += () => _ = AppServices.Dialogs.ShowInfoAsync(
+            AppServices.Strings.Get("Vm_CloudConfirmUncertainTitle"), AppServices.Strings.Get("Vm_CloudConfirmUncertainBody"), AppServices.Strings.Get("Vm_Close"));
+        _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
+        AppServices.NavigateTo = SelectPage;
+        Nav.SelectedItem = Nav.MenuItems[0];
     }
 
     /// <summary>
@@ -472,18 +486,6 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     /// <summary>Connects to the host (starting it if needed) and shows the first page.</summary>
     public async Task StartAsync()
     {
-        while (Root.XamlRoot is null) await Task.Delay(20);
-        AppServices.Dialogs.Root = Root.XamlRoot;
-        AppServices.Dialogs.NonModalHost = this;
-        AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
-        _shell.CloudConfirm.Presenter = AppServices.Dialogs.ShowCloudConfirmAsync;
-        _shell.CloudConfirm.ConfirmFailed += reason => _ = AppServices.Dialogs.ShowInfoAsync(
-            AppServices.Strings.Get("Vm_CloudConfirmFailedTitle"), AppServices.Strings.Format("Vm_CloudConfirmFailedBody", reason), AppServices.Strings.Get("Vm_Close"));
-        _shell.CloudConfirm.ConfirmUncertain += () => _ = AppServices.Dialogs.ShowInfoAsync(
-            AppServices.Strings.Get("Vm_CloudConfirmUncertainTitle"), AppServices.Strings.Get("Vm_CloudConfirmUncertainBody"), AppServices.Strings.Get("Vm_Close"));
-        _ = _shell.CloudConfirm.PumpAsync();
-        _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
 #if DEBUG
         if (AppOptions.FallbackPrompt && AppServices.Host is FakeHostControl fake)
         {
@@ -493,11 +495,28 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             fake.FallbackPromptPending = true;
         }
 #endif
-        Nav.SelectedItem = Nav.MenuItems[0];
-        AppServices.NavigateTo = SelectPage;
+        _shell.BeginInitializing();
+        var initTask = Task.Run(_shell.InitializeAsync);
         try
         {
-            await _shell.InitializeAsync();
+            await _loadedTcs.Task;
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        AppServices.Dialogs.Root = Root.XamlRoot;
+        AppServices.Dialogs.NonModalHost = this;
+        _ = _shell.CloudConfirm.PumpAsync();
+        _startupDeferral.ScheduleOnceAsync(ct =>
+        {
+            if (!ct.IsCancellationRequested) AppServices.StartDeferredBackground();
+            return Task.CompletedTask;
+        }).Observe("app.startup_deferral");
+        try
+        {
+            await initTask;
 #if DEBUG
             if (AppOptions.FallbackPrompt)
             {

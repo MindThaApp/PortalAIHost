@@ -539,6 +539,11 @@ internal sealed class ControlHandler(HostShell shell)
 
             case ControlTypes.GetHardware or ControlTypes.ReprobeHardware:
             {
+                if (r.Type == ControlTypes.ReprobeHardware)
+                {
+                    await shell.ReprobeHardwareAsync(ct).ConfigureAwait(false);
+                }
+
                 var status = shell.BuildControlStatus().Status;
                 var hwCaps = runtime.HardwareInfo?.Invoke();
                 var sacState = new Portal.AiHost.Platform.Windows.Security.WindowsSmartAppControlProbe().GetState();

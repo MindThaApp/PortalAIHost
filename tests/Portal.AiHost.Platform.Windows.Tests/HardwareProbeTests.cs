@@ -40,6 +40,28 @@ public class HardwareProbeTests
     }
 
     [Fact]
+    public void EnvironmentStamp_invalidates_on_gpu_driver_or_ram_change_and_ignores_luid_or_budget()
+    {
+        const long giB = 1L << 30;
+        var a1 = new DxgiAdapter("NVIDIA GeForce RTX 4070", 0x10DE, 0x1111, 12 * giB, 16 * giB, 10 * giB, 1 * giB, "560.94");
+        var baseStamp = WindowsHardwareProbe.BuildEnvironmentStamp(32 * giB, 16, "x64", [a1]);
+
+        // Boot-volatile LUID, BudgetBytes, CurrentUsageBytes changes must keep the stamp identical.
+        var rebootedAdapter = a1 with { Luid = 0x9999, BudgetBytes = 7 * giB, CurrentUsageBytes = 4 * giB };
+        Assert.True(baseStamp.Matches(WindowsHardwareProbe.BuildEnvironmentStamp(32 * giB, 16, "x64", [rebootedAdapter])));
+
+        // Driver update invalidates stamp.
+        Assert.False(baseStamp.Matches(WindowsHardwareProbe.BuildEnvironmentStamp(32 * giB, 16, "x64", [a1 with { Driver = "572.16" }])));
+
+        // GPU swap or second GPU invalidates stamp.
+        Assert.False(baseStamp.Matches(WindowsHardwareProbe.BuildEnvironmentStamp(32 * giB, 16, "x64", [a1 with { Name = "NVIDIA GeForce RTX 4090", DedicatedVideoMemory = 24 * giB }])));
+        Assert.False(baseStamp.Matches(WindowsHardwareProbe.BuildEnvironmentStamp(32 * giB, 16, "x64", [])));
+
+        // RAM size change invalidates stamp.
+        Assert.False(baseStamp.Matches(WindowsHardwareProbe.BuildEnvironmentStamp(64 * giB, 16, "x64", [a1])));
+    }
+
+    [Fact]
     public async Task LiveMemoryMatchesGpuList()
     {
         var probe = new WindowsHardwareProbe();

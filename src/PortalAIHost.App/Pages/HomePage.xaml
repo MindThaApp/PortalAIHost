@@ -26,19 +26,24 @@
                 </StackPanel>
             </Button>
             <InfoBar
+                x:Name="SafeModeBar"
                 x:Uid="HomeSafeModeBar"
+                x:Load="{x:Bind ViewModel.SafeMode, Mode=OneWay}"
                 Severity="Warning"
                 IsClosable="False"
                 IsOpen="{x:Bind ViewModel.SafeMode, Mode=OneWay}" />
             <InfoBar
+                x:Name="StoreProblemBar"
                 x:Uid="HomeStoreProblemBar"
+                x:Load="{x:Bind ViewModel.HasStoreProblem, Mode=OneWay}"
                 Severity="Error"
                 IsClosable="False"
                 Message="{x:Bind ViewModel.StoreProblem, Mode=OneWay}"
                 IsOpen="{x:Bind ViewModel.HasStoreProblem, Mode=OneWay}" />
 
             <!-- Health: one line when all is well, the checks and one-click fixes behind the expander. -->
-            <Expander x:Uid="HomeHealthExpander"
+            <Expander x:Name="HealthExpander" x:Uid="HomeHealthExpander"
+                x:Load="{x:Bind ViewModel.Health.HasReport, Mode=OneWay}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Stretch"
                 Visibility="{x:Bind ViewModel.Health.HasReport, Mode=OneWay}">
@@ -108,12 +113,14 @@
             </Expander>
 
             <!-- A new device paired, or one connected from away. -->
-            <InfoBar Severity="Informational" IsClosable="True" Message="{x:Bind ViewModel.Shell.DeviceNotice, Mode=OneWay}"
+            <InfoBar x:Name="DeviceNoticeBar" x:Load="{x:Bind ViewModel.Shell.HasDeviceNotice, Mode=OneWay}"
+                     Severity="Informational" IsClosable="True" Message="{x:Bind ViewModel.Shell.DeviceNotice, Mode=OneWay}"
                      IsOpen="{x:Bind ViewModel.Shell.HasDeviceNotice, Mode=OneWay}" CloseButtonClick="OnDeviceNoticeClosed"
                      AutomationProperties.LiveSetting="Polite" />
 
             <!-- Client mode: the home PC, how it is reached, and a way back. -->
-            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.Link.IsClientMode, Mode=OneWay}">
+            <Border x:Name="ClientModeCard" x:Load="{x:Bind ViewModel.Link.IsClientMode, Mode=OneWay}"
+                    Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.Link.IsClientMode, Mode=OneWay}">
                 <StackPanel Spacing="10">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
@@ -165,7 +172,7 @@
             </Border>
 
             <!-- Running, no model yet: guided first-run panel. -->
-            <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.ShowOnboarding, Mode=OneWay}">
+            <StackPanel x:Name="OnboardingPanel" x:Load="{x:Bind ViewModel.ShowOnboarding, Mode=OneWay}" Spacing="16" Visibility="{x:Bind ViewModel.ShowOnboarding, Mode=OneWay}">
                 <Border Style="{StaticResource CardBorder}">
                     <StackPanel Spacing="8">
                         <TextBlock x:Uid="HomeWelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
@@ -206,7 +213,7 @@
             </StackPanel>
 
             <!-- Running with a model: status card. -->
-            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}">
+            <Border x:Name="InstalledStatusCard" x:Load="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}">
                 <StackPanel Spacing="12">
                     <StackPanel Spacing="2">
                         <TextBlock Text="{x:Bind ViewModel.StatusTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
@@ -246,7 +253,7 @@
                 </StackPanel>
             </Border>
             <!-- Live activity, meters, Unload/Load and Today. Reads the host every 1.5 s only while this page is visible. -->
-            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}">
+            <Border x:Name="InstalledLiveCard" x:Load="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}">
                 <StackPanel Spacing="12">
                     <TextBlock x:Uid="HomeLiveTitle" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.HeadingLevel="Level2" />
                     <StackPanel Spacing="2">
@@ -344,7 +351,7 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.UpgradeAvailable, Mode=OneWay}">
+            <Border x:Name="UpgradeAvailableCard" x:Load="{x:Bind ViewModel.UpgradeAvailable, Mode=OneWay}" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.UpgradeAvailable, Mode=OneWay}">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="HomeUpgradeText" TextWrapping="Wrap" />
                     <Button x:Uid="HomeSeeModelsButton" Click="OnSeeModels" />
@@ -352,7 +359,7 @@
             </Border>
 
             <!-- Compact companion Portal suite apps card. -->
-            <Border x:Name="HomeCompanionAppsCard" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowCompanionCard, Mode=OneWay}">
+            <Border x:Name="HomeCompanionAppsCard" x:Load="{x:Bind ViewModel.ShowCompanionCard, Mode=OneWay}" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowCompanionCard, Mode=OneWay}">
                 <StackPanel Spacing="{Binding RowGap, Source={StaticResource Metrics}}">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>

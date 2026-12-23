@@ -49,7 +49,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         }
         _shell.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName is nameof(ShellViewModel.Starting) or nameof(ShellViewModel.StartMessage)) Update();
+            if (e.PropertyName is nameof(ShellViewModel.Starting) or nameof(ShellViewModel.Connecting) or nameof(ShellViewModel.StartMessage)) Update();
         };
         Update();
         RefreshCompanionApps();
@@ -223,8 +223,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         var failed = false;
         try
         {
-            view = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
-            apps = (await _shell.Host.ListClientsAsync().ConfigureAwait(false)).Count;
+            var modelsTask = _shell.Host.ListModelsAsync();
+            var clientsTask = _shell.Host.ListClientsAsync();
+            await Task.WhenAll(modelsTask, clientsTask).ConfigureAwait(false);
+            view = await modelsTask;
+            apps = (await clientsTask).Count;
         }
         catch (Exception ex) when (ex is HostUnavailableException or IOException or OperationCanceledException)
         {
@@ -355,7 +358,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
         var status = HomeStateModel.Evaluate(
             hostConnected: snap.Connected,
-            hostStarting: _shell.Starting,
+            hostStarting: _shell.Starting || _shell.Connecting,
             hideLocalModel: Link.HideLocalModel,
             hasInstalledChatModel: hasModel,
             loadingCatalogue: LoadingCatalogue,
@@ -382,8 +385,17 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         if (snap.Status is not { } st)
         {
             UpgradeAvailable = false;
-            StatusTitle = _s.Get("Vm_NoHostTitle");
-            StatusDetail = _s.Get("Vm_NoHostBody");
+            if (_shell.Starting || _shell.Connecting)
+            {
+                StatusTitle = _s.Get("Vm_Starting");
+                StatusDetail = "";
+            }
+            else
+            {
+                StatusTitle = _s.Get("Vm_NoHostTitle");
+                StatusDetail = _s.Get("Vm_NoHostBody");
+            }
+
             return;
         }
         st.Models.TryGetValue(ModelKinds.Chat, out var chat);
@@ -425,6 +437,10 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         QueueLine = st.Queue.Running + st.Queue.Waiting == 0
             ? _s.Get("Vm_QueueEmpty")
             : _s.Format("Vm_QueueSome", st.Queue.Running, st.Queue.Waiting);
+        if (hasModel && !_loaded && AppsLine.Length == 0)
+        {
+            AppsLine = _s.Get("Vm_HomeLoading");
+        }
         UpdateProfileRouteBadge();
     }
 
@@ -451,7 +467,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         }
 
         ProfileRouteTip = string.Join("\n", lines);
-        HasProfileRouteBadge = ShowInstalled;
+        HasProfileRouteBadge = ShowInstalled && _loaded;
     }
 
     private void OnNetworkStatusChanged() => _ = Health.RefreshAsync(force: true);

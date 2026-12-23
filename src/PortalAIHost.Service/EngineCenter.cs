@@ -67,16 +67,17 @@ internal sealed class EngineCenter
         NeedsCuda(e) && _sac() == SmartAppControlState.On ? BackendSelector.BlockedByWindows : null;
 
     /// <summary>
-    /// Probes the hardware again (at most once per interval). When the fingerprint differs from the last one, which means
-    /// a GPU or driver change, the failure notes are cleared so the list is made afresh for the new hardware.
+    /// Probes the hardware again (at most once per interval unless <paramref name="force"/> is true). When the fingerprint
+    /// differs from the last one, which means a GPU or driver change, the failure notes are cleared so the list is made
+    /// afresh for the new hardware.
     /// </summary>
-    public async Task RefreshHardwareAsync(CancellationToken ct)
+    public async Task RefreshHardwareAsync(CancellationToken ct, bool force = false)
     {
         if (_probe is null) return;
         await _probeGate.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (_now() - _probedAt < _probeEvery) return;
+            if (!force && _now() - _probedAt < _probeEvery) return;
             HardwareProfile profile;
             try
             {

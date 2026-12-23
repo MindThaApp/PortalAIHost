@@ -75,27 +75,28 @@
 
         <!-- Graphics cards and the engines that run on them. -->
         <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
-                <StackPanel Spacing="16">
-                    <ctl:SettingRow>
-                        <Grid ColumnSpacing="12">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7F4;" />
-                            <ctl:ChipWrap Grid.Column="1" Spacing="4">
-                                <TextBlock x:Name="Anchor_hardware" x:Uid="SettingsHardwareHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
-                                <ctl:InfoTip HelpKey="SettingsHardwareHelp" SubjectKey="SettingsHardwareHeader" />
-                            </ctl:ChipWrap>
-                        </Grid>
-                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <ProgressRing IsActive="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" Width="16" Height="16" Visibility="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
-                            <Button x:Uid="SettingsHardwareCheckAgain" Command="{x:Bind ViewModel.CheckHardwareCommand}" IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsHardwareCheckAgainText}">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                    <TextBlock x:Name="SettingsHardwareCheckAgainText" x:Uid="SettingsHardwareCheckAgainText" />
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </ctl:SettingRow>
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7F4;" />
+                        <ctl:ChipWrap Grid.Column="1" Spacing="4">
+                            <TextBlock x:Name="Anchor_hardware" x:Uid="SettingsHardwareHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsHardwareHelp" SubjectKey="SettingsHardwareHeader" />
+                        </ctl:ChipWrap>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <ProgressRing IsActive="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" Width="16" Height="16" Visibility="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+                        <Button x:Uid="SettingsHardwareCheckAgain" Command="{x:Bind ViewModel.CheckHardwareCommand}" IsEnabled="{x:Bind ViewModel.CanCheckHardware, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsHardwareCheckAgainText}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Name="SettingsHardwareCheckAgainText" x:Uid="SettingsHardwareCheckAgainText" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ctl:SettingRow>
+                <ContentControl IsEnabled="{x:Bind ViewModel.HardwareControlsEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.HardwareDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="16">
                     <InfoBar
                         x:Name="SacBlockedBar"
                         IsOpen="{x:Bind ViewModel.SmartAppControlBlocked, Mode=OneWay}"
@@ -177,8 +178,9 @@
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
                     </StackPanel>
-                </StackPanel>
-            </ContentControl>
+                    </StackPanel>
+                </ContentControl>
+            </StackPanel>
         </Border>
 
         <!-- Engines you can download. -->
@@ -246,7 +248,7 @@
 
         <!-- Capability-gated llama-server features (vision mmproj, tools/grammar, embeddings/rerank, router, speculative). -->
         <Border x:Name="SettingsLlamaFeaturesCard" Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.LlamaFeaturesEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.HardwareDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="12">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -449,7 +451,7 @@
 
                     <Border Style="{StaticResource SettingsDivider}" />
 
-                    <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                    <ContentControl IsEnabled="{x:Bind ViewModel.HardwareControlsEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.HardwareDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                         <StackPanel Spacing="16">
                             <ComboBox
                                 x:Name="Anchor_chatbackend" x:Uid="SettingsChatBackend"

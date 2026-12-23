@@ -227,11 +227,8 @@ internal sealed partial class ModelCenter
             return Task.CompletedTask;
         }
 
-        LoadDismissedPaths();
-        var effective = BuildOptions(options);
-        StartupDiscoveryOptions = effective;
         var token = _discoveryLifetime.Token;
-        var task = Task.Run(() => RunStartupDiscoveryAsync(effective, token), CancellationToken.None);
+        var task = Task.Run(() => RunStartupDiscoveryAsync(options, token), CancellationToken.None);
         task.Observe("model.startup_discovery");
         lock (_discoverySync)
         {
@@ -241,10 +238,13 @@ internal sealed partial class ModelCenter
         return task;
     }
 
-    private async Task RunStartupDiscoveryAsync(DiscoveryOptions options, CancellationToken ct)
+    private async Task RunStartupDiscoveryAsync(DiscoveryOptions? overrideOptions, CancellationToken ct)
     {
         try
         {
+            LoadDismissedPaths();
+            var options = BuildOptions(overrideOptions);
+            StartupDiscoveryOptions = options;
             var searchRoots = SearchRootsForSplitDiscovery(options);
             var watchedFolders = (_settings().WatchedModelFolders ?? [])
                 .Concat(options.WatchedFolders)

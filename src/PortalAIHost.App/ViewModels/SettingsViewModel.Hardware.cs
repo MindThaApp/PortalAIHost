@@ -41,6 +41,10 @@ public sealed partial class SettingsViewModel
 
     private bool _hwLoading;
     private bool _hwTouched;
+    private bool _hardwareLoaded;
+    private bool _hardwareHostUnreachable;
+    private bool _hardwareLoadFailed;
+    private bool _hasNvidiaCudaOffer;
     private bool _mediaLoading;
     private bool _mediaLoaded;
     private readonly HashSet<MediaField> _mediaDirty = [];
@@ -60,10 +64,26 @@ public sealed partial class SettingsViewModel
     public ObservableCollection<EngineFlavourRow> EngineFlavours { get; } = [];
     public ObservableCollection<string> MediaEncoderChoices { get; } = [];
 
+    [ObservableProperty]
+    private HardwareReadinessStatus _hardwareStatus = HardwareReadinessStateModel.Evaluate(
+        hostUnreachable: false,
+        checking: false,
+        loadFailed: false,
+        hardwareLoaded: false,
+        settingsLoaded: false,
+        detectedGpuCount: 0,
+        hasNvidiaCudaOffer: false,
+        mediaMissing: false);
+
     [ObservableProperty] private bool _hardwareAvailable;
+    [ObservableProperty] private bool _hardwareControlsEnabled;
+    [ObservableProperty] private bool _canCheckHardware;
+    [ObservableProperty] private string? _hardwareDisabledReason;
+    [ObservableProperty] private bool _llamaFeaturesEnabled;
+    [ObservableProperty] private string? _mediaDisabledReason;
     [ObservableProperty] private bool _checkingHardware;
     [ObservableProperty] private bool _hasDetectedGpus;
-    [ObservableProperty] private bool _noDetectedGpus = true;
+    [ObservableProperty] private bool _noDetectedGpus;
     [ObservableProperty] private bool _hasEngineFlavours;
     [ObservableProperty] private bool _nvidiaOfferOpen;
     [ObservableProperty] private string _nvidiaOfferMessage = "";
@@ -100,27 +120,78 @@ public sealed partial class SettingsViewModel
         MediaEncoderChoices.Clear();
         MediaEncoderChoices.Add(_s.Get("Vm_Media_Encoder_Auto"));
         RefreshMediaLabels();
+        RefreshHardwareReadiness();
+    }
+
+    private void RefreshHardwareReadiness()
+    {
+        var status = HardwareReadinessStateModel.Evaluate(
+            hostUnreachable: _hardwareHostUnreachable,
+            checking: CheckingHardware,
+            loadFailed: _hardwareLoadFailed,
+            hardwareLoaded: _hardwareLoaded,
+            settingsLoaded: _settingsLoaded,
+            detectedGpuCount: DetectedGpus.Count,
+            hasNvidiaCudaOffer: _hasNvidiaCudaOffer,
+            mediaMissing: MediaMissing);
+
+        HardwareStatus = status;
+        HardwareAvailable = _hardwareLoaded && !_hardwareHostUnreachable && !_hardwareLoadFailed;
+        HardwareControlsEnabled = status.HardwareControlsEnabled;
+        CanCheckHardware = status.CanCheckAgain;
+        LlamaFeaturesEnabled = status.LlamaFeaturesEnabled;
+        HasDetectedGpus = status.ShowDetectedGpus;
+        NoDetectedGpus = status.ShowNoGpuMessage;
+        NvidiaOfferOpen = status.ShowNvidiaOffer;
+        MediaAvailable = status.MediaControlsEnabled;
+        HardwareDisabledReason = string.IsNullOrEmpty(status.HardwareDisabledReasonKey)
+            ? null
+            : _s.Get(status.HardwareDisabledReasonKey);
+        MediaDisabledReason = string.IsNullOrEmpty(status.MediaControlsDisabledReasonKey)
+            ? null
+            : (status.MediaControlsDisabledReasonKey == "SettingsMediaUnavailable"
+                ? _s.Get("SettingsMediaUnavailable/Text")
+                : _s.Get(status.MediaControlsDisabledReasonKey));
     }
 
     private async Task LoadHardwareAsync(HostSettings settings, bool reprobe = false, IReadOnlyList<CatalogueModelSummary>? catalogModels = null)
     {
-        if (reprobe)
+        _ui.Post(() =>
         {
-            _ui.Post(() => CheckingHardware = true);
-        }
+            _hardwareHostUnreachable = false;
+            _hardwareLoadFailed = false;
+            CheckingHardware = true;
+            RefreshHardwareReadiness();
+        });
 
         try
         {
             var view = await _shell.Host.GetHardwareAsync(reprobe).ConfigureAwait(false);
             _ui.Post(() => ApplyHardwareView(view, settings, catalogModels));
         }
-        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
+        catch (HostUnavailableException)
         {
             _ui.Post(() =>
             {
-                HardwareAvailable = false;
-                MediaAvailable = false;
+                _hardwareLoaded = false;
+                _hardwareHostUnreachable = true;
+                _hardwareLoadFailed = false;
                 CheckingHardware = false;
+                MediaMissing = false;
+                RefreshHardwareReadiness();
+            });
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() =>
+            {
+                _hardwareLoaded = false;
+                _hardwareHostUnreachable = false;
+                _hardwareLoadFailed = true;
+                CheckingHardware = false;
+                MediaMissing = false;
+                HardwareMessage = ex.Message;
+                RefreshHardwareReadiness();
             });
         }
     }
@@ -155,12 +226,11 @@ public sealed partial class SettingsViewModel
         var hasNvidia = view.Gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));
         var hasCudaActive = view.Flavours.Any(f =>
             (f.Installed || f.Downloading) && f.Id.Contains("cuda", StringComparison.OrdinalIgnoreCase));
-        var offerCuda = (view.NvidiaCudaOffer || hasNvidia)
+        _hasNvidiaCudaOffer = (view.NvidiaCudaOffer || hasNvidia)
             && !hasCudaActive
             && !SmartAppControlBlocked
             && !_nvidiaOfferDismissed;
-        NvidiaOfferOpen = offerCuda;
-        NvidiaOfferMessage = offerCuda ? _s.Get("Vm_Hw_NvidiaOffer") : "";
+        NvidiaOfferMessage = _hasNvidiaCudaOffer ? _s.Get("Vm_Hw_NvidiaOffer") : "";
 
         RebuildFlavourRows(view.Flavours);
 
@@ -196,9 +266,10 @@ public sealed partial class SettingsViewModel
         MediaQualityValue = Math.Clamp(media.Quality, 1, 100);
         MediaBitrateKbps = Math.Clamp(media.BitrateKbps, 500, EncodeValues.MaxKbps);
 
-        HardwareAvailable = true;
+        _hardwareLoaded = true;
+        _hardwareHostUnreachable = false;
+        _hardwareLoadFailed = false;
         MediaMissing = view.Encoders.Data.Count == 0;
-        MediaAvailable = !MediaMissing;
         CheckingHardware = false;
         _hwTouched = false;
         _savedMedia = CloneMedia(media);
@@ -208,6 +279,7 @@ public sealed partial class SettingsViewModel
         _mediaLoading = false;
         RefreshMediaLabels();
         ApplyLlamaFeatures(settings, view.LlamaFeatures, catalogModels);
+        RefreshHardwareReadiness();
     }
 
     private void RebuildFlavourRows(IReadOnlyList<EngineFlavourStatus> flavours)
@@ -312,7 +384,8 @@ public sealed partial class SettingsViewModel
     private void DismissNvidiaOffer()
     {
         _nvidiaOfferDismissed = true;
-        NvidiaOfferOpen = false;
+        _hasNvidiaCudaOffer = false;
+        RefreshHardwareReadiness();
     }
 
     [RelayCommand]
@@ -358,7 +431,11 @@ public sealed partial class SettingsViewModel
                 }
 
                 await _shell.Host.StartFlavourDownloadAsync(flavourId).ConfigureAwait(false);
-                _ui.Post(() => NvidiaOfferOpen = false);
+                _ui.Post(() =>
+                {
+                    _hasNvidiaCudaOffer = false;
+                    RefreshHardwareReadiness();
+                });
             }
 
             await LoadHardwareAsync(_current).ConfigureAwait(false);

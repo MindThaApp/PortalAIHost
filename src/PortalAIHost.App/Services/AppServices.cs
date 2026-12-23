@@ -50,9 +50,11 @@ public static class AppServices
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
     public static SuiteAppService SuiteApps { get; private set; } = SuiteAppService.CreateNoOp();
+    private static string? _deferredCrashStateFolder;
 
     public static void Build()
     {
+        _deferredCrashStateFolder = null;
         Ui = new WinUiDispatcher(DispatcherQueue.GetForCurrentThread());
         Strings = new ResourceStrings(AppOptions.PseudoLoc);
         Dialogs = new WinUiDialogService(Strings);
@@ -123,8 +125,20 @@ public static class AppServices
             && AppOptions.StateFolder is null
             && testRoot is null)
         {
-            CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports, stateFolder);
+            _deferredCrashStateFolder = stateFolder;
         }
+    }
+
+    /// <summary>Starts crash reporting off the UI thread after first paint.</summary>
+    public static void StartDeferredBackground()
+    {
+        if (_deferredCrashStateFolder is not { } stateFolder)
+        {
+            return;
+        }
+
+        var version = typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        CrashReporting.Start("app", version, Shell.EffectiveSendCrashReports, stateFolder);
     }
 
     private static string? TestDataRootIfMarked()

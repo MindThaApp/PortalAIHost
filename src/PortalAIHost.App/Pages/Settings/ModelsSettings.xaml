@@ -96,7 +96,7 @@
         </Border>
 
         <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.MediaDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -206,7 +206,7 @@
                     <Border Style="{StaticResource SettingsDivider}" />
                 </StackPanel>
 
-                <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.MediaDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                     <StackPanel Spacing="16">
                         <ComboBox
                             x:Uid="SettingsMediaPreset"

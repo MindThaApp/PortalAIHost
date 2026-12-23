@@ -57,7 +57,6 @@ internal static class Program
             Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Cpu, RuntimeProbe.ExeName),
             llamaCuda.Resolve()?.ExePath ?? "",
         };
-        await LlamaCapabilitiesCache.Shared.WarmUpAsync(bundledEngineExes, engineLog, CancellationToken.None).ConfigureAwait(false);
         var supervisors = new Dictionary<string, IEngineSupervisor>(StringComparer.Ordinal)
         {
             [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda, engineLog),
@@ -66,7 +65,7 @@ internal static class Program
             [ModelSlots.Second(ModelKinds.Chat)] = CreateSupervisor(ModelSlots.Second(ModelKinds.Chat),
                 () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda, engineLog),
         };
-        var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
+        var catalogue = () => CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
         var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
         {
             ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
@@ -88,14 +87,20 @@ internal static class Program
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
                 EngineLog = engineLog.WriteLine,
-                Hardware = new WindowsHardwareProbe(),
+                Hardware = new CachingHardwareProbe(
+                    new WindowsHardwareProbe(),
+                    memoryTtl: TimeSpan.FromSeconds(5),
+                    cachePath: Path.Combine(paths.DataRoot, CachingHardwareProbe.CacheFileName),
+                    diskTtl: TimeSpan.FromHours(24),
+                    stampProvider: WindowsHardwareProbe.ReadEnvironmentStamp,
+                    probeVersion: typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
                 OvernightSleepBlocker = new PowerRequestSleepBlocker(),
                 IdleTime = new Win32IdleTimeProvider(),
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
                 OpenPreviousStores = OpenPreviousStores,
-                Catalogue = catalogue,
+                LoadCatalogue = catalogue,
                 EngineManifest = engineManifest,
                 EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),
@@ -165,6 +170,10 @@ internal static class Program
                 ShouldStartCrashReporting(shell.Settings.LoadState, shell.Settings.Current), paths.DataRoot);
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
+
+        // Warm up llama-server --help capabilities off the startup path after the pipe is already serving.
+        Task.Run(() => LlamaCapabilitiesCache.Shared.WarmUpAsync(bundledEngineExes, engineLog, CancellationToken.None))
+            .Observe("llama.capabilities_warmup");
 
         BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
         TaskScheduler.UnobservedTaskException += static (_, e) =>

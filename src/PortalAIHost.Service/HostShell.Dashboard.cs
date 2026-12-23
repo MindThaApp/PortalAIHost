@@ -30,7 +30,7 @@ public sealed partial class HostShell
             var store = new DashboardStore(root);
             var sampler = new DashboardSampler(store, _o.UsageProbe, LoadedEngines);
             _dashboard = new DashboardService(root, store, sampler,
-                liveSource: LiveSource, displayName: (id, _) => _o.Catalogue?.FirstOrDefault(e => e.Id == id)?.DisplayName);
+                liveSource: LiveSource, displayName: (id, _) => (_catalogue ?? _o.Catalogue)?.FirstOrDefault(e => e.Id == id)?.DisplayName);
             store.RecordServiceStart();
             foreach (var sup in _o.Supervisors.Values)
             {
@@ -68,16 +68,23 @@ public sealed partial class HostShell
 
     private DashboardLiveSource LiveSource()
     {
-        if (!_dashboardUnifiedRead && _o.Hardware is { } probe)
+        if (!_dashboardUnifiedRead)
         {
             _dashboardUnifiedRead = true;
-            try
+            if (_startupHardware is { } cached)
             {
-                _dashboardUnified = PerformanceModel.BestGpuProfile(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult()) is { IsUnifiedMemory: true };
+                _dashboardUnified = PerformanceModel.BestGpuProfile(cached) is { IsUnifiedMemory: true };
             }
-            catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+            else if (_o.Hardware is { } probe)
             {
-                _dashboardUnified = false;
+                try
+                {
+                    _dashboardUnified = PerformanceModel.BestGpuProfile(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult()) is { IsUnifiedMemory: true };
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+                {
+                    _dashboardUnified = false;
+                }
             }
         }
 

@@ -175,6 +175,12 @@ public sealed class EngineControlTests
         Assert.Equal("fp-2", second.Fingerprint);
         Assert.True(second.NvidiaFound);
         Assert.Equal("llama-cuda12", second.SuggestedEngine);
+
+        // Forced reprobe bypasses the interval.
+        probe.Fingerprint = "fp-3";
+        await center.RefreshHardwareAsync(CancellationToken.None, force: true);
+        Assert.Equal(3, probe.Probes);
+        Assert.Equal("fp-3", center.List().Fingerprint);
     }
 
     [Fact(Timeout = 30000)]

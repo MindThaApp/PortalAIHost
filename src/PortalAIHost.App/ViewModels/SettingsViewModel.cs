@@ -422,6 +422,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 Message = "";
                 _settingsLoaded = true;
                 RefreshPerformanceEnabled();
+                RefreshHardwareReadiness();
                 _loading = false;
             });
             await RefreshRemoteAsync().ConfigureAwait(false);

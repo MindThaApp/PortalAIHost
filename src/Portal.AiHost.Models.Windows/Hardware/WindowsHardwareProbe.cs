@@ -48,6 +48,48 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
 
     public bool IsOnBattery => PowerStatus.IsOnBattery();
 
+    /// <summary>
+    /// Reads the fast OS/RAM/DXGI hardware stamp without invoking Vulkan or enumerating drives, so a remembered
+    /// hardware cache can be validated on startup in ~1–2 ms and invalidated on any GPU, driver, or RAM change.
+    /// </summary>
+    public static HardwareEnvironmentStamp? ReadEnvironmentStamp()
+    {
+        try
+        {
+            var (total, _) = ReadRam();
+            if (total <= 0)
+            {
+                return null;
+            }
+
+            var adapters = ReadGpus();
+            var cores = Environment.ProcessorCount;
+            var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
+            return BuildEnvironmentStamp(total, cores, arch, adapters);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    internal static HardwareEnvironmentStamp BuildEnvironmentStamp(
+        long ramBytes,
+        int cores,
+        string arch,
+        IReadOnlyList<DxgiAdapter> adapters)
+    {
+        var gpus = adapters
+            .Select(a => new GpuCacheStamp(a.Name, Dxgi.VendorName(a.VendorId), a.DedicatedVideoMemory, a.Driver, a.SharedSystemMemory))
+            .OrderBy(g => g.Name, StringComparer.Ordinal)
+            .ThenBy(g => g.Vendor, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(g => g.VramBytes)
+            .ThenBy(g => g.Driver, StringComparer.Ordinal)
+            .ThenBy(g => g.SharedMemoryBytes)
+            .ToList();
+        return new HardwareEnvironmentStamp("windows", arch, cores, ramBytes, gpus);
+    }
+
     public async Task<HardwareProfile> ProbeAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();

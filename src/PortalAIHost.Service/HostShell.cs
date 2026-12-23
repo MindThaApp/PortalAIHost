@@ -92,6 +92,9 @@ public sealed class HostShellOptions
     /// <summary>Verified catalogue entries, or null when no trusted model list could be loaded (fail closed).</summary>
     public IReadOnlyList<CatalogueEntry>? Catalogue { get; init; }
 
+    /// <summary>Optional lazy loader for the catalogue, run on startup after the single-instance lock is held.</summary>
+    public Func<IReadOnlyList<CatalogueEntry>?>? LoadCatalogue { get; init; }
+
     /// <summary>Creates the downloader for the opened store; null disables downloads.</summary>
     public Func<IModelStoreWriter, ModelDownloader?>? CreateDownloader { get; init; }
 
@@ -212,6 +215,8 @@ public sealed partial class HostShell : IAsyncDisposable
     private EventHandler<string?>? _showRequested;
     private List<string?>? _pendingShows = [];
     private IModelStore? _store;
+    private IReadOnlyList<CatalogueEntry>? _catalogue;
+    private HardwareProfile? _startupHardware;
     private bool _ownsStore;
     private readonly Lock _inUseGate = new();
     private ModelNotes? _notes;
@@ -240,20 +245,61 @@ public sealed partial class HostShell : IAsyncDisposable
     /// <summary>Dedicated memory of the one graphics card, read once (on the sampler's thread); null with none or several.</summary>
     private long? GpuTotalVram()
     {
-        if (!_gpuTotalRead && _o.Hardware is { } probe)
+        if (!_gpuTotalRead)
         {
             _gpuTotalRead = true;
-            try
+            if (_startupHardware is { } cached)
             {
-                _gpuTotalVram = Portal.AiHost.Core.Runtime.GpuPressureTracker.SingleGpuTotal(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult());
+                _gpuTotalVram = Portal.AiHost.Core.Runtime.GpuPressureTracker.SingleGpuTotal(cached);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+            else if (_o.Hardware is { } probe)
             {
-                _gpuTotalVram = null;
+                try
+                {
+                    _gpuTotalVram = Portal.AiHost.Core.Runtime.GpuPressureTracker.SingleGpuTotal(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult());
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+                {
+                    _gpuTotalVram = null;
+                }
             }
         }
 
         return _gpuTotalVram;
+    }
+
+    internal async Task ReprobeHardwareAsync(CancellationToken ct)
+    {
+        if (_o.Hardware is IReprobableHardwareProbe reprobable)
+        {
+            try
+            {
+                _startupHardware = await reprobable.ReprobeAsync(ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _startupHardware = null;
+            }
+        }
+        else if (_o.Hardware is { } probe)
+        {
+            try
+            {
+                _startupHardware = await probe.ProbeAsync(ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _startupHardware = null;
+            }
+        }
+
+        _gpuTotalRead = false;
+        _dashboardUnifiedRead = false;
+        await Runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
+        if (Engines is { } engines)
+        {
+            await engines.RefreshHardwareAsync(ct, force: true).ConfigureAwait(false);
+        }
     }
 
     private HostShell(HostShellOptions options)
@@ -483,10 +529,16 @@ public sealed partial class HostShell : IAsyncDisposable
     private async Task StartCoreAsync(CancellationToken ct)
     {
         var root = _o.Paths.DataRoot;
+        var hwTask = _o.Hardware is { } probe ? Task.Run(() => probe.ProbeAsync(ct), ct) : null;
+        var catalogueTask = _o.Catalogue is not null
+            ? Task.FromResult<IReadOnlyList<CatalogueEntry>?>(_o.Catalogue)
+            : _o.LoadCatalogue is { } loadCat
+                ? Task.Run(loadCat, ct)
+                : Task.FromResult<IReadOnlyList<CatalogueEntry>?>(null);
+
         _marker = SafeModeMarker.Begin(root);
         _settings = HostSettingsFile.Create(root);
         var settings = _settings.Load();
-        settings = await MapOlderMemoryShareAsync(settings, ct).ConfigureAwait(false);
         if (_o.Store is null && _o.OpenStoreReporting is { } open)
         {
             var opened = open(settings);
@@ -509,30 +561,6 @@ public sealed partial class HostShell : IAsyncDisposable
             _inUseHandlers.Add((sup, handler));
         }
 
-        Models = new ModelCenter(_store, _o.Catalogue,
-            _store is IModelStoreWriter writer ? _o.CreateDownloader?.Invoke(writer) : null,
-            _o.Hardware, () => _settings.Current, kind => Runtime?.GetActive(kind)?.ModelId, PushDownloadAsync,
-            isLoaded: IsLoaded, previousStores: previous)
-        {
-            ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
-            DismissedPathsFile = Path.Combine(root, "dismissed-models.json"),
-            StartupDiscoveryOptions = _o.DiscoveryOptions,
-            PushDiscovery = PushDiscoveryAsync,
-            Hooks = new ModelCenterHooks
-            {
-                Notes = _notes = new ModelNotes(Path.Combine(root, "model-notes.json")),
-                ClearActive = ClearActiveAsync,
-                Activate = ActivateAsync,
-                StopEngines = StopEnginesAsync,
-                RefreshActive = RefreshActiveAsync,
-                ReconcileActive = ReconcileActiveModelsAsync,
-                ApplyMovedFolder = ApplyMovedFolder,
-                PushStore = PushStoreAsync,
-                SetMaintenance = msg => { if (Runtime is { } r) r.MaintenanceMessage = msg; },
-                RememberFolder = RememberFolder,
-                ForgetFolder = ForgetFolder,
-            },
-        };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
         _scheduler = new FairScheduler(new FairSchedulerOptions
         {
@@ -542,20 +570,6 @@ public sealed partial class HostShell : IAsyncDisposable
             BatchResumed = kind => Runtime?.WarmUpForBatch(kind),
         });
         _settings.Changed += OnSettingsChanged;
-        Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
-        if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
-        {
-            try
-            {
-                voiceHardware = await voiceProbe.ProbeAsync(CancellationToken.None).ConfigureAwait(false);
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                voiceHardware = null; // The mid tier is used when the probe fails.
-            }
-        }
-
-        _voice = _o.CreateVoice?.Invoke(root, voiceHardware);
         Portal.AiHost.Core.Backends.BuiltInProfiles.UseCustom(Portal.AiHost.Core.Backends.CustomBackendProfiles.Load(root,
             line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)));
         // No cloud connection exists in this host yet: the policy and cap are saved and shown, and requests stay local.
@@ -600,6 +614,47 @@ public sealed partial class HostShell : IAsyncDisposable
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
+        if (hwTask is not null)
+        {
+            try
+            {
+                _startupHardware = await hwTask.ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _startupHardware = null; // The mid tier is used when the probe fails.
+            }
+        }
+
+        settings = MapOlderMemoryShare(settings, _startupHardware);
+        _catalogue = await catalogueTask.ConfigureAwait(false);
+
+        Models = new ModelCenter(_store, _catalogue,
+            _store is IModelStoreWriter writer ? _o.CreateDownloader?.Invoke(writer) : null,
+            _o.Hardware, () => _settings.Current, kind => Runtime?.GetActive(kind)?.ModelId, PushDownloadAsync,
+            isLoaded: IsLoaded, previousStores: previous)
+        {
+            ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
+            DismissedPathsFile = Path.Combine(root, "dismissed-models.json"),
+            StartupDiscoveryOptions = _o.DiscoveryOptions,
+            PushDiscovery = PushDiscoveryAsync,
+            Hooks = new ModelCenterHooks
+            {
+                Notes = _notes = new ModelNotes(Path.Combine(root, "model-notes.json")),
+                ClearActive = ClearActiveAsync,
+                Activate = ActivateAsync,
+                StopEngines = StopEnginesAsync,
+                RefreshActive = RefreshActiveAsync,
+                ReconcileActive = ReconcileActiveModelsAsync,
+                ApplyMovedFolder = ApplyMovedFolder,
+                PushStore = PushStoreAsync,
+                SetMaintenance = msg => { if (Runtime is { } r) r.MaintenanceMessage = msg; },
+                RememberFolder = RememberFolder,
+                ForgetFolder = ForgetFolder,
+            },
+        };
+
+        _voice = _o.CreateVoice?.Invoke(root, _startupHardware);
         StartDashboard(root);
         if (_voice is not null && _dashboard is not null)
         {
@@ -616,7 +671,7 @@ public sealed partial class HostShell : IAsyncDisposable
             Hardware = _o.Hardware,
             Planner = new() { MaxMemoryPercent = settings.MaxMemoryPercent, Backend = settings.Backend },
             Settings = () => _settings.Current,
-            Catalogue = _o.Catalogue,
+            Catalogue = _catalogue,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             EngineLog = _o.EngineLog,
             HostVersion = _o.HostVersion,
@@ -673,34 +728,12 @@ public sealed partial class HostShell : IAsyncDisposable
             Runtime.HardwareInfo = engines.Capabilities;
         }
 
-        await Runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
         Generation = CreateGeneration(root);
         Generation.CloudConfirmationNeeded += r => _ = PushCloudConfirmAsync(r);
         StartOvernight(root);
 
-        // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
-        Task.Run(async () =>
-        {
-            try
-            {
-                await Models.ReconcilePreviousMoveAsync(CancellationToken.None).ConfigureAwait(false);
-            }
-            catch (Exception ex) when (ex is not OutOfMemoryException)
-            {
-                // Retried at the next start; the folder stays listed under earlier folders.
-            }
-        }).Observe("model.reconcile_move");
         Runtime.EngineStateChanged += (_, change) => { PushEngineStateAsync(change).Observe("pipe.engine_state"); _notify.OnEngineState(change); };
         _registry.RequestPending += (_, info) => PushApprovalAsync(info).Observe("pipe.approval");
-
-        await LoadActiveModelsAsync(ct).ConfigureAwait(false);
-        Server = await AiHostServer.StartAsync(Runtime, new AiHostServerOptions
-        {
-            TestMode = _o.Paths.TestMode,
-            Ports = _o.Ports,
-            DiscoveryPath = _o.Paths.DiscoveryPath,
-            CallerResolver = _o.CallerResolver,
-        }, ct).ConfigureAwait(false);
 
         Remote = new RemoteAccess(Runtime, new RemoteAccessOptions
         {
@@ -738,13 +771,32 @@ public sealed partial class HostShell : IAsyncDisposable
         var negotiation = Negotiation;
         _registry.Changed += (_, _) => negotiation.Sweep(); // a paused app's leases end at once
         Remote.Changed += negotiation.Sweep; // so do those of a device that lost Model control
-        // Client mode never listens: the suspension is in place before the first Apply, so nothing opens even briefly.
-        if (settings.Mode == HostModes.Client)
+
+        async Task StartServerAsync() => Server = await AiHostServer.StartAsync(Runtime, new AiHostServerOptions
         {
-            await Remote.SuspendAsync(true, ct).ConfigureAwait(false);
+            TestMode = _o.Paths.TestMode,
+            Ports = _o.Ports,
+            DiscoveryPath = _o.Paths.DiscoveryPath,
+            CallerResolver = _o.CallerResolver,
+        }, ct).ConfigureAwait(false);
+
+        async Task ApplyRemoteStartupAsync()
+        {
+            // Client mode never listens: the suspension is in place before the first Apply, so nothing opens even briefly.
+            if (settings.Mode == HostModes.Client)
+            {
+                await Remote.SuspendAsync(true, ct).ConfigureAwait(false);
+            }
+
+            await Remote.ApplyAsync(settings.Remote, ct).ConfigureAwait(false);
         }
 
-        await Remote.ApplyAsync(settings.Remote, ct).ConfigureAwait(false);
+        await Task.WhenAll(
+            StartServerAsync(),
+            Runtime.ApplyPerformanceAsync(ct),
+            LoadActiveModelsAsync(ct),
+            ApplyRemoteStartupAsync()).ConfigureAwait(false);
+
         ClientMode = new ClientModeController(Runtime, Remote, new ClientModeOptions
         {
             CreateLink = () => _o.SecretProtector is null
@@ -765,6 +817,19 @@ public sealed partial class HostShell : IAsyncDisposable
         Runtime.ClientStatus = () => ClientMode.StatusRemote();
         ClientMode.Changed += () => PushRemoteChangedAsync().Observe("pipe.client_changed");
         await ClientMode.RestoreAsync(settings.Mode, ct).ConfigureAwait(false);
+
+        // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
+        Task.Run(async () =>
+        {
+            try
+            {
+                await Models.ReconcilePreviousMoveAsync(CancellationToken.None).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                // Retried at the next start; the folder stays listed under earlier folders.
+            }
+        }).Observe("model.reconcile_move");
 
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
         Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None).Observe("host.auto_load");
@@ -795,9 +860,9 @@ public sealed partial class HostShell : IAsyncDisposable
     /// First read after an update: an older memory share (percent of RAM) becomes the byte limit, saved through the
     /// settings store like any other change. Nothing is saved for a new install or when the file cannot be written.
     /// </summary>
-    private async Task<HostSettings> MapOlderMemoryShareAsync(HostSettings settings, CancellationToken ct)
+    private HostSettings MapOlderMemoryShare(HostSettings settings, HardwareProfile? hw)
     {
-        if (settings.MemoryLimitBytes is not null || _o.Hardware is not { } probe
+        if (settings.MemoryLimitBytes is not null || hw is null
             || _settings.LoadState is not (SettingsLoadState.Loaded or SettingsLoadState.Migrated))
         {
             return settings;
@@ -805,7 +870,6 @@ public sealed partial class HostShell : IAsyncDisposable
 
         try
         {
-            var hw = await probe.ProbeAsync(ct).ConfigureAwait(false);
             var limits = PerformanceModel.Resolve(settings, hw);
             settings.MemoryLimitBytes = limits.MemoryLimitBytes;
             if (settings.MaxMemoryPercent != 80 && settings.Preset == PerformancePresets.Balanced)
@@ -1733,7 +1797,7 @@ public sealed partial class HostShell : IAsyncDisposable
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 
-    internal CatalogueEntry? CatalogueEntry(string id) => _o.Catalogue?.FirstOrDefault(e => e.Id == id);
+    internal CatalogueEntry? CatalogueEntry(string id) => _catalogue?.FirstOrDefault(e => e.Id == id);
 
     /// <summary>
     /// The overnight queue (&lt;data&gt;\overnight-queue.json) and its runner, fed by the host's own readings: full screen,

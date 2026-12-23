@@ -45,6 +45,7 @@
     <Compile Include="../../src/PortalAIHost.App/Services/EngineTipStore.cs" Link="App/Services/EngineTipStore.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ShellShortcuts.cs" Link="App\Services\ShellShortcuts.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\StartupDeferral.cs" Link="App\Services\StartupDeferral.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\SuiteAppService.cs" Link="App\Services\SuiteAppService.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\FakeSuiteAppPlatform.cs" Link="App\Services\FakeSuiteAppPlatform.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\LanNetworkMonitor.cs" Link="App\Services\LanNetworkMonitor.cs" />
