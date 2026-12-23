@@ -44,13 +44,15 @@ public sealed class MusicJobTests : IAsyncLifetime
 
     private MusicService NewService(IMusicWorker? worker = null, bool packaged = false, Func<string, long?>? free = null,
         Func<int, CancellationToken, Task>? afterSave = null, Func<CancellationToken, Task>? afterSourceChunk = null,
-        Action? beforeJobStarts = null, Action<string>? log = null, Func<long?>? freeMemory = null, Func<string, bool>? paused = null) => new(new MusicServiceOptions
+        Action? beforeJobStarts = null, Action<string>? log = null, Func<long?>? freeMemory = null, Func<string, bool>? paused = null,
+        IMediaTools? media = null) => new(new MusicServiceOptions
         {
             Scheduler = _host.Scheduler,
             Output = _output,
             Worker = worker ?? _worker,
             IsPackaged = packaged,
             Uploads = _uploads,
+            Media = media,
             FreeSpace = free ?? (_ => 1L << 40),
             AfterSaveStep = afterSave,
             AfterSourceChunk = afterSourceChunk,
@@ -840,5 +842,599 @@ public sealed class MusicJobTests : IAsyncLifetime
         await using var paused = NewService(paused: id => id == App);
         var p = await Assert.ThrowsAsync<ApiException>(() => paused.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
         Assert.Equal(ErrorCodes.AppPaused, p.Code);
+    }
+
+    [Fact]
+    public async Task Remake_reads_source_copy_passes_strength_and_writes_unique_outputs()
+    {
+        var upload = await UploadAsync(FakeMusicWorker.Wav(3));
+        var uploadFile = Directory.EnumerateFiles(Path.Combine(_host.RootPath, "uploads"), "upl_*.wav").Single();
+        var before = SHA256.HashData(await File.ReadAllBytesAsync(uploadFile));
+
+        var (estStatus, est, _) = await SendAsync(HttpMethod.Post, Routes.MusicEstimate,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "80s synth-pop", "strength": 0.7, "count": 2 }""");
+        Assert.Equal(HttpStatusCode.OK, estStatus);
+        Assert.Equal(3 * MusicService.OutputBytesPerSecond * 2, est.GetProperty("output_bytes").GetInt64());
+        Assert.Empty(_worker.Requests);
+
+        var id1 = await CreateAsync(Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "80s synth-pop", "lyrics": "neon lights", "instrumental": false, "strength": 0.7, "count": 2, "seed": 11 }""");
+        var done1 = ContractJson.Parse<HostJob>(await WaitAsync(Routes.MusicJobs, id1, "succeeded"));
+        Assert.Equal("generation.music", done1.Object);
+        Assert.Equal(["mix", "variation_2"], done1.Result!.Outputs.Select(o => o.Role));
+        foreach (var o in done1.Result.Outputs)
+        {
+            Assert.InRange(o.DurationS, 2.9, 3.1);
+            Assert.True(File.Exists(o.Path));
+        }
+
+        var req1 = Assert.Single(_worker.Requests);
+        Assert.Equal(MusicJobKinds.Remake, req1.Op);
+        Assert.Equal(0.7, req1.Strength!.Value, 6);
+        Assert.Equal("neon lights", req1.Lyrics);
+        Assert.False(req1.Instrumental);
+        Assert.NotEqual(uploadFile, req1.SourcePath);
+        Assert.StartsWith(_output.WorkRoot, req1.SourcePath!, StringComparison.OrdinalIgnoreCase);
+
+        // A second remake with default strength produces distinct files and never overwrites the first.
+        var id2 = await CreateAsync(Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "acoustic folk" }""");
+        var done2 = ContractJson.Parse<HostJob>(await WaitAsync(Routes.MusicJobs, id2, "succeeded"));
+        var req2 = _worker.Requests[1];
+        Assert.Equal(MusicLimits.DefaultRemakeStrength, req2.Strength!.Value, 6);
+        Assert.NotEqual(done1.Result.Outputs[0].Path, done2.Result!.Outputs[0].Path);
+        Assert.True(File.Exists(done1.Result.Outputs[0].Path));
+        Assert.True(File.Exists(done2.Result.Outputs[0].Path));
+
+        Assert.Equal(before, SHA256.HashData(await File.ReadAllBytesAsync(uploadFile)));
+        Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task Remake_validates_inputs_and_refuses_models_that_cannot_remake()
+    {
+        var audio = await UploadAsync(FakeMusicWorker.Wav(2));
+        var picture = await UploadAsync([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4], "image/png");
+        var cases = new (string Json, HttpStatusCode Status, string Code, string? Param)[]
+        {
+            ("""{ "kind": "remake", "prompt": "x" }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "source"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "   " }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "prompt"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "duration_s": 10 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "duration_s"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "extend_s": 10 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "extend_s"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "bars": 4 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "bars"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "strength": -0.1 }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "strength"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "strength": 1.1 }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "strength"),
+            ("""{ "kind": "generate", "prompt": "x", "strength": 0.5 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "strength"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{picture}}" }, "prompt": "x" }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedMedia, "source"),
+            ("""{ "kind": "remake", "source": { "upload": "upl_00000000000000000000000000000000" }, "prompt": "x" }""", HttpStatusCode.NotFound, ErrorCodes.NotFound, "source"),
+        };
+        foreach (var (json, status, code, param) in cases)
+        {
+            AssertError(await SendAsync(HttpMethod.Post, Routes.MusicJobs, json), status, code, param);
+        }
+
+        // Source longer than the model's max duration is refused with audio_too_long.
+        _worker.Models.Clear();
+        _worker.Models.Add(FakeMusicWorker.AceStep with { MaxDurationS = 20 });
+        var tooLong = await UploadAsync(FakeMusicWorker.Wav(20.5));
+        var lenErr = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{tooLong}}" }, "prompt": "x" }""");
+        AssertError(lenErr, HttpStatusCode.BadRequest, ErrorCodes.AudioTooLong, "source");
+        Assert.Equal(20, lenErr.Body.GetProperty("error").GetProperty("details").GetProperty("max_s").GetDouble());
+
+        // A model that cannot remake is refused with a clear reason (both when named and when chosen by default).
+        var genOnly = new MusicModel("gen-only", "Gen Only", MusicModelKinds.Music, MusicLicenceClasses.NonCommercial, "catalogue", 240,
+            new Dictionary<string, bool> { ["generate"] = true, ["extend"] = true, ["loop"] = true });
+        _worker.Models.Clear();
+        _worker.Models.Add(genOnly);
+
+        var namedRefusal = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "model": "gen-only" }""");
+        AssertError(namedRefusal, HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "model");
+        Assert.Contains("remake", namedRefusal.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+
+        var defaultRefusal = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x" }""");
+        AssertError(defaultRefusal, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+        Assert.Contains("remake", defaultRefusal.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(_worker.Requests);
+    }
+
+    [Fact]
+    public async Task Remake_refuses_source_under_minimum_length_with_clear_error()
+    {
+        var tiny = await UploadAsync(FakeMusicWorker.Wav(0.5));
+        var est = await SendAsync(HttpMethod.Post, Routes.MusicEstimate,
+            $$"""{ "kind": "remake", "source": { "upload": "{{tiny}}" }, "prompt": "x" }""");
+        AssertError(est, HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "source");
+        Assert.Contains("1 second", est.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+
+        var create = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{tiny}}" }, "prompt": "x" }""");
+        AssertError(create, HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "source");
+        Assert.Contains("1 second", create.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(_worker.Requests);
+    }
+
+    [Theory]
+    [InlineData("audio/mpeg", new byte[] { (byte)'I', (byte)'D', (byte)'3', 1, 2, 3 })]
+    [InlineData("audio/flac", new byte[] { (byte)'f', (byte)'L', (byte)'a', (byte)'C', 1, 2, 3 })]
+    [InlineData("audio/ogg", new byte[] { (byte)'O', (byte)'g', (byte)'g', (byte)'S', 1, 2, 3 })]
+    [InlineData("audio/mp4", new byte[] { 0, 0, 0, 24, (byte)'f', (byte)'t', (byte)'y', (byte)'p', (byte)'M', (byte)'4', (byte)'A', (byte)' ' })]
+    [InlineData("audio/aac", new byte[] { 0xFF, 0xF1, 0x50, 0x80, 0, 0, 0 })]
+    public async Task Non_wav_sources_decode_before_queuing_keep_original_and_clean_temp_wav(string contentType, byte[] payload)
+    {
+        var media = new FakeMediaTools { DecodedAudioDurationS = 2.0 };
+        await using var service = NewService(media: media);
+        var upload = await UploadAsync(payload, contentType);
+        var uploadFile = Directory.EnumerateFiles(Path.Combine(_host.RootPath, "uploads"), "upl_*").Single();
+        var before = SHA256.HashData(await File.ReadAllBytesAsync(uploadFile));
+
+        // Estimate succeeds and writes no temp file.
+        var est = await service.EstimateAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+            Strength = 0.6,
+        }, default);
+        Assert.Equal(2 * MusicService.OutputBytesPerSecond, est.OutputBytes);
+        Assert.Empty(WorkFolders());
+
+        // Create decodes before queuing and cleans up on success.
+        var job = await service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+            Strength = 0.6,
+        }, default);
+        var done = await WaitStateAsync(service, false, job.Id, "succeeded");
+        Assert.Equal("succeeded", done.State);
+        Assert.Single(media.AudioDecoded);
+        var req = Assert.Single(_worker.Requests);
+        Assert.EndsWith("source.wav", req.SourcePath, StringComparison.Ordinal);
+        Assert.Equal(before, SHA256.HashData(await File.ReadAllBytesAsync(uploadFile)));
+        Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task Non_wav_temp_file_is_removed_after_failure_cancel_decode_error_and_restart()
+    {
+        var media = new FakeMediaTools { DecodedAudioDurationS = 2.0 };
+        await using var service = NewService(media: media);
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+
+        // 1. Failure removes temp WAV.
+        _worker.FailWith = ErrorCodes.EngineError;
+        var failed = await service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default);
+        Assert.Equal("failed", (await WaitStateAsync(service, false, failed.Id, "failed")).State);
+        Assert.Empty(WorkFolders());
+        _worker.FailWith = null;
+
+        // 2. Cancel removes temp WAV.
+        _worker.ResetHold();
+        _worker.HoldAt = MusicStages.Loading;
+        var cancelling = await service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default);
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var cancelled = await service.CancelAsync(false, Owner, cancelling.Id);
+        Assert.Equal("cancelled", cancelled.State);
+        Assert.Empty(WorkFolders());
+        _worker.HoldAt = null;
+        _worker.Release.TrySetResult();
+
+        // 3. Corrupt audio fails before queuing and leaves no temp WAV.
+        media.FailAudioDecode = true;
+        var bad = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.UnsupportedMedia, bad.Code);
+        Assert.Equal("source", bad.Param);
+        Assert.Empty(WorkFolders());
+        media.FailAudioDecode = false;
+
+        // 4. Restart sweep removes leftover decoded temp WAVs.
+        var leftoverDir = _output.CreateWorkFolder("mus_0123456789abcdef0123456789abcdef");
+        await File.WriteAllBytesAsync(Path.Combine(leftoverDir, "source.wav"), FakeMusicWorker.Wav(1));
+        Assert.Equal(1, _output.SweepWork());
+        Assert.Empty(WorkFolders());
+
+        // 5. Missing decoder refuses non-WAV at both estimate and create.
+        await using var noMedia = NewService(media: new FakeMediaTools { Present = false });
+        var estErr = await Assert.ThrowsAsync<ApiException>(() => noMedia.EstimateAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.UnsupportedMedia, estErr.Code);
+        Assert.Equal("source", estErr.Param);
+        var createErr = await Assert.ThrowsAsync<ApiException>(() => noMedia.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.UnsupportedMedia, createErr.Code);
+        Assert.Equal("source", createErr.Param);
+    }
+
+    [Fact]
+    public async Task Older_worker_client_message_is_surfaced_by_music_service()
+    {
+        var oldWorker = new FakeMusicWorker();
+        await using var service = NewService(worker: new ClientMessageThrowingWorker(oldWorker));
+        var upload = await UploadAsync(FakeMusicWorker.Wav(2));
+        var job = await service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default);
+        var failed = await WaitStateAsync(service, false, job.Id, "failed");
+        Assert.Equal(ErrorCodes.EngineMissing, failed.Error!.Code);
+        Assert.Contains("needs an update", failed.Error.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Non_wav_decode_reserves_slot_and_disk_claim_and_limits_concurrent_decodes()
+    {
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+
+        // 1. First decode's disk claim is visible while blocked, so a second job sees insufficient_storage.
+        const long reserve = 1L << 30;
+        var estimatedBytes = (long)Math.Ceiling(2.0 * MusicService.DecodedSourceBytesPerSecond) + 44;
+        var oneClaim = MusicService.DiskNeedBytes(estimatedBytes, 2.0, 1);
+        var firstEntered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var media = new FakeMediaTools
+        {
+            DecodedAudioDurationS = 2.0,
+            OnDecodeAudio = async (_, _, _, ct) =>
+            {
+                firstEntered.TrySetResult();
+                await gate.Task.WaitAsync(ct);
+            },
+        };
+
+        await using (var tight = NewService(free: _ => reserve + oneClaim + (oneClaim / 2), media: media))
+        {
+            var firstTask = tight.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default);
+            await firstEntered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.Equal(oneClaim, tight.ClaimedBytes);
+
+            var secondErr = await Assert.ThrowsAsync<ApiException>(() => tight.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default));
+            Assert.Equal(ErrorCodes.InsufficientStorage, secondErr.Code);
+
+            var estErr = await Assert.ThrowsAsync<ApiException>(() => tight.EstimateAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default));
+            Assert.Equal(ErrorCodes.InsufficientStorage, estErr.Code);
+
+            gate.TrySetResult();
+            var job = await firstTask;
+            await WaitStateAsync(tight, false, job.Id, "succeeded");
+            Assert.Equal(0, tight.ClaimedBytes);
+            Assert.Empty(WorkFolders());
+        }
+
+        // 2. Open-job slots are reserved during decode and concurrent decodes are bounded.
+        var inFlight = 0;
+        var maxInFlight = 0;
+        var reachedTwo = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate2 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var media2 = new FakeMediaTools
+        {
+            DecodedAudioDurationS = 2.0,
+            OnDecodeAudio = async (_, _, _, ct) =>
+            {
+                var cur = Interlocked.Increment(ref inFlight);
+                int prev;
+                while (cur > (prev = Volatile.Read(ref maxInFlight)))
+                {
+                    Interlocked.CompareExchange(ref maxInFlight, cur, prev);
+                }
+
+                if (cur >= 2)
+                {
+                    reachedTwo.TrySetResult();
+                }
+
+                try
+                {
+                    await gate2.Task.WaitAsync(ct);
+                }
+                finally
+                {
+                    Interlocked.Decrement(ref inFlight);
+                }
+            },
+        };
+
+        await using var service = NewService(media: media2);
+        var pending = Enumerable.Range(0, MusicLimits.MaxOpenJobsPerApp).Select(_ =>
+            service.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default)).ToList();
+
+        await reachedTwo.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await Task.Delay(100);
+        Assert.InRange(Volatile.Read(ref maxInFlight), 1, 2);
+
+        // The 9th request sees queue_full immediately while the 8 are decoding/waiting.
+        var full = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.QueueFull, full.Code);
+
+        gate2.TrySetResult();
+        var created = await Task.WhenAll(pending);
+        foreach (var j in created)
+        {
+            await WaitStateAsync(service, false, j.Id, "succeeded");
+        }
+
+        Assert.Equal(0, service.ClaimedBytes);
+        Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task Decode_failures_report_real_cause_and_release_reservation()
+    {
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+        long free = 1L << 40;
+        var media = new FakeMediaTools { DecodedAudioDurationS = 2.0 };
+        var log = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        await using var service = NewService(free: _ => Interlocked.Read(ref free), media: media, log: log.Enqueue);
+
+        // 1. Disk fills during decode -> insufficient_storage.
+        media.OnDecodeAudio = (_, _, _, _) =>
+        {
+            Interlocked.Exchange(ref free, 1000);
+            throw new EngineException(ErrorCodes.EngineError, "ffmpeg failed (exit code 1).");
+        };
+        var full = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.InsufficientStorage, full.Code);
+        Assert.Equal(0, service.ClaimedBytes);
+        Assert.Empty(WorkFolders());
+        Interlocked.Exchange(ref free, 1L << 40);
+        media.OnDecodeAudio = null;
+
+        // 2. Timeout -> engine_error naming timeout (not unsupported_media).
+        media.AudioDecodeException = new EngineException(ErrorCodes.EngineError, "ffmpeg ran too long and was stopped.", details: "timeout");
+        var timeout = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.EngineError, timeout.Code);
+        Assert.Contains("timed out", timeout.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0, service.ClaimedBytes);
+
+        // 3. Start failure -> engine_error naming start failure.
+        media.AudioDecodeException = new EngineException(ErrorCodes.EngineError, "ffmpeg did not start.", details: "start_failed");
+        var startErr = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.EngineError, startErr.Code);
+        Assert.Contains("start", startErr.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0, service.ClaimedBytes);
+
+        // 4. Blocked by Windows -> engine_blocked_by_windows.
+        media.AudioDecodeException = new EngineException(ErrorCodes.EngineBlockedByWindows, "blocked");
+        var blocked = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.EngineBlockedByWindows, blocked.Code);
+        Assert.Equal(0, service.ClaimedBytes);
+
+        // 5. Real non-zero ffmpeg exit with free space -> unsupported_media.
+        media.AudioDecodeException = new EngineException(ErrorCodes.EngineError, "ffmpeg failed (exit code 1).");
+        var bad = await Assert.ThrowsAsync<ApiException>(() => service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default));
+        Assert.Equal(ErrorCodes.UnsupportedMedia, bad.Code);
+        Assert.Equal("source", bad.Param);
+        Assert.Equal(0, service.ClaimedBytes);
+        Assert.NotEmpty(log);
+    }
+
+    [Fact]
+    public async Task Disconnect_and_host_stop_during_decode_cancel_cleanly_and_release_resources()
+    {
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+
+        // 1. Client disconnect during decode.
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var media = new FakeMediaTools
+        {
+            OnDecodeAudio = async (_, _, _, ct) =>
+            {
+                entered.TrySetResult();
+                await gate.Task.WaitAsync(ct);
+            },
+        };
+        await using (var service = NewService(media: media))
+        {
+            using var clientCts = new CancellationTokenSource();
+            var task = service.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, clientCts.Token);
+            await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.True(service.ClaimedBytes > 0);
+            await clientCts.CancelAsync();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
+            Assert.Equal(0, service.ClaimedBytes);
+            Assert.Empty(WorkFolders());
+            Assert.Empty(_worker.Requests);
+        }
+
+        // 2. Host stop (DisposeAsync) during decode.
+        var entered2 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate2 = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var media2 = new FakeMediaTools
+        {
+            OnDecodeAudio = async (_, _, _, ct) =>
+            {
+                entered2.TrySetResult();
+                await gate2.Task.WaitAsync(ct);
+            },
+        };
+        var stoppingService = NewService(media: media2);
+        var stopTask = stoppingService.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default);
+        await entered2.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await stoppingService.DisposeAsync();
+        var ex = await Assert.ThrowsAsync<ApiException>(() => stopTask);
+        Assert.Equal(ErrorCodes.HostStopping, ex.Code);
+        Assert.Equal(0, stoppingService.ClaimedBytes);
+        Assert.Empty(WorkFolders());
+        Assert.Empty(_worker.Requests);
+    }
+
+    [Fact]
+    public async Task Decoded_audio_length_limits_are_enforced_after_decode()
+    {
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+        _worker.Models[0] = FakeMusicWorker.AceStep with { MaxDurationS = 20 };
+
+        // 1. Under minimum length after decode -> invalid_request on source.
+        var tooShortMedia = new FakeMediaTools { DecodedAudioDurationS = 0.5 };
+        await using (var s1 = NewService(media: tooShortMedia))
+        {
+            var err = await Assert.ThrowsAsync<ApiException>(() => s1.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default));
+            Assert.Equal(ErrorCodes.InvalidRequest, err.Code);
+            Assert.Equal("source", err.Param);
+            Assert.Equal(0, s1.ClaimedBytes);
+            Assert.Empty(WorkFolders());
+        }
+
+        // 2. Over maximum length after decode -> audio_too_long on source.
+        var tooLongMedia = new FakeMediaTools { DecodedAudioDurationS = 25.0 };
+        await using (var s2 = NewService(media: tooLongMedia))
+        {
+            var err = await Assert.ThrowsAsync<ApiException>(() => s2.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default));
+            Assert.Equal(ErrorCodes.AudioTooLong, err.Code);
+            Assert.Equal("source", err.Param);
+            Assert.Equal(20, err.Details!["max_s"].GetDouble());
+            Assert.Equal(0, s2.ClaimedBytes);
+            Assert.Empty(WorkFolders());
+        }
+
+        // 3. Zero frames after decode -> unsupported_media on source.
+        var emptyMedia = new FakeMediaTools { DecodedAudioDurationS = 0.0 };
+        await using (var s3 = NewService(media: emptyMedia))
+        {
+            var err = await Assert.ThrowsAsync<ApiException>(() => s3.CreateMusicAsync(Owner, new MusicJobRequest
+            {
+                Kind = MusicJobKinds.Remake,
+                Source = new MusicSource { Upload = upload },
+                Prompt = "restyle",
+            }, default));
+            Assert.Equal(ErrorCodes.UnsupportedMedia, err.Code);
+            Assert.Equal("source", err.Param);
+            Assert.Equal(0, s3.ClaimedBytes);
+            Assert.Empty(WorkFolders());
+        }
+    }
+
+    [Fact]
+    public async Task Decoded_source_claims_actual_decoded_wav_disk_space()
+    {
+        var upload = await UploadAsync("ID3xxxx"u8.ToArray(), "audio/mpeg");
+        var media = new FakeMediaTools { DecodedAudioDurationS = 10.0 };
+        var expectedDecodedBytes = FakeMusicWorker.Wav(10.0, 44100).Length;
+        var expectedClaim = MusicService.DiskNeedBytes(expectedDecodedBytes, 10.0, 1);
+
+        _worker.HoldAt = MusicStages.Loading;
+        await using var service = NewService(media: media);
+        var job = await service.CreateMusicAsync(Owner, new MusicJobRequest
+        {
+            Kind = MusicJobKinds.Remake,
+            Source = new MusicSource { Upload = upload },
+            Prompt = "restyle",
+        }, default);
+
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(expectedClaim, service.ClaimedBytes);
+
+        _worker.HoldAt = null;
+        _worker.Release.TrySetResult();
+        await WaitStateAsync(service, false, job.Id, "succeeded");
+        Assert.Equal(0, service.ClaimedBytes);
+    }
+
+    private sealed class ClientMessageThrowingWorker(FakeMusicWorker inner) : IMusicWorker
+    {
+        public bool IsAddon => true;
+        public MusicWorkerCheck Check() => inner.Check();
+        public IReadOnlyList<MusicModel> ListModels() => inner.ListModels();
+        public Task<IReadOnlyList<MusicWorkerOutput>> RunAsync(MusicWorkRequest request, IProgress<MusicWorkerProgress> progress, CancellationToken ct) =>
+            throw new MusicWorkerException(ErrorCodes.EngineMissing, "The music add-on on this PC needs an update before it can run remake.", clientMessage: true);
     }
 }

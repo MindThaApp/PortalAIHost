@@ -29,7 +29,7 @@ public sealed record MusicWorkerCheck(bool Present, string? Reason = null, strin
 /// </summary>
 public sealed class MusicWorkRequest
 {
-    /// <summary>generate, extend, loop or separate.</summary>
+    /// <summary>generate, extend, loop, remake or separate.</summary>
     public required string Op { get; init; }
 
     public required string JobId { get; init; }
@@ -52,6 +52,9 @@ public sealed class MusicWorkRequest
 
     public int? Bars { get; init; }
 
+    /// <summary>Remake only (0 to 1): how closely the remake follows the source song.</summary>
+    public double? Strength { get; init; }
+
     /// <summary>Stems jobs: the stems asked for, in order. Also the roles the outputs must carry.</summary>
     public IReadOnlyList<string> Stems { get; init; } = [];
 
@@ -69,9 +72,12 @@ public readonly record struct MusicWorkerProgress(string Stage, double Fraction,
 public sealed record MusicWorkerOutput(string Role, string FileName);
 
 /// <summary>A worker failure with a stable error code (engine_error, engine_restarting, engine_blocked_by_windows...).</summary>
-public sealed class MusicWorkerException(string code, string message) : Exception(message)
+public sealed class MusicWorkerException(string code, string message, bool clientMessage = false) : Exception(message)
 {
     public string Code { get; } = code;
+
+    /// <summary>True when <see cref="Exception.Message"/> is fixed Host text safe to show a client (never worker stderr/stdout).</summary>
+    public bool ClientMessage { get; } = clientMessage;
 }
 
 /// <summary>

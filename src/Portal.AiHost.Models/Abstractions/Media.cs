@@ -87,6 +87,13 @@ public interface IMediaTools
     /// <summary>The audio file types this ffmpeg can write (<c>flac</c>, <c>mp3</c>), probed once from its encoder list. Empty when it cannot.</summary>
     Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<string>>([]);
 
+    /// <summary>
+    /// Decodes an audio file into a new stereo 44.1 kHz 32-bit float WAV file. Never overwrites; metadata is not copied.
+    /// When <paramref name="maxSeconds"/> is set, decoding stops after that length.
+    /// </summary>
+    Task DecodeAudioToWavAsync(string inputPath, string outputWavPath, double? maxSeconds, CancellationToken ct) =>
+        throw new EngineException(ErrorCodes.EngineMissing, "This build cannot decode audio files.");
+
     /// <summary>The picture size of a video file, or null when it cannot be read.</summary>
     Task<(int Width, int Height)?> ProbeSizeAsync(string path, CancellationToken ct);
 }

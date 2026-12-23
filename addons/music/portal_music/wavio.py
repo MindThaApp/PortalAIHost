@@ -11,6 +11,50 @@ PCM_FORMAT = 1
 EXTENSIBLE = 0xFFFE
 
 
+def read_wav_info(path: str) -> tuple[int, int, int]:
+    """Reads only the WAV headers and returns (rate, channels, frames) without loading sample bytes."""
+    with open(path, "rb") as f:
+        head = f.read(12)
+        if len(head) < 12 or head[:4] != b"RIFF" or head[8:12] != b"WAVE":
+            raise ValueError("not a WAV file")
+        fmt = None
+        data_size = None
+        while True:
+            chunk = f.read(8)
+            if len(chunk) < 8:
+                break
+            cid, size = chunk[:4], struct.unpack("<I", chunk[4:])[0]
+            if cid == b"fmt ":
+                fmt = f.read(size)
+            elif cid == b"data":
+                start = f.tell()
+                f.seek(0, os.SEEK_END)
+                remaining = max(0, f.tell() - start)
+                data_size = min(size, remaining)
+                break
+            else:
+                f.seek(size, os.SEEK_CUR)
+            if size % 2:
+                f.seek(1, os.SEEK_CUR)
+    if fmt is None or data_size is None or len(fmt) < 16:
+        raise ValueError("WAV file has no format or data")
+    tag, channels, rate, _, _, bits = struct.unpack("<HHIIHH", fmt[:16])
+    if tag == EXTENSIBLE and len(fmt) >= 26:
+        tag = struct.unpack("<H", fmt[24:26])[0]
+    if channels < 1 or rate < 1:
+        raise ValueError("WAV file has no channels or rate")
+    if not ((tag == FLOAT_FORMAT and bits == 32) or (tag == PCM_FORMAT and bits in (16, 24, 32))):
+        raise ValueError("unsupported WAV format")
+    width = bits // 8
+    frames = data_size // (channels * width)
+    return rate, channels, frames
+
+
+def wav_duration_s(path: str) -> float:
+    rate, _, frames = read_wav_info(path)
+    return frames / rate
+
+
 def read_wav(path: str) -> tuple[int, int, array]:
     """Returns (rate, channels, interleaved float samples). Accepts float32 and 16/24/32-bit PCM."""
     with open(path, "rb") as f:

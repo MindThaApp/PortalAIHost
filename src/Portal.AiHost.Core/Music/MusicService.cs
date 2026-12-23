@@ -97,6 +97,9 @@ public sealed partial class MusicService : IAsyncDisposable
     /// <summary>Bytes per second of the 24-bit stereo 44.1 kHz WAV outputs (for the disk check and the estimate).</summary>
     public const long OutputBytesPerSecond = 44100L * 2 * 3;
 
+    /// <summary>Bytes per second of a 32-bit float stereo 44.1 kHz WAV decoded from a non-WAV source.</summary>
+    public const long DecodedSourceBytesPerSecond = 44100L * 2 * 4;
+
     /// <summary>The worker writes 32-bit float WAV files: 4/3 of the size of the 24-bit outputs made from them.</summary>
     public const double WorkingFloatFactor = 4.0 / 3.0;
 
@@ -109,7 +112,11 @@ public sealed partial class MusicService : IAsyncDisposable
 
     private readonly MusicServiceOptions _o;
     private readonly ConcurrentDictionary<string, Job> _jobs = new(StringComparer.Ordinal);
+    private readonly SemaphoreSlim _decodeGate = new(2, 2);
+    private readonly Dictionary<(string AppId, string DeviceId), int> _decodingSlots = new();
+    private readonly ConcurrentDictionary<long, Task> _decodingTasks = new();
     private readonly CancellationTokenSource _lifetime = new();
+    private long _nextDecodeId;
     private int _disposed;
 
     /// <summary>
@@ -384,7 +391,53 @@ public sealed partial class MusicService : IAsyncDisposable
     /// <summary>Everything a checked request needs to run.</summary>
     private sealed record Prepared(
         bool Stems, string Op, MusicModel Model, IReadOnlyList<string> Roles, string Format, double OutputSeconds, double NewSeconds,
-        (string Path, double DurationS, long Bytes)? Source, MusicWorkRequest Template);
+        (string Path, double DurationS, long Bytes, bool IsWav, double MinS, double MaxS)? Source, MusicWorkRequest Template)
+    {
+        public Prepared WithDecodedSource(double durationS, long decodedBytes)
+        {
+            var outputSeconds = Op switch
+            {
+                MusicJobKinds.Extend => durationS + Template.DurationS,
+                MusicJobKinds.Remake or MusicJobKinds.Separate => durationS,
+                _ => OutputSeconds,
+            };
+            var newSeconds = Op switch
+            {
+                MusicJobKinds.Remake => durationS * Template.Count,
+                MusicJobKinds.Separate => durationS,
+                _ => NewSeconds,
+            };
+            var template = Op is MusicJobKinds.Remake or MusicJobKinds.Separate
+                ? new MusicWorkRequest
+                {
+                    Op = Template.Op,
+                    JobId = Template.JobId,
+                    WorkDir = Template.WorkDir,
+                    Model = Template.Model,
+                    Prompt = Template.Prompt,
+                    Lyrics = Template.Lyrics,
+                    Instrumental = Template.Instrumental,
+                    DurationS = durationS,
+                    Bpm = Template.Bpm,
+                    Key = Template.Key,
+                    Seed = Template.Seed,
+                    Count = Template.Count,
+                    SourcePath = Template.SourcePath,
+                    Bars = Template.Bars,
+                    Strength = Template.Strength,
+                    Stems = Template.Stems,
+                    Roles = Template.Roles,
+                }
+                : Template;
+            return this with
+            {
+                OutputSeconds = outputSeconds,
+                NewSeconds = newSeconds,
+                Source = Source is { } s ? (s.Path, durationS, decodedBytes, true, s.MinS, s.MaxS) : null,
+                Template = template,
+            };
+        }
+    }
 
     [GeneratedRegex("^(C|C#|Db|D|D#|Eb|E|F|F#|Gb|G|G#|Ab|A|A#|Bb|B) (major|minor)$", RegexOptions.CultureInvariant)]
     private static partial Regex KeyPattern();
@@ -409,9 +462,9 @@ public sealed partial class MusicService : IAsyncDisposable
             throw Bad("prompt", $"prompt may have at most {MusicLimits.MaxPromptChars} characters.");
         }
 
-        if (kind == MusicJobKinds.Generate && string.IsNullOrWhiteSpace(r.Prompt))
+        if (kind is MusicJobKinds.Generate or MusicJobKinds.Remake && string.IsNullOrWhiteSpace(r.Prompt))
         {
-            throw Bad("prompt", "prompt is required for kind generate.");
+            throw Bad("prompt", $"prompt is required for kind {kind}.");
         }
 
         if (r.Lyrics is { Length: > MusicLimits.MaxLyricsChars })
@@ -469,10 +522,20 @@ public sealed partial class MusicService : IAsyncDisposable
             throw Unsupported("bars", "bars is for kind loop.");
         }
 
+        if (kind != MusicJobKinds.Remake && r.Strength is not null)
+        {
+            throw Unsupported("strength", "strength is for kind remake.");
+        }
+
+        if (Out(r.Strength, MusicLimits.MinRemakeStrength, MusicLimits.MaxRemakeStrength))
+        {
+            throw Bad("strength", "strength must be 0-1.");
+        }
+
         switch (kind)
         {
             case MusicJobKinds.Generate when r.Source is not null:
-                throw Unsupported("source", "kind generate takes no source; use extend or loop.");
+                throw Unsupported("source", "kind generate takes no source; use extend, loop or remake.");
             case MusicJobKinds.Extend:
                 if (r.Source is null)
                 {
@@ -509,6 +572,18 @@ public sealed partial class MusicService : IAsyncDisposable
                 if (r.Bpm is null && r.Source is null)
                 {
                     throw Bad("bpm", "A loop needs bpm, or a source to take it from.");
+                }
+
+                break;
+            case MusicJobKinds.Remake:
+                if (r.Source is null)
+                {
+                    throw Bad("source", "kind remake needs a source.");
+                }
+
+                if (r.DurationS is not null)
+                {
+                    throw Unsupported("duration_s", "A remake's length comes from its source.");
                 }
 
                 break;
@@ -549,7 +624,8 @@ public sealed partial class MusicService : IAsyncDisposable
     }
 
     /// <summary>The model a job runs: the named one, or the first of the kind that can do the operation.</summary>
-    private static MusicModel PickModel(WorkerState state, string kind, string? wanted, Func<MusicModel, bool> can, string cannot, string cannotParam = "model")
+    private static MusicModel PickModel(WorkerState state, string kind, string? wanted, Func<MusicModel, bool> can, string cannot,
+        string cannotParam = "model", string? noneInstalled = null)
     {
         var models = state.Of(kind);
         if (wanted is { Length: > 0 })
@@ -570,7 +646,7 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         return models.FirstOrDefault(can)
-            ?? throw new ApiException(ErrorCodes.ModelNotInstalled, $"No {kind} model that can do this is installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
+            ?? throw new ApiException(ErrorCodes.ModelNotInstalled, noneInstalled ?? $"No {kind} model that can do this is installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
     }
 
     private string PickFormat(string? format, bool stems)
@@ -584,8 +660,23 @@ public sealed partial class MusicService : IAsyncDisposable
         return FormatsOf(stems).Contains(f) ? f : throw Unsupported("format", $"This Host does not make {f} files now (capabilities: formats).");
     }
 
-    /// <summary>The caller's audio upload, checked against the length limit, with its size (for the disk claim).</summary>
-    private (string Path, double DurationS, long Bytes) ResolveSource((string AppId, string DeviceId) owner, MusicSource source, double maxS)
+    private static ApiException TooShort(double minS) =>
+        Bad("source", string.Create(CultureInfo.InvariantCulture,
+            $"The source must be at least {minS:0.#} second{(minS == 1 ? "" : "s")} long."));
+
+    private static ApiException TooLong(double maxS, double sourceS) =>
+        new(ErrorCodes.AudioTooLong, $"The source is longer than {maxS:0} seconds.", "source")
+        {
+            Details = new()
+            {
+                ["max_s"] = JsonSerializer.SerializeToElement(maxS, AiHostJsonContext.Default.Double),
+                ["source_s"] = JsonSerializer.SerializeToElement(Math.Round(sourceS, 3), AiHostJsonContext.Default.Double),
+            },
+        };
+
+    /// <summary>The caller's audio upload, checked against the length limits, with its decoded or raw size (for the disk claim).</summary>
+    private (string Path, double DurationS, long Bytes, bool IsWav, double MinS, double MaxS) ResolveSource(
+        (string AppId, string DeviceId) owner, MusicSource source, double maxS, double minS = 0)
     {
         var id = source.Upload!.Trim();
         var audio = _o.Uploads?.ResolveAudio(owner, id);
@@ -599,29 +690,46 @@ public sealed partial class MusicService : IAsyncDisposable
             throw new ApiException(ErrorCodes.NotFound, "No audio upload with that id.", "source");
         }
 
+        if (minS > 0 && audio.Value.DurationS < minS)
+        {
+            throw TooShort(minS);
+        }
+
         if (audio.Value.DurationS > maxS)
         {
-            throw new ApiException(ErrorCodes.AudioTooLong, $"The source is longer than {maxS:0} seconds.", "source")
-            {
-                Details = new()
-                {
-                    ["max_s"] = JsonSerializer.SerializeToElement(maxS, AiHostJsonContext.Default.Double),
-                    ["source_s"] = JsonSerializer.SerializeToElement(Math.Round(audio.Value.DurationS, 3), AiHostJsonContext.Default.Double),
-                },
-            };
+            throw TooLong(maxS, audio.Value.DurationS);
+        }
+
+        var isWav = string.Equals(Path.GetExtension(audio.Value.Path), ".wav", StringComparison.OrdinalIgnoreCase);
+        if (!isWav && _o.Media is not { Available: true })
+        {
+            throw new ApiException(ErrorCodes.UnsupportedMedia,
+                "Non-WAV audio sources require ffmpeg on this PC; send a WAV file or install ffmpeg.", "source");
         }
 
         long bytes;
-        try
+        if (isWav)
         {
-            bytes = new FileInfo(audio.Value.Path).Length;
+            try
+            {
+                bytes = new FileInfo(audio.Value.Path).Length;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                throw new ApiException(ErrorCodes.NotFound, "No audio upload with that id.", "source");
+            }
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        else
         {
-            throw new ApiException(ErrorCodes.NotFound, "No audio upload with that id.", "source");
+            if (!File.Exists(audio.Value.Path))
+            {
+                throw new ApiException(ErrorCodes.NotFound, "No audio upload with that id.", "source");
+            }
+
+            bytes = (long)Math.Ceiling(audio.Value.DurationS * DecodedSourceBytesPerSecond) + 44;
         }
 
-        return (audio.Value.Path, audio.Value.DurationS, bytes);
+        return (audio.Value.Path, audio.Value.DurationS, bytes, isWav, minS, maxS);
     }
 
     private static IReadOnlyList<string> VariationRoles(int count) =>
@@ -635,14 +743,15 @@ public sealed partial class MusicService : IAsyncDisposable
         var kind = r.Kind ?? MusicJobKinds.Generate;
         if (!MusicJobKinds.IsKnown(kind))
         {
-            throw Bad("kind", "kind is generate, extend or loop.");
+            throw Bad("kind", "kind is generate, extend, loop or remake.");
         }
 
         ValidateMusicShape(r, kind);
         var state = RequireWorker(MusicModelKinds.Music);
         var lyrics = r.Lyrics is { Length: > 0 };
         var model = PickModel(state, MusicModelKinds.Music, r.Model, m => m.Can(kind),
-            $"That model cannot do kind {kind}.");
+            $"That model cannot do kind {kind}.",
+            noneInstalled: kind == MusicJobKinds.Remake ? "No music model that can remake is installed on this PC." : null);
         if (lyrics && !model.Can("lyrics"))
         {
             throw Unsupported("lyrics", "That model cannot sing lyrics.");
@@ -667,12 +776,18 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         var format = PickFormat(r.Format, stems: false);
-        (string Path, double DurationS, long Bytes)? source = r.Source is { } s ? ResolveSource(owner, s, MusicLimits.MaxExtendSourceS) : null;
+        var minSourceS = kind == MusicJobKinds.Remake ? MusicLimits.MinRemakeSourceS : 0;
+        var maxSourceS = kind == MusicJobKinds.Remake
+            ? Math.Min(MusicLimits.MaxExtendSourceS, model.MaxDurationS)
+            : MusicLimits.MaxExtendSourceS;
+        (string Path, double DurationS, long Bytes, bool IsWav, double MinS, double MaxS)? source =
+            r.Source is { } s ? ResolveSource(owner, s, maxSourceS, minSourceS) : null;
         var count = kind == MusicJobKinds.Extend ? 1 : r.Count ?? 1;
         (double newSeconds, double outputSeconds) = kind switch
         {
             MusicJobKinds.Extend => (extendSeconds, source!.Value.DurationS + extendSeconds),
             MusicJobKinds.Loop => (loopSeconds, loopSeconds),
+            MusicJobKinds.Remake => (source!.Value.DurationS, source!.Value.DurationS),
             _ => (r.DurationS ?? MusicLimits.DefaultDurationS, r.DurationS ?? MusicLimits.DefaultDurationS),
         };
         var roles = VariationRoles(count);
@@ -691,6 +806,7 @@ public sealed partial class MusicService : IAsyncDisposable
             Seed = r.Seed ?? RandomNumberGenerator.GetInt32(int.MaxValue),
             Count = count,
             Bars = bars,
+            Strength = kind == MusicJobKinds.Remake ? r.Strength ?? MusicLimits.DefaultRemakeStrength : null,
             Roles = roles,
         };
         return new Prepared(false, kind, model, roles, format, outputSeconds, newSeconds * count, source, template);
@@ -749,7 +865,7 @@ public sealed partial class MusicService : IAsyncDisposable
     /// The checks that need the queue and the disk, shared by create and estimate. Returns the disk space the job claims.
     /// The disk check counts the space every other open job has claimed, so jobs queued together cannot overcommit the drive.
     /// </summary>
-    private long CheckCapacity((string AppId, string DeviceId) owner, Prepared p)
+    private long CheckCapacity((string AppId, string DeviceId) owner, Prepared p, int alreadyReservedSlots = 0, long alreadyClaimedBytes = 0)
     {
         if (_o.IsAppPaused?.Invoke(owner.AppId) == true)
         {
@@ -761,7 +877,8 @@ public sealed partial class MusicService : IAsyncDisposable
             throw InsufficientMemory(p.Model);
         }
 
-        var open = _jobs.Values.Count(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId && !j.IsFinal);
+        var reserved = _decodingSlots.GetValueOrDefault(owner);
+        var open = _jobs.Values.Count(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId && !j.IsFinal) + reserved - alreadyReservedSlots;
         if (open >= _o.MaxOpenJobsPerApp)
         {
             throw new ApiException(ErrorCodes.QueueFull, $"This app has {_o.MaxOpenJobsPerApp} music and stems jobs open. Try again later.",
@@ -769,7 +886,7 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         var need = DiskNeedBytes(p.Source?.Bytes ?? 0, p.OutputSeconds, p.Roles.Count);
-        EnsureFree(Interlocked.Read(ref _claimedBytes) + need);
+        EnsureFree(Interlocked.Read(ref _claimedBytes) - alreadyClaimedBytes + need);
         return need;
     }
 
@@ -847,7 +964,11 @@ public sealed partial class MusicService : IAsyncDisposable
     public Task<MusicEstimate> EstimateAsync((string AppId, string DeviceId) owner, MusicJobRequest request, CancellationToken ct)
     {
         var p = PrepareMusic(owner, request);
-        _ = CheckCapacity(owner, p);
+        lock (_jobs)
+        {
+            _ = CheckCapacity(owner, p);
+        }
+
         return Task.FromResult(new MusicEstimate
         {
             Model = p.Model.Id,
@@ -859,24 +980,220 @@ public sealed partial class MusicService : IAsyncDisposable
     }
 
     public Task<MusicJob> CreateMusicAsync((string AppId, string DeviceId) owner, MusicJobRequest request, CancellationToken ct) =>
-        Task.FromResult(Start(owner, PrepareMusic(owner, request)));
+        CreateAsync(owner, PrepareMusic(owner, request), ct);
 
     public Task<MusicJob> CreateStemsAsync((string AppId, string DeviceId) owner, StemsJobRequest request, CancellationToken ct) =>
-        Task.FromResult(Start(owner, PrepareStems(owner, request)));
+        CreateAsync(owner, PrepareStems(owner, request), ct);
+
+    private static string NewJobId(bool stems) =>
+        (stems ? "stm_" : "mus_") + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
+
+    private void ReleaseDecodeReservation((string AppId, string DeviceId) owner, ref long reservedClaim, ref bool slotReleased, bool adjustClaimed = true)
+    {
+        if (slotReleased)
+        {
+            return;
+        }
+
+        slotReleased = true;
+        var claim = Interlocked.Exchange(ref reservedClaim, 0);
+        if (adjustClaimed && claim != 0)
+        {
+            Interlocked.Add(ref _claimedBytes, -claim);
+        }
+
+        if (_decodingSlots.TryGetValue(owner, out var n))
+        {
+            if (n <= 1)
+            {
+                _decodingSlots.Remove(owner);
+            }
+            else
+            {
+                _decodingSlots[owner] = n - 1;
+            }
+        }
+    }
+
+    private ApiException MapDecodeFailure(EngineException e)
+    {
+        _o.Log?.Invoke($"Audio decode failed: {e.ErrorCode} ({Redact(e.Message)})");
+        if (e.ErrorCode == ErrorCodes.EngineMissing)
+        {
+            return new ApiException(ErrorCodes.UnsupportedMedia,
+                "Non-WAV audio sources require ffmpeg on this PC; send a WAV file or install ffmpeg.", "source");
+        }
+
+        if (e.ErrorCode == ErrorCodes.EngineBlockedByWindows)
+        {
+            return new ApiException(ErrorCodes.EngineBlockedByWindows,
+                "Windows blocked ffmpeg from starting on this PC.");
+        }
+
+        if (e.ErrorCode == ErrorCodes.DeadlineExceeded)
+        {
+            return new ApiException(ErrorCodes.EngineError, "Audio decoding timed out.");
+        }
+
+        EnsureFree(Interlocked.Read(ref _claimedBytes));
+
+        if (e.Details == "timeout"
+            || e.Message.Contains("ran too long", StringComparison.OrdinalIgnoreCase)
+            || e.Message.Contains("timed out", StringComparison.OrdinalIgnoreCase))
+        {
+            return new ApiException(ErrorCodes.EngineError, "Audio decoding timed out.");
+        }
+
+        if (e.Details is "start_failed" or "job_object_failed"
+            || e.Message.Contains("did not start", StringComparison.OrdinalIgnoreCase)
+            || e.Message.Contains("job object", StringComparison.OrdinalIgnoreCase))
+        {
+            return new ApiException(ErrorCodes.EngineError, "The audio decoder could not start on this PC.");
+        }
+
+        return new ApiException(ErrorCodes.UnsupportedMedia, "The source audio could not be decoded.", "source");
+    }
+
+    private async Task<MusicJob> CreateAsync((string AppId, string DeviceId) owner, Prepared p, CancellationToken ct)
+    {
+        if (p.Source is not { IsWav: false } src)
+        {
+            return Start(owner, p);
+        }
+
+        var media = _o.Media ?? throw new ApiException(ErrorCodes.UnsupportedMedia,
+            "Non-WAV audio sources require ffmpeg on this PC; send a WAV file or install ffmpeg.", "source");
+
+        var decodeId = Interlocked.Increment(ref _nextDecodeId);
+        var decodeDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        long reservedClaim;
+        lock (_jobs)
+        {
+            CheckStopping();
+            reservedClaim = CheckCapacity(owner, p);
+            Interlocked.Add(ref _claimedBytes, reservedClaim);
+            _decodingSlots[owner] = _decodingSlots.GetValueOrDefault(owner) + 1;
+            _decodingTasks[decodeId] = decodeDone.Task;
+        }
+
+        var id = NewJobId(p.Stems);
+        string? workDir = null;
+        var handedOff = false;
+        var decodeHeld = false;
+        var slotReleased = false;
+        try
+        {
+            CancellationTokenSource decodeCts;
+            try
+            {
+                decodeCts = CancellationTokenSource.CreateLinkedTokenSource(ct, _lifetime.Token);
+            }
+            catch (ObjectDisposedException)
+            {
+                CheckStopping();
+                throw;
+            }
+
+            using (decodeCts)
+            {
+                string decodedPath;
+                try
+                {
+                    await _decodeGate.WaitAsync(decodeCts.Token).ConfigureAwait(false);
+                    decodeHeld = true;
+                    decodeCts.Token.ThrowIfCancellationRequested();
+                    workDir = _o.Output.CreateWorkFolder(id);
+                    decodedPath = Path.Combine(workDir, "source.wav");
+                    await media.DecodeAudioToWavAsync(src.Path, decodedPath, src.MaxS + 1.0, decodeCts.Token).ConfigureAwait(false);
+                    decodeCts.Token.ThrowIfCancellationRequested();
+                }
+                catch (OperationCanceledException) when (decodeCts.IsCancellationRequested)
+                {
+                    CheckStopping();
+                    throw;
+                }
+                catch (EngineException e)
+                {
+                    throw MapDecodeFailure(e);
+                }
+                finally
+                {
+                    if (decodeHeld)
+                    {
+                        _decodeGate.Release();
+                        decodeHeld = false;
+                    }
+                }
+
+                var wav = MusicAudio.ReadWavInfo(decodedPath);
+                if (wav is not { Frames: > 0 } info)
+                {
+                    throw new ApiException(ErrorCodes.UnsupportedMedia, "The source audio holds no readable sound.", "source");
+                }
+
+                if (src.MinS > 0 && info.DurationS < src.MinS)
+                {
+                    throw TooShort(src.MinS);
+                }
+
+                if (info.DurationS > src.MaxS)
+                {
+                    throw TooLong(src.MaxS, info.DurationS);
+                }
+
+                var decodedBytes = new FileInfo(decodedPath).Length;
+                var updated = p.WithDecodedSource(info.DurationS, decodedBytes);
+                var job = Start(owner, updated, (id, workDir, decodedPath),
+                    consumeReservation: () => ReleaseDecodeReservation(owner, ref reservedClaim, ref slotReleased, adjustClaimed: false),
+                    reservedClaim: reservedClaim);
+                handedOff = true;
+                return job;
+            }
+        }
+        finally
+        {
+            if (!slotReleased)
+            {
+                lock (_jobs)
+                {
+                    ReleaseDecodeReservation(owner, ref reservedClaim, ref slotReleased);
+                }
+            }
+
+            if (!handedOff && workDir is not null)
+            {
+                Guard(() => _o.Output.CleanWorkFolder(workDir));
+            }
+
+            _decodingTasks.TryRemove(decodeId, out _);
+            decodeDone.TrySetResult();
+        }
+    }
 
     /// <summary>
-    /// Records the job with its disk claim and starts its task. Nothing touches the disk here: the work folder and the
-    /// source copy are made by the job itself once it holds the lane, so the POST answers at once with the job queued.
+    /// Records the job with its disk claim and starts its task. WAV jobs touch nothing on disk here; non-WAV jobs already
+    /// hold their decoded WAV in the job's work folder, which RunAsync removes on every exit path.
     /// </summary>
-    private MusicJob Start((string AppId, string DeviceId) owner, Prepared p)
+    private MusicJob Start((string AppId, string DeviceId) owner, Prepared p,
+        (string Id, string WorkDir, string SourceCopy)? preallocated = null,
+        Action? consumeReservation = null, long reservedClaim = 0)
     {
         Job job;
         lock (_jobs)
         {
-            var claim = CheckCapacity(owner, p);
-            var id = (p.Stems ? "stm_" : "mus_") + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
-            job = new Job(id, p, owner.AppId, owner.DeviceId, _o.Time.GetUtcNow(), EstimateSeconds(p)) { ClaimBytes = claim };
-            Interlocked.Add(ref _claimedBytes, claim);
+            CheckStopping();
+            var claim = CheckCapacity(owner, p,
+                alreadyReservedSlots: consumeReservation is null ? 0 : 1,
+                alreadyClaimedBytes: reservedClaim);
+            consumeReservation?.Invoke();
+            var id = preallocated?.Id ?? NewJobId(p.Stems);
+            job = new Job(id, p, owner.AppId, owner.DeviceId, _o.Time.GetUtcNow(), EstimateSeconds(p))
+            {
+                ClaimBytes = claim,
+                WorkDir = preallocated?.WorkDir,
+                SourceCopy = preallocated?.SourceCopy,
+            };
+            Interlocked.Add(ref _claimedBytes, claim - reservedClaim);
             _jobs[id] = job;
         }
 
@@ -986,7 +1303,11 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         await _lifetime.CancelAsync().ConfigureAwait(false);
-        var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).ToArray();
+        Task[] running =
+        [
+            .. _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!),
+            .. _decodingTasks.Values,
+        ];
         await Task.WhenAny(Task.WhenAll(running), Task.Delay(_o.CancelWait)).ConfigureAwait(false);
         _lifetime.Dispose();
     }

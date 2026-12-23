@@ -72,12 +72,18 @@ internal static class FfmpegProcess
         {
             if (!proc.Start())
             {
-                throw new EngineException(ErrorCodes.EngineError, "ffmpeg did not start.");
+                throw new EngineException(ErrorCodes.EngineError, "ffmpeg did not start.", details: "start_failed");
             }
         }
         catch (Exception e) when (e is Win32Exception or InvalidOperationException)
         {
-            throw new EngineException(ErrorCodes.EngineError, "ffmpeg did not start: " + e.Message, e);
+            if (SmartAppControlPolicy.IsBlockedByWindows(e, null, SmartAppControlState.Unknown))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("ffmpeg", hasFallback: false), e);
+            }
+
+            throw new EngineException(ErrorCodes.EngineError, "ffmpeg did not start: " + e.Message, e, details: "start_failed");
         }
 
         try
@@ -87,7 +93,8 @@ internal static class FfmpegProcess
         catch (Exception e) when (e is Win32Exception or PlatformNotSupportedException)
         {
             Kill(proc);
-            throw new EngineException(ErrorCodes.EngineError, "Could not put ffmpeg in a job object: " + e.Message, e);
+            throw new EngineException(ErrorCodes.EngineError, "Could not put ffmpeg in a job object: " + e.Message, e,
+                details: "job_object_failed");
         }
 
         if (priority is { } p)
@@ -146,7 +153,7 @@ internal static class FfmpegProcess
             }
 
             ct.ThrowIfCancellationRequested();
-            throw new EngineException(ErrorCodes.EngineError, "ffmpeg ran too long and was stopped.");
+            throw new EngineException(ErrorCodes.EngineError, "ffmpeg ran too long and was stopped.", details: "timeout");
         }
 
         return proc.ExitCode;

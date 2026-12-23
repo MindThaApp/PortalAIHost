@@ -10,12 +10,21 @@ public sealed partial class AiHostClient
 {
     private static readonly TimeSpan ClientTimeoutGrace = TimeSpan.FromSeconds(5);
 
+    private Task<HttpResponseMessage> SendCoreAsync(HttpMethod method, string path, byte[]? body,
+        RequestOptions? ro, bool auth, bool stream, CancellationToken ct) =>
+        SendCoreAsync(method, path, body is null ? null : () =>
+        {
+            var content = new ByteArrayContent(body);
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            return content;
+        }, canRetryBody: true, ro, auth, stream, ct);
+
     /// <summary>
     /// Sends one request with the retry policy. Returns a successful response (the caller disposes it), or throws
     /// <see cref="AiHostException"/> after updating the client state.
     /// </summary>
-    private async Task<HttpResponseMessage> SendCoreAsync(HttpMethod method, string path, byte[]? body,
-        RequestOptions? ro, bool auth, bool stream, CancellationToken ct)
+    private async Task<HttpResponseMessage> SendCoreAsync(HttpMethod method, string path, Func<HttpContent>? contentFactory,
+        bool canRetryBody, RequestOptions? ro, bool auth, bool stream, CancellationToken ct)
     {
         var priority = ro?.Priority ?? _options.DefaultPriority;
         var budget = ro?.Deadline ?? TimeSpan.FromMilliseconds(priority == AiPriority.Batch
@@ -48,11 +57,9 @@ public sealed partial class AiHostClient
             }
 
             AddControlHeaders(request, ro, priority, budget - clock.Elapsed);
-            if (body is not null)
+            if (contentFactory is not null)
             {
-                var content = new ByteArrayContent(body);
-                content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-                request.Content = content;
+                request.Content = contentFactory();
             }
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -71,7 +78,7 @@ public sealed partial class AiHostClient
             catch (HttpRequestException) when (!ct.IsCancellationRequested)
             {
                 InvalidateEndpoint();
-                if (!rediscovered)
+                if (!rediscovered && (contentFactory is null || canRetryBody))
                 {
                     rediscovered = true;
                     attempt--;
@@ -92,7 +99,7 @@ public sealed partial class AiHostClient
             }
 
             var error = await ReadErrorAsync(response, ct).ConfigureAwait(false);
-            if (IsRetryable(error.Code) && attempt < MaxAttemptsFor(error.Code))
+            if ((contentFactory is null || canRetryBody) && IsRetryable(error.Code) && attempt < MaxAttemptsFor(error.Code))
             {
                 var delay = ComputeDelay(attempt, error.RetryAfter);
                 if (clock.Elapsed + delay < budget)

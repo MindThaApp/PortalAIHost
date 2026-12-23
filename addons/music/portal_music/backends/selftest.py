@@ -53,9 +53,16 @@ class SelfTest:
             return results
         stage = "generating"
         seconds = float(req["duration_s"])
+        remake_src = None
+        remake_strength = 0.5
         if op == "loop":
             bars, bpm = int(req.get("bars") or 4), float(req.get("bpm") or 120)
             seconds = bars * 4 * 60.0 / bpm
+        elif op == "remake":
+            src_rate, ch, src = wavio.read_wav(req["source"])
+            seconds = wavio.duration_s(src, src_rate, ch)
+            remake_src = (src_rate, wavio.to_stereo(src, ch))
+            remake_strength = min(0.95, 0.5 if req.get("strength") is None else float(req["strength"]))
         results = []
         roles = req["roles"]
         for i, role in enumerate(roles):
@@ -65,6 +72,15 @@ class SelfTest:
                     time.sleep(0.2)
                 job.progress(stage, (s + 1) / steps, i)
             samples = _tone(seconds, int(req.get("seed") or 0), i)
+            if op == "remake" and remake_src is not None:
+                src_rate, src_stereo = remake_src
+                src_frames = len(src_stereo) // 2
+                frames = len(samples) // 2
+                if src_frames > 0:
+                    for f in range(frames):
+                        sf = min(src_frames - 1, int(f * src_rate / RATE))
+                        samples[f * 2] = remake_strength * src_stereo[sf * 2] + (1.0 - remake_strength) * samples[f * 2]
+                        samples[f * 2 + 1] = remake_strength * src_stereo[sf * 2 + 1] + (1.0 - remake_strength) * samples[f * 2 + 1]
             if op == "extend":
                 rate, ch, src = wavio.read_wav(req["source"])
                 src = wavio.to_stereo(src, ch)

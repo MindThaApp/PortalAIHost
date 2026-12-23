@@ -177,6 +177,14 @@ public sealed class FfmpegRunner : IMediaTools
         await RunToFileAsync(FfmpegArgs.EncodeAudio(wavPath, outputPath, format), outputPath, 0, null, _o.ConvertTimeout, ct).ConfigureAwait(false);
     }
 
+    public async Task DecodeAudioToWavAsync(string inputPath, string outputWavPath, double? maxSeconds, CancellationToken ct)
+    {
+        RequireAvailable();
+        RequireNew(outputWavPath);
+        await RunToFileAsync(FfmpegArgs.DecodeAudioToWav(inputPath, outputWavPath, maxSeconds), outputWavPath, 0, null,
+            _o.ConvertTimeout, ct).ConfigureAwait(false);
+    }
+
     private Task<IReadOnlyList<string>>? _audioFormats;
 
     public async Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct)
@@ -322,6 +330,12 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
+            if (SmartAppControlPolicy.IsBlockedByPolicyExitCode(code))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("ffmpeg", hasFallback: false));
+            }
+
             throw FfmpegFailure.ToException(tail, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
         }
     }
@@ -358,6 +372,12 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0 || !info.Exists || info.Length == 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
+            if (code != 0 && SmartAppControlPolicy.IsBlockedByPolicyExitCode(code))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("ffmpeg", hasFallback: false));
+            }
+
             throw FfmpegFailure.ToException(tail, code == 0
                 ? "ffmpeg wrote no output."
                 : $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");

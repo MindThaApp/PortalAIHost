@@ -350,6 +350,25 @@ public sealed class FfmpegIntegrationTests : IDisposable
     }
 
     [Fact]
+    public async Task DecodesNonWavAudioToFloatWav()
+    {
+        if (_ffmpeg is null)
+        {
+            return;
+        }
+
+        var ct = TestContext.Current.CancellationToken;
+        var mp3 = await Make("song.mp3", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-c:a", "libmp3lame");
+        var outWav = Path.Combine(_dir, "decoded.wav");
+        await Runner().DecodeAudioToWavAsync(mp3, outWav, 2.0, ct);
+        var info = Portal.AiHost.Core.Music.MusicAudio.ReadWavInfo(outWav);
+        Assert.NotNull(info);
+        Assert.Equal((Portal.AiHost.Core.Music.WavInfo.Float, 2, 44100, 32),
+            (info!.Value.Format, info.Value.Channels, info.Value.SampleRate, info.Value.BitsPerSample));
+        Assert.InRange(info.Value.DurationS, 1.9, 2.1);
+    }
+
+    [Fact]
     public async Task ATimeoutKillsTheProcessAndSaysSo()
     {
         if (_ffmpeg is null)
@@ -426,5 +445,48 @@ public sealed class FfmpegAudioArgsTests
         Assert.Equal(["flac", "mp3"], FfmpegArgs.ParseAudioFormats(text));
         Assert.Equal(["flac"], FfmpegArgs.ParseAudioFormats(" A....D flac   FLAC\n"));
         Assert.Empty(FfmpegArgs.ParseAudioFormats(" A....D aac    AAC\n"));
+    }
+
+    [Fact]
+    public void DecodeAudioToWav_arguments_write_stereo_float_wav_without_overwrite_or_metadata()
+    {
+        var src = Path.Combine(Path.GetTempPath(), "song.mp3");
+        var dst = Path.Combine(Path.GetTempPath(), "source.wav");
+        var args = FfmpegArgs.DecodeAudioToWav(src, dst, 241.0);
+        Assert.Contains("-n", args);
+        Assert.DoesNotContain("-y", args);
+        Assert.Equal("-1", args[args.ToList().IndexOf("-map_metadata") + 1]);
+        Assert.Equal("44100", args[args.ToList().IndexOf("-ar") + 1]);
+        Assert.Equal("2", args[args.ToList().IndexOf("-ac") + 1]);
+        Assert.Equal("pcm_f32le", args[args.ToList().IndexOf("-c:a") + 1]);
+        Assert.Equal("241", args[args.ToList().IndexOf("-t") + 1]);
+        Assert.Equal(dst, args[^1]);
+    }
+
+    [Fact]
+    public async Task DecodeAudioToWavAsync_tags_start_failure_details()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "portalaihost-ffmpeg-start-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var exe = Path.Combine(dir, "ffmpeg.exe");
+        var probe = Path.Combine(dir, "ffprobe.exe");
+        try
+        {
+            await File.WriteAllTextAsync(exe, "not an exe");
+            await File.WriteAllTextAsync(probe, "not an exe");
+            var runner = new FfmpegRunner(new FfmpegRunnerOptions { ExePath = exe, ProbePath = probe });
+            var ex = await Assert.ThrowsAsync<EngineException>(() =>
+                runner.DecodeAudioToWavAsync(Path.Combine(dir, "in.mp3"), Path.Combine(dir, "out.wav"), 10,
+                    TestContext.Current.CancellationToken));
+            Assert.Equal(ErrorCodes.EngineError, ex.ErrorCode);
+            Assert.Equal("start_failed", ex.Details);
+        }
+        finally
+        {
+            if (Directory.Exists(dir))
+            {
+                Directory.Delete(dir, recursive: true);
+            }
+        }
     }
 }
