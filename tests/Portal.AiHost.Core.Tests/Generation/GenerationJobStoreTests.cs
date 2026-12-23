@@ -123,11 +123,66 @@ public sealed class GenerationJobStoreTests : IDisposable
         Assert.True(Store().Put(job));
 
         var store = Store();
-        var found = store.FindByClientRef("com.test.app", "local", "ref-0123456789abc")!;
-        Assert.Equal(("gen_1", "HASH", "r1"), (found.Id, found.ClientRefHash, (string?)found.Cloud!["remote_id"]));
-        Assert.Null(store.FindByClientRef("com.test.other", "local", "ref-0123456789abc"));
-        Assert.Null(store.FindByClientRef("com.test.app", "dev_2", "ref-0123456789abc"));
-        Assert.Null(store.FindByClientRef("com.test.app", "local", "REF-0123456789ABC"));
+        var found = store.FindClientRef("com.test.app", "local", "ref-0123456789abc")!;
+        Assert.Equal(("gen_1", "HASH"), (found.JobId, found.Hash));
+        Assert.Equal("r1", (string?)store.Get("gen_1")!.Cloud!["remote_id"]);
+        Assert.Null(store.FindClientRef("com.test.other", "local", "ref-0123456789abc"));
+        Assert.Null(store.FindClientRef("com.test.app", "dev_2", "ref-0123456789abc"));
+        Assert.Null(store.FindClientRef("com.test.app", "local", "REF-0123456789ABC"));
+    }
+
+    private StoredJob Named(string id, string state)
+    {
+        var job = Job(id, state);
+        (job.ClientRef, job.ClientRefHash) = ("ref-0123456789-" + id, "HASH");
+        return job;
+    }
+
+    [Fact]
+    public void ARefIsKnownForThirtyDaysAlsoWhenItsJobIsGone()
+    {
+        Store().Put(Named("gen_1", GenerationJobStates.Succeeded));
+        _time.Advance(TimeSpan.FromDays(29));
+        var store = Store();
+        store.Put(Job("gen_other", GenerationJobStates.Succeeded));
+        Assert.Null(store.Get("gen_1"));
+        Assert.Equal("gen_1", Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1")!.JobId);
+
+        _time.Advance(TimeSpan.FromDays(2));
+        store.Put(Job("gen_last", GenerationJobStates.Succeeded));
+        Assert.Null(Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+    }
+
+    [Fact]
+    public void AFullListTakesNoNewRefAndForgetsNone()
+    {
+        var store = new GenerationJobStore(StorePath) { Time = _time, MaxRefsPerApp = 1 };
+        Assert.True(store.HasRoomForClientRef("com.test.app", "local"));
+        store.Put(Named("gen_1", GenerationJobStates.Succeeded));
+        Assert.False(store.HasRoomForClientRef("com.test.app", "local"));
+        Assert.True(store.HasRoomForClientRef("com.test.other", "local"));
+        Assert.NotNull(store.FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+    }
+
+    [Fact]
+    public void AJobWithAnUnknownEndStaysUntilItIsSettled()
+    {
+        var store = Store(maxRecords: 1);
+        var job = Named("gen_1", GenerationJobStates.Failed);
+        job.ErrorCode = ErrorCodes.CloudJobUnknown;
+        store.Put(job);
+        _time.Advance(TimeSpan.FromDays(60));
+        store.Put(Job("gen_2", GenerationJobStates.Succeeded));
+        Assert.NotNull(Store().Load().SingleOrDefault(j => j.Id == "gen_1"));
+        Assert.NotNull(store.FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+
+        job.Settled = true;
+        job.UpdatedAt = _time.GetUtcNow();
+        store.Put(job);
+        _time.Advance(TimeSpan.FromDays(2));
+        store.Put(Job("gen_3", GenerationJobStates.Succeeded));
+        Assert.Null(store.Get("gen_1"));
+        Assert.NotNull(Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
     }
 
     [Fact]

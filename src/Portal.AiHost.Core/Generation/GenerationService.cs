@@ -181,6 +181,10 @@ public sealed partial class GenerationService : IAsyncDisposable
 
         _ = RefreshAvailabilityAsync();
         RestoreJobs();
+        if (_o.Cloud is { } cloud)
+        {
+            cloud.UnresolvedJobsChecked += OnCloudJobsChecked;
+        }
     }
 
     private void OnA1111Changed(object? sender, EventArgs e) => _ = RefreshAvailabilityAsync();
@@ -220,6 +224,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             InpaintFill = false,
             ClientRef = _o.JobStore is not null,
             ClientRefHours = _o.JobStore is { } store ? (int)store.Retention.TotalHours : null,
+            ClientRefDays = _o.JobStore is { } refs ? (int)refs.RefRetention.TotalDays : null,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
             Detail = new GenerationDetail { Image = Detail(image), Video = Detail(video) },
@@ -2064,6 +2069,11 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         Pause.Changed -= OnMediaPauseChanged;
+        if (_o.Cloud is { } cloud)
+        {
+            cloud.UnresolvedJobsChecked -= OnCloudJobsChecked;
+        }
+
         if (_o.A1111 is not null)
         {
             _o.A1111.Changed -= OnA1111Changed;

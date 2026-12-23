@@ -52,6 +52,9 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
 
     private string? _failNext;
 
+    /// <summary>Tests: called before each status answer; it may throw like a broken connection.</summary>
+    internal Action? BeforeStatus { get; set; }
+
     public int Submitted => Volatile.Read(ref _next);
 
     public Task<string> SubmitAsync(CloudRenderRequest request, CancellationToken ct)
@@ -71,6 +74,7 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
 
     public async Task<CloudRenderStatus> GetStatusAsync(string remoteId, CancellationToken ct)
     {
+        BeforeStatus?.Invoke();
         if (!_jobs.TryGetValue(remoteId, out var job))
         {
             throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider does not know that job.");

@@ -42,13 +42,19 @@ public sealed class StoredJob
     /// </summary>
     public JsonObject? Cloud { get; set; }
 
+    /// <summary>The user or the owner has dealt with a cloud job whose end is not known. Until then its record is kept.</summary>
+    public bool Settled { get; set; }
+
     internal StoredJob Clone() => new()
     {
         Id = Id, Kind = Kind, AppId = AppId, DeviceId = DeviceId, State = State, CreatedAt = CreatedAt, UpdatedAt = UpdatedAt,
         ErrorCode = ErrorCode, Snapshot = Snapshot?.DeepClone() as JsonObject, ResultPath = ResultPath, Rerun = Rerun?.DeepClone(),
-        ClientRef = ClientRef, ClientRefHash = ClientRefHash, Cloud = Cloud?.DeepClone() as JsonObject,
+        ClientRef = ClientRef, ClientRefHash = ClientRefHash, Cloud = Cloud?.DeepClone() as JsonObject, Settled = Settled,
     };
 }
+
+/// <summary>A <c>client_ref</c> that was used: kept longer than the job itself, so a late repeat is refused and not started.</summary>
+public sealed record UsedClientRef(string Ref, string AppId, string DeviceId, string JobId, string Hash, DateTimeOffset At);
 
 /// <summary>
 /// The Host's record of image, video and image upscale jobs, so they outlive a restart (docs/api-v1.md, "Jobs across a
@@ -69,7 +75,9 @@ public sealed class GenerationJobStore
 
     private readonly Lock _lock = new();
     private readonly Dictionary<string, StoredJob> _records = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string AppId, string DeviceId, string Ref), UsedClientRef> _refs = [];
     private bool _loaded;
+    private bool _triedToLoad;
     private bool _writeFailureLogged;
 
     public GenerationJobStore(string path)
@@ -82,6 +90,13 @@ public sealed class GenerationJobStore
 
     /// <summary>How long a finished job stays readable after it ended.</summary>
     public TimeSpan Retention { get; init; } = TimeSpan.FromHours(24);
+
+    /// <summary>How long a used <c>client_ref</c> is known after its job last changed.</summary>
+    public TimeSpan RefRetention { get; init; } = TimeSpan.FromDays(30);
+
+    /// <summary>Most used refs of one app on one device, and of all together. When full, a new one is refused: none is forgotten early.</summary>
+    public int MaxRefsPerApp { get; init; } = 2000;
+    public int MaxRefs { get; init; } = 20_000;
 
     /// <summary>Most records kept; the oldest finished ones go first.</summary>
     public int MaxRecords { get; init; } = 1000;
@@ -127,6 +142,8 @@ public sealed class GenerationJobStore
     private bool LoadLocked()
     {
         byte[] bytes;
+        var attempts = _triedToLoad ? 1 : 5; // at the start a scanner may hold the file for a moment
+        _triedToLoad = true;
         try
         {
             if (!File.Exists(Path))
@@ -135,12 +152,12 @@ public sealed class GenerationJobStore
             }
 
             var length = new FileInfo(Path).Length;
-            if (length > (long)MaxFileBytes * 2)
+            if (length > ((long)MaxFileBytes * 2) + (MaxRefs * 1024L))
             {
                 return SetAside("too large");
             }
 
-            bytes = File.ReadAllBytes(Path);
+            bytes = ReadFile(attempts);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -165,13 +182,31 @@ public sealed class GenerationJobStore
                 }
             }
 
+            var refs = (root["refs"] as JsonArray ?? new JsonArray()).Select(n => RefFromNode(n as JsonObject)).OfType<UsedClientRef>().ToList();
+
             // What was kept in memory while the file could not be read is newer.
             read.ForEach(job => _records.TryAdd(job.Id, job));
+            refs.ForEach(used => _refs.TryAdd((used.AppId, used.DeviceId, used.Ref), used));
             return true;
         }
         catch (Exception e) when (e is JsonException or FormatException or InvalidOperationException or InvalidCastException or ArgumentException)
         {
             return SetAside("not readable");
+        }
+    }
+
+    private byte[] ReadFile(int attempts)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                return File.ReadAllBytes(Path);
+            }
+            catch (IOException) when (attempt < attempts)
+            {
+                Thread.Sleep(50 * attempt);
+            }
         }
     }
 
@@ -202,14 +237,24 @@ public sealed class GenerationJobStore
         }
     }
 
-    /// <summary>A copy of the job this app and device made with this ref, or null.</summary>
-    public StoredJob? FindByClientRef(string appId, string deviceId, string clientRef)
+    /// <summary>What this app and device used the ref for, or null. Its job may be gone already.</summary>
+    public UsedClientRef? FindClientRef(string appId, string deviceId, string clientRef)
     {
         lock (_lock)
         {
             EnsureLoadedLocked();
-            return _records.Values.FirstOrDefault(r => r.ClientRef is not null && string.Equals(r.ClientRef, clientRef, StringComparison.Ordinal) &&
-                r.AppId == appId && r.DeviceId == deviceId)?.Clone();
+            return _refs.GetValueOrDefault((appId, deviceId, clientRef));
+        }
+    }
+
+    /// <summary>False when no further ref of this app and device can be remembered.</summary>
+    public bool HasRoomForClientRef(string appId, string deviceId)
+    {
+        lock (_lock)
+        {
+            EnsureLoadedLocked();
+            Prune();
+            return _refs.Count < MaxRefs && _refs.Keys.Count(k => k.AppId == appId && k.DeviceId == deviceId) < MaxRefsPerApp;
         }
     }
 
@@ -219,6 +264,10 @@ public sealed class GenerationJobStore
         lock (_lock)
         {
             _records.Remove(id);
+            foreach (var key in _refs.Where(e => e.Value.JobId == id).Select(e => e.Key).ToList())
+            {
+                _refs.Remove(key);
+            }
         }
     }
 
@@ -243,6 +292,11 @@ public sealed class GenerationJobStore
             }
 
             _records[copy.Id] = copy;
+            if (copy is { ClientRef: { } used, ClientRefHash: { } hash })
+            {
+                _refs[(copy.AppId, copy.DeviceId, used)] = new UsedClientRef(used, copy.AppId, copy.DeviceId, copy.Id, hash, Time.GetUtcNow());
+            }
+
             return SaveLocked();
         }
     }
@@ -276,8 +330,10 @@ public sealed class GenerationJobStore
         }
 
         Prune();
+        var refs = RefNodes();
+        var limit = MaxFileBytes + (refs is null ? 0 : Encoding.UTF8.GetByteCount(refs.ToJsonString())); // refs never push a job out
         var bytes = Serialize();
-        while (bytes.Length > MaxFileBytes && DropOne())
+        while (bytes.Length > limit && DropOne())
         {
             bytes = Serialize();
         }
@@ -327,15 +383,20 @@ public sealed class GenerationJobStore
     private void Prune()
     {
         var now = Time.GetUtcNow();
-        foreach (var r in _records.Values.Where(r => IsFinal(r) && now - r.UpdatedAt > Retention).ToList())
+        foreach (var r in _records.Values.Where(r => MayGo(r) && now - r.UpdatedAt > Retention).ToList())
         {
             _records.Remove(r.Id);
+        }
+
+        foreach (var (key, used) in _refs.Where(e => now - e.Value.At > RefRetention && !_records.ContainsKey(e.Value.JobId)).ToList())
+        {
+            _refs.Remove(key);
         }
 
         var over = _records.Count - MaxRecords;
         if (over > 0)
         {
-            foreach (var r in _records.Values.Where(IsFinal).OrderBy(Worth).ThenBy(r => r.UpdatedAt).Take(over).ToList())
+            foreach (var r in _records.Values.Where(MayGo).OrderBy(Worth).ThenBy(r => r.UpdatedAt).Take(over).ToList())
             {
                 _records.Remove(r.Id);
             }
@@ -345,7 +406,7 @@ public sealed class GenerationJobStore
     // Over the size cap: the oldest finished record goes; with none left, the largest re-run request is dropped.
     private bool DropOne()
     {
-        if (_records.Values.Where(IsFinal).OrderBy(Worth).ThenBy(r => r.UpdatedAt).FirstOrDefault() is { } oldest)
+        if (_records.Values.Where(MayGo).OrderBy(Worth).ThenBy(r => r.UpdatedAt).FirstOrDefault() is { } oldest)
         {
             _records.Remove(oldest.Id);
             return true;
@@ -362,6 +423,9 @@ public sealed class GenerationJobStore
 
     private static bool IsFinal(StoredJob r) => Contracts.GenerationJobStates.IsFinal(r.State);
 
+    // A paid job whose end nobody knows stays until somebody has dealt with it.
+    private static bool MayGo(StoredJob r) => IsFinal(r) && (r.Settled || r.ErrorCode != Contracts.ErrorCodes.CloudJobUnknown);
+
     private byte[] Serialize()
     {
         var jobs = new JsonArray();
@@ -371,8 +435,29 @@ public sealed class GenerationJobStore
         }
 
         var root = new JsonObject { ["version"] = FormatVersion, ["jobs"] = jobs };
+        if (RefNodes() is { } refs)
+        {
+            root["refs"] = refs;
+        }
+
         return Encoding.UTF8.GetBytes(root.ToJsonString());
     }
+
+    private JsonArray? RefNodes() => _refs.Count == 0 ? null : new JsonArray([.. _refs.Values.Select(u => (JsonNode)new JsonObject
+    {
+        ["ref"] = u.Ref,
+        ["app_id"] = u.AppId,
+        ["device_id"] = u.DeviceId,
+        ["job_id"] = u.JobId,
+        ["hash"] = u.Hash,
+        ["at"] = u.At.ToString("O", CultureInfo.InvariantCulture),
+    })]);
+
+    private static UsedClientRef? RefFromNode(JsonObject? o) =>
+        o is not null && (string?)o["ref"] is { } used && (string?)o["app_id"] is { } appId && (string?)o["device_id"] is { } deviceId && (string?)o["job_id"] is { } jobId &&
+        (string?)o["hash"] is { } hash && (string?)o["at"] is { } at
+            ? new UsedClientRef(used, appId, deviceId, jobId, hash, DateTimeOffset.Parse(at, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind))
+            : null;
 
     private static JsonObject ToNode(StoredJob r)
     {
@@ -393,6 +478,7 @@ public sealed class GenerationJobStore
             ["client_ref"] = r.ClientRef,
             ["client_ref_hash"] = r.ClientRefHash,
             ["cloud"] = r.Cloud?.DeepClone(),
+            ["settled"] = r.Settled ? true : null,
         };
     }
 
@@ -422,6 +508,7 @@ public sealed class GenerationJobStore
             ClientRef = (string?)o["client_ref"],
             ClientRefHash = (string?)o["client_ref_hash"],
             Cloud = o["cloud"]?.DeepClone() as JsonObject,
+            Settled = (bool?)o["settled"] == true,
         };
     }
 }

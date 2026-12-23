@@ -433,7 +433,7 @@ public class RoundTripTests
             "audio_too_long", "insufficient_storage",
             "remote_route_refused", "token_expired", "tool_access_off", "tool_scope_denied", "capability_not_allowed", "tool_limit_reached",
             "backend_unavailable", "feature_not_supported", "external_models_not_allowed", "interrupted_by_restart", "cloud_cap_reached", "cloud_routing_blocked", "confirmation_required_in_host", "price_changed", "job_not_awaiting_confirmation",
-            "client_ref_conflict", "job_not_saved", "cloud_job_unknown",
+            "client_ref_conflict", "client_ref_expired", "job_not_saved", "cloud_job_unknown",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());
         Assert.Equal(400, ErrorCatalog.Get(ErrorCodes.InvalidRequest).HttpStatus);

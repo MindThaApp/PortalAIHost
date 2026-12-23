@@ -448,6 +448,9 @@ public sealed class GenerationAvailability
     /// <summary>With <see cref="ClientRef"/>: for how many hours after a job ended its ref still returns it.</summary>
     public int? ClientRefHours { get; init; }
 
+    /// <summary>With <see cref="ClientRef"/>: for how many days a used ref is known. After <see cref="ClientRefHours"/> it is refused, never started again.</summary>
+    public int? ClientRefDays { get; init; }
+
     /// <summary>True when GET /host/media/encoders and the <c>encode</c> object are available (ffmpeg is installed).</summary>
     public bool MediaEncoders { get; init; }
 

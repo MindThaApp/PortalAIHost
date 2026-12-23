@@ -157,9 +157,11 @@ public sealed class CloudCostLimitTests
             rig.Handler.Statuses.Enqueue(state);
         }
 
-        await rig.Service.RunAsync(Input(), Ignore, CancellationToken.None);
+        rig.Handler.ExecutionMsPerStatus = 1; // the provider's figure for the second try: next to nothing
+        var looks = 0;
+        await rig.Service.RunAsync(Input(), _ => { if (++looks == 1) { rig.Time.SleepInNextWait(TimeSpan.FromSeconds(100)); } }, CancellationToken.None);
 
-        Assert.True(rig.Spend.SpentToday() > 0.037, "the provider's last figure (2 s) leaves out the first try");
+        Assert.InRange(rig.Spend.SpentToday(), 0.10, 0.15); // the 100 s of the first try, not the 0.035 of the last figure
     }
 
     [Fact]

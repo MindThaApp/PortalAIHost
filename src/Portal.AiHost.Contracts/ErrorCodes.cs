@@ -119,6 +119,9 @@ public static class ErrorCodes
     /// <summary>The <c>client_ref</c> already belongs to a job of this app and device with different content. Nothing was started.</summary>
     public const string ClientRefConflict = "client_ref_conflict";
 
+    /// <summary>The <c>client_ref</c> was used for a job whose details are gone or whose unknown end was settled. Nothing was started.</summary>
+    public const string ClientRefExpired = "client_ref_expired";
+
     /// <summary>A job with a <c>client_ref</c> could not be saved on this PC, so it was not started. Send it again with the same ref.</summary>
     public const string JobNotSaved = "job_not_saved";
 
@@ -212,6 +215,7 @@ public static class ErrorCatalog
         [ErrorCodes.PriceChanged] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.JobNotAwaitingConfirmation] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.ClientRefConflict] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.ClientRefExpired] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.JobNotSaved] = new(503, ErrorTypes.Unavailable, true),
         [ErrorCodes.CloudJobUnknown] = new(500, ErrorTypes.Server, false),
     };

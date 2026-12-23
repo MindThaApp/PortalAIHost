@@ -79,9 +79,9 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         {
             var job = item.Kind switch
             {
-                OvernightJobKinds.ImageRender => await generation.CreateAsync(ModelKinds.Image, owner, Required(payload.Generation), ct)
+                OvernightJobKinds.ImageRender => await generation.CreateAsync(ModelKinds.Image, owner, WithoutRef(Required(payload.Generation)), ct)
                     .ConfigureAwait(false),
-                OvernightJobKinds.VideoRender => await generation.CreateAsync(ModelKinds.Video, owner, Required(payload.Generation), ct)
+                OvernightJobKinds.VideoRender => await generation.CreateAsync(ModelKinds.Video, owner, WithoutRef(Required(payload.Generation)), ct)
                     .ConfigureAwait(false),
                 OvernightJobKinds.ImageUpscale => generation.CreateUpscale(owner, Required(payload.Upscale)),
                 _ => await generation.CreateVideoUpscaleAsync(owner, Required(payload.VideoUpscale), ct).ConfigureAwait(false),
@@ -189,6 +189,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         {
             // Already gone or the host is stopping (which ends every job anyway).
         }
+    }
+
+    // The queue has its own way to find a job again. A ref would give a run that starts over its old, cancelled job back.
+    private static GenerationJobRequest WithoutRef(GenerationJobRequest request)
+    {
+        request.ClientRef = null;
+        return request;
     }
 
     private static T Required<T>(T? value) where T : class =>

@@ -61,10 +61,7 @@ public sealed partial class GenerationService
             }
             else if (r.Cloud is not null)
             {
-                // It was at the provider, or on its way: never sent again. The provider is asked how it ended.
-                r.Snapshot ??= new JsonObject { ["id"] = r.Id };
-                r.Snapshot["state"] = r.State = GenerationJobStates.Running;
-                r.Snapshot["reason"] = CloudFailureReasons.UnknownAtProvider;
+                MarkLost(r);
                 lost.Add(r);
             }
             else
@@ -89,11 +86,7 @@ public sealed partial class GenerationService
             RestoreCompletion = Task.Run(() => RequeueAsync(requeue));
         }
 
-        if (lost.Count > 0)
-        {
-            var stop = _lifetime.Token;
-            LookUpCompletion = Task.WhenAll(lost.Select(r => Task.Run(() => LookUpLostAsync(r, stop))));
-        }
+        lost.ForEach(StartLookUp);
     }
 
     private static void MarkInterrupted(StoredJob r, DateTimeOffset now)
@@ -287,6 +280,15 @@ public sealed partial class GenerationService
     /// <summary>Cancel of a job from before the restart: a queued one (not yet queued again) is cancelled; others are shown as they are.</summary>
     private GenerationJob CancelRestored(StoredJob r)
     {
+        if (r.Cloud is not null && !GenerationJobStates.IsFinal(r.State))
+        {
+            _lostToCancel[r.Id] = 0; // the look-up that runs passes it on to the provider
+        }
+        else if (r.ErrorCode == ErrorCodes.CloudJobUnknown && !r.Settled)
+        {
+            r = Settle(r);
+        }
+
         if (r.State == GenerationJobStates.Queued)
         {
             var now = _o.Time.GetUtcNow();

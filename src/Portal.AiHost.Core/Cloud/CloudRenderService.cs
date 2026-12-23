@@ -792,7 +792,14 @@ public sealed class CloudRenderService
     /// <summary>"Save again" after a failed write of the spend record.</summary>
     public bool RetryLedgerSave() => _spend.RetrySave();
 
-    public void AcknowledgeCancelFailures(IReadOnlyCollection<string> checkedIds) => _spend.ClearUnresolvedCancels(checkedIds);
+    public void AcknowledgeCancelFailures(IReadOnlyCollection<string> checkedIds)
+    {
+        _spend.ClearUnresolvedCancels(checkedIds);
+        UnresolvedJobsChecked?.Invoke(checkedIds);
+    }
+
+    /// <summary>The owner has checked these job ids at the provider.</summary>
+    public event Action<IReadOnlyCollection<string>>? UnresolvedJobsChecked;
 
     /// <summary>The job ids the owner is asked to check at the provider (what the card shows and what an acknowledgement may clear).</summary>
     public IReadOnlyList<string> UnresolvedCancelIds() => _spend.UnresolvedCancels();

@@ -157,6 +157,7 @@ public sealed class ClientRefTests : IAsyncLifetime
         var on = _service.Availability();
         Assert.True(on.ClientRef);
         Assert.Equal(24, on.ClientRefHours);
+        Assert.Equal(30, on.ClientRefDays);
 
         var without = Start(null);
         Assert.False(without.Availability().ClientRef);
@@ -334,6 +335,111 @@ public sealed class ClientRefTests : IAsyncLifetime
         await third.LookUpCompletion;
         Assert.Equal(ErrorCodes.CloudJobUnknown, third.Get(ModelKinds.Video, Owner, record.Id).Error!.Code);
         Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    private async Task<ApiException> RefusedAsync(GenerationService service, string prompt) =>
+        await Assert.ThrowsAsync<ApiException>(() => service.CreateAsync(ModelKinds.Video, Owner, Request(prompt), default));
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_settled_unknown_job_keeps_its_ref_refused(bool byOwner)
+    {
+        const string prompt = "x [cloud-fail:failed]";
+        var record = await SentThenCrashedAsync(prompt);
+        record.Cloud!["remote_id"] = "fake-999";
+        var second = Restart(record, "settled");
+        await second.LookUpCompletion;
+
+        _cloud.AcknowledgeCancelFailures(["another-job"]); // not this one
+        Assert.Equal(record.Id, (await second.CreateAsync(ModelKinds.Video, Owner, Request(prompt), default)).Id);
+
+        if (byOwner)
+        {
+            _cloud.AcknowledgeCancelFailures(["fake-999"]);
+        }
+        else
+        {
+            await second.CancelAsync(ModelKinds.Video, Owner, record.Id);
+        }
+
+        var refused = await RefusedAsync(second, prompt);
+        Assert.Equal(ErrorCodes.ClientRefExpired, refused.Code);
+        Assert.Equal(record.Id, refused.Details!["job_id"].GetString());
+
+        var third = Start(new GenerationJobStore(StorePath("settled")));
+        Assert.Equal(ErrorCodes.ClientRefExpired, (await RefusedAsync(third, prompt)).Code);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_ref_whose_job_details_are_gone_is_refused()
+    {
+        var first = new GenerationJobStore(StorePath("gone")) { Retention = TimeSpan.Zero };
+        var record = await SentThenCrashedAsync("x [cloud-fail:failed]");
+        record.State = GenerationJobStates.Failed;
+        record.UpdatedAt = DateTimeOffset.UtcNow.AddHours(-1);
+        first.Put(record);
+        Assert.Null(first.Get(record.Id));
+
+        var second = Start(new GenerationJobStore(StorePath("gone")));
+        Assert.Equal(ErrorCodes.ClientRefExpired, (await RefusedAsync(second, "x [cloud-fail:failed]")).Code);
+        Assert.Equal(ErrorCodes.ClientRefConflict, (await RefusedAsync(second, "another clip")).Code);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_broken_connection_during_the_look_up_is_tried_again()
+    {
+        var record = await SentThenCrashedAsync("x [cloud-fail:failed]");
+        var looks = 0;
+        _cloud.Fake.BeforeStatus = () =>
+        {
+            if (++looks <= 3)
+            {
+                throw new IOException("connection reset");
+            }
+        };
+        var second = Restart(record, "broken");
+        await second.LookUpCompletion;
+        Assert.Equal(CloudFailureReasons.ProviderFailed, second.Get(ModelKinds.Video, Owner, record.Id).Reason);
+        Assert.Equal(4, looks);
+    }
+
+    [Fact]
+    public async Task A_store_that_was_locked_at_the_start_still_leads_to_a_look_up()
+    {
+        const string prompt = "x [cloud-fail:failed]";
+        var record = await SentThenCrashedAsync(prompt);
+        Assert.True(new GenerationJobStore(StorePath("locked")).Put(record));
+        GenerationService second;
+        using (new FileStream(StorePath("locked"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            second = Start(new GenerationJobStore(StorePath("locked")));
+        }
+
+        var (job, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request(prompt), default);
+        Assert.True(existing);
+        Assert.Equal(record.Id, job.Id);
+        await second.LookUpCompletion;
+        Assert.Equal(CloudFailureReasons.ProviderFailed, second.Get(ModelKinds.Video, Owner, record.Id).Reason);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task Deleting_a_lost_job_that_still_runs_cancels_it_at_the_provider()
+    {
+        var made = await _service.CreateAsync(ModelKinds.Video, Owner, Request("x [cloud-slow]"), default);
+        await ConfirmAsync(made.Id);
+        await WaitAsync(_service, made.Id, _ => (string?)_store.Get(made.Id)!.Cloud?["remote_id"] is not null);
+        var second = Restart(_store.Get(made.Id)!, "cancel");
+        Assert.Equal(CloudFailureReasons.UnknownAtProvider, second.Get(ModelKinds.Video, Owner, made.Id).Reason);
+
+        await second.CancelAsync(ModelKinds.Video, Owner, made.Id);
+        await second.LookUpCompletion;
+        var job = second.Get(ModelKinds.Video, Owner, made.Id);
+        Assert.Equal(GenerationJobStates.Cancelled, job.State);
+        Assert.Null(job.Error);
     }
 
     [Fact]
