@@ -146,6 +146,7 @@ public sealed partial class MusicService
                 Count = t.Count,
                 SourcePath = job.SourceCopy,
                 Bars = t.Bars,
+                Strength = t.Strength,
                 Stems = t.Stems,
                 Roles = t.Roles,
             };

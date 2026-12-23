@@ -12,14 +12,15 @@ public static class MusicJobKinds
     public const string Generate = "generate";
     public const string Extend = "extend";
     public const string Loop = "loop";
+    public const string Remake = "remake";
 
     /// <summary>The worker operation of a stems job (never a request kind).</summary>
     public const string Separate = "separate";
 
-    public static bool IsKnown(string? kind) => kind is Generate or Extend or Loop;
+    public static bool IsKnown(string? kind) => kind is Generate or Extend or Loop or Remake;
 }
 
-/// <summary>What a music model does: <c>music</c> (generate, extend, loop) or <c>stems</c> (separation).</summary>
+/// <summary>What a music model does: <c>music</c> (generate, extend, loop, remake) or <c>stems</c> (separation).</summary>
 public static class MusicModelKinds
 {
     public const string Music = "music";
@@ -82,6 +83,9 @@ public static class MusicLimits
     public const double MinExtendS = 5;
     public const double MaxExtendS = 240;
     public const double DefaultExtendS = 30;
+    public const double MinRemakeStrength = 0;
+    public const double MaxRemakeStrength = 1;
+    public const double DefaultRemakeStrength = 0.5;
 
     /// <summary>Longest source of an extend job (and of a loop's source), in seconds.</summary>
     public const double MaxExtendSourceS = 600;
@@ -127,6 +131,10 @@ public sealed class MusicJobRequest
     public MusicSource? Source { get; set; }
     public double? ExtendS { get; set; }
     public int? Bars { get; set; }
+
+    /// <summary>Remake only (0 to 1, default 0.5): how closely the remake follows the source song.</summary>
+    public double? Strength { get; set; }
+
     public string? Format { get; set; }
     public string? Model { get; set; }
 }
@@ -254,7 +262,7 @@ public sealed class MusicModelInfo
 
     public double MaxDurationS { get; set; }
 
-    /// <summary>music: generate, extend, loop, vocals, lyrics; stems: vocals, drums, bass, other, piano, guitar (open set).</summary>
+    /// <summary>music: generate, extend, loop, remake, vocals, lyrics; stems: vocals, drums, bass, other, piano, guitar (open set).</summary>
     public Dictionary<string, bool> Supports { get; set; } = [];
 
     /// <summary>GET /host/music/models only.</summary>

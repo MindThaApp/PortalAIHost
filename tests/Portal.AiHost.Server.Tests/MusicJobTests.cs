@@ -841,4 +841,100 @@ public sealed class MusicJobTests : IAsyncLifetime
         var p = await Assert.ThrowsAsync<ApiException>(() => paused.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
         Assert.Equal(ErrorCodes.AppPaused, p.Code);
     }
+
+    [Fact]
+    public async Task Remake_reads_source_copy_passes_strength_and_writes_unique_outputs()
+    {
+        var upload = await UploadAsync(FakeMusicWorker.Wav(3));
+        var uploadFile = Directory.EnumerateFiles(Path.Combine(_host.RootPath, "uploads"), "upl_*.wav").Single();
+        var before = SHA256.HashData(await File.ReadAllBytesAsync(uploadFile));
+
+        var (estStatus, est, _) = await SendAsync(HttpMethod.Post, Routes.MusicEstimate,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "80s synth-pop", "strength": 0.7, "count": 2 }""");
+        Assert.Equal(HttpStatusCode.OK, estStatus);
+        Assert.Equal(3 * MusicService.OutputBytesPerSecond * 2, est.GetProperty("output_bytes").GetInt64());
+        Assert.Empty(_worker.Requests);
+
+        var id1 = await CreateAsync(Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "80s synth-pop", "lyrics": "neon lights", "instrumental": false, "strength": 0.7, "count": 2, "seed": 11 }""");
+        var done1 = ContractJson.Parse<HostJob>(await WaitAsync(Routes.MusicJobs, id1, "succeeded"));
+        Assert.Equal("generation.music", done1.Object);
+        Assert.Equal(["mix", "variation_2"], done1.Result!.Outputs.Select(o => o.Role));
+        foreach (var o in done1.Result.Outputs)
+        {
+            Assert.InRange(o.DurationS, 2.9, 3.1);
+            Assert.True(File.Exists(o.Path));
+        }
+
+        var req1 = Assert.Single(_worker.Requests);
+        Assert.Equal(MusicJobKinds.Remake, req1.Op);
+        Assert.Equal(0.7, req1.Strength!.Value, 6);
+        Assert.Equal("neon lights", req1.Lyrics);
+        Assert.False(req1.Instrumental);
+        Assert.NotEqual(uploadFile, req1.SourcePath);
+        Assert.StartsWith(_output.WorkRoot, req1.SourcePath!, StringComparison.OrdinalIgnoreCase);
+
+        // A second remake with default strength produces distinct files and never overwrites the first.
+        var id2 = await CreateAsync(Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{upload}}" }, "prompt": "acoustic folk" }""");
+        var done2 = ContractJson.Parse<HostJob>(await WaitAsync(Routes.MusicJobs, id2, "succeeded"));
+        var req2 = _worker.Requests[1];
+        Assert.Equal(MusicLimits.DefaultRemakeStrength, req2.Strength!.Value, 6);
+        Assert.NotEqual(done1.Result.Outputs[0].Path, done2.Result!.Outputs[0].Path);
+        Assert.True(File.Exists(done1.Result.Outputs[0].Path));
+        Assert.True(File.Exists(done2.Result.Outputs[0].Path));
+
+        Assert.Equal(before, SHA256.HashData(await File.ReadAllBytesAsync(uploadFile)));
+        Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task Remake_validates_inputs_and_refuses_models_that_cannot_remake()
+    {
+        var audio = await UploadAsync(FakeMusicWorker.Wav(2));
+        var picture = await UploadAsync([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4], "image/png");
+        var cases = new (string Json, HttpStatusCode Status, string Code, string? Param)[]
+        {
+            ("""{ "kind": "remake", "prompt": "x" }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "source"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "   " }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "prompt"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "duration_s": 10 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "duration_s"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "extend_s": 10 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "extend_s"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "bars": 4 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "bars"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "strength": -0.1 }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "strength"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "strength": 1.1 }""", HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "strength"),
+            ("""{ "kind": "generate", "prompt": "x", "strength": 0.5 }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "strength"),
+            ($$"""{ "kind": "remake", "source": { "upload": "{{picture}}" }, "prompt": "x" }""", HttpStatusCode.BadRequest, ErrorCodes.UnsupportedMedia, "source"),
+            ("""{ "kind": "remake", "source": { "upload": "upl_00000000000000000000000000000000" }, "prompt": "x" }""", HttpStatusCode.NotFound, ErrorCodes.NotFound, "source"),
+        };
+        foreach (var (json, status, code, param) in cases)
+        {
+            AssertError(await SendAsync(HttpMethod.Post, Routes.MusicJobs, json), status, code, param);
+        }
+
+        // Source longer than the model's max duration is refused with audio_too_long.
+        _worker.Models.Clear();
+        _worker.Models.Add(FakeMusicWorker.AceStep with { MaxDurationS = 20 });
+        var tooLong = await UploadAsync(FakeMusicWorker.Wav(20.5));
+        var lenErr = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{tooLong}}" }, "prompt": "x" }""");
+        AssertError(lenErr, HttpStatusCode.BadRequest, ErrorCodes.AudioTooLong, "source");
+        Assert.Equal(20, lenErr.Body.GetProperty("error").GetProperty("details").GetProperty("max_s").GetDouble());
+
+        // A model that cannot remake is refused with a clear reason (both when named and when chosen by default).
+        var genOnly = new MusicModel("gen-only", "Gen Only", MusicModelKinds.Music, MusicLicenceClasses.NonCommercial, "catalogue", 240,
+            new Dictionary<string, bool> { ["generate"] = true, ["extend"] = true, ["loop"] = true });
+        _worker.Models.Clear();
+        _worker.Models.Add(genOnly);
+
+        var namedRefusal = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x", "model": "gen-only" }""");
+        AssertError(namedRefusal, HttpStatusCode.BadRequest, ErrorCodes.UnsupportedParameter, "model");
+        Assert.Contains("remake", namedRefusal.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+
+        var defaultRefusal = await SendAsync(HttpMethod.Post, Routes.MusicJobs,
+            $$"""{ "kind": "remake", "source": { "upload": "{{audio}}" }, "prompt": "x" }""");
+        AssertError(defaultRefusal, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+        Assert.Contains("remake", defaultRefusal.Body.GetProperty("error").GetProperty("message").GetString(), StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(_worker.Requests);
+    }
 }

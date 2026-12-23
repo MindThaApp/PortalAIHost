@@ -111,6 +111,30 @@ class WorkerTests(unittest.TestCase):
         ev = self.w.events_until_end()
         self.assertEqual([e["role"] for e in ev if e["event"] == "output"], ["vocals", "drums"])
 
+    def test_remake_matches_source_duration_and_leaves_source_untouched(self):
+        folder = make_model(self.root, supports={"generate": True, "remake": True})
+        src = os.path.join(self.work, "src.wav")
+        wavio.write_wav(src, wavio.array("f", [0.15] * 24000), 8000, 2)  # 1.5 s stereo
+        with open(src, "rb") as f:
+            before = f.read()
+        self.w.send(self.cmd(folder, op="remake", source=src, strength=0.6))
+        ev = self.w.events_until_end()
+        self.assertEqual(ev[-1]["event"], "done")
+        out = [e for e in ev if e["event"] == "output"][0]
+        rate, ch, data = wavio.read_wav(os.path.join(self.work, out["file"]))
+        self.assertAlmostEqual(len(data) / 2 / rate, 1.5, places=2)
+        with open(src, "rb") as f:
+            self.assertEqual(f.read(), before)
+
+    def test_remake_without_source_or_bad_strength_refused(self):
+        folder = make_model(self.root, supports={"generate": True, "remake": True})
+        self.w.send(self.cmd(folder, op="remake"))
+        self.assertEqual(self.w.events_until_end()[-1]["event"], "error")
+        src = os.path.join(self.work, "src.wav")
+        wavio.write_wav(src, wavio.array("f", [0.1] * 16000), 8000, 2)
+        self.w.send(self.cmd(folder, op="remake", source=src, strength=1.5))
+        self.assertEqual(self.w.events_until_end()[-1]["event"], "error")
+
     def test_source_outside_work_folder_refused(self):
         folder = make_model(self.root)
         outside = os.path.join(self.root, "other.wav")

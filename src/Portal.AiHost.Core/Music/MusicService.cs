@@ -409,9 +409,9 @@ public sealed partial class MusicService : IAsyncDisposable
             throw Bad("prompt", $"prompt may have at most {MusicLimits.MaxPromptChars} characters.");
         }
 
-        if (kind == MusicJobKinds.Generate && string.IsNullOrWhiteSpace(r.Prompt))
+        if (kind is MusicJobKinds.Generate or MusicJobKinds.Remake && string.IsNullOrWhiteSpace(r.Prompt))
         {
-            throw Bad("prompt", "prompt is required for kind generate.");
+            throw Bad("prompt", $"prompt is required for kind {kind}.");
         }
 
         if (r.Lyrics is { Length: > MusicLimits.MaxLyricsChars })
@@ -469,10 +469,20 @@ public sealed partial class MusicService : IAsyncDisposable
             throw Unsupported("bars", "bars is for kind loop.");
         }
 
+        if (kind != MusicJobKinds.Remake && r.Strength is not null)
+        {
+            throw Unsupported("strength", "strength is for kind remake.");
+        }
+
+        if (Out(r.Strength, MusicLimits.MinRemakeStrength, MusicLimits.MaxRemakeStrength))
+        {
+            throw Bad("strength", "strength must be 0-1.");
+        }
+
         switch (kind)
         {
             case MusicJobKinds.Generate when r.Source is not null:
-                throw Unsupported("source", "kind generate takes no source; use extend or loop.");
+                throw Unsupported("source", "kind generate takes no source; use extend, loop or remake.");
             case MusicJobKinds.Extend:
                 if (r.Source is null)
                 {
@@ -509,6 +519,18 @@ public sealed partial class MusicService : IAsyncDisposable
                 if (r.Bpm is null && r.Source is null)
                 {
                     throw Bad("bpm", "A loop needs bpm, or a source to take it from.");
+                }
+
+                break;
+            case MusicJobKinds.Remake:
+                if (r.Source is null)
+                {
+                    throw Bad("source", "kind remake needs a source.");
+                }
+
+                if (r.DurationS is not null)
+                {
+                    throw Unsupported("duration_s", "A remake's length comes from its source.");
                 }
 
                 break;
@@ -549,7 +571,8 @@ public sealed partial class MusicService : IAsyncDisposable
     }
 
     /// <summary>The model a job runs: the named one, or the first of the kind that can do the operation.</summary>
-    private static MusicModel PickModel(WorkerState state, string kind, string? wanted, Func<MusicModel, bool> can, string cannot, string cannotParam = "model")
+    private static MusicModel PickModel(WorkerState state, string kind, string? wanted, Func<MusicModel, bool> can, string cannot,
+        string cannotParam = "model", string? noneInstalled = null)
     {
         var models = state.Of(kind);
         if (wanted is { Length: > 0 })
@@ -570,7 +593,7 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         return models.FirstOrDefault(can)
-            ?? throw new ApiException(ErrorCodes.ModelNotInstalled, $"No {kind} model that can do this is installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
+            ?? throw new ApiException(ErrorCodes.ModelNotInstalled, noneInstalled ?? $"No {kind} model that can do this is installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
     }
 
     private string PickFormat(string? format, bool stems)
@@ -635,14 +658,15 @@ public sealed partial class MusicService : IAsyncDisposable
         var kind = r.Kind ?? MusicJobKinds.Generate;
         if (!MusicJobKinds.IsKnown(kind))
         {
-            throw Bad("kind", "kind is generate, extend or loop.");
+            throw Bad("kind", "kind is generate, extend, loop or remake.");
         }
 
         ValidateMusicShape(r, kind);
         var state = RequireWorker(MusicModelKinds.Music);
         var lyrics = r.Lyrics is { Length: > 0 };
         var model = PickModel(state, MusicModelKinds.Music, r.Model, m => m.Can(kind),
-            $"That model cannot do kind {kind}.");
+            $"That model cannot do kind {kind}.",
+            noneInstalled: kind == MusicJobKinds.Remake ? "No music model that can remake is installed on this PC." : null);
         if (lyrics && !model.Can("lyrics"))
         {
             throw Unsupported("lyrics", "That model cannot sing lyrics.");
@@ -667,12 +691,16 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         var format = PickFormat(r.Format, stems: false);
-        (string Path, double DurationS, long Bytes)? source = r.Source is { } s ? ResolveSource(owner, s, MusicLimits.MaxExtendSourceS) : null;
+        var maxSourceS = kind == MusicJobKinds.Remake
+            ? Math.Min(MusicLimits.MaxExtendSourceS, model.MaxDurationS)
+            : MusicLimits.MaxExtendSourceS;
+        (string Path, double DurationS, long Bytes)? source = r.Source is { } s ? ResolveSource(owner, s, maxSourceS) : null;
         var count = kind == MusicJobKinds.Extend ? 1 : r.Count ?? 1;
         (double newSeconds, double outputSeconds) = kind switch
         {
             MusicJobKinds.Extend => (extendSeconds, source!.Value.DurationS + extendSeconds),
             MusicJobKinds.Loop => (loopSeconds, loopSeconds),
+            MusicJobKinds.Remake => (source!.Value.DurationS, source!.Value.DurationS),
             _ => (r.DurationS ?? MusicLimits.DefaultDurationS, r.DurationS ?? MusicLimits.DefaultDurationS),
         };
         var roles = VariationRoles(count);
@@ -691,6 +719,7 @@ public sealed partial class MusicService : IAsyncDisposable
             Seed = r.Seed ?? RandomNumberGenerator.GetInt32(int.MaxValue),
             Count = count,
             Bars = bars,
+            Strength = kind == MusicJobKinds.Remake ? r.Strength ?? MusicLimits.DefaultRemakeStrength : null,
             Roles = roles,
         };
         return new Prepared(false, kind, model, roles, format, outputSeconds, newSeconds * count, source, template);

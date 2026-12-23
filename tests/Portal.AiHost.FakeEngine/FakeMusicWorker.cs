@@ -10,7 +10,7 @@ namespace Portal.AiHost.FakeEngine;
 public sealed class FakeMusicWorker : IMusicWorker
 {
     public static MusicModel AceStep { get; } = new("ace-step-v1", "ACE-Step", MusicModelKinds.Music, MusicLicenceClasses.NonCommercial, "catalogue", 240,
-        new Dictionary<string, bool> { ["generate"] = true, ["extend"] = true, ["loop"] = true, ["vocals"] = true, ["lyrics"] = true }, 3_500_000_000, 0.4);
+        new Dictionary<string, bool> { ["generate"] = true, ["extend"] = true, ["loop"] = true, ["remake"] = true, ["vocals"] = true, ["lyrics"] = true }, 3_500_000_000, 0.4);
 
     public static MusicModel Demucs4 { get; } = new("htdemucs", "Demucs 4 stems", MusicModelKinds.Stems, MusicLicenceClasses.NonCommercial, "custom", 1200,
         new Dictionary<string, bool> { ["vocals"] = true, ["drums"] = true, ["bass"] = true, ["other"] = true }, 84_000_000, 0.1);
@@ -109,6 +109,7 @@ public sealed class FakeMusicWorker : IMusicWorker
         var seconds = request.Op switch
         {
             MusicJobKinds.Extend => SourceSeconds(request.SourcePath) + request.DurationS,
+            MusicJobKinds.Remake => SourceSeconds(request.SourcePath),
             _ => request.DurationS,
         };
         var outputs = new List<MusicWorkerOutput>();

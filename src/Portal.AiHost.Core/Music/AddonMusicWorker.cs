@@ -209,6 +209,11 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
                 w.WriteNumber("bars", bars);
             }
 
+            if (r.Strength is { } strength)
+            {
+                w.WriteNumber("strength", strength);
+            }
+
             w.WriteStartArray("stems");
             foreach (var s in r.Stems)
             {

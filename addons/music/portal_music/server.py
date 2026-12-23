@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import queue
 import sys
@@ -12,7 +13,7 @@ from . import models, runtime, wavio
 from .backends import create
 from .protocol import Cancelled, Job, WorkerError, emit
 
-JOB_OPS = ("generate", "extend", "loop", "separate")
+JOB_OPS = ("generate", "extend", "loop", "remake", "separate")
 KNOWN_CODES = ("engine_error", "engine_missing", "insufficient_memory")
 
 _cancel = threading.Event()
@@ -37,6 +38,16 @@ def _check_request(cmd: dict) -> None:
     src = cmd.get("source")
     if src is not None and (not isinstance(src, str) or not _in_work_dir(work, src)):
         raise WorkerError("engine_error", "the source is outside the work folder")
+    if cmd.get("op") == "remake" and src is None:
+        raise WorkerError("engine_error", "source is missing")
+    strength = cmd.get("strength")
+    if strength is not None and (
+        isinstance(strength, bool)
+        or not isinstance(strength, (int, float))
+        or not math.isfinite(float(strength))
+        or not (0.0 <= float(strength) <= 1.0)
+    ):
+        raise WorkerError("engine_error", "bad strength")
     if cmd.get("op") == "separate" and not cmd.get("stems"):
         raise WorkerError("engine_error", "no stems asked for")
     if not isinstance(cmd.get("roles"), list) or not cmd["roles"]:

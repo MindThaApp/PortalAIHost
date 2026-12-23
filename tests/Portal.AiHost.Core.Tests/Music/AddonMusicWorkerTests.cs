@@ -199,6 +199,53 @@ public sealed class AddonMusicWorkerTests : IDisposable
         Assert.Equal("generate", doc.RootElement.GetProperty("op").GetString());
         Assert.Equal("C:\\work\\mus_1", doc.RootElement.GetProperty("work_dir").GetString());
         Assert.DoesNotContain("source", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("strength", json, StringComparison.Ordinal);
+
+        var remake = new MusicWorkRequest
+        {
+            Op = "remake", JobId = "mus_2", WorkDir = "C:\\work\\mus_2", Roles = ["mix"], Prompt = "synth", DurationS = 12,
+            SourcePath = "C:\\work\\mus_2\\source.wav", Strength = 0.65,
+            Model = new MusicModel("m", "m", "music", "non_commercial", "custom", 240, new Dictionary<string, bool> { ["remake"] = true }),
+        };
+        using var remakeDoc = System.Text.Json.JsonDocument.Parse(AddonMusicWorker.BuildCommand(remake, "C:\\addon\\models\\m", "C:\\addon"));
+        Assert.Equal("remake", remakeDoc.RootElement.GetProperty("op").GetString());
+        Assert.Equal(0.65, remakeDoc.RootElement.GetProperty("strength").GetDouble(), 6);
+        Assert.Equal("C:\\work\\mus_2\\source.wav", remakeDoc.RootElement.GetProperty("source").GetString());
+    }
+
+    [Fact]
+    public async Task Remake_reads_source_in_work_dir_and_matches_its_duration()
+    {
+        NeedPython();
+        var root = AddonRoot();
+        MakeModel(Path.Combine(root, "models"), "selftest-music", "music", supportsJson: """{ "generate": true, "remake": true }""");
+        await using var w = Worker(root);
+        var gen = Request(w, "selftest-music");
+        var src = Path.Combine(gen.WorkDir, (await w.RunAsync(gen, new Collect(), CancellationToken.None))[0].FileName);
+        var srcBytes = File.ReadAllBytes(src);
+
+        var req = Request(w, "selftest-music", "remake", source: src);
+        req = new MusicWorkRequest
+        {
+            Op = MusicJobKinds.Remake,
+            JobId = req.JobId,
+            WorkDir = req.WorkDir,
+            Model = req.Model,
+            Prompt = "restyle",
+            DurationS = 2,
+            Strength = 0.4,
+            SourcePath = req.SourcePath,
+            Roles = ["mix"],
+            Count = 1,
+            Seed = 9,
+        };
+        var p = new Collect();
+        var outputs = await w.RunAsync(req, p, CancellationToken.None);
+        var outFile = Assert.Single(outputs);
+        Assert.Equal("mix", outFile.Role);
+        Assert.InRange(MusicAudio.ReadWavInfo(Path.Combine(req.WorkDir, outFile.FileName))!.Value.DurationS, 1.9, 2.1);
+        Assert.Equal(srcBytes, File.ReadAllBytes(src));
+        Assert.Contains(p.Items, x => x.Stage == "generating");
     }
 
     // ---- the real worker process ------------------------------------------------------------------------------

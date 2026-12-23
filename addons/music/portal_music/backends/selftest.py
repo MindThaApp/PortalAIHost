@@ -56,6 +56,9 @@ class SelfTest:
         if op == "loop":
             bars, bpm = int(req.get("bars") or 4), float(req.get("bpm") or 120)
             seconds = bars * 4 * 60.0 / bpm
+        elif op == "remake":
+            rate, ch, src = wavio.read_wav(req["source"])
+            seconds = wavio.duration_s(src, rate, ch)
         results = []
         roles = req["roles"]
         for i, role in enumerate(roles):
