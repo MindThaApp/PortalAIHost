@@ -9,13 +9,14 @@ namespace Portal.AiHost.Core.Tests.Cloud;
 public sealed class CloudCostLimitTests
 {
     private static readonly TimeSpan Start = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan Stop = TimeSpan.FromSeconds(25);
+    private static readonly TimeSpan Stop = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan Idle = TimeSpan.FromSeconds(5);
     private static readonly Action<CloudRunUpdate> Ignore = _ => { };
 
     private static CloudRunInput Input() => new(CloudRig.Request(), 0.01, null);
 
     private static CloudRig Rig(double jobCap, double dayCap = 10, double price = 0.001) =>
-        new(tweak: s => { s.MaxJobUsd = jobCap; s.MaxDayUsd = dayCap; s.PricePerGpuSecondUsd = price; }, startAllowance: Start, stopAllowance: Stop);
+        new(tweak: s => { s.MaxJobUsd = jobCap; s.MaxDayUsd = dayCap; s.PricePerGpuSecondUsd = price; }, startAllowance: Start, stopAllowance: Stop, idleAllowance: Idle);
 
     private static int WorkLimitMs(CloudRig rig)
     {
@@ -27,21 +28,21 @@ public sealed class CloudCostLimitTests
     [Fact]
     public async Task A_provider_that_names_no_time_while_working_is_still_stopped_before_the_cap()
     {
-        using var rig = Rig(jobCap: 0.10); // 100 s of money, 55 s kept for the start and the stop
+        using var rig = Rig(jobCap: 0.10); // 100 s of money, 25 s kept for the stop
         rig.Handler.FinalStatus = "IN_PROGRESS";
         rig.Handler.NamesTimeWhileWorking = false;
         rig.Handler.OnCancel = () => rig.Time.Advance(TimeSpan.FromSeconds(10)); // the stop takes a while and is billed
-        var began = rig.Time.GetUtcNow();
+        var began = rig.Time.GetTimestamp();
         var last = 0.0;
 
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), u => last = u.CostSoFarUsd, CancellationToken.None));
 
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
         Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
-        Assert.InRange((rig.Time.GetUtcNow() - began).TotalSeconds, 54, 56); // 45 s of work and the 10 s stop
-        Assert.Equal(0.055, rig.Spend.SpentToday(), 3); // the stop is counted too
+        Assert.InRange(rig.Time.GetElapsedTime(began).TotalSeconds, 84, 86); // stopped after 75 s, and the 10 s stop
+        Assert.Equal(0.090, rig.Spend.SpentToday(), 3); // all 85 s and the idle time after them
         Assert.Equal(rig.Spend.SpentToday(), last, 6); // and reported as the final cost
-        Assert.True(rig.Spend.SpentToday() + (Start.TotalSeconds * 0.001) <= 0.10);
+        Assert.True(rig.Spend.SpentToday() <= 0.10);
         Assert.Contains("It cost about $", ex.Message);
         Assert.Equal((decimal)last, rig.Budget.Recorded.Sum(r => r.Usd), 6);
         Assert.Empty(rig.Spend.UnresolvedCancels());
@@ -80,7 +81,7 @@ public sealed class CloudCostLimitTests
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
 
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.Equal(0.945, rig.Spend.SpentToday(), 3);
+        Assert.Equal(0.98, rig.Spend.SpentToday(), 3); // 75 s and the idle time: under the cap of 1
     }
 
     [Fact]
@@ -109,23 +110,19 @@ public sealed class CloudCostLimitTests
     }
 
     [Fact]
-    public async Task Without_a_price_the_cost_cannot_be_watched_so_nothing_is_sent()
+    public void A_saved_price_of_zero_does_not_switch_the_caps_off()
     {
         using var rig = Rig(jobCap: 1, price: 0);
-
-        Assert.Throws<ApiException>(() => rig.Service.CheckCaps(0, null));
-        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
-
-        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.Equal(0, rig.Handler.CallsTo("/run"));
+        Assert.Equal(CloudRenderSettings.DefaultPricePerGpuSecondUsd, rig.Store.Snapshot().PricePerGpuSecondUsd);
     }
 
     [Fact]
     public async Task A_status_call_that_hangs_near_the_cap_does_not_keep_the_job_running()
     {
-        using var rig = Rig(jobCap: 0.057); // two seconds of work: the last look gets its shortest time, five real seconds
+        using var rig = Rig(jobCap: 0.057); // stopped after 32 s: a look at 30 s gets the shortest time, five real seconds
         rig.Handler.FinalStatus = "IN_PROGRESS";
-        rig.Handler.OnStatus = (_, ct) => Task.Delay(Timeout.Infinite, ct);
+        var began = rig.Time.GetTimestamp();
+        rig.Handler.OnStatus = (_, ct) => rig.Time.GetElapsedTime(began).TotalSeconds < 30 ? Task.CompletedTask : Task.Delay(Timeout.Infinite, ct);
 
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() =>
             rig.Service.RunAsync(Input(), Ignore, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(30)));
@@ -136,34 +133,45 @@ public sealed class CloudCostLimitTests
     }
 
     [Fact]
-    public async Task Waiting_in_the_queue_costs_nothing_and_uses_up_no_limit()
+    public async Task A_job_that_still_says_queued_is_stopped_before_its_loading_could_pass_the_cap()
     {
         using var rig = Rig(jobCap: 0.10);
-        for (var i = 0; i < 200; i++) rig.Handler.Statuses.Enqueue("IN_QUEUE");
-        rig.Handler.FinalStatus = "IN_PROGRESS";
-        rig.Handler.NamesTimeWhileWorking = false;
+        rig.Handler.FinalStatus = "IN_QUEUE";
+        var began = rig.Time.GetTimestamp();
 
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
 
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.Equal(0.045, rig.Spend.SpentToday(), 3);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.InRange(rig.Time.GetElapsedTime(began).TotalSeconds, 74, 76);
     }
 
     [Fact]
-    public async Task A_job_that_ended_while_this_pc_slept_costs_what_the_provider_says_and_is_not_cancelled()
+    public async Task A_clock_set_back_does_not_give_the_job_more_time()
+    {
+        using var rig = Rig(jobCap: 0.10);
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        rig.Handler.NamesTimeWhileWorking = false;
+        var began = rig.Time.GetTimestamp();
+        var looks = 0;
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(),
+            _ => { if (++looks == 1) { rig.Time.SetWallClock(TimeSpan.FromMinutes(-10)); } }, CancellationToken.None));
+
+        Assert.InRange(rig.Time.GetElapsedTime(began).TotalSeconds, 74, 76);
+    }
+
+    [Fact]
+    public async Task A_job_that_ended_while_this_pc_slept_keeps_its_result_and_costs_its_work_with_start_and_idle()
     {
         using var rig = Rig(jobCap: 0.10);
         rig.Handler.OutputJson = """{"video":"https://bucket.s3.amazonaws.com/out.mp4"}""";
         rig.Handler.Statuses.Enqueue("IN_QUEUE");
-        rig.Handler.OnStatus = (status, _) =>
-        {
-            if (status == "COMPLETED") rig.Time.Advance(TimeSpan.FromMinutes(30)); // half an hour asleep
-            return Task.CompletedTask;
-        };
+        var looks = 0;
 
-        await rig.Service.RunAsync(Input(), Ignore, CancellationToken.None);
+        await rig.Service.RunAsync(Input(), _ => { if (++looks == 1) { rig.Time.SleepInNextWait(TimeSpan.FromMinutes(90)); } }, CancellationToken.None);
 
         Assert.Equal(0, rig.Handler.CallsTo("/cancel/"));
-        Assert.Equal(0.002, rig.Spend.SpentToday(), 6); // the provider's two seconds
+        Assert.Equal(0.037, rig.Spend.SpentToday(), 6); // the provider's 2 s of work, 30 s of loading, 5 s of idle time
     }
 }

@@ -200,13 +200,26 @@ internal sealed class AutoAdvanceTime : TimeProvider
 {
     private long _ticks = new DateTimeOffset(2026, 12, 19, 12, 0, 0, TimeSpan.Zero).UtcTicks;
 
-    public override DateTimeOffset GetUtcNow() => new(Interlocked.Read(ref _ticks), TimeSpan.Zero);
+    private long _wall;
+    private long _sleep;
+
+    /// <summary>The PC sleeps this long during the next wait.</summary>
+    public void SleepInNextWait(TimeSpan by) => Interlocked.Exchange(ref _sleep, by.Ticks);
+
+    public override DateTimeOffset GetUtcNow() => new(Interlocked.Read(ref _ticks) + Interlocked.Read(ref _wall), TimeSpan.Zero);
+
+    public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+
+    public override long GetTimestamp() => Interlocked.Read(ref _ticks);
+
+    /// <summary>Someone sets the clock of the PC: the time that really passed does not change.</summary>
+    public void SetWallClock(TimeSpan by) => Interlocked.Add(ref _wall, by.Ticks);
 
     public void Advance(TimeSpan by) => Interlocked.Add(ref _ticks, by.Ticks);
 
     public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
     {
-        Interlocked.Add(ref _ticks, dueTime.Ticks);
+        Interlocked.Add(ref _ticks, dueTime.Ticks + Interlocked.Exchange(ref _sleep, 0));
         _ = Task.Run(() => callback(state));
         return new NullTimer();
     }
@@ -259,7 +272,7 @@ internal sealed class CloudRig : IDisposable
     public HttpClient Http { get; }
 
     public CloudRig(bool personal = true, bool fakeEnv = false, bool enable = true, string key = "rpa_TESTKEY_1234", string endpoint = "ep123",
-        Action<CloudRenderSettings>? tweak = null, TimeSpan? startAllowance = null, TimeSpan? stopAllowance = null)
+        Action<CloudRenderSettings>? tweak = null, TimeSpan? startAllowance = null, TimeSpan? stopAllowance = null, TimeSpan? idleAllowance = null)
     {
         Directory.CreateDirectory(Root);
         Store = new CloudRenderStore(Root);
@@ -274,6 +287,7 @@ internal sealed class CloudRig : IDisposable
             PollInterval = TimeSpan.FromSeconds(1),
             StartAllowance = startAllowance ?? TimeSpan.Zero, // most tests count exact seconds; the margin has its own tests
             StopAllowance = stopAllowance ?? TimeSpan.Zero,
+            IdleAllowance = idleAllowance ?? TimeSpan.Zero,
             Time = Time,
             Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromSeconds(2), RunDelay = TimeSpan.FromSeconds(2), Time = Time },
         });

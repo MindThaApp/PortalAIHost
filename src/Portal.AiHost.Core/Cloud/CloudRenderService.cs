@@ -18,16 +18,19 @@ public sealed class CloudRenderOptions
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(3);
 
     /// <summary>
-    /// Billed time the Host cannot see at the start: the provider bills a worker while it loads the model, and may still
-    /// call the job queued then.
+    /// Billed time before the work: the provider bills a worker while it loads the model, but does not count that as work.
+    /// It is added to the cost of every job that worked. The caps do not depend on this guess: they use the time since the
+    /// job was sent.
     /// </summary>
     public TimeSpan StartAllowance { get; init; } = TimeSpan.FromSeconds(30);
 
     /// <summary>
-    /// How long a job may go on billing after the Host decides to stop it: the last status call (5 s), the cancel (15 s) and
-    /// the worker's idle time after a job (5 s by default).
+    /// How long a job may go on after the Host decides to stop it: the last status call (5 s) and the cancel (15 s).
     /// </summary>
-    public TimeSpan StopAllowance { get; init; } = TimeSpan.FromSeconds(25);
+    public TimeSpan StopAllowance { get; init; } = TimeSpan.FromSeconds(20);
+
+    /// <summary>The worker's billed idle time after a job (the provider's default is 5 s).</summary>
+    public TimeSpan IdleAllowance { get; init; } = TimeSpan.FromSeconds(5);
 
     /// <summary>The one monthly cloud budget (the Hub's cap and ledger). Null: no monthly cap.</summary>
     public IMonthlyCloudBudget? Budget { get; init; }
@@ -283,7 +286,7 @@ public sealed class CloudRenderService
     }
 
     /// <summary>What the start and the stop of a job can cost at <paramref name="price"/>: kept free under every cap.</summary>
-    private double ReserveUsd(double price) => (_o.StartAllowance + _o.StopAllowance).TotalSeconds * price;
+    private double ReserveUsd(double price) => (_o.StartAllowance + _o.StopAllowance + _o.IdleAllowance).TotalSeconds * price;
 
     /// <summary>What a run may cost in all before it passes the first of its caps. Read fresh: other cloud spend moves it.</summary>
     private double LimitUsd(Guid runId, double jobCap, double dayCap)
@@ -320,7 +323,7 @@ public sealed class CloudRenderService
         if (MonthCap() > 0 && MonthSpent() + running + cost > MonthCap())
         {
             throw new ApiException(ErrorCodes.CloudCapReached,
-                $"The job would pass this month's cloud budget of {CloudBackendStateModel.Usd(MonthCap())} ({CloudBackendStateModel.Usd(MonthSpent() + running)} spent or running).")
+                $"The job would pass this month's cloud budget of {CloudBackendStateModel.Usd(MonthCap())} with up to about {CloudBackendStateModel.Usd(cost)} (start and stop included; {CloudBackendStateModel.Usd(MonthSpent() + running)} spent or running).")
             { Details = Detail(CloudFailureReasons.Cap) };
         }
 
@@ -328,7 +331,7 @@ public sealed class CloudRenderService
         if (spent + cost > s.MaxDayUsd)
         {
             throw new ApiException(ErrorCodes.CloudCapReached,
-                $"The job would pass today's cap of {CloudBackendStateModel.Usd(s.MaxDayUsd)} ({CloudBackendStateModel.Usd(spent)} spent).")
+                $"The job would pass today's cap of {CloudBackendStateModel.Usd(s.MaxDayUsd)} with up to about {CloudBackendStateModel.Usd(cost)} (start and stop included; {CloudBackendStateModel.Usd(spent)} spent).")
             { Details = Detail(CloudFailureReasons.Cap) };
         }
     }
@@ -432,21 +435,34 @@ public sealed class CloudRenderService
         // Cloud jobs run one at a time: the check and the start are one step, so two jobs can never pass the caps together.
         var runId = _spend.TryBeginExclusiveRun(jobCap) ??
             throw new CloudProviderException(CloudFailureReasons.Cap, "Another cloud job is still running. Cloud jobs run one at a time.");
-        var started = _o.Time.GetUtcNow();
+        var started = _o.Time.GetTimestamp(); // not the clock on the wall: that one can be set back while a job runs
         var cost = 0.0;
         string? remote = null;
         var finished = false;
         var costRecorded = false;
         var lastRaw = "";
         var maxRunSeconds = 0;
-        // The job was last known not to work at this moment. Everything after it may be billed.
-        var notWorkingAt = started;
+        var limitAtStart = 0.0;
+        var notWorkingAt = started; // the last look that found the job queued, before it was first seen working
+        var worked = false;
+        var queued = false;
+        var reportedSeconds = 0.0; // the most work time the provider has named
 
-        // The provider may name the work time only once the job has ended, so the Host's own clock counts as well.
-        double ClockSeconds() => Math.Max(0, (_o.Time.GetUtcNow() - notWorkingAt).TotalSeconds);
+        // Nothing is billed before the job is sent, so this, with the stop, is the most the job can have cost. The caps go by it:
+        // a worker that loads its model is billed while the provider may still call the job queued.
+        double SinceSent() => _o.Time.GetElapsedTime(started).TotalSeconds;
 
-        // For the ledger. The provider ends the job at maxRunSeconds, so hours of sleep of this PC are not counted as work.
-        double ClockCost() => Math.Min(ClockSeconds(), maxRunSeconds + reserve / price) * price;
+        // For the ledger: the work, plus the loading before it and the idle time after it, which the provider bills but does not report.
+        double WithStartAndIdle(double work) =>
+            Math.Max(work, Math.Min(work + (_o.StartAllowance + _o.IdleAllowance).TotalSeconds, SinceSent() + _o.IdleAllowance.TotalSeconds)) * price;
+
+        // The provider may name the work time only once the job has ended, so the Host's own clock counts as well. Hours of sleep
+        // of this PC are not work: the provider ends the job when its money is used up.
+        double ClockCost()
+        {
+            var work = _o.Time.GetElapsedTime(notWorkingAt).TotalSeconds;
+            return Math.Min(limitAtStart, queued ? work * price : WithStartAndIdle(work));
+        }
 
         // The cost so far goes into the day ledger (and through it the month) once. It is counted before every cancel, so a
         // kill during or after the cancel can only count too much, never too little.
@@ -464,13 +480,12 @@ public sealed class CloudRenderService
             var final = Math.Max(cost, ClockCost());
             var more = final - cost;
             cost = final;
+            onUpdate(new CloudRunUpdate(lastRaw.Length > 0 ? lastRaw : "CANCELLED", cost, null));
             if (more > 0)
             {
                 _spend.Add(more);
                 SettleOwedToMonth();
             }
-
-            onUpdate(new CloudRunUpdate(lastRaw, cost, null));
         }
 
         async Task CountThenCancelAsync(string id)
@@ -505,7 +520,8 @@ public sealed class CloudRenderService
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed, "A cloud job's cancel failed meanwhile. New cloud jobs wait until you have checked the provider.");
             }
 
-            var headroom = LimitUsd(runId, jobCap, s.MaxDayUsd) - reserve;
+            limitAtStart = LimitUsd(runId, jobCap, s.MaxDayUsd);
+            var headroom = limitAtStart - reserve;
             if (!(headroom > 0))
             {
                 throw new CloudProviderException(CloudFailureReasons.Cap,
@@ -550,18 +566,13 @@ public sealed class CloudRenderService
             var lastChange = started;
             while (true)
             {
-                // Seconds until the job, with its start and stop, reaches the first cap.
-                double SecondsLeft() => (LimitUsd(runId, jobCap, s.MaxDayUsd) - reserve - Math.Max(cost, ClockSeconds() * price)) / price;
+                // Seconds until the job, with its stop, could reach the first cap.
+                double SecondsLeft() => (LimitUsd(runId, jobCap, s.MaxDayUsd) - Math.Max(reportedSeconds, SinceSent()) * price) / price -
+                                        (_o.StopAllowance + _o.IdleAllowance).TotalSeconds;
 
                 var wait = TimeSpan.FromSeconds(Math.Clamp(SecondsLeft(), 0.001, _o.PollInterval.TotalSeconds));
                 await Task.Delay(wait, _o.Time, ct).ConfigureAwait(false);
-                var now = _o.Time.GetUtcNow();
-                if (now - started > _o.MaxRun)
-                {
-                    await CountThenCancelAsync(remote).ConfigureAwait(false);
-                    finished = true;
-                    throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
-                }
+                var now = _o.Time.GetTimestamp();
 
                 // A status call that hangs must not carry the job past the cap. A last short look is always taken: the job may be done.
                 CloudRenderStatus st;
@@ -579,19 +590,21 @@ public sealed class CloudRenderService
                     }
                 }
 
-                var reported = st.ExecutionSeconds is { } sec && double.IsFinite(sec) && sec > 0 ? sec * price : (double?)null;
-                if (st.State == CloudJobState.Queued)
+                var reported = st.ExecutionSeconds is { } sec && double.IsFinite(sec) && sec > 0 ? sec : (double?)null;
+                reportedSeconds = Math.Max(reportedSeconds, reported ?? 0);
+                queued = st.State == CloudJobState.Queued && !worked; // a job put back into the queue has worked and was billed
+                if (queued)
                 {
                     notWorkingAt = now;
-                    cost = Math.Max(cost, reported ?? 0);
                 }
-                else if (st.State == CloudJobState.Running)
+                else if (st.State is CloudJobState.Queued or CloudJobState.Running)
                 {
-                    cost = Math.Max(cost, Math.Max(reported ?? 0, ClockCost()));
+                    worked = true;
+                    cost = Math.Max(cost, Math.Max(ClockCost(), WithStartAndIdle(reported ?? 0)));
                 }
                 else
                 {
-                    cost = reported ?? Math.Max(cost, ClockCost()); // the provider's own figure for an ended job is the better one
+                    cost = reported is { } work ? WithStartAndIdle(work) : Math.Max(cost, ClockCost()); // the provider's own figure for an ended job is the better one
                 }
 
                 _spend.Progress(runId, cost);
@@ -623,13 +636,21 @@ public sealed class CloudRenderService
                         throw new CloudProviderException(CloudFailureReasons.Cancelled, "The provider cancelled the job.");
                 }
 
+                // After the look: a job that ended while this PC slept keeps its result.
+                if (_o.Time.GetElapsedTime(started) > _o.MaxRun)
+                {
+                    await CountThenCancelAsync(remote).ConfigureAwait(false);
+                    finished = true;
+                    throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
+                }
+
                 // The day and month figures are read fresh each poll and include every other cloud run in progress.
                 if (!(SecondsLeft() > 0.001)) // the shortest wait above
                 {
                     throw await StopAtCapAsync(remote).ConfigureAwait(false);
                 }
 
-                if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
+                if (st.State == CloudJobState.Queued && _o.Time.GetElapsedTime(lastChange) > TimeSpan.FromSeconds(s.IdleCancelSeconds))
                 {
                     await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;

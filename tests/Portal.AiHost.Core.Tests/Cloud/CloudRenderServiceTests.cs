@@ -396,7 +396,7 @@ public sealed class CloudRenderServiceTests
         Assert.Equal("", s.EndpointId);
         Assert.Equal(1000, s.MaxJobUsd);
         Assert.Equal(0.01, s.MaxDayUsd);
-        Assert.Equal(0, s.PricePerGpuSecondUsd);
+        Assert.Equal(CloudRenderSettings.DefaultPricePerGpuSecondUsd, s.PricePerGpuSecondUsd); // a price of zero would do just that
         Assert.Equal(30, s.IdleCancelSeconds);
     }
 
@@ -825,7 +825,7 @@ public sealed class CloudRenderServiceTests
 
         await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
 
-        Assert.Equal(jobCap, afterKill, 3); // the job may run to its ceiling: counted
+        Assert.InRange(afterKill, jobCap - 1e-9, jobCap + 0.01); // the job may run to its ceiling: counted, with the second already used
         Assert.Contains("job-1", held!);   // and held
     }
 

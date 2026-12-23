@@ -40,7 +40,7 @@ public sealed class CloudRenderSettings
     {
         var c = s.Copy();
         c.EndpointId = RunPodServerlessProvider.IsValidEndpointId(c.EndpointId) ? c.EndpointId : "";
-        c.PricePerGpuSecondUsd = Finite(c.PricePerGpuSecondUsd, DefaultPricePerGpuSecondUsd, 0, 0.1);
+        c.PricePerGpuSecondUsd = Finite(c.PricePerGpuSecondUsd > 0 ? c.PricePerGpuSecondUsd : double.NaN, DefaultPricePerGpuSecondUsd, 0, 0.1); // a price of zero would switch the caps off
         c.MaxJobUsd = Finite(c.MaxJobUsd, DefaultMaxJobUsd, 0.01, 1000);
         c.MaxDayUsd = Finite(c.MaxDayUsd, DefaultMaxDayUsd, 0.01, 10000);
         c.IdleCancelSeconds = Math.Clamp(c.IdleCancelSeconds, 30, 3600);
