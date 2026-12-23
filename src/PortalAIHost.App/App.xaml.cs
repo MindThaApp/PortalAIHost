@@ -23,6 +23,8 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        // High Contrast fills and labels use paired system colours, so the text backplate box behind labels is not needed.
+        HighContrastAdjustment = ApplicationHighContrastAdjustment.None;
         CrashLog.Configure(ResolveLogsDirectory());
         PortalAIHost.App.ViewModels.FriendlyError.Log = ex => DebugLog.Write("Handled: " + ex);
         BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
