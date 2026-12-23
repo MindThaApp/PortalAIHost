@@ -483,6 +483,8 @@ public sealed partial class HostShell : IAsyncDisposable
     private async Task StartCoreAsync(CancellationToken ct)
     {
         var root = _o.Paths.DataRoot;
+        AtomicFile.CopyKept -= OnCopyKept;
+        AtomicFile.CopyKept += OnCopyKept;
         _marker = SafeModeMarker.Begin(root);
         _settings = HostSettingsFile.Create(root);
         var settings = _settings.Load();
@@ -1194,6 +1196,7 @@ public sealed partial class HostShell : IAsyncDisposable
         }
         finally
         {
+            AtomicFile.CopyKept -= OnCopyKept;
             _done.TrySetResult();
         }
     }
@@ -2313,6 +2316,16 @@ public sealed partial class HostShell : IAsyncDisposable
             _settings.Changed -= OnSettingsChanged;
         }
 
-        await QuitAsync().ConfigureAwait(false);
+        try
+        {
+            await QuitAsync().ConfigureAwait(false);
+        }
+        finally
+        {
+            AtomicFile.CopyKept -= OnCopyKept;
+        }
     }
+
+    /// <summary>A failed save left its new version under a temp name: the log says where it is.</summary>
+    private void OnCopyKept(string message) => _o.EngineLog?.Invoke("save", message);
 }
