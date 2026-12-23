@@ -93,9 +93,9 @@ public sealed class AppModelStore
                 var skipped = 0;
                 foreach (var p in doc.RootElement.EnumerateObject())
                 {
-                    if (p.Value.ValueKind == JsonValueKind.String && p.Value.GetString() is { } v && IsValid(p.Name) && IsValid(v))
+                    if (TryRead(p, out var app, out var model))
                     {
-                        map[p.Name] = v;
+                        map[app] = model;
                     }
                     else
                     {
@@ -121,6 +121,27 @@ public sealed class AppModelStore
         }
 
         return map;
+    }
+
+    /// <summary>False for an entry that is not a usable choice. A text with broken characters throws only when it is read.</summary>
+    private static bool TryRead(JsonProperty p, out string app, out string model)
+    {
+        app = model = "";
+        try
+        {
+            if (p.Value.ValueKind != JsonValueKind.String)
+            {
+                return false;
+            }
+
+            app = p.Name;
+            model = p.Value.GetString() ?? "";
+            return IsValid(app) && IsValid(model);
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
     }
 
     private void Unread(string why)

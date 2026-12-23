@@ -221,6 +221,7 @@ internal sealed partial class ModelCenter
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            System.Diagnostics.Trace.WriteLine("Portal AI Host: the list of removed models could not be saved.");
         }
     }
 
