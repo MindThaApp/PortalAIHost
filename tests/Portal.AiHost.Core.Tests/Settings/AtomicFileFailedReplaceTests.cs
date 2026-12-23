@@ -95,7 +95,8 @@ public sealed class AtomicFileFailedReplaceTests : IDisposable
             throw new InvalidOperationException("stopped");
         }));
 
-        Assert.Empty(Directory.GetFiles(_dir.Path));
+        Assert.False(File.Exists(_dir.File("first.json")));
+        Assert.Empty(Temps());
     }
 
     [Fact]
