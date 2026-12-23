@@ -20,6 +20,19 @@ public sealed class ClientStateTests : IDisposable
     private static ClientRemote Remote() => new("Desk PC", "192.168.1.20", 41870, "https://relay.example.com",
         "fp", "dev_1", new DateTimeOffset(2026, 11, 24, 10, 0, 0, TimeSpan.Zero));
 
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{"pc_name":"\uD800"}""")]
+    public void A_damaged_pairing_file_reads_as_none(string json)
+    {
+        var store = new ClientStateStore(_root, new FakeProtector());
+        Directory.CreateDirectory(store.Directory);
+        var path = Path.Combine(store.Directory, "remote.json");
+        File.WriteAllText(path, json);
+        Assert.Null(store.LoadRemote());
+        Assert.Equal(json, File.ReadAllText(path));
+    }
+
     [Fact]
     public void Round_trip_keeps_remote_key_and_token_and_protects_secrets()
     {

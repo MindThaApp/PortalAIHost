@@ -31,6 +31,8 @@ internal sealed class ModelNotes
             try
             {
                 _data = JsonSerializer.Deserialize(File.ReadAllBytes(path), ServiceJsonContext.Default.ModelNotesData) ?? new();
+                _data.LastUsed ??= new(); // a damaged file may hold a null
+                _data.Damaged ??= new();
             }
             catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
             {

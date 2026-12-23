@@ -244,10 +244,16 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
             {
                 try
                 {
-                    manifest = JsonSerializer.Deserialize(File.ReadAllBytes(folder.ManifestPath), StoreJsonContext.Default.StoreManifest)
+                    var json = File.ReadAllBytes(folder.ManifestPath);
+                    using (JsonDocument.Parse(json, new JsonDocumentOptions { AllowDuplicateProperties = false }))
+                    {
+                        // A list that stands there twice: only the last one would be read, and the rest of the models forgotten.
+                    }
+
+                    manifest = JsonSerializer.Deserialize(json, StoreJsonContext.Default.StoreManifest)
                         ?? throw new StoreRefusedException("store.json is empty.");
                 }
-                catch (JsonException ex)
+                catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException)
                 {
                     // Never repaired or deleted automatically: the inventory is the only proof of what the host created.
                     throw new StoreRefusedException($"store.json in '{root}' is damaged ({ex.Message}); it was left in place.");
@@ -255,6 +261,11 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 if (manifest.StoreId != id)
                 {
                     throw new StoreRefusedException("store.json belongs to a different store than the marker.");
+                }
+
+                if (HasNulls(manifest))
+                {
+                    throw new StoreRefusedException($"store.json in '{root}' is damaged (an empty entry); it was left in place.");
                 }
             }
             else
@@ -270,6 +281,12 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
 
         return new ModelStore(folder, manifest, disk, storeLock);
     }
+
+    /// <summary>An explicit null where the inventory needs a value: it would fail later, on every use of the store.</summary>
+    private static bool HasNulls(StoreManifest manifest) =>
+        manifest.Models is null || manifest.Models.Any(m =>
+            m is null || m.Id is null || m.DisplayName is null || m.Kind is null || m.Engine is null || m.Files is null
+            || m.Files.Any(f => f is null || f.Name is null || f.Path is null));
 
     /// <summary>
     /// Creates a new store in a user-chosen parent folder: always a new subfolder "Portal AI Host Models"

@@ -149,6 +149,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 throw Unavailable();
             }
 
+            FillNulls(data);
             _digests.Clear();
             foreach (var client in data.Clients)
             {
@@ -163,7 +164,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 }
 
                 // A record from an older key can never match again; it stays listed so the user can remove it.
-                _digests.Add(_keyCreated ? [] : digest);
+                _digests.Add(_keyCreated || client.AppId.Length == 0 || client.DeviceId.Length == 0 ? [] : digest); // a key of no app or no device opens nothing
             }
 
             _toolDigests.Clear();
@@ -179,6 +180,50 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
         {
             throw Unavailable();
+        }
+    }
+
+    /// <summary>
+    /// Null entries are dropped and a null text reads as empty, which matches no app, device or token: a damaged record
+    /// grants nothing and does not stop the others.
+    /// </summary>
+    private static void FillNulls(ClientRegistryData d)
+    {
+        (d.AppControls ??= []).RemoveAll(x => x is null);
+        (d.Clients ??= []).RemoveAll(x => x is null);
+        (d.Denials ??= []).RemoveAll(x => x is null);
+        (d.Bindings ??= []).RemoveAll(x => x is null);
+        (d.ToolTokens ??= []).RemoveAll(x => x is null);
+        d.AppControls.ForEach(x => x.AppId ??= "");
+        foreach (var c in d.Clients)
+        {
+            c.TokenId ??= "";
+            c.TokenHash ??= "";
+            c.AppId ??= "";
+            c.AppName ??= "";
+            c.DeviceId ??= "";
+        }
+
+        foreach (var x in d.Denials)
+        {
+            x.AppId ??= "";
+            x.DeviceId ??= "";
+            x.CallerKey ??= "";
+        }
+
+        foreach (var x in d.Bindings)
+        {
+            x.AppId ??= "";
+            x.DeviceId ??= "";
+            x.CallerKey ??= "";
+        }
+
+        foreach (var t in d.ToolTokens)
+        {
+            t.TokenId ??= "";
+            t.TokenHash ??= "";
+            t.Name ??= "";
+            (t.Scopes ??= []).RemoveAll(s => s is null);
         }
     }
 

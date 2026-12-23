@@ -21,6 +21,55 @@ public sealed class CloudSpendMonthTests : IDisposable
     }
 
     [Fact]
+    public void APendingJobWithoutAnIdDoesNotStopTheStart_AndItsEstimateStillCounts()
+    {
+        File.WriteAllText(Path.Combine(_dir, CloudSpendStore.FileName),
+            """{"schema_version":1,"settings":{"days":{"2026-12-03":1},"pending_jobs":[null],"unresolved_cancels":[null],"pending_estimates":{"job-1":2}}}""");
+        var spend = new CloudSpendStore(_dir, _time);
+        Assert.Equal(3, spend.SpentThisMonth(), 6);
+        spend.Reload();
+        Assert.Equal(3, spend.SpentThisMonth(), 6);
+    }
+
+    [Fact]
+    public void ANullPendingListCountsEveryEstimate()
+    {
+        File.WriteAllText(Path.Combine(_dir, CloudSpendStore.FileName),
+            """{"schema_version":1,"settings":{"days":{"2026-12-03":1},"pending_jobs":null,"pending_estimates":{"job-1":2}}}""");
+        Assert.Equal(3, new CloudSpendStore(_dir, _time).SpentThisMonth(), 6);
+    }
+
+    [Theory]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"unresolved_cancels":null}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"unresolved_cancels":[null]}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"pending_jobs":[null]}}""")]
+    public void AJobThatLostItsNameStillHoldsNewCloudJobs(string json)
+    {
+        File.WriteAllText(Path.Combine(_dir, CloudSpendStore.FileName), json);
+        var spend = new CloudSpendStore(_dir, _time);
+        Assert.Single(spend.UnresolvedCancels());
+        spend.Reload();
+        Assert.Single(spend.UnresolvedCancels());
+    }
+
+    [Theory]
+    [InlineData("""{"schema_version":1,"settings":{"days":null}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"pending_jobs":["job-1"],"pending_estimates":null}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{"2026-12-03":9},"days":{"2026-12-03":1}}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{"2026-12-03":9,"2026-12-03":1}}}""")]
+    public void ARecordThatHidesSpendIsDamagedAndNeverReplaced(string json)
+    {
+        var path = Path.Combine(_dir, CloudSpendStore.FileName);
+        File.WriteAllText(path, json);
+        var spend = new CloudSpendStore(_dir, _time);
+        Assert.Equal("damaged", spend.LedgerProblem);
+        spend.Add(1);
+        spend.Reload();
+        Assert.Equal("damaged", spend.LedgerProblem);
+        Assert.Equal(json, File.ReadAllText(path));
+    }
+
+    [Fact]
     public void SpentThisMonth_SumsTheMonthsDays_AndLeavesTheLastMonthOut()
     {
         var spend = new CloudSpendStore(_dir, _time);

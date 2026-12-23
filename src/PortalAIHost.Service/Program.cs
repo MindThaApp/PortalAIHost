@@ -428,7 +428,7 @@ internal static class Program
     internal static string StoreFolderFor(HostPaths paths, HostSettings settings)
     {
         var fallback = Path.Combine(paths.DataRoot, "models");
-        if (settings.ModelsFolder is not { Length: > 0 } chosen || !Path.IsPathFullyQualified(chosen))
+        if (settings.ModelsFolder is not { Length: > 0 } chosen || chosen.Contains('\0') || !Path.IsPathFullyQualified(chosen))
         {
             return fallback;
         }
@@ -484,11 +484,16 @@ internal static class Program
     }
 
     /// <summary>Earlier models folders, opened only when they exist and carry the marker. Nothing is created.</summary>
-    private static IReadOnlyList<IModelStore> OpenPreviousStores(HostSettings settings, IModelStore? current)
+    internal static IReadOnlyList<IModelStore> OpenPreviousStores(HostSettings settings, IModelStore? current)
     {
         var stores = new List<IModelStore>();
         foreach (var path in settings.PreviousStoreFolders ?? [])
         {
+            if (string.IsNullOrWhiteSpace(path) || path.Contains('\0'))
+            {
+                continue; // Not a path; the other folders still count.
+            }
+
             if (current is not null && string.Equals(Path.GetFullPath(path), current.Location.Path, StringComparison.OrdinalIgnoreCase))
             {
                 continue;

@@ -139,7 +139,7 @@ public sealed class ClientStateStore
                 return Deserialize(File.ReadAllBytes(RemotePath));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException
-                or InvalidOperationException or FormatException)
+                or InvalidOperationException or FormatException or KeyNotFoundException or ArgumentException)
             {
                 return null;
             }

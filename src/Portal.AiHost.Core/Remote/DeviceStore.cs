@@ -77,8 +77,8 @@ internal sealed partial class RemoteJsonContext : JsonSerializerContext
 
 /// <summary>
 /// The paired devices, kept in devices.json next to the host's other state. Writes are atomic. Only public keys are
-/// stored, so the file holds nothing that lets anyone act as a device. A file that cannot be read is kept as a
-/// backup and the list starts empty (devices must pair again).
+/// stored, so the file holds nothing that lets anyone act as a device. A damaged file is kept as a backup and only its
+/// readable devices are used (the others must pair again). A file that is locked at the start is never written over.
 /// </summary>
 public sealed class DeviceStore
 {
@@ -92,6 +92,8 @@ public sealed class DeviceStore
     private readonly Lock _gate = new();
     private readonly List<PairedDevice> _devices = [];
     private DateTimeOffset _lastWrite;
+    private bool _unavailable;
+    private bool _keepCopyFirst;
 
     public DeviceStore(string directory, TimeProvider? time = null)
     {
@@ -349,10 +351,23 @@ public sealed class DeviceStore
 
     private void Save(DateTimeOffset now)
     {
+        if (_unavailable)
+        {
+            throw new IOException("The list of paired devices could not be read when the app started; it is not replaced. Restart the app and try again.");
+        }
+
+        if (_keepCopyFirst && File.Exists(_path))
+        {
+            AtomicFile.CopyToUniqueBackupOnce(_path, BackupName); // No copy: no save.
+        }
+
         var file = new DeviceFile { Devices = _devices };
         AtomicFile.Write(_path, stream => JsonSerializer.Serialize(stream, file, RemoteJsonContext.Default.DeviceFile));
+        _keepCopyFirst = false;
         _lastWrite = now;
     }
+
+    private const string BackupName = "devices.corrupt.bak";
 
     private void Load()
     {
@@ -361,30 +376,70 @@ public sealed class DeviceStore
             return;
         }
 
-        try
+        const int Attempts = 3;
+        byte[]? raw = null;
+        for (var attempt = 1; raw is null && attempt <= Attempts; attempt++)
         {
-            var file = JsonSerializer.Deserialize(File.ReadAllBytes(_path), RemoteJsonContext.Default.DeviceFile);
-            if (file is not null)
-            {
-                _devices.AddRange(file.Devices.Where(d => d.Id.Length > 0 && d.PublicKey.Length > 0).Take(MaxDevices));
-                foreach (var d in _devices)
-                {
-                    // An explicit null in the file reads as "nothing switched off", the same as a missing field.
-                    d.DeniedCapabilities ??= [];
-                    d.PausedApps ??= [];
-                    d.AllowedModels ??= [];
-                }
-            }
-        }
-        catch (JsonException)
-        {
-            // Unreadable: keep a copy under a new name (never over an earlier one) and start empty.
             try
             {
-                AtomicFile.CopyToUniqueBackup(_path, "devices.corrupt.bak");
+                raw = File.ReadAllBytes(_path);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
+                if (attempt < Attempts)
+                {
+                    Thread.Sleep(50);
+                }
+            }
+        }
+
+        if (raw is null)
+        {
+            // Locked: no device is known until the next start, and no save may wipe the pairings meanwhile.
+            _unavailable = true;
+            return;
+        }
+
+        try
+        {
+            // A key that stands there twice: the reader would use only the last list, or drop a restriction. Damaged, then.
+            using (JsonDocument.Parse(raw, new JsonDocumentOptions { AllowDuplicateProperties = false }))
+            {
+            }
+
+            var devices = JsonSerializer.Deserialize(raw, RemoteJsonContext.Default.DeviceFile)?.Devices;
+            _keepCopyFirst = devices is null;
+            foreach (var d in devices ?? [])
+            {
+                if (d is not { Id.Length: > 0, PublicKey.Length: > 0 } || _devices.Count >= MaxDevices)
+                {
+                    _keepCopyFirst = true;
+                    continue;
+                }
+
+                // An explicit null in the file reads as "nothing switched off", the same as a missing field.
+                d.Name ??= "";
+                d.DeniedCapabilities ??= [];
+                d.PausedApps ??= [];
+                d.AllowedModels ??= [];
+                _devices.Add(d);
+            }
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException)
+        {
+            _keepCopyFirst = true;
+        }
+
+        if (_keepCopyFirst)
+        {
+            // Not read in full: keep a copy under a new name (never over an earlier one).
+            try
+            {
+                AtomicFile.CopyToUniqueBackupOnce(_path, BackupName, raw);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Tried again before the first save.
             }
         }
     }

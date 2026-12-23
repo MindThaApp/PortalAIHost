@@ -40,14 +40,22 @@ public sealed class SafeModeMarker
                 var text = File.ReadAllText(path).Trim();
                 _ = int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out previous);
             }
-            catch (IOException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
             }
 
             unclean = Math.Min(previous, 1000) + 1;
         }
 
-        AtomicFile.WriteAllBytes(path, System.Text.Encoding.ASCII.GetBytes(unclean.ToString(CultureInfo.InvariantCulture)));
+        try
+        {
+            AtomicFile.WriteAllBytes(path, System.Text.Encoding.ASCII.GetBytes(unclean.ToString(CultureInfo.InvariantCulture)));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Another program holds the marker: the host starts all the same, only this run's count is not saved.
+        }
+
         return new SafeModeMarker(path, unclean);
     }
 

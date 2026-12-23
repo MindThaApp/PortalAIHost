@@ -102,6 +102,26 @@ public sealed class SafeModeTests
     }
 
     [Fact]
+    public void A_marker_another_program_holds_does_not_stop_the_start()
+    {
+        using var root = new TestRoot();
+        SafeModeMarker.Begin(root.Path);
+        using var held = new FileStream(Path.Combine(root.Path, SafeModeMarker.FileName), FileMode.Open, FileAccess.Read, FileShare.None);
+        Assert.Equal(1, SafeModeMarker.Begin(root.Path).UncleanExits);
+    }
+
+    [Fact]
+    public void Model_notes_with_nulls_read_as_no_notes()
+    {
+        using var root = new TestRoot();
+        var path = Path.Combine(root.Path, "model-notes.json");
+        File.WriteAllText(path, """{"last_used":null,"damaged":null,"LastUsed":null,"Damaged":null}""");
+        var notes = new ModelNotes(path);
+        Assert.Null(notes.LastUsed("m"));
+        Assert.Null(notes.DamagedReason("m"));
+    }
+
+    [Fact]
     public void Clean_end_removes_only_the_marker()
     {
         using var root = new TestRoot();

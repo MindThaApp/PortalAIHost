@@ -1325,12 +1325,19 @@ public sealed partial class HostShell : IAsyncDisposable
         var healthy = allStored.Where(IsHealthyStoredModel).ToList();
         lock (_activeWriteLock)
         {
-            ActiveModelsReconciler.TryReconcileFile(
-                ActiveModelsPath,
-                new Dictionary<string, string>(StringComparer.Ordinal),
-                knownIds,
-                healthy,
-                out _);
+            try
+            {
+                ActiveModelsReconciler.TryReconcileFile(
+                    ActiveModelsPath,
+                    new Dictionary<string, string>(StringComparer.Ordinal),
+                    knownIds,
+                    healthy,
+                    out _);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Another program holds the file: the host starts with what it says, and the next start tries again.
+            }
         }
 
         Dictionary<string, string>? map;
@@ -1338,7 +1345,7 @@ public sealed partial class HostShell : IAsyncDisposable
         {
             map = JsonSerializer.Deserialize(File.ReadAllBytes(ActiveModelsPath), ServiceJsonContext.Default.DictionaryStringString);
         }
-        catch (Exception ex) when (ex is JsonException or IOException)
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
             return;
         }
