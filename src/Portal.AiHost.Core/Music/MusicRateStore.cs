@@ -89,7 +89,7 @@ public sealed class MusicRateStore
                 }
             }
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             // Damaged or unreadable: start again from the model's own rate.
         }

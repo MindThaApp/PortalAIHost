@@ -87,6 +87,8 @@ internal sealed partial class ModelCenter
         return roots;
     }
 
+    private bool _dismissedUnread;
+
     internal void LoadDismissedPaths()
     {
         if (string.IsNullOrEmpty(DismissedPathsFile) || !File.Exists(DismissedPathsFile))
@@ -102,15 +104,26 @@ internal sealed partial class ModelCenter
                 _dismissedPaths.Clear();
                 foreach (var p in list ?? [])
                 {
-                    if (!string.IsNullOrWhiteSpace(p))
+                    // A null character is valid in JSON but not in a path. Skipped here: this runs while the host starts.
+                    if (!string.IsNullOrWhiteSpace(p) && !p.Contains('\0'))
                     {
                         _dismissedPaths.Add(Path.GetFullPath(p));
+                    }
+                    else
+                    {
+                        _dismissedUnread = true;
                     }
                 }
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
+            _dismissedUnread = true;
+        }
+
+        if (_dismissedUnread)
+        {
+            System.Diagnostics.Trace.WriteLine("Portal AI Host: the list of removed models could not be read in full.");
         }
     }
 
@@ -154,7 +167,7 @@ internal sealed partial class ModelCenter
         }
     }
 
-    private void ClearDismissedUnder(string? folder)
+    internal void ClearDismissedUnder(string? folder)
     {
         List<string>? snapshot = null;
         lock (_discoverySync)
@@ -195,8 +208,16 @@ internal sealed partial class ModelCenter
 
         try
         {
+            // A file that could not be read in full is kept as a copy before the first save replaces it. No copy: no save.
+            if (_dismissedUnread && File.Exists(DismissedPathsFile))
+            {
+                AtomicFile.CopyToUniqueBackupOnce(DismissedPathsFile,
+                    Path.GetFileNameWithoutExtension(DismissedPathsFile) + ".unreadable.bak");
+            }
+
             AtomicFile.WriteAllBytes(DismissedPathsFile,
                 JsonSerializer.SerializeToUtf8Bytes(snapshot, ServiceJsonContext.Default.ListString));
+            _dismissedUnread = false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

@@ -62,7 +62,7 @@ public sealed class BestTierInstall(string addonRoot)
             launch = new BestTierLaunch(exe, args, work);
             return new UpscaleEngineState(UpscaleEngineStatus.Ready);
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
         {
             return Broken("The install marker could not be read.");
         }

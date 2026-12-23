@@ -15,12 +15,15 @@ public sealed class AppModelStore
 
     private readonly string _path;
     private readonly object _gate = new();
+    private readonly Action<string>? _log;
     private Dictionary<string, string> _map;
+    private bool _unread;
 
-    public AppModelStore(string clientDirectory)
+    public AppModelStore(string clientDirectory, Action<string>? log = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(clientDirectory);
         _path = Path.Combine(Path.GetFullPath(clientDirectory), FileName);
+        _log = log;
         _map = Load();
     }
 
@@ -87,25 +90,53 @@ public sealed class AppModelStore
             using var doc = JsonDocument.Parse(File.ReadAllBytes(_path));
             if (doc.RootElement.ValueKind == JsonValueKind.Object)
             {
+                var skipped = 0;
                 foreach (var p in doc.RootElement.EnumerateObject())
                 {
                     if (p.Value.ValueKind == JsonValueKind.String && p.Value.GetString() is { } v && IsValid(p.Name) && IsValid(v))
                     {
                         map[p.Name] = v;
                     }
+                    else
+                    {
+                        skipped++;
+                    }
+                }
+
+                if (skipped > 0)
+                {
+                    _unread = true;
+                    _log?.Invoke($"{skipped} saved model choice(s) in {FileName} could not be used and were skipped.");
                 }
             }
+            else
+            {
+                Unread("not an object");
+            }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             map.Clear();
+            Unread(ex.GetType().Name);
         }
 
         return map;
     }
 
+    private void Unread(string why)
+    {
+        _unread = true;
+        _log?.Invoke($"The saved model choices ({FileName}) could not be read ({why}); starting without them.");
+    }
+
     private void Save(Dictionary<string, string> map)
     {
+        // A file that could not be read in full is kept as a copy before the first save replaces it. No copy: no save.
+        if (_unread && File.Exists(_path))
+        {
+            AtomicFile.CopyToUniqueBackupOnce(_path, Path.GetFileNameWithoutExtension(FileName) + ".unreadable.bak");
+        }
+
         using var stream = new MemoryStream();
         using (var w = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true }))
         {
@@ -120,5 +151,6 @@ public sealed class AppModelStore
 
         // New temp file, flushed, then swapped in; the old file is never truncated.
         AtomicFile.WriteAllBytes(_path, stream.ToArray());
+        _unread = false;
     }
 }

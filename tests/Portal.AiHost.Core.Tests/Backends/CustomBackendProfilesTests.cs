@@ -77,6 +77,29 @@ public sealed class CustomBackendProfilesTests : IDisposable
         Assert.Empty(CustomBackendProfiles.Load(Path.Combine(_root, "nope")));
     }
 
+    /// <summary>Half a surrogate pair, or a byte that is not UTF-8: the file parses, and reading that one text throws.</summary>
+    [Theory]
+    [InlineData("""{"id":"x1","name":"@"}""")]
+    [InlineData("""{"id":"x1","name":"X","@":1}""")]
+    [InlineData("""{"id":"x1","name":"X","fingerprint":{"path":"@"}}""")]
+    [InlineData("""{"id":"x1","name":"X","fingerprint":{"path":"/a","@":"b"}}""")]
+    public void AProfileWithBrokenTextIsSkippedAndTheOthersLoad(string json)
+    {
+        Put("a-escaped.json", json.Replace("@", "\\uD800"));
+        var at = json.IndexOf('@');
+        byte[] raw = [.. System.Text.Encoding.UTF8.GetBytes(json[..at]), 0xFF, .. System.Text.Encoding.UTF8.GetBytes(json[(at + 1)..])];
+        var rawPath = Path.Combine(_root, CustomBackendProfiles.FolderName, "b-raw.json");
+        File.WriteAllBytes(rawPath, raw);
+        Put("c-good.json", """{"id":"good","name":"Good"}""");
+
+        Assert.Equal("good", Assert.Single(Load()).Id);
+
+        Assert.Equal(2, _log.Count);
+        Assert.Contains("a-escaped.json", _log[0]);
+        Assert.Contains("b-raw.json", _log[1]);
+        Assert.Equal(raw, File.ReadAllBytes(rawPath));
+    }
+
     [Fact]
     public void LoadingNeverChangesTheFiles()
     {

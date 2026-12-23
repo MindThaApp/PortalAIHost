@@ -81,7 +81,7 @@ public sealed partial class MusicAddonInstall(string addonRoot, string? customMo
             launch = new MusicAddonLaunch(exe, args, work, device);
             return new MusicWorkerCheck(true);
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
         {
             return new MusicWorkerCheck(false, "The install marker could not be read.");
         }
@@ -200,7 +200,7 @@ public sealed partial class MusicAddonInstall(string addonRoot, string? customMo
                 supports, size, music ? 0.4 : 0.1);
             return new MusicAddonModel(model, folder);
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
         {
             return Skip(folder, "model.json could not be read");
         }

@@ -134,7 +134,7 @@ public sealed class UpscaleRateStore
                 }
             }
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             // Damaged or unreadable: start again from built-in defaults.
         }

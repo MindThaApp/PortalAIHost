@@ -196,8 +196,9 @@ public static class CustomBackendProfiles
                 Gateway = Bool(root, "gateway"),
             };
         }
-        catch (JsonException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException)
         {
+            // InvalidOperationException: a text with broken characters. It parses, and only reading it fails.
             problem = "not valid JSON";
             return null;
         }

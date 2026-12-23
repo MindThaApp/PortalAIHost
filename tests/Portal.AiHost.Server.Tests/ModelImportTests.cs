@@ -221,6 +221,26 @@ public sealed class ModelImportTests
         public Task MoveStoreAsync(string newParentFolder, IProgress<double>? progress, CancellationToken ct) => Task.CompletedTask;
     }
 
+    [Fact]
+    public void A_remembered_path_with_a_null_character_does_not_stop_the_start()
+    {
+        using var root = new TestRoot();
+        var file = Path.Combine(root.Sub("state"), "dismissed-models.json");
+        const string Json = """["C:\\a\u0000b.gguf","C:\\fine.gguf"]""";
+        File.WriteAllText(file, Json);
+        var center = new ModelCenter(null, null, null, null, () => new HostSettings(), _ => null, _ => Task.CompletedTask)
+        {
+            DismissedPathsFile = file,
+        };
+
+        center.LoadDismissedPaths(); // Runs while the host starts: it must not throw.
+
+        Assert.Equal(Json, File.ReadAllText(file));
+        center.ClearDismissedUnder("C:\\"); // The healthy path was kept: clearing it saves the list, after a copy of the old file.
+        Assert.Equal(Json, File.ReadAllText(Assert.Single(Directory.GetFiles(Path.GetDirectoryName(file)!, "*.bak"))));
+        Assert.DoesNotContain("fine.gguf", File.ReadAllText(file));
+    }
+
     [Fact(Timeout = 30000)]
     public async Task An_unexpected_store_error_still_ends_with_a_failed_event_and_frees_the_operation()
     {

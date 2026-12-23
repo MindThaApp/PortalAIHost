@@ -46,6 +46,26 @@ public class ModelDiscoveryTests
     }
 
     [Fact]
+    public void ASettingsFileWithBrokenTextDoesNotStopTheSearchForKnownFolders()
+    {
+        using var root = new TestRoot();
+        var local = root.Sub("Local");
+        var state = Path.Combine(local, "PortalAIHost-portable", "LocalState");
+        Directory.CreateDirectory(state);
+        File.WriteAllText(Path.Combine(state, "settings.json"), """{"settings":{"models_folder":"\uD800"}}""");
+
+        var locations = ModelDiscoveryScanner.DefaultKnownLocations(name => name switch
+        {
+            "USERPROFILE" => root.Sub("User"),
+            "LOCALAPPDATA" => local,
+            "APPDATA" => root.Sub("Roaming"),
+            _ => null,
+        });
+
+        Assert.Contains(locations, l => string.Equals(l.Path, Path.Combine(state, "models"), StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public void OllamaManifestParserMapsSha256BlobsToNamesAndTags()
     {
         using var root = new TestRoot();
@@ -65,6 +85,18 @@ public class ModelDiscoveryTests
         var traversalManifest = Path.Combine(manifestsDir, "registry.ollama.ai", "library", "bad", "latest");
         Directory.CreateDirectory(Path.GetDirectoryName(traversalManifest)!);
         File.WriteAllText(traversalManifest, """{"layers":[{"mediaType":"application/vnd.ollama.image.model","digest":"sha256:../../etc/passwd"}]}""");
+
+        // A text with half a surrogate pair, or a value of the wrong kind, costs that one manifest only.
+        foreach (var (name, json) in new[]
+        {
+            ("half-pair", """{"layers":[{"mediaType":"application/vnd.ollama.image.model","digest":"\uD800"}]}"""),
+            ("wrong-kind", """{"layers":[{"mediaType":1}]}"""),
+        })
+        {
+            var broken = Path.Combine(manifestsDir, "registry.ollama.ai", "library", name, "latest");
+            Directory.CreateDirectory(Path.GetDirectoryName(broken)!);
+            File.WriteAllText(broken, json);
+        }
 
         var found = OllamaManifestParser.Scan(ollamaRoot, Ct);
 
