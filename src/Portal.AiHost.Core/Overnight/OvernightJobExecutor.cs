@@ -124,7 +124,7 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
     private async Task<OvernightJobProbe?> ProbeCoreAsync(OvernightQueueItem item, string? ownerAppId)
     {
         // Jobs from before the restart are back once the service has read its job store.
-        await generation.RestoreCompletion.ConfigureAwait(false);
+        await generation.WhenRestoredAsync().ConfigureAwait(false);
         if (item.ServiceJobId is not { Length: > 0 } id)
         {
             return null;

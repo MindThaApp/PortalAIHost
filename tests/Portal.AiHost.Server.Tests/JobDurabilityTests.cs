@@ -62,6 +62,7 @@ public sealed class JobDurabilityTests : IAsyncLifetime
             UpscaleRate = (_, _) => 1,
             CancelWait = TimeSpan.FromSeconds(5),
             JobStore = new GenerationJobStore(StorePath),
+            LostJobPoll = TimeSpan.FromMilliseconds(20),
         });
         if (mapRoutes)
         {
@@ -287,6 +288,34 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         Assert.Equal(ErrorCodes.InterruptedByRestart, job.Error!.Code);
         var kept = Path.Combine(_host.RootPath, "generated", GenerationOutputFolder.RecoveredFolderName, created.Id + ".png");
         Assert.Equal(partial, File.ReadAllBytes(kept)); // Moved to recovered by the start sweep, never deleted.
+    }
+
+    [Fact]
+    public async Task AStoreThatIsReadLateBringsTheOldJobBackAndLeavesTheNewOneAlone()
+    {
+        WriteStore(Record(Id(8), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the old one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        GenerationService service;
+        GenerationJob live;
+        Task restored;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            service = Start();
+            restored = service.WhenRestoredAsync();
+            live = await service.CreateAsync(ModelKinds.Image, Owner,
+                new GenerationJobRequest { Prompt = "the new one", Width = 64, Height = 64, Steps = 2 }, CancellationToken.None);
+            await WaitAsync(() => service.Get(ModelKinds.Image, Owner, live.Id), GenerationJobStates.Running);
+            Assert.False(restored.IsCompleted);
+        }
+
+        await restored.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(GenerationJobStates.Running, service.Get(ModelKinds.Image, Owner, live.Id).State);
+        _engine.Gate.TrySetResult();
+        await WaitAsync(() => service.Get(ModelKinds.Image, Owner, live.Id), GenerationJobStates.Succeeded);
+        await WaitAsync(() => service.Get(ModelKinds.Image, Owner, Id(8)), GenerationJobStates.Succeeded);
+        Assert.Single(_engine.Launches, l => l.Prompt == "the new one");
+        Assert.Single(_engine.Launches, l => l.Prompt == "the old one");
     }
 
     [Fact]

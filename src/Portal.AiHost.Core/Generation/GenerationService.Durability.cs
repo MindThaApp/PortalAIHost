@@ -27,12 +27,24 @@ public sealed partial class GenerationService
 
     private readonly Lock _restoreLock = new();
     private volatile bool _restoreDone;
+    private readonly TaskCompletionSource _restoreRead = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    /// <summary>
+    /// Done once the jobs of the last run are really known, also when the store could only be read late. Whoever would start a
+    /// job again because it is missing waits for this. It never ends while the store cannot be read.
+    /// </summary>
+    public async Task WhenRestoredAsync()
+    {
+        await _restoreRead.Task.ConfigureAwait(false);
+        await RestoreCompletion.ConfigureAwait(false);
+    }
 
     /// <summary>Takes over the jobs of the last run, once. False while the job store cannot be read; it is tried again then.</summary>
     private bool RestoreJobs()
     {
         if (_o.JobStore is not { } store || _restoreDone)
         {
+            _restoreRead.TrySetResult();
             return true;
         }
 
@@ -127,7 +139,13 @@ public sealed partial class GenerationService
         }
 
         lost.ForEach(StartLookUp);
+        foreach (var r in loaded.Where(r => r.ErrorCode == ErrorCodes.CloudJobUnknown && !r.Settled))
+        {
+            _o.Cloud?.HoldForCheck((string?)r.Cloud?["remote_id"]); // in case the last run ended before the owner was asked
+        }
+
         _restoreDone = true;
+        _restoreRead.TrySetResult();
     }
 
     private static void MarkInterrupted(StoredJob r, DateTimeOffset now)
