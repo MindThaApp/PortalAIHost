@@ -137,10 +137,10 @@ public sealed class CloudSpendStore
     {
         _time = time ?? TimeProvider.System;
         _file = new SettingsStore<CloudSpendData>(Path.Combine(dataDirectory, FileName),
-            CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData());
+            CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData(), postLoad: RefuseNullDays);
         _data = _file.Load();
         _data.Days ??= new();
-        _data.PendingJobs ??= new();
+        FillNulls(_data);
         Sanitize(_data);
         MigratePending();
     }
@@ -199,7 +199,7 @@ public sealed class CloudSpendStore
             var memory = (_data.UnresolvedCancels ?? new()).Concat(_data.PendingJobs ?? new()).ToList();
             var loaded = _file.Load();
             loaded.Days ??= new();
-            loaded.PendingJobs ??= new();
+            FillNulls(loaded);
             Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
             var held = _data;
@@ -243,6 +243,27 @@ public sealed class CloudSpendStore
             if (held.OwedToMonthUsd > _data.OwedToMonthUsd) { _data.OwedToMonthUsd = held.OwedToMonthUsd; merged = true; }
 
             if (merged || _saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
+        }
+    }
+
+    /// <summary>Days that are null are not "nothing spent": the record is damaged, and no cloud job may be sent.</summary>
+    private static bool RefuseNullDays(CloudSpendData d, SettingsLoadState state, System.Text.Json.Nodes.JsonObject? raw) =>
+        d.Days is null ? throw new System.Text.Json.JsonException("No days.") : state is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt;
+
+    /// <summary>
+    /// A null entry names no job. When a pending job lost its id, or the list is null, every estimate the file still holds counts as pending, so the
+    /// caps are never under-counted.
+    /// </summary>
+    private static void FillNulls(CloudSpendData d)
+    {
+        var lostList = d.PendingJobs is null;
+        d.PendingJobs ??= new();
+        d.PendingEstimates ??= new();
+        d.UnresolvedCancels ??= new();
+        d.UnresolvedCancels.RemoveAll(id => id is null);
+        if (lostList | d.PendingJobs.RemoveAll(id => id is null) > 0)
+        {
+            d.PendingJobs = d.PendingJobs.Union(d.PendingEstimates.Keys).ToList();
         }
     }
 

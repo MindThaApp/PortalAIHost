@@ -31,6 +31,55 @@ public sealed class ClientRegistryHardeningTests : IDisposable
         return (await registry.WaitForRequestAsync(info.RequestId, TimeSpan.Zero, _ct))!.Token!;
     }
 
+    // ---- 1: a damaged clients.json ----
+
+    [Fact]
+    public async Task NullsInTheFileNeitherStopTheStartNorLogOutTheOtherApps()
+    {
+        string token;
+        using (var registry = NewRegistry())
+        {
+            token = await IssueAsync(registry, Real);
+        }
+
+        var path = _dir.File(ClientRegistry.FileName);
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+        var settings = root["settings"]!;
+        settings["clients"]!.AsArray().Insert(0, null);
+        settings["clients"]!.AsArray().Insert(1, new System.Text.Json.Nodes.JsonObject { ["token_id"] = "t", ["token_hash"] = null });
+        settings["denials"] = null;
+        settings["tool_tokens"] = new System.Text.Json.Nodes.JsonArray(null, new System.Text.Json.Nodes.JsonObject { ["token_hash"] = null });
+        File.WriteAllText(path, root.ToJsonString());
+
+        using var reopened = NewRegistry();
+        Assert.True(reopened.IsReady);
+        Assert.True((await reopened.ValidateAsync(token, _ct)).IsValid);
+        Assert.False((await reopened.ValidateAsync("", _ct)).IsValid);
+    }
+
+    [Theory]
+    [InlineData("app_id")]
+    [InlineData("device_id")]
+    public async Task ARecordThatLostItsAppOrItsDeviceOpensNothing(string field)
+    {
+        string token;
+        using (var registry = NewRegistry())
+        {
+            token = await IssueAsync(registry, Real);
+        }
+
+        var path = _dir.File(ClientRegistry.FileName);
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+        var client = root["settings"]!["clients"]![0]!.AsObject();
+        Assert.True(client.ContainsKey(field));
+        client[field] = null;
+        File.WriteAllText(path, root.ToJsonString());
+
+        using var reopened = NewRegistry();
+        Assert.True(reopened.IsReady);
+        Assert.False((await reopened.ValidateAsync(token, _ct)).IsValid);
+    }
+
     // ---- 2: app id bound to the first approved program ----
 
     [Fact]

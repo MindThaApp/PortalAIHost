@@ -35,6 +35,17 @@ public sealed class HomeLabStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_key_that_stands_there_twice_is_a_rejected_file()
+    {
+        const string Json = """{"version":1,"services":[],"services":[]}""";
+        File.WriteAllText(FilePath, Json);
+        var r = new HomeLabStore(_dir).Load();
+        Assert.NotEqual(HomeLabLoadState.Loaded, r.State);
+        Assert.Empty(r.Services);
+        Assert.Equal(Json, File.ReadAllText(FilePath));
+    }
+
+    [Fact]
     public void The_list_round_trips()
     {
         var store = new HomeLabStore(_dir);

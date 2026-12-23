@@ -1338,7 +1338,7 @@ public sealed partial class HostShell : IAsyncDisposable
         {
             map = JsonSerializer.Deserialize(File.ReadAllBytes(ActiveModelsPath), ServiceJsonContext.Default.DictionaryStringString);
         }
-        catch (Exception ex) when (ex is JsonException or IOException)
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
             return;
         }

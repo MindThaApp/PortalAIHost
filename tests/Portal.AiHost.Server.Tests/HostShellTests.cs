@@ -102,6 +102,15 @@ public sealed class SafeModeTests
     }
 
     [Fact]
+    public void A_marker_another_program_holds_does_not_stop_the_start()
+    {
+        using var root = new TestRoot();
+        SafeModeMarker.Begin(root.Path);
+        using var held = new FileStream(Path.Combine(root.Path, SafeModeMarker.FileName), FileMode.Open, FileAccess.Read, FileShare.None);
+        Assert.Equal(1, SafeModeMarker.Begin(root.Path).UncleanExits);
+    }
+
+    [Fact]
     public void Clean_end_removes_only_the_marker()
     {
         using var root = new TestRoot();

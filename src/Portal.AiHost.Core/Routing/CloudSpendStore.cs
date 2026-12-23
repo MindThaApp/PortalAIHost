@@ -288,15 +288,20 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
             }
 
             if (info.Length > 256 * 1024) return Unusable(path, "too large");
-            var s = JsonSerializer.Deserialize(ReadWithRetry(path, attempts), RoutingJsonContext.Default.RoutingStateFile);
+            var json = ReadWithRetry(path, attempts);
+            using (JsonDocument.Parse(json, new JsonDocumentOptions { AllowDuplicateProperties = false }))
+            {
+                // A key that stands there twice: only the last amount would be read, so the record is damaged.
+            }
+
+            var s = JsonSerializer.Deserialize(json, RoutingJsonContext.Default.RoutingStateFile);
             if (s is null || s.MonthlyCap <= 0m || s.SchemaVersion < 1) return Unusable(path, "damaged");
             if (s.SchemaVersion > 1) return Unusable(path, "newer version");
-            s.Spend ??= new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
-            if (s.Spend.Values.Any(m => m is null || m.Keys.Any(k => string.IsNullOrEmpty(k)))) return Unusable(path, "damaged");
+            if (s.Spend is null || s.Spend.Values.Any(m => m is null || m.Keys.Any(k => string.IsNullOrEmpty(k)))) return Unusable(path, "damaged");
             UnusableReason = null;
             return s;
         }
-        catch (JsonException)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException)
         {
             return Unusable(path, "damaged");
         }

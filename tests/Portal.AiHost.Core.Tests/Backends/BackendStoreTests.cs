@@ -17,6 +17,32 @@ public sealed class BackendStoreTests : IDisposable
         Id = id, Name = "Test", ProfileId = BuiltInProfiles.GenericId, Address = address, KeyProtected = keyBlob,
     };
 
+    [Theory]
+    [InlineData("null")]
+    [InlineData("[null]")]
+    public void NullModelsInTheFileDoNotStopTheStart(string models)
+    {
+        new BackendStore(_dir.Path, new XorKeyProtector()).Update(d => d.Backends.Add(Backend("srv", "http://127.0.0.1:8080")));
+        var path = Path.Combine(_dir.Path, BackendStore.FileName);
+        var root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+        root["settings"]!["backends"]![0]!["models"] = System.Text.Json.Nodes.JsonNode.Parse(models);
+        File.WriteAllText(path, root.ToJsonString());
+
+        var backend = Assert.Single(new BackendStore(_dir.Path, new XorKeyProtector()).Snapshot().Backends);
+        Assert.Equal("srv", backend.Id);
+        Assert.Empty(backend.Models);
+    }
+
+    [Fact]
+    public void ANullMappingInAWorkflowDoesNotStopTheStart()
+    {
+        File.WriteAllText(Path.Combine(_dir.Path, Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore.FileName),
+            """{"schema_version":1,"settings":{"workflows":[{"id":"flow","name":"Flow","mapping":null}]}}""");
+        var flow = Assert.Single(new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore(_dir.Path).Snapshot().Workflows);
+        Assert.Equal("flow", flow.Id);
+        Assert.NotNull(flow.Mapping);
+    }
+
     [Fact]
     public void KeysAreProtectedAtRestAndReadBackOnlyForACall()
     {

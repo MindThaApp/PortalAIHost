@@ -31,6 +31,24 @@ public class ModelStoreTests
         Assert.Equal(store.Location.StoreId, reopened.Location.StoreId);
     }
 
+    [Theory]
+    [InlineData("null")]
+    [InlineData("[null]")]
+    [InlineData("""[{"id":"m","files":null}]""")]
+    [InlineData("""[{"id":"m","files":[null]}]""")]
+    public void AnInventoryWithNullsIsRefusedAndLeftInPlace(string models)
+    {
+        using var root = new TestRoot();
+        var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"), new FakeDisk());
+        var (path, file, id) = (store.Location.Path, StoreJson(store), store.Location.StoreId);
+        store.Dispose();
+        var json = $$"""{"version":1,"store_id":"{{id}}","models":{{models}}}""";
+        File.WriteAllText(file, json);
+
+        Assert.Contains("damaged", Assert.Throws<StoreRefusedException>(() => ModelStore.Open(path, new FakeDisk())).Message);
+        Assert.Equal(json, File.ReadAllText(file));
+    }
+
     [Fact]
     public void UnmarkedFolderIsRefusedAndUntouched()
     {

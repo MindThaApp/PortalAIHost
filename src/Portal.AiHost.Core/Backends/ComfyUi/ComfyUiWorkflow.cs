@@ -43,8 +43,8 @@ public sealed class StoredComfyUiWorkflow
         Id = Id,
         Name = Name,
         Kind = Kind,
-        WorkflowJson = WorkflowJson,
-        Mapping = Mapping.Copy(),
+        WorkflowJson = WorkflowJson ?? "{}",
+        Mapping = Mapping?.Copy() ?? new(), // a damaged file may hold a null
         ImportedAt = ImportedAt,
     };
 }

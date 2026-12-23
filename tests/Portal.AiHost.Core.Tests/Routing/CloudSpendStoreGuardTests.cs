@@ -30,6 +30,21 @@ public sealed class CloudSpendStoreGuardTests : IDisposable
         Assert.Single(Directory.GetFiles(_dir.Path, "*.unreadable*.bak*"));
     }
 
+    [Theory]
+    [InlineData("""{"schema_version":1,"monthly_cap":42,"spend":null}""")]
+    [InlineData("""{"schema_version":1,"monthly_cap":42,"spend":{"2026-12":{"runpod":9}},"spend":{}}""")]
+    [InlineData("""{"schema_version":1,"monthly_cap":42,"spend":{"2026-12":{"runpod":9,"runpod":1}}}""")]
+    public void A_record_that_hides_spend_is_damaged_and_never_replaced(string json)
+    {
+        File.WriteAllText(FilePath, json);
+
+        var store = new CloudSpendStore(_dir.Path);
+        store.Record("runpod", 2m);
+
+        Assert.Equal("damaged", store.UnusableReason);
+        Assert.Equal(json, File.ReadAllText(FilePath));
+    }
+
     [Fact]
     public void A_damaged_file_is_unusable_and_stays_on_disk_until_the_owner_fixes_it()
     {

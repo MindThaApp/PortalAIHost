@@ -39,6 +39,47 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void AKeyThatStandsThereTwiceIsADamagedFile()
+    {
+        const string Json = """{"schema_version":1,"settings":{},"settings":{}}""";
+        File.WriteAllText(_dir.File(HostSettingsFile.FileName), Json);
+        var store = HostSettingsFile.Create(_dir.Path);
+        Assert.False(store.Load().SendCrashReports);
+        Assert.Equal(SettingsLoadState.Corrupt, store.LoadState);
+        Assert.Equal(Json, File.ReadAllText(store.LastBackupPath!));
+    }
+
+    [Fact]
+    public void AKeyThatStandsThereTwiceDeeperDownIsADamagedFileToo()
+    {
+        File.WriteAllText(_dir.File(HostSettingsFile.FileName),
+            """{"schema_version":1,"settings":{"remote":{"enabled":false,"enabled":true}}}""");
+        var store = HostSettingsFile.Create(_dir.Path);
+        Assert.False(store.Load().Remote.Enabled);
+        Assert.Equal(SettingsLoadState.Corrupt, store.LoadState);
+    }
+
+    [Fact]
+    public void AnExplicitNullReadsAsTheDefault()
+    {
+        File.WriteAllText(_dir.File(HostSettingsFile.FileName), """
+            {"schema_version":1,"settings":{"send_crash_reports":true,"max_memory_percent":60,"mode":null,"remote":null,"media":null,
+            "ease_off":null,"kinds":{"chat":null,"embedding":{"keep_loaded":true}},"previous_store_folders":[null,"C:\\old"]}}
+            """);
+        var store = HostSettingsFile.Create(_dir.Path);
+        var s = store.Load();
+        Assert.Equal(SettingsLoadState.Loaded, store.LoadState);
+        Assert.Equal(60, s.MaxMemoryPercent);
+        Assert.True(s.SendCrashReports);
+        Assert.Equal(new HostSettings().Mode, s.Mode);
+        Assert.False(s.Remote.Enabled);
+        Assert.NotNull(s.Media);
+        Assert.NotNull(s.EaseOff);
+        Assert.Equal("embedding", Assert.Single(s.Kinds).Key);
+        Assert.Equal(@"C:\old", Assert.Single(s.PreviousStoreFolders!));
+    }
+
+    [Fact]
     public void FailedWriteKeepsTheExistingFileAndLeavesNoTemp()
     {
         var target = _dir.File("state.json");

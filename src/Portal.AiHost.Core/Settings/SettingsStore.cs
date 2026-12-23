@@ -63,6 +63,9 @@ public sealed class SettingsStore<T>
         _current = defaults();
     }
 
+    /// <summary>A key that stands there twice makes the file damaged: the reader would silently use only the last one.</summary>
+    private static readonly JsonDocumentOptions NoDuplicates = new() { AllowDuplicateProperties = false };
+
     public int SchemaVersion { get; }
 
     /// <summary>How often a read is tried when the file is locked, before the store reports Unavailable.</summary>
@@ -134,7 +137,7 @@ public sealed class SettingsStore<T>
 
             try
             {
-                var root = JsonNode.Parse(raw) as JsonObject ?? throw new JsonException("Not an object.");
+                var root = JsonNode.Parse(raw, documentOptions: NoDuplicates) as JsonObject ?? throw new JsonException("Not an object.");
                 var version = root["schema_version"]?.GetValue<int>() ?? throw new JsonException("No schema_version.");
                 var settings = root["settings"] as JsonObject ?? throw new JsonException("No settings object.");
 
@@ -174,7 +177,7 @@ public sealed class SettingsStore<T>
                 FailClosedTriggered = _postLoad?.Invoke(_current, LoadState, settings) ?? false;
                 return _current;
             }
-            catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException or ArgumentException) // the last: a key that stands there twice
             {
                 // Keep the unreadable file as a backup before anything can later replace it.
                 try
@@ -184,7 +187,7 @@ public sealed class SettingsStore<T>
                 }
                 catch (Exception copyFailed) when (copyFailed is IOException or UnauthorizedAccessException)
                 {
-                    LastBackupPath = null; // no copy could be made: the file stays as it is and is still never written over
+                    LastBackupPath = null; // no copy could be made: tried again before the first save
                 }
                 LoadState = SettingsLoadState.Corrupt;
                 _current = _defaults();
@@ -204,6 +207,11 @@ public sealed class SettingsStore<T>
             {
                 throw new InvalidOperationException(
                     "The settings file was written by a newer version or could not be read; it is not replaced.");
+            }
+
+            if (LoadState == SettingsLoadState.Corrupt && LastBackupPath is null && File.Exists(_path))
+            {
+                LastBackupPath = AtomicFile.CopyToUniqueBackupOnce(_path, Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak"); // No copy: no save.
             }
 
             WriteLocked(settings);
@@ -241,7 +249,42 @@ public static class HostSettingsFile
 
     public static SettingsStore<HostSettings> Create(string dataDirectory, ISettingsMigrator? migrator = null) =>
         new(Path.Combine(dataDirectory, FileName), AiHostJsonContext.Default.HostSettings, CurrentSchemaVersion,
-            static () => new HostSettings(), migrator, postLoad: FailClosedCrashReports);
+            static () => new HostSettings(), migrator, postLoad: static (settings, state, raw) =>
+            {
+                FillNulls(settings);
+                return FailClosedCrashReports(settings, state, raw);
+            });
+
+    /// <summary>An explicit null in the file counts as a missing value: the default applies. A null entry in a list is dropped.</summary>
+    private static void FillNulls(HostSettings s)
+    {
+        var d = new HostSettings();
+        s.Mode ??= d.Mode;
+        s.RelayMode ??= d.RelayMode;
+        s.Backend ??= d.Backend;
+        s.ChatBackend ??= d.ChatBackend;
+        s.GenerationBackend ??= d.GenerationBackend;
+        s.Preset ??= d.Preset;
+        s.Compute ??= d.Compute;
+        s.Priority ??= d.Priority;
+        s.EaseOff ??= d.EaseOff;
+        s.Remote ??= d.Remote;
+        s.Media ??= d.Media;
+        s.Media.Encoder ??= d.Media.Encoder;
+        s.Media.Codec ??= d.Media.Codec;
+        s.Media.Preset ??= d.Media.Preset;
+        s.Media.Mode ??= d.Media.Mode;
+        s.Kinds ??= d.Kinds;
+        foreach (var kind in s.Kinds.Where(k => k.Value is null).Select(k => k.Key).ToList())
+        {
+            s.Kinds.Remove(kind);
+        }
+
+        foreach (var list in new[] { s.EaseOff, s.PreviousStoreFolders, s.MutedNotifications, s.WatchedModelFolders, s.SharedMemoryOptInModels })
+        {
+            list?.RemoveAll(v => v is null);
+        }
+    }
 
     private static bool FailClosedCrashReports(HostSettings settings, SettingsLoadState state, JsonObject? rawSettings)
     {

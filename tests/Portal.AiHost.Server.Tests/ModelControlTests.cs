@@ -421,6 +421,18 @@ public sealed class ModelControlTests
     }
 
     [Fact]
+    public void A_saved_folder_that_is_no_path_does_not_stop_the_start()
+    {
+        using var root = new TestRoot();
+        var paths = HostPaths.Resolve(n => n == HostPaths.TestRootVariable ? root.Path : null)!;
+        Assert.Equal(Path.Combine(root.Path, "models"), Program.StoreFolderFor(paths, new HostSettings { ModelsFolder = "C:\\a\0b" }));
+
+        var folder = Path.Combine(root.Path, "current");
+        using var current = ModelStore.OpenOrCreate(folder);
+        Assert.Empty(Program.OpenPreviousStores(new HostSettings { PreviousStoreFolders = [null!, "", "C:\\a\0b", folder] }, current));
+    }
+
+    [Fact]
     public void Catalogue_fails_closed_without_a_trusted_key()
     {
         using var root = new TestRoot();

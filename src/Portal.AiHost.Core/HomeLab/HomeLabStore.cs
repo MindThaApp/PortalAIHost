@@ -123,7 +123,7 @@ public sealed class HomeLabStore
             {
                 return Rejected(ex.Message);
             }
-            catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException or InvalidOperationException)
+            catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
             {
                 return Rejected("The HomeLab file could not be read.");
             }

@@ -40,6 +40,51 @@ public sealed class DeviceCapabilityTests : IDisposable
         }
         """;
 
+    [Theory]
+    [InlineData("""{"devices":null}""", 0)]
+    [InlineData("null", 0)]
+    [InlineData("""{"devices":[null,{"id":null,"public_key":"k"},{"id":"dev_a","public_key":null},{"id":"dev_ok","public_key":"k","name":null}]}""", 1)]
+    public void ADamagedDeviceFileKeepsTheReadableDevicesAndACopy(string json, int devices)
+    {
+        File.WriteAllText(Path.Combine(_dir.Path, DeviceStore.FileName), json);
+        Assert.Equal(devices, new DeviceStore(_dir.Path).Count);
+
+        var store = new DeviceStore(_dir.Path); // A second start makes no second copy.
+        store.Add("Phone", [1, 2, 3]);
+        Assert.Equal(json, File.ReadAllText(Assert.Single(Directory.GetFiles(_dir.Path, "*.bak"))));
+        Assert.Equal(devices + 1, new DeviceStore(_dir.Path).Count);
+    }
+
+    [Theory]
+    [InlineData("""{"devices":[{"id":"dev_a","public_key":"k"}],"devices":[]}""")]
+    [InlineData("""{"devices":[{"id":"dev_a","public_key":"k","denied_capabilities":["chat"],"denied_capabilities":[]}]}""")]
+    public void AKeyThatStandsThereTwiceTrustsNoDeviceAndKeepsACopy(string json)
+    {
+        File.WriteAllText(Path.Combine(_dir.Path, DeviceStore.FileName), json);
+        var store = new DeviceStore(_dir.Path);
+        Assert.Equal(0, store.Count);
+        store.Add("Phone", [1, 2, 3]);
+        Assert.Equal(json, File.ReadAllText(Assert.Single(Directory.GetFiles(_dir.Path, "*.bak"))));
+    }
+
+    [Fact]
+    public void ADeviceFileThatIsLockedAtTheStartIsNeverReplaced()
+    {
+        Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows locks an open file for others.");
+        var path = Path.Combine(_dir.Path, DeviceStore.FileName);
+        File.WriteAllText(path, OldFile);
+        DeviceStore store;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            store = new DeviceStore(_dir.Path);
+        }
+
+        Assert.Equal(0, store.Count);
+        Assert.Throws<IOException>(() => store.Add("Phone", [1, 2, 3]));
+        Assert.Equal(0, store.Count);
+        Assert.Equal(OldFile, File.ReadAllText(path));
+    }
+
     [Fact]
     public void AnOldDeviceFileLoadsWithEveryCapabilityAllowed()
     {

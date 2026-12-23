@@ -44,7 +44,7 @@ public sealed class StoredBackend
     public StoredBackend Copy()
     {
         var copy = (StoredBackend)MemberwiseClone();
-        copy.Models = Models.Select(m => m.Copy()).ToList();
+        copy.Models = (Models ?? []).Where(m => m is not null).Select(m => m.Copy()).ToList(); // a damaged file may hold a null
         return copy;
     }
 }
