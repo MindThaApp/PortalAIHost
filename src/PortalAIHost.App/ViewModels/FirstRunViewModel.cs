@@ -304,17 +304,29 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>Spoken and shown as the tooltip: what "Start with recommended settings" will do, with the download size.</summary>
-    public string RecommendedTip => _model is null
-        ? _s.Get("Vm_WelcomeRecommendedTipNoModel")
-        : _s.Format("Vm_WelcomeRecommendedTip", Fmt.Bytes(_model.SizeBytes));
+    public string RecommendedTip => (_model, KeepsStartupOff) switch
+    {
+        (null, false) => _s.Get("Vm_WelcomeRecommendedTipNoModel"),
+        (null, true) => _s.Get("Vm_WelcomeRecommendedTipNoModelStartupOff"),
+        ({ } model, false) => _s.Format("Vm_WelcomeRecommendedTip", Fmt.Bytes(model.SizeBytes)),
+        ({ } model, true) => _s.Format("Vm_WelcomeRecommendedTipStartupOff", Fmt.Bytes(model.SizeBytes)),
+    };
 
-    /// <summary>Starts the recommended model download (it carries on in the host), keeps start with Windows on, and closes.</summary>
+    /// <summary>The person switched start with Windows off in this window: the recommended settings leave it off.</summary>
+    private bool KeepsStartupOff => _startupTouched && !StartWithWindows;
+
+    partial void OnStartWithWindowsChanged(bool value) => OnPropertyChanged(nameof(RecommendedTip));
+
+    /// <summary>
+    /// Starts the recommended model download (it carries on in the host), turns start with Windows on unless the person already
+    /// chose, and closes.
+    /// </summary>
     [RelayCommand]
     private async Task StartRecommendedAsync()
     {
         if (_model is not null && !DownloadStarted) await DownloadAsync().ConfigureAwait(false);
-        StartWithWindows = true;
-        await SaveStartupAsync().ConfigureAwait(false);
+        if (!_startupTouched) StartWithWindows = true;
+        await SaveStartupAsync().ConfigureAwait(false); // Does nothing when the choice is saved already.
         _ui.Post(() => CloseRequested?.Invoke());
     }
 

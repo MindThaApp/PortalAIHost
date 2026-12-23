@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>Oturum açtığınızda Portal AI Host tepside hazır bekler, böylece uygulamalarınız hemen kullanabilir.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>Önerilen modeli ({0}) arka planda indirir, Portal AI Host'un Windows ile başlamasını sürdürür ve bu pencereyi kapatır. Her şeyi daha sonra değiştirebilirsiniz.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Portal AI Host'un Windows ile başlamasını sürdürür ve bu pencereyi kapatır. Her şeyi daha sonra değiştirebilirsiniz.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>Önerilen modeli ({0}) arka planda indirir ve bu pencereyi kapatır. Her şeyi daha sonra değiştirebilirsiniz.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>Bu pencereyi kapatır. Her şeyi daha sonra değiştirebilirsiniz.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Portal AI Host'a hoş geldiniz</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>İleri</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>Başlayın</value></data>

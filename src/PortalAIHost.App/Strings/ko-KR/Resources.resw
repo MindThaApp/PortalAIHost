@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>로그인할 때 Portal AI Host를 트레이에 준비해 두어 앱에서 바로 사용할 수 있어요.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>권장 모델({0})을 백그라운드에서 다운로드하고, Portal AI Host가 Windows와 함께 시작되도록 설정한 후 이 창을 닫아요. 모든 설정은 나중에 변경할 수 있어요.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Portal AI Host가 Windows와 함께 시작되도록 설정하고 이 창을 닫아요. 모든 설정은 나중에 변경할 수 있어요.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>권장 모델({0})을 백그라운드에서 다운로드하고 이 창을 닫아요. 모든 설정은 나중에 변경할 수 있어요.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>이 창을 닫아요. 모든 설정은 나중에 변경할 수 있어요.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Portal AI Host에 오신 것을 환영합니다</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>다음</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>시작하기</value></data>

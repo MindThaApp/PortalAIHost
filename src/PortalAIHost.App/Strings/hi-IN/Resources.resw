@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>साइन इन करने पर Portal AI Host को ट्रे में तैयार रखता है, ताकि आपके ऐप्स इसे तुरंत उपयोग कर सकें।</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>सुझाया गया मॉडल ({0}) बैकग्राउंड में डाउनलोड करता है, Portal AI Host को Windows के साथ शुरू होने देता है और यह विंडो बंद करता है। आप यह सब बाद में बदल सकते हैं।</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Portal AI Host को Windows के साथ शुरू होने देता है और यह विंडो बंद करता है। आप यह सब बाद में बदल सकते हैं।</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>सुझाया गया मॉडल ({0}) बैकग्राउंड में डाउनलोड करता है और यह विंडो बंद करता है। आप यह सब बाद में बदल सकते हैं।</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>यह विंडो बंद करता है। आप यह सब बाद में बदल सकते हैं।</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Portal AI Host में आपका स्वागत है</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>आगे</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>शुरू करें</value></data>

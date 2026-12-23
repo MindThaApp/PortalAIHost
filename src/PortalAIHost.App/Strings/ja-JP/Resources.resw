@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>サインイン時に Portal AI Host をトレイで待機させ、アプリがすぐに使えるようにします。</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>推奨モデル ({0}) をバックグラウンドでダウンロードし、Windows の起動時に Portal AI Host が開始されるようにして、このウィンドウを閉じます。これらはすべて後から変更できます。</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Windows の起動時に Portal AI Host が開始されるようにして、このウィンドウを閉じます。これらはすべて後から変更できます。</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>推奨モデル ({0}) をバックグラウンドでダウンロードし、このウィンドウを閉じます。これらはすべて後から変更できます。</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>このウィンドウを閉じます。これらはすべて後から変更できます。</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Portal AI Host へようこそ</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>次へ</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>開始</value></data>

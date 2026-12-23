@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>Mantiene Portal AI Host listo en la bandeja al iniciar sesión, para que sus aplicaciones lo usen enseguida.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>Descarga el modelo recomendado ({0}) en segundo plano, mantiene Portal AI Host iniciándose con Windows y cierra esta ventana. Todo se puede cambiar más tarde.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Mantiene Portal AI Host iniciándose con Windows y cierra esta ventana. Todo se puede cambiar más tarde.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>Descarga el modelo recomendado ({0}) en segundo plano y cierra esta ventana. Todo se puede cambiar más tarde.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>Cierra esta ventana. Todo se puede cambiar más tarde.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Bienvenido a Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>Siguiente</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>Empezar</value></data>

@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>Giữ Portal AI Host sẵn sàng trong khay hệ thống khi bạn đăng nhập, để các ứng dụng có thể dùng ngay.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>Tải mô hình được đề xuất ({0}) ở nền, giữ Portal AI Host khởi động cùng Windows, rồi đóng cửa sổ này. Bạn có thể thay đổi tất cả sau.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Giữ Portal AI Host khởi động cùng Windows rồi đóng cửa sổ này. Bạn có thể thay đổi tất cả sau.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>Tải mô hình được đề xuất ({0}) ở nền rồi đóng cửa sổ này. Bạn có thể thay đổi tất cả sau.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>Đóng cửa sổ này. Bạn có thể thay đổi tất cả sau.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Chào mừng đến với Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>Tiếp theo</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>Bắt đầu</value></data>

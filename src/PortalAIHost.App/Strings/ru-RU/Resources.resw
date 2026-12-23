@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>Portal AI Host будет готов в области уведомлений при входе в систему, и ваши приложения смогут сразу им пользоваться.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>Скачивает рекомендуемую модель ({0}) в фоновом режиме, оставляет Portal AI Host в автозапуске Windows и закрывает это окно. Всё можно изменить позже.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Оставляет Portal AI Host в автозапуске Windows и закрывает это окно. Всё можно изменить позже.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>Скачивает рекомендуемую модель ({0}) в фоновом режиме и закрывает это окно. Всё можно изменить позже.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>Закрывает это окно. Всё можно изменить позже.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Добро пожаловать в Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>Далее</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>Начать</value></data>

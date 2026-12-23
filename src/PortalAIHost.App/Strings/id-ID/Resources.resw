@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>Menjaga Portal AI Host tetap siap di baki saat Anda masuk, sehingga aplikasi Anda bisa langsung menggunakannya.</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>Mengunduh model yang direkomendasikan ({0}) di latar belakang, menjaga Portal AI Host tetap dimulai saat Windows dimulai, dan menutup jendela ini. Anda dapat mengubah semuanya nanti.</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>Menjaga Portal AI Host tetap dimulai saat Windows dimulai dan menutup jendela ini. Anda dapat mengubah semuanya nanti.</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>Mengunduh model yang direkomendasikan ({0}) di latar belakang dan menutup jendela ini. Anda dapat mengubah semuanya nanti.</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>Menutup jendela ini. Anda dapat mengubah semuanya nanti.</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>Selamat datang di Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>Berikutnya</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>Mulai</value></data>

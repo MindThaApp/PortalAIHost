@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>คงให้ Portal AI Host พร้อมใช้งานในถาดระบบเมื่อคุณลงชื่อเข้าใช้ แอปของคุณจึงใช้งานได้ทันที</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>ดาวน์โหลดโมเดลที่แนะนำ ({0}) ในเบื้องหลัง ให้ Portal AI Host เริ่มพร้อม Windows และปิดหน้าต่างนี้ คุณเปลี่ยนทั้งหมดได้ภายหลัง</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>ให้ Portal AI Host เริ่มพร้อม Windows และปิดหน้าต่างนี้ คุณเปลี่ยนทั้งหมดได้ภายหลัง</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>ดาวน์โหลดโมเดลที่แนะนำ ({0}) ในเบื้องหลัง และปิดหน้าต่างนี้ คุณเปลี่ยนทั้งหมดได้ภายหลัง</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>ปิดหน้าต่างนี้ คุณเปลี่ยนทั้งหมดได้ภายหลัง</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>ยินดีต้อนรับสู่ Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>ถัดไป</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>เริ่มต้นใช้งาน</value></data>

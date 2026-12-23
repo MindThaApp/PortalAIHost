@@ -969,6 +969,52 @@ public class FirstRunTests
     }
 
     [Fact]
+    public async Task Start_with_recommended_settings_turns_startup_on_when_the_person_never_touched_the_switch()
+    {
+        var (rig, vm) = await Open();
+        using var _ = rig;
+        using var __ = vm;
+        vm.StartWithWindows = false; // not a choice of the person
+        await vm.StartRecommendedCommand.ExecuteAsync(null);
+        Assert.True(vm.StartWithWindows);
+        Assert.True((await rig.Host.GetSettingsAsync()).StartWithWindows);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Start_with_recommended_settings_keeps_the_persons_own_startup_choice(bool choice)
+    {
+        var (rig, vm) = await Open();
+        using var _ = rig;
+        using var __ = vm;
+        var closed = 0;
+        vm.CloseRequested += () => closed++;
+        await vm.SetStartWithWindowsAsync(!choice);
+        await vm.SetStartWithWindowsAsync(choice);
+        await vm.StartRecommendedCommand.ExecuteAsync(null);
+        Assert.Equal(choice, vm.StartWithWindows);
+        Assert.Equal(choice, (await rig.Host.GetSettingsAsync()).StartWithWindows);
+        Assert.True(vm.DownloadStarted);
+        Assert.Equal(1, closed);
+    }
+
+    [Fact]
+    public async Task The_recommended_tooltip_does_not_promise_startup_after_the_person_switched_it_off()
+    {
+        var (rig, vm) = await Open();
+        using var _ = rig;
+        using var __ = vm;
+        var changed = new List<string?>();
+        vm.PropertyChanged += (sender, e) => changed.Add(e.PropertyName);
+        await vm.SetStartWithWindowsAsync(false);
+        Assert.StartsWith("Vm_WelcomeRecommendedTipStartupOff:", vm.RecommendedTip);
+        Assert.Contains(nameof(vm.RecommendedTip), changed);
+        await vm.SetStartWithWindowsAsync(true);
+        Assert.StartsWith("Vm_WelcomeRecommendedTip:", vm.RecommendedTip);
+    }
+
+    [Fact]
     public async Task Model_step_leads_with_a_friendly_label_and_choose_later_leaves_a_note()
     {
         var (rig, vm) = await Open();

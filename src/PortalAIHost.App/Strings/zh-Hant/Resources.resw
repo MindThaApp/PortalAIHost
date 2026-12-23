@@ -122,6 +122,8 @@
   <data name="WelcomeStartBody.Text" xml:space="preserve"><value>在您登入時讓 Portal AI Host 在系統匣中就緒，讓您的應用程式可立即使用。</value></data>
   <data name="Vm_WelcomeRecommendedTip" xml:space="preserve"><value>在背景下載建議的模型 ({0})，讓 Portal AI Host 隨 Windows 啟動，並關閉此視窗。您之後都可以變更。</value></data>
   <data name="Vm_WelcomeRecommendedTipNoModel" xml:space="preserve"><value>讓 Portal AI Host 隨 Windows 啟動，並關閉此視窗。您之後都可以變更。</value></data>
+  <data name="Vm_WelcomeRecommendedTipStartupOff" xml:space="preserve"><value>在背景下載建議的模型 ({0})，並關閉此視窗。您之後都可以變更。</value></data>
+  <data name="Vm_WelcomeRecommendedTipNoModelStartupOff" xml:space="preserve"><value>關閉此視窗。您之後都可以變更。</value></data>
   <data name="Vm_WelcomeTitle" xml:space="preserve"><value>歡迎使用 Portal AI Host</value></data>
   <data name="Vm_WelcomeNext" xml:space="preserve"><value>下一步</value></data>
   <data name="Vm_WelcomeFinish" xml:space="preserve"><value>開始使用</value></data>
