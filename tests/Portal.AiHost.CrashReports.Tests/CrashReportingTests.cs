@@ -200,7 +200,7 @@ public sealed class CrashReportingTests : IDisposable
 
         var handledShutdown = CrashReporting.RouteXamlUnhandledException(
             null,
-            "stowed HRESULT 0x80070057",
+            "stowed HRESULT 0x80070057 for Helena",
             isShuttingDown: true,
             (s, e, m) => logs.Add((s, e, m)),
             ex => flushed.Add(ex),
@@ -209,7 +209,8 @@ public sealed class CrashReportingTests : IDisposable
         Assert.True(handledShutdown);
         Assert.Equal(2, logs.Count);
         Assert.Single(msgs);
-        Assert.Equal("stowed HRESULT 0x80070057", msgs[0]);
+        Assert.Equal("stowed HRESULT 0x80070057 for Helena", logs[1].Msg);
+        Assert.Equal("XAML unhandled, no exception object 0x80070057", msgs[0]);
     }
 
     [Fact]

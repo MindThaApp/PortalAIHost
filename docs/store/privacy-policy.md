@@ -80,8 +80,8 @@ Questions or concerns: mindthaapp@gmail.com
 Portal AI Host sends a crash report when the window or the host stops unexpectedly, so that we can find and fix
 the cause. This is on by default.
 
-What is sent: the error type and where in the app it happened (function and module names, never the error text), the app
-version, the Windows version and the kind of build (store or development). Whether the report came from the window or
+What is sent: the error type, its error code (a number), where in the app it happened (function and module names, never
+the error text) and how many times the same error came back since the last report, the app version, the Windows version and the kind of build (store or development). Whether the report came from the window or
 the host.
 
 What is never sent: your prompts or the model's answers, any file names or folder paths (including your Windows user

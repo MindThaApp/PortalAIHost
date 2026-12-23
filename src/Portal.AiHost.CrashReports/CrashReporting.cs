@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.RegularExpressions;
 using CrashPrivacy;
 using Sentry;
 
@@ -9,7 +10,7 @@ namespace Portal.AiHost.CrashReports;
 /// it off. Turning it off takes effect at once (nothing more is sent) and the user is never asked again.
 /// Test runs, data-root runs, and headless/smoke runs never send events to production Sentry.
 /// </summary>
-public static class CrashReporting
+public static partial class CrashReporting
 {
     public const string NoCrashReportsVariable = "NO_CRASH_REPORTS";
     public const string PortalNoCrashReportsVariable = "PORTALAIHOST_NO_CRASH_REPORTS";
@@ -19,6 +20,8 @@ public static class CrashReporting
 
     private static readonly Lock Gate = new();
     private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc();
+    // One report per fault and hour, and 30 in an hour altogether, so a fault in a loop can't flood the reports.
+    private static readonly CrashRepeatLimiter Limiter = new(TimeSpan.FromHours(1), 30);
     private static volatile bool _enabled;
     private static IDisposable? _sdk;
     private static string _role = "app";
@@ -266,6 +269,9 @@ public static class CrashReporting
             static (src, ex, msg) => CrashLog.Write(src, ex, msg),
             static op => AddOperationBreadcrumb(op));
 
+    [GeneratedRegex(@"\b0x[0-9A-Fa-f]{8}\b", RegexOptions.CultureInvariant)]
+    private static partial Regex ErrorCodeInText();
+
     internal static bool RouteXamlUnhandledException(
         Exception? exception,
         string? message,
@@ -279,9 +285,11 @@ public static class CrashReporting
         {
             captureAndFlush(exception);
         }
-        else if (!string.IsNullOrWhiteSpace(message))
+        else
         {
-            captureMessageAndFlush(message);
+            // The text stays in the local log. Only the error code in it goes out.
+            var code = ErrorCodeInText().Match(message ?? string.Empty);
+            captureMessageAndFlush("XAML unhandled, no exception object" + (code.Success ? " " + code.Value : string.Empty));
         }
 
         return isShuttingDown;
@@ -335,7 +343,7 @@ public static class CrashReporting
     }
 
     internal static SentryEvent? BeforeSend(SentryEvent e, SentryHint hint) =>
-        CrashSentryScrubber.FilterBeforeSend(Tag(e), hint, _enabled, Redactor);
+        CrashSentryScrubber.FilterBeforeSend(Tag(e), hint, _enabled, Redactor, Limiter);
 
     internal static Breadcrumb? BeforeBreadcrumb(Breadcrumb b, SentryHint _) =>
         CrashSentryScrubber.ScrubBreadcrumb(b, Redactor);

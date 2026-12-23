@@ -12,7 +12,9 @@ find and fix problems quickly.
 
 ### What is sent
 
-- The error type and where in the app it happened (function and module names). Never the error text.
+- The error type, its error code (a number such as 0x80070020) and where in the app it happened (function and module
+  names). Never the error text.
+- How many times the same error came back since the last report. The same error is sent at most once an hour.
 - The app version, the Windows version, and whether it is a store or development build.
 - Whether the report came from the window or the host.
 
