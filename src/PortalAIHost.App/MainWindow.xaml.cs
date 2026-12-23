@@ -220,17 +220,12 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         _prefs = prefs;
         if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
-        Root.RequestedTheme = prefs.Theme switch
-        {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
+        var highContrast = _access.HighContrast;
+        Root.RequestedTheme = WindowAppearance.ThemeFor(highContrast, prefs.Theme);
         // High contrast and the solid choice use a plain system background, never a see-through material.
-        var plain = _access.HighContrast || prefs.Material == MaterialChoice.Solid;
-        SystemBackdrop = plain ? null : prefs.Material == MaterialChoice.Acrylic
-            ? new Microsoft.UI.Xaml.Media.DesktopAcrylicBackdrop()
-            : new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        var backdrop = WindowAppearance.BackdropFor(highContrast, prefs.Material);
+        var plain = backdrop == BackdropKind.None;
+        WindowAppearance.ApplyBackdrop(this, backdrop);
         Root.Background = plain ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
         PaletteCard.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush"];
         AppearanceMetrics.Instance.Set(prefs);
