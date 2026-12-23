@@ -329,7 +329,8 @@ public sealed partial class WinUiDialogService : IDialogService
     /// Windows instead of the app. Reading the theme from the root element keeps them in step with Settings.
     /// </summary>
     private static ElementTheme ThemeOf(XamlRoot root) =>
-        root.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
+        new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast ? ElementTheme.Default
+        : root.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
 
     private Task<T> RunOnUiAsync<T>(Func<Task<T>> action)
     {

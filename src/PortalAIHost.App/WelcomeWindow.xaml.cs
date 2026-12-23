@@ -55,17 +55,9 @@ public sealed partial class WelcomeWindow : Window
         _panels = [Panel0, Panel1, Panel2];
         Title = AppServices.Strings.Get("Vm_WelcomeTitle");
 
-        Root.RequestedTheme = _prefs.Theme switch
-        {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
-        var plain = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast || _prefs.Material == MaterialChoice.Solid;
-        SystemBackdrop = plain ? null : _prefs.Material == MaterialChoice.Acrylic
-            ? new DesktopAcrylicBackdrop()
-            : new MicaBackdrop();
-        Root.Background = plain ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+        ApplyAppearance();
+        try { _uiSettings.ColorValuesChanged += OnColorValuesChanged; }
+        catch (System.Runtime.InteropServices.COMException) { }
         ApplyTextScale(AppOptions.TextScale ?? AppearanceMath.BodyFontSize(_prefs.TextStep) / 14.0);
         PlaceWindow();
 
@@ -312,9 +304,24 @@ public sealed partial class WelcomeWindow : Window
     private async void OnCrashClicked(object sender, RoutedEventArgs e) =>
         await ViewModel.SetSendCrashReportsAsync(CrashCheck.IsChecked == true);
 
+    /// <summary>Theme, material and background follow the saved Appearance and Windows High Contrast.</summary>
+    private void ApplyAppearance()
+    {
+        var highContrast = new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+        Root.RequestedTheme = WindowAppearance.ThemeFor(highContrast, _prefs.Theme);
+        var backdrop = WindowAppearance.BackdropFor(highContrast, _prefs.Material);
+        WindowAppearance.ApplyBackdrop(this, backdrop);
+        Root.Background = backdrop == BackdropKind.None ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+    }
+
+    private void OnColorValuesChanged(Windows.UI.ViewManagement.UISettings sender, object args) =>
+        AppServices.Ui.Post(() => { if (_closed) return; ApplyAppearance(); ApplyTitleBarColours(); });
+
     private void OnClosed(object sender, WindowEventArgs args)
     {
         _closed = true;
+        try { _uiSettings.ColorValuesChanged -= OnColorValuesChanged; }
+        catch (System.Runtime.InteropServices.COMException) { }
         FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd, StopArriveAnimation);
         _lifecycle?.Dispose();
         _lifecycle = null;

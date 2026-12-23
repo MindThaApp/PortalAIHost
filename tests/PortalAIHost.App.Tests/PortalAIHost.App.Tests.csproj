@@ -29,6 +29,7 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\AppStateStore.cs" Link="App\Services\AppStateStore.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\LanguageCatalog.cs" Link="App\Services\LanguageCatalog.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\AppearanceTypes.cs" Link="App\Services\AppearanceTypes.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\WindowAppearanceRules.cs" Link="App\Services\WindowAppearanceRules.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\Links.cs" Link="App\Services\Links.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\PseudoLoc.cs" Link="App\Services\PseudoLoc.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UiDirectionRule.cs" Link="App\Services\UiDirectionRule.cs" />
