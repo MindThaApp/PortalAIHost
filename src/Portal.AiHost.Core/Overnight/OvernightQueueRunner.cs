@@ -397,6 +397,7 @@ public sealed class OvernightQueueRunner : IAsyncDisposable
         OvernightJobResult? result = null;
         Exception? error = null;
         var cancelled = false;
+        var hasJob = false;
         IDisposable? wakeLock = null;
         ITimer? monitor = null;
         try
@@ -405,8 +406,11 @@ public sealed class OvernightQueueRunner : IAsyncDisposable
             wakeLock = _sleep.Acquire("Portal AI Host overnight job");
             Interlocked.Increment(ref _wakeLocks);
             monitor = _time.CreateTimer(_ => CheckPreemption(), null, _o.PollInterval, _o.PollInterval);
-            result = await _executor.RunAsync(running, payload, jobId => _queue.SetServiceJobId(item.Id, jobId), cts.Token)
-                .ConfigureAwait(false);
+            result = await _executor.RunAsync(running, payload, jobId =>
+            {
+                hasJob = true;
+                _queue.SetServiceJobId(item.Id, jobId);
+            }, cts.Token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
@@ -450,16 +454,16 @@ public sealed class OvernightQueueRunner : IAsyncDisposable
             switch (stop)
             {
                 case StopKind.Preempt:
-                    Record(_queue.Requeue(item.Id, preempted: true, undoAttempt: true),
+                    Record(_queue.Requeue(item.Id, preempted: true, undoAttempt: true, keepJob: !hasJob),
                         reason == OvernightPauseReasons.Battery ? "paused_battery" : "paused_gpu");
                     SetStatus(OvernightScheduleEvaluator.StateFor(reason ?? OvernightPauseReasons.GpuBusy), reason);
                     break;
                 case StopKind.UserPause:
-                    Record(_queue.Requeue(item.Id, preempted: false, undoAttempt: true), "queued");
+                    Record(_queue.Requeue(item.Id, preempted: false, undoAttempt: true, keepJob: !hasJob), "queued");
                     SetStatus(OvernightQueueStates.PausedUser, OvernightPauseReasons.UserPaused);
                     break;
                 case StopKind.Shutdown:
-                    _queue.Requeue(item.Id, preempted: false, undoAttempt: true);
+                    _queue.Requeue(item.Id, preempted: false, undoAttempt: true, keepJob: !hasJob);
                     break;
                 default:
                     Record(_queue.Finish(item.Id, OvernightItemStatuses.Cancelled, null, null), "cancelled");

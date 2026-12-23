@@ -408,6 +408,24 @@ public sealed class JobDurabilityTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task AnOvernightItemDoesNotReplaceAJobThatIsUnknownAtTheProvider()
+    {
+        var record = Record(Id(11), GenerationJobStore.KindImage, GenerationJobStates.Failed);
+        record["error_code"] = ErrorCodes.CloudJobUnknown;
+        record["settled"] = true;
+        record["snapshot"]!["error"] = new JsonObject { ["code"] = ErrorCodes.CloudJobUnknown, ["message"] = "Unknown." };
+        WriteStore(record);
+        var item = new OvernightQueueItem { Id = "ovn_3", Kind = OvernightJobKinds.ImageRender, ServiceJobId = Id(11) };
+
+        var result = await new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20))
+            .RunAsync(item, OvernightPayload(), _ => { }, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(20));
+
+        Assert.Equal(OvernightItemStatuses.Failed, result.Status);
+        Assert.Equal(ErrorCodes.CloudJobUnknown, result.ErrorCode);
+        Assert.Empty(_engine.Launches);
+    }
+
+    [Fact]
     public async Task AfterAQuitTheQueuedJobRunsAgainAndTheStoppedOneStaysReadable()
     {
         _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

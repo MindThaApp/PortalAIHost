@@ -70,7 +70,8 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
 
         if (item.ServiceJobId is { Length: > 0 } earlier && Snapshot(item.Kind, owner, earlier) is { } kept)
         {
-            if (kept.State == GenerationJobStates.Succeeded)
+            // Unknown at the provider: it may have run and cost money, so it is never started again by itself.
+            if (kept.State == GenerationJobStates.Succeeded || kept.Error?.Code == ErrorCodes.CloudJobUnknown)
             {
                 return ResultOf(item.Kind, owner, earlier, kept);
             }
@@ -138,7 +139,7 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
 
         var owner = (ownerAppId ?? OwnerAppId, ClientPrincipal.LocalDevice);
         return Snapshot(item.Kind, owner, id) is { } snap
-            ? new OvernightJobProbe(snap.State, snap.State == GenerationJobStates.Succeeded ? ResultPath(item.Kind, owner, id) : null)
+            ? new OvernightJobProbe(snap.State, snap.State == GenerationJobStates.Succeeded ? ResultPath(item.Kind, owner, id) : null, snap.Error?.Code)
             : null;
     }
 
