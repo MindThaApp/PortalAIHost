@@ -1,16 +1,13 @@
 # Automated off-screen UIA smoke test for Models > LoRAs filter chip (read-only) and Fast (Lightning) toggle.
-# Refuses to run if owner-away.flag is missing (unless -Force is passed); holds Global\PortalMarathonUiSmokeLock ONLY during the UI run.
+# Runs only in the isolated test session; holds Global\PortalMarathonUiSmokeLock ONLY during the UI run.
 param(
     [Parameter(Mandatory)][string]$BuildDir,
-    [string]$OutDir = "",
-    [string]$OwnerAwayFlag = $env:PORTAL_OWNER_AWAY_FLAG,
-    [switch]$Force
+    [string]$OutDir = ""
 )
 $ErrorActionPreference = 'Stop'
 
-if (-not $Force -and $OwnerAwayFlag -and -not (Test-Path -LiteralPath $OwnerAwayFlag)) {
-    throw "Owner-away flag not found at $OwnerAwayFlag; refusing to run UIA test while owner may be at PC."
-}
+. (Join-Path $PSScriptRoot 'window-test-guard.ps1')
+Assert-WindowTestSession
 
 if (-not (Test-Path -LiteralPath $BuildDir) -or -not (Get-ChildItem -LiteralPath $BuildDir -File)) {
     throw "Build folder missing or empty: $BuildDir"
