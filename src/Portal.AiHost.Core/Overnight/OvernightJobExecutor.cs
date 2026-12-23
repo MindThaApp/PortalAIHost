@@ -61,7 +61,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         var owner = (payload.OwnerAppId ?? OwnerAppId, ClientPrincipal.LocalDevice);
         string? jobId = null;
 
-        // Re-attach to a job the service kept across a restart instead of running it twice.
+        // Re-attach to a job the service kept across a restart instead of running it twice. It is only known to be gone once the
+        // service has read its job store.
+        if (item.ServiceJobId is { Length: > 0 })
+        {
+            await generation.WhenRestoredAsync().WaitAsync(ct).ConfigureAwait(false);
+        }
+
         if (item.ServiceJobId is { Length: > 0 } earlier && Snapshot(item.Kind, owner, earlier) is { } kept)
         {
             if (kept.State == GenerationJobStates.Succeeded)
@@ -118,13 +124,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
     public Task<OvernightJobProbe?> ProbeAsync(OvernightQueueItem item, string? ownerAppId, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(item);
-        return ProbeCoreAsync(item, ownerAppId);
+        return ProbeCoreAsync(item, ownerAppId, ct);
     }
 
-    private async Task<OvernightJobProbe?> ProbeCoreAsync(OvernightQueueItem item, string? ownerAppId)
+    private async Task<OvernightJobProbe?> ProbeCoreAsync(OvernightQueueItem item, string? ownerAppId, CancellationToken ct)
     {
         // Jobs from before the restart are back once the service has read its job store.
-        await generation.WhenRestoredAsync().ConfigureAwait(false);
+        await generation.WhenRestoredAsync().WaitAsync(ct).ConfigureAwait(false);
         if (item.ServiceJobId is not { Length: > 0 } id)
         {
             return null;

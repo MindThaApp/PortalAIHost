@@ -311,6 +311,7 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         }
 
         await restored.WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitStoredAsync(live.Id, GenerationJobStates.Running); // not marked as interrupted
         Assert.Equal(GenerationJobStates.Running, service.Get(ModelKinds.Image, Owner, live.Id).State);
         _engine.Gate.TrySetResult();
         await WaitAsync(() => service.Get(ModelKinds.Image, Owner, live.Id), GenerationJobStates.Succeeded);
@@ -382,6 +383,27 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         _engine.Gate.TrySetResult();
         var result = await executor.RunAsync(again, queue.PayloadOf(queued.Id)!, _ => { }, CancellationToken.None);
         Assert.Equal(OvernightItemStatuses.Completed, result.Status);
+        Assert.Single(_engine.Launches);
+    }
+
+    [Fact]
+    public async Task AnOvernightJobThatWaitsWithAnEarlierJobIsNotStartedBeforeTheStoreIsRead()
+    {
+        WriteStore(Record(Id(10), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the overnight one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        var item = new OvernightQueueItem { Id = "ovn_2", Kind = OvernightJobKinds.ImageRender, ServiceJobId = Id(10) };
+        var ids = new List<string>();
+        Task<OvernightJobResult> run;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            run = new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20))
+                .RunAsync(item, OvernightPayload(), ids.Add, CancellationToken.None);
+            await Task.Delay(200);
+            Assert.Empty(_engine.Launches);
+        }
+
+        Assert.Equal(OvernightItemStatuses.Completed, (await run.WaitAsync(TimeSpan.FromSeconds(20))).Status);
+        Assert.DoesNotContain(ids, id => id != Id(10));
         Assert.Single(_engine.Launches);
     }
 
