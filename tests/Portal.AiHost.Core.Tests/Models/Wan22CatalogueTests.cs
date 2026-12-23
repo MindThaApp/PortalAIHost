@@ -102,8 +102,10 @@ public sealed class Wan22CatalogueTests
         var sigPath = Path.Combine(root, "catalogue", "catalogue-gen.json.sig");
         Assert.True(File.Exists(catPath));
         Assert.True(File.Exists(sigPath));
-        var (cat, errors) = CatalogueValidator.Parse(File.ReadAllBytes(catPath));
-        Assert.Empty(errors);
-        Assert.NotNull(cat);
+        var bytes = File.ReadAllBytes(catPath);
+        var sig = File.ReadAllText(sigPath);
+        var result = new CatalogueVerifier(CatalogueTrust.PublicKeysSpkiBase64).Check(bytes, sig, 0, null, new Version(1, 0, 0));
+        Assert.True(result.IsUsable, string.Join(" | ", result.Errors));
+        Assert.NotNull(result.Catalogue);
     }
 }

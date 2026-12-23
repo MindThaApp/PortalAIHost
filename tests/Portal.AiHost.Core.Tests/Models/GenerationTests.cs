@@ -152,6 +152,44 @@ public sealed class GenerationPlannerTests
         Assert.True(Wan13().ComputeBytes < GenerationPlanner.Estimate(
             [new(GenerationFileRoles.Diffusion, @"C:\m\wan.gguf", 1)], GenerationFamilies.Wan, true, 832, 480, 81).ComputeBytes);
     }
+
+    [Fact]
+    public void CpuVaeDecodeCountsAbout7_4GbRamWhenVaeRunsOnProcessor()
+    {
+        // FLUX-style 1024x1024 layout: diffusion ~6.41 GiB, T5+CLIP ~9.34 GiB, VAE ~0.31 GiB.
+        GenerationComponent[] files =
+        [
+            new(GenerationFileRoles.Diffusion, @"C:\m\flux-diff.gguf", 6_884_606_880),
+            new(GenerationFileRoles.ClipL, @"C:\m\clip_l.safetensors", 246_144_152),
+            new(GenerationFileRoles.T5xxl, @"C:\m\t5xxl.safetensors", 9_787_841_024),
+            new(GenerationFileRoles.Vae, @"C:\m\ae.safetensors", 335_304_388),
+        ];
+        var needs = GenerationPlanner.Estimate(files, GenerationFamilies.Flux, video: false, 1024, 1024, 1);
+
+        // Option 2 (ClipOnCpu, VAE stays on GPU): ~9.34 GiB + 512 MiB; must NOT add the 7.4 GB CPU decode cost.
+        var clipOnlyCpu = GenerationPlanner.Plan(needs, Budget(64, 10.0), "auto", gpuBuild: true, 1024 * 1024, minVramBytes: 8 * GiB);
+        Assert.True(clipOnlyCpu.Fits);
+        Assert.True(clipOnlyCpu.Placement!.ClipOnCpu);
+        Assert.False(clipOnlyCpu.Placement.VaeOnCpu);
+        Assert.Equal(needs.EncoderBytes + GenerationPlanner.ProcessOverheadBytes, clipOnlyCpu.CpuBytes);
+
+        // Option 4 (OffloadToCpu + ClipOnCpu + VaeOnCpu) on an 8 GB card (~5.7 GiB VRAM budget):
+        // must add ~7.4 GB RAM for 1024 px VAE decode on the processor.
+        var vaeOnCpu = GenerationPlanner.Plan(needs, Budget(64, 5.7), "auto", gpuBuild: true, 1024 * 1024, minVramBytes: 8 * GiB);
+        Assert.True(vaeOnCpu.Fits);
+        Assert.True(vaeOnCpu.Placement!.VaeOnCpu);
+        Assert.True(vaeOnCpu.CpuBytes >= needs.WeightsBytes + GenerationPlanner.ProcessOverheadBytes + 7_400_000_000L,
+            $"Expected CpuBytes >= weights + overhead + 7.4 GB, got {vaeOnCpu.CpuBytes}");
+
+        // 8 GB card + 32 GB typical RAM budget (~19.2 GiB): must refuse because ~25.2 GB > 19.2 GiB.
+        var tooTightRam = GenerationPlanner.Plan(needs, Budget(19, 5.7), "auto", gpuBuild: true, 1024 * 1024, minVramBytes: 8 * GiB);
+        Assert.False(tooTightRam.Fits);
+
+        // Processor-only 1024x1024 run also runs VAE decode on CPU and counts ~7.4 GB RAM.
+        var cpuOnly = GenerationPlanner.Plan(needs, Budget(64, 0, gpu: false), "cpu", gpuBuild: true, 1024 * 1024);
+        Assert.True(cpuOnly.Fits);
+        Assert.True(cpuOnly.CpuBytes >= needs.WeightsBytes + needs.ComputeBytes + GenerationPlanner.ProcessOverheadBytes + 7_400_000_000L);
+    }
 }
 
 /// <summary>The host-owned output folder: unique names, never overwrite, deletes only its own partial files.</summary>

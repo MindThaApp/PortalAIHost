@@ -81,26 +81,66 @@ public static class Recommender
         var candidates = new List<Candidate>();
         foreach (var e in catalogue.Where(e => e.Kind == kind && IsRecommendableKind(e, kind)))
         {
-            var plan = PlacementPlanner.Plan(e, budget, settings);
-            var minVramBytes = e.MinVramGb is { } minGb && minGb > 0 ? (long)(minGb * (1L << 30)) : 0;
-            var meetsMinVram = minVramBytes == 0 || (budget.Gpu is not null && budget.Gpu.EffectiveVramBytes >= minVramBytes);
-            var tierAllowed = kind != ModelKinds.Video || !IsHighPrecisionVariant(e) || minVramBytes < HighPrecisionVramThresholdBytes || highPrecisionEligible;
-            var fits = plan.Fits && meetsMinVram && tierAllowed;
             var installed = ctx.InstalledIds.Contains(e.Id);
             var diskNeed = e.TotalBytes + (long)(e.TotalBytes * 0.02) + DiskFixedHeadroom;
             var onDisk = installed || ctx.StoreFreeBytes >= diskNeed;
+
+            if (kind is ModelKinds.Image or ModelKinds.Video)
+            {
+                var gen = GenerationPlanner.PlanForEntry(e, budget, settings.Backend, gpuBuild: true);
+                var minVramBytes = e.MinVramGb is { } minGb && minGb > 0 ? (long)(minGb * (1L << 30)) : 0;
+                var tierAllowed = kind != ModelKinds.Video || !IsHighPrecisionVariant(e) || minVramBytes < HighPrecisionVramThresholdBytes || highPrecisionEligible;
+                var fits = gen.Plan.Fits && tierAllowed;
+                var reason = !fits
+                    ? (gen.Plan.Fits
+                        ? $"{e.DisplayName} needs at least {e.MinVramGb:0.#} GB of graphics memory"
+                        : gen.FitReasonCode == FitReasons.RamShort
+                            ? $"{e.DisplayName} needs about {gen.NeededBytes / 1e9:0.#} GB of memory; this PC can give it about {gen.AvailableBytes / 1e9:0.#} GB"
+                            : gen.Plan.Reason)
+                    : !onDisk
+                        ? $"{e.DisplayName} needs {diskNeed / 1e9:0} GB; {ctx.StoreDriveName} has {ctx.StoreFreeBytes / 1e9:0} GB free"
+                        : gen.Plan.Placement is { Backend: "cpu" }
+                            ? $"Runs on your processor (needs about {gen.NeededBytes / 1e9:0.#} GB of memory)"
+                            : gen.Plan.Placement is { VaeOnCpu: true }
+                                ? $"Runs on your graphics card with text encoder and picture decode in RAM (about {gen.Plan.CpuBytes / 1e9:0.#} GB RAM)"
+                                : gen.Plan.Placement is { ClipOnCpu: true }
+                                    ? $"Runs on your graphics card with text encoder in RAM (about {gen.Plan.CpuBytes / 1e9:0.#} GB RAM)"
+                                    : "Runs on your graphics card";
+                var code = !fits ? ReasonCode.NotEnoughMemory
+                    : !onDisk ? ReasonCode.NotEnoughDisk
+                    : ReasonCode.Recommendable;
+                var planResult = new PlanResult(
+                    fits,
+                    null,
+                    reason,
+                    gen.Plan.GpuBytes,
+                    gen.Plan.CpuBytes,
+                    0,
+                    UsesSharedMemory: budget.Unified && budget.DedicatedVramBudgetBytes > 0 && gen.Plan.GpuBytes > budget.DedicatedVramBudgetBytes,
+                    SharedSpillBytes: budget.Unified && budget.DedicatedVramBudgetBytes > 0 && gen.Plan.GpuBytes > budget.DedicatedVramBudgetBytes
+                        ? gen.Plan.GpuBytes - budget.DedicatedVramBudgetBytes
+                        : 0);
+                candidates.Add(new Candidate(e, planResult, installed, onDisk, fits && onDisk, reason, code,
+                    gen.NeededBytes, gen.AvailableBytes, ctx.StoreFreeBytes));
+                continue;
+            }
+
+            var plan = PlacementPlanner.Plan(e, budget, settings);
+            var minChatVramBytes = e.MinVramGb is { } minChatGb && minChatGb > 0 ? (long)(minChatGb * (1L << 30)) : 0;
+            var meetsMinVram = minChatVramBytes == 0 || (budget.Gpu is not null && budget.Gpu.EffectiveVramBytes >= minChatVramBytes);
+            var chatFits = plan.Fits && meetsMinVram;
             var fastEnough = kind != ModelKinds.Chat || plan.TokensPerSecond >= settings.MinTokensPerSecond;
-            var reason = !fits ? (plan.Fits ? $"{e.DisplayName} needs at least {e.MinVramGb:0.#} GB of graphics memory" : plan.Reason)
+            var chatReason = !chatFits ? (plan.Fits ? $"{e.DisplayName} needs at least {e.MinVramGb:0.#} GB of graphics memory" : plan.Reason)
                 : !fastEnough ? $"{e.DisplayName} would fit but run at about {plan.TokensPerSecond:0} words/s, too slow"
                 : !onDisk ? $"{e.DisplayName} needs {diskNeed / 1e9:0} GB; {ctx.StoreDriveName} has {ctx.StoreFreeBytes / 1e9:0} GB free"
                 : plan.Reason;
-            var code = !fits ? ReasonCode.NotEnoughMemory
+            var chatCode = !chatFits ? ReasonCode.NotEnoughMemory
                 : !fastEnough ? ReasonCode.TooSlow
                 : !onDisk ? ReasonCode.NotEnoughDisk
                 : ReasonCode.Recommendable;
             var (need, give) = PlacementPlanner.MinimumMemory(e, budget, settings);
-            candidates.Add(new Candidate(e, fits ? plan : plan with { Fits = false, Reason = reason }, installed, onDisk,
-                fits && fastEnough && onDisk, reason, code, need, give, ctx.StoreFreeBytes));
+            candidates.Add(new Candidate(e, chatFits ? plan : plan with { Fits = false, Reason = chatReason }, installed, onDisk,
+                chatFits && fastEnough && onDisk, chatReason, chatCode, need, give, ctx.StoreFreeBytes));
         }
 
         var best = candidates
@@ -114,7 +154,7 @@ public static class Recommender
 
     private static bool IsRecommendableKind(CatalogueEntry e, string kind) =>
         CatalogueValidator.IsSupported(e)
-        || (kind == ModelKinds.Video && e.Engine == EngineKinds.StableDiffusionCpp && e.Available);
+        || (kind is ModelKinds.Image or ModelKinds.Video && e.Engine == EngineKinds.StableDiffusionCpp && e.Available);
 
     /// <summary>
     /// The memory a recommendation counts on: total RAM minus what Windows and other apps typically use, and the

@@ -88,9 +88,23 @@ public sealed class SdCppArgsTests
         Assert.Equal("42", ValueOf(args, "-s"));
         Assert.Equal("7", ValueOf(args, "--cfg-scale"));
         Assert.Equal("euler_a", ValueOf(args, "--sampling-method"));
+        Assert.DoesNotContain("--scheduler", args);
         Assert.Equal(Out, ValueOf(args, "-o"));
         Assert.DoesNotContain("--video-frames", args);
         Assert.DoesNotContain("--preview", args);
+    }
+
+    [Fact]
+    public void SchedulerFlagIsPassedOnlyWhenSpecified()
+    {
+        var launch = Launch(GenerationFamilies.Sdxl, files: new GenerationComponent(GenerationFileRoles.Model, @"C:\m\sdxl.safetensors", 1)) with
+        {
+            Sampler = "euler",
+            Scheduler = "sgm_uniform",
+        };
+        var args = SdCppArgs.Build(launch);
+        Assert.Equal("euler", ValueOf(args, "--sampling-method"));
+        Assert.Equal("sgm_uniform", ValueOf(args, "--scheduler"));
     }
 
     [Fact]

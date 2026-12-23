@@ -131,7 +131,7 @@ public class UnifiedMemoryGpuTests
     [Fact]
     public void Unified_96gb_gpu_supports_high_precision_tier_and_recommends_q8_fp16_video_models()
     {
-        var hw = Unified96GbHw();
+        var hw = Unified96GbHw(vgmBytes: 96 * GiB);
         Assert.True(Recommender.SupportsHighPrecisionTier(hw));
 
         var compactVideo = VideoModel("wan2.2-5b-q4", "Wan 2.2 5B Q4", 55, 5 * GiB, 8, "Q4_K_M");

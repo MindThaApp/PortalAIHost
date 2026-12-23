@@ -177,6 +177,21 @@ public class ModelManagementViewModelTests
         var plain = vm.Models.First(m => m.Id == "chat-3b");
         Assert.False(plain.HasAdvice); // no advice in the list: nothing shown
         Assert.DoesNotContain("Vm_GoodFor", plain.AdviceText);
+
+        var rowWithHardware = new ModelRowViewModel(vm, rig.Strings, new CatalogueModelSummary
+        {
+            Id = "img", DisplayName = "Image", Kind = ModelKinds.Image, FitsThisPc = false,
+            FitsThisPcLevel = FitLevels.No, FitsThisPcReason = FitReasons.RamShort,
+            AdviceSummary = "Image summary",
+            Caveats = ["1024 px decode needs ~7.4 GB RAM"],
+            AdviceHardware = "12 GB card, 32 GB RAM",
+            MemoryNeededBytes = 25_000_000_000,
+        }, existingCopy: false);
+        Assert.Contains("12 GB card, 32 GB RAM", rowWithHardware.AdviceText);
+        Assert.Contains("7.4 GB RAM", rowWithHardware.AdviceText);
+        Assert.True(rowWithHardware.HasMemory);
+        Assert.StartsWith("Vm_MemoryNeeded:", rowWithHardware.MemoryText);
+        Assert.True(rowWithHardware.TooBig);
     }
 
     [Fact]

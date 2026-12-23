@@ -23,6 +23,7 @@ public static class SdCppFlags
     public const string Seed = "seed";
     public const string CfgScale = "cfg_scale";
     public const string Sampler = "sampler";
+    public const string Scheduler = "scheduler";
     public const string FlowShift = "flow_shift";
     public const string Frames = "frames";
     public const string Fps = "fps";
@@ -84,6 +85,7 @@ public static class SdCppFlags
         new(Seed, "-s", true),
         new(CfgScale, "--cfg-scale", true),
         new(Sampler, "--sampling-method", true),
+        new(Scheduler, "--scheduler", true),
         new(FlowShift, "--flow-shift", true),
         new(Frames, "--video-frames", true),
         new(Fps, "--fps", true),
@@ -278,6 +280,11 @@ public static class SdCppArgs
         if (!string.IsNullOrEmpty(launch.Sampler))
         {
             args.AddRange([SdCppFlags.Of(SdCppFlags.Sampler), launch.Sampler]);
+        }
+
+        if (!string.IsNullOrEmpty(launch.Scheduler))
+        {
+            args.AddRange([SdCppFlags.Of(SdCppFlags.Scheduler), launch.Scheduler]);
         }
 
         if (launch.FlowShift is { } shift)

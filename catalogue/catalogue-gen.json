@@ -714,20 +714,22 @@
         "default_steps": 4,
         "default_cfg_scale": 1.0,
         "sampler": "euler",
+        "scheduler": "sgm_uniform",
         "max_side": 1536
       },
       "advice": {
-        "summary": "Fast 4-step SDXL image generator for 6 to 8 GB graphics cards.",
+        "summary": "Fast 4-step SDXL image generator (Euler with sgm_uniform schedule) for 6 to 12+ GB graphics cards.",
         "good_for": [
           "rapid 1024x1024 drafts",
-          "AMD and NVIDIA 6-8 GB cards on Vulkan today"
+          "AMD and NVIDIA 12 GB cards on Vulkan today (8 GB cards with 32 GB RAM)"
         ],
         "caveats": [
-          "older SDXL architecture; weaker text rendering than FLUX.2 or Z-Image"
+          "older SDXL architecture; weaker text rendering than FLUX.2 or Z-Image",
+          "on 6-8 GB cards, weights and 1024 px decode run in system RAM (~7.4 GB for decode, ~14.9 GB total; needs 32 GB system memory)"
         ],
-        "hardware": "Graphics card with 6 GB or more, 16 GB of system memory"
+        "hardware": "Graphics card with 12 GB or more and 16 GB of system memory (6-8 GB card requires 32 GB RAM at 1024 px)"
       },
-      "notes": "Commit, size and SHA-256 pinned from ByteDance/SDXL-Lightning Hugging Face LFS metadata. Runs on pinned stable-diffusion.cpp (master-1206-baf0da0). Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
+      "notes": "Commit, size and SHA-256 pinned from ByteDance/SDXL-Lightning Hugging Face LFS metadata. Uses Euler sampler with sgm_uniform scheduler per ByteDance/SDXL-Lightning card. Runs on pinned stable-diffusion.cpp (master-1206-baf0da0); not yet measured end-to-end on host. Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
     },
     {
       "id": "flux1-schnell-q4",
@@ -823,14 +825,15 @@
         "summary": "Apache-2.0 12B 4-step image model that runs on sd.cpp today.",
         "good_for": [
           "high-detail 1024x1024 images in 4 steps",
-          "commercial-safe baseline on 8-12 GB cards"
+          "commercial-safe baseline on 12-32 GB cards (or 8 GB cards with 64 GB system memory)"
         ],
         "caveats": [
-          "requires CPU offload for T5-XXL on 8 GB cards"
+          "requires CPU offload for the 9.8 GB T5-XXL encoder on 12-16 GB cards (~10.6 GB RAM; needs 32 GB system memory)",
+          "on 8 GB cards, weights, T5-XXL and 1024 px picture decode run in system RAM (~7.4 GB for decode, ~25.2 GB total; needs 64 GB system memory)"
         ],
-        "hardware": "Graphics card with 8 GB or more (12 GB recommended), 16-32 GB of system memory"
+        "hardware": "Graphics card with 12 GB or more and 32 GB of system memory (16 GB RAM on a 32 GB card; 8 GB card requires 64 GB RAM at 1024 px)"
       },
-      "notes": "Measured once on an RX 6600 (8 GB): 43 s at 512x512 and 198 s at 1024x1024 (4 steps) with stable-diffusion.cpp, text encoder and VAE decode partly on the processor; 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. The fp16 T5 text encoder is 9.8 GB: 16 GB of system RAM recommended. Files verified by SHA-256 against Hugging Face LFS metadata. Licence: Apache-2.0 per https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-schnell. Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
+      "notes": "Measured once on an RX 6600 (8 GB): 43 s at 512x512 and 198 s at 1024x1024 (4 steps) with stable-diffusion.cpp, text encoder and VAE decode partly on the processor; 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 or 16 GB RAM are not supported at that size. The fp16 T5 text encoder is 9.8 GB (~10.6 GB RAM with encoder on CPU, so 32 GB of system RAM is recommended on 12-16 GB cards; 8 GB cards also offload diffusion weights and VAE decode for ~25.2 GB RAM total, requiring 64 GB RAM under typical budgets). Files verified by SHA-256 against Hugging Face LFS metadata. Licence: Apache-2.0 per https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-schnell. Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
     },
     {
       "id": "flux2-klein-4b-q4",
@@ -918,9 +921,9 @@
           "single-picture image-to-image edits"
         ],
         "caveats": [
-          "1024 px VAE decode needs at least 16 GB of system memory when offloaded on 8 GB cards"
+          "1024 px VAE decode needs about 7.4 GB of system memory (~10.8-13.2 GB total) when offloaded on 8 GB cards"
         ],
-        "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
+        "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory (32 GB if VAE runs on CPU)"
       },
       "notes": "Measured once on an RX 6600 (8 GB): 15 s at 512x512 and 46 s at 1024x1024 (4 steps) with stable-diffusion.cpp, text encoder and VAE decode partly on the processor. Diffusion and Qwen3-4B files verified by SHA-256; VAE pinned from Comfy-Org/flux2-klein-4B (Apache-2.0 repackaging of black-forest-labs/FLUX.2-klein-4B). Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
     },
@@ -1010,9 +1013,9 @@
           "English and Chinese text rendering"
         ],
         "caveats": [
-          "1024 px VAE decode needs at least 16 GB of system memory when offloaded on 8 GB cards"
+          "1024 px VAE decode needs about 7.4 GB of system memory (~10.8 GB total) when offloaded on 8 GB cards (32 GB system memory recommended for 8 GB cards)"
         ],
-        "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
+        "hardware": "Graphics card with 6 GB or more (8 GB with 32 GB RAM, or 12 GB with 16 GB RAM)"
       },
       "notes": "Measured once on an RX 6600 (8 GB): 22 s at 512x512 and 155 s at 1024x1024 (8 steps) with stable-diffusion.cpp, text encoder and VAE decode partly on the processor. Files verified by SHA-256 against Hugging Face LFS metadata. Licence: Apache-2.0 per https://github.com/Tongyi-MAI/Z-Image/blob/main/LICENSE. Awaiting catalogue signature (scripts/sign-catalogue.ps1)."
     }

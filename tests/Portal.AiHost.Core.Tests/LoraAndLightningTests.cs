@@ -55,6 +55,8 @@ public sealed class LoraAndLightningTests
         Assert.True(LightningPresets.TryGet(LoraBaseFamilies.Sdxl, out var sdxl));
         Assert.Equal(4, sdxl!.Steps);
         Assert.Equal(1.0, sdxl.CfgScale);
+        Assert.Equal("euler", sdxl.Sampler);
+        Assert.Equal("sgm_uniform", sdxl.Scheduler);
         Assert.True(sdxl.CommercialOk);
         Assert.StartsWith("https://huggingface.co/ByteDance/SDXL-Lightning", sdxl.SourceUrl, StringComparison.Ordinal);
 

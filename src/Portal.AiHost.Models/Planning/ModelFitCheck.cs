@@ -47,12 +47,78 @@ public static class ModelFitCheck
         var typical = Recommender.Typical(hw, mem ?? new MemorySnapshot(hw.RamBytes, 0, []), settings);
         var budget = MemoryBudget.From(hw, typical, settings);
 
-        if (model.Entry is { } entry && entry.Memory.WeightsBytes > 0 && entry.Memory.NLayers > 0)
+        if (model.Entry is { } entry)
         {
-            return FromPlan(entry, PlacementPlanner.Plan(entry, budget, settings), budget, settings, model.MinVramGb ?? entry.MinVramGb);
+            if (entry.Kind is ModelKinds.Image or ModelKinds.Video || entry.Engine == EngineKinds.StableDiffusionCpp)
+            {
+                var gen = GenerationPlanner.PlanForEntry(entry, budget, settings.Backend, gpuBuild: true);
+                return FromGenerationPlan(entry, gen, budget, settings);
+            }
+
+            if (entry.Memory.WeightsBytes > 0 && entry.Memory.NLayers > 0)
+            {
+                return FromPlan(entry, PlacementPlanner.Plan(entry, budget, settings), budget, settings, model.MinVramGb ?? entry.MinVramGb);
+            }
         }
 
         return BySize(model, budget, settings);
+    }
+
+    /// <summary>The generation planner's own verdict mapped to a level.</summary>
+    private static FitResult FromGenerationPlan(CatalogueEntry entry, GenerationPlanner.EntryGenerationPlan gen, MemoryBudget budget, PlannerSettings settings)
+    {
+        var plan = gen.Plan;
+        if (!plan.Fits || plan.Placement is null)
+        {
+            var spillAvailable = budget.Unified && !settings.AllowSharedMemorySpill && budget.SharedVramBudgetBytes > 0;
+            if (spillAvailable)
+            {
+                var spillBudget = budget with { VramBudgetBytes = budget.DedicatedVramBudgetBytes + budget.SharedVramBudgetBytes };
+                var spillPlan = GenerationPlanner.PlanForEntry(entry, spillBudget, settings.Backend, gpuBuild: true);
+                if (spillPlan.Plan.Fits)
+                {
+                    var spill = Math.Max(0, spillPlan.Plan.GpuBytes - budget.DedicatedVramBudgetBytes);
+                    return new FitResult(FitLevels.No, FitReasons.VramShort,
+                        UsesSharedMemory: true, RequiresSharedMemoryOptIn: true, SharedSpillBytes: spill);
+                }
+            }
+
+            return new FitResult(FitLevels.No, gen.FitReasonCode);
+        }
+
+        var p = plan.Placement;
+        var usesShared = budget.Unified && budget.DedicatedVramBudgetBytes > 0 && plan.GpuBytes > budget.DedicatedVramBudgetBytes;
+        var spillBytes = usesShared ? Math.Max(0, plan.GpuBytes - budget.DedicatedVramBudgetBytes) : 0;
+
+        if (p.Backend == "cpu" && budget.Gpu is not null)
+        {
+            return new FitResult(FitLevels.Tight, FitReasons.VramShort, UsesSharedMemory: usesShared, SharedSpillBytes: spillBytes);
+        }
+
+        if (p.OffloadToCpu || p.ClipOnCpu || p.VaeOnCpu)
+        {
+            var reason = budget.RamBudgetBytes > 0 && plan.CpuBytes > budget.RamBudgetBytes * ComfortableShare
+                ? FitReasons.RamShort
+                : FitReasons.VramShort;
+            return new FitResult(FitLevels.Tight, reason, UsesSharedMemory: usesShared, SharedSpillBytes: spillBytes);
+        }
+
+        if (usesShared)
+        {
+            return new FitResult(FitLevels.Tight, FitReasons.RamShort, UsesSharedMemory: true, SharedSpillBytes: spillBytes);
+        }
+
+        if (p.Backend != "cpu" && budget.VramBudgetBytes > 0 && plan.GpuBytes > budget.VramBudgetBytes * ComfortableShare)
+        {
+            return new FitResult(FitLevels.Tight, FitReasons.VramShort);
+        }
+
+        if (budget.RamBudgetBytes > 0 && plan.CpuBytes > budget.RamBudgetBytes * ComfortableShare)
+        {
+            return new FitResult(FitLevels.Tight, FitReasons.RamShort);
+        }
+
+        return FitResult.Yes;
     }
 
     /// <summary>The placement planner's own verdict mapped to a level.</summary>

@@ -654,6 +654,95 @@ public sealed class GenerationJobTests : IAsyncLifetime
         Assert.False(launch.Placement.FlashAttention); // the test hardware is an AMD card
         Assert.Equal(33, launch.Frames);
     }
+
+    [Fact]
+    public async Task CatalogueSchedulerAndLightningPresetPassSgmUniformToEngine()
+    {
+        using var root = new TestRoot();
+        var dir = Path.Combine(root.Path, "models");
+        Directory.CreateDirectory(dir);
+        var modelFile = Path.Combine(dir, "sdxl.safetensors");
+        await File.WriteAllTextAsync(modelFile, "sdxl");
+
+        var sdxlLightning = new Core.Catalogue.CatalogueEntry
+        {
+            Id = "sdxl-lightning-4step",
+            DisplayName = "SDXL Lightning",
+            Family = "sdxl",
+            Kind = ModelKinds.Image,
+            Engine = EngineKinds.StableDiffusionCpp,
+            Generation = new Core.Catalogue.CatalogueGeneration
+            {
+                DefaultWidth = 1024,
+                DefaultHeight = 1024,
+                DefaultSteps = 4,
+                DefaultCfgScale = 1.0,
+                Sampler = "euler",
+                Scheduler = "sgm_uniform",
+            },
+        };
+        var sdxlBase = new Core.Catalogue.CatalogueEntry
+        {
+            Id = "sdxl-base",
+            DisplayName = "SDXL Base",
+            Family = "sdxl",
+            Kind = ModelKinds.Image,
+            Engine = EngineKinds.StableDiffusionCpp,
+        };
+
+        var models = new CustomGenerationModels(
+        [
+            new GenerationModel("sdxl-lightning-4step", "SDXL Lightning", ModelKinds.Image, GenerationFamilies.Sdxl,
+                [new GenerationComponent(GenerationFileRoles.Model, modelFile, 1_000_000)], sdxlLightning),
+            new GenerationModel("sdxl-base", "SDXL Base", ModelKinds.Image, GenerationFamilies.Sdxl,
+                [new GenerationComponent(GenerationFileRoles.Model, modelFile, 1_000_000)], sdxlBase),
+        ]);
+        var engine = new FakeGenerationEngine();
+        await using var service = new GenerationService(new GenerationServiceOptions
+        {
+            Runtime = _host.Runtime,
+            Scheduler = _host.Scheduler,
+            Engine = engine,
+            Models = models,
+            Output = new GenerationOutputFolder(Path.Combine(root.Path, "gen")),
+        });
+
+        var owner = ("com.mindthaapp.aiportal", ClientPrincipal.LocalDevice);
+        var job1 = await service.CreateAsync(ModelKinds.Image, owner, new GenerationJobRequest
+        {
+            Model = "sdxl-lightning-4step",
+            Prompt = "a lighthouse",
+        }, default);
+        for (var i = 0; i < 200 && service.Get(ModelKinds.Image, owner, job1.Id).State != GenerationJobStates.Succeeded; i++)
+        {
+            await Task.Delay(25);
+        }
+        var launches1 = engine.Launches.ToArray();
+        Assert.Single(launches1);
+        Assert.Equal("euler", launches1[0].Sampler);
+        Assert.Equal("sgm_uniform", launches1[0].Scheduler);
+
+        var job2 = await service.CreateAsync(ModelKinds.Image, owner, new GenerationJobRequest
+        {
+            Model = "sdxl-base",
+            Prompt = "a lighthouse",
+            SpeedPreset = GenerationSpeedPresets.FastLightning,
+        }, default);
+        for (var i = 0; i < 200 && service.Get(ModelKinds.Image, owner, job2.Id).State != GenerationJobStates.Succeeded; i++)
+        {
+            await Task.Delay(25);
+        }
+        var launches2 = engine.Launches.ToArray();
+        Assert.Equal(2, launches2.Length);
+        Assert.Equal("euler", launches2[1].Sampler);
+        Assert.Equal("sgm_uniform", launches2[1].Scheduler);
+    }
+
+    private sealed class CustomGenerationModels(IReadOnlyList<GenerationModel> models) : IGenerationModelSource
+    {
+        public Task<IReadOnlyList<GenerationModel>> ListAsync(string kind, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<GenerationModel>>(kind == ModelKinds.Image ? models : []);
+    }
 }
 
 /// <summary>The job routes for paired devices over real TLS: device token, Model control grant and allowed models.</summary>

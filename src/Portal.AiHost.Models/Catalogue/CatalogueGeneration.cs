@@ -19,6 +19,9 @@ public sealed class CatalogueGeneration
     public double? DefaultCfgScale { get; init; }
     public string? Sampler { get; init; }
 
+    /// <summary>Noise schedule passed to <c>--scheduler</c> (for example <c>sgm_uniform</c> for SDXL Lightning).</summary>
+    public string? Scheduler { get; init; }
+
     /// <summary>Flow-matching shift (Wan and other flow models).</summary>
     public double? FlowShift { get; init; }
 

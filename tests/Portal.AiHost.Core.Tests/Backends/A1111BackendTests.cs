@@ -379,9 +379,9 @@ public sealed class A1111BackendTests : IDisposable
     private sealed class FakeHardware : IHardwareProbe
     {
         public bool IsOnBattery => false;
-        public MemorySnapshot GetMemory() => new(16L << 30, 8L << 30, []);
+        public MemorySnapshot GetMemory() => new(32L << 30, 24L << 30, []);
         public Task<HardwareProfile> ProbeAsync(CancellationToken ct) =>
-            Task.FromResult(new HardwareProfile("windows", "x64", 8, 16L << 30, [], [], "test"));
+            Task.FromResult(new HardwareProfile("windows", "x64", 8, 32L << 30, [], [], "test"));
     }
 
     private sealed class FakeA1111Server : IDisposable

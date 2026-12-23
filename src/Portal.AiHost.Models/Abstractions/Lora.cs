@@ -158,7 +158,8 @@ public sealed record LightningPreset(
     double DefaultStrength,
     bool CommercialOk,
     string LicenceSpdx,
-    string SourceUrl);
+    string SourceUrl,
+    string? Scheduler = null);
 
 /// <summary>
 /// Verified "Fast (Lightning)" speed presets per base-model family.
@@ -168,7 +169,7 @@ public static class LightningPresets
 {
     // Source: https://huggingface.co/ByteDance/SDXL-Lightning
     // Official 4-step LoRA (sdxl_lightning_4step_lora.safetensors): 4 inference steps, CFG disabled
-    // (diffusers guidance_scale=0.0; in stable-diffusion.cpp cfg_scale=1.0 disables CFG), Euler sampler.
+    // (diffusers guidance_scale=0.0; in stable-diffusion.cpp cfg_scale=1.0 disables CFG), Euler sampler with sgm_uniform (trailing) schedule.
     // Licence: CreativeML Open RAIL++-M (https://huggingface.co/ByteDance/SDXL-Lightning/blob/main/LICENSE.md), commercial_ok = true.
     public static LightningPreset Sdxl { get; } = new(
         BaseFamily: LoraBaseFamilies.Sdxl,
@@ -180,7 +181,8 @@ public static class LightningPresets
         DefaultStrength: 1.0,
         CommercialOk: true,
         LicenceSpdx: "OpenRAIL++-M",
-        SourceUrl: "https://huggingface.co/ByteDance/SDXL-Lightning");
+        SourceUrl: "https://huggingface.co/ByteDance/SDXL-Lightning",
+        Scheduler: "sgm_uniform");
 
     // Source: https://huggingface.co/lightx2v/Wan2.2-Lightning
     // Official 4-step CFG-free distilled LoRA for Wan 2.2: 4 inference steps, CFG = 1.0 (CFG-free), Euler sampler.

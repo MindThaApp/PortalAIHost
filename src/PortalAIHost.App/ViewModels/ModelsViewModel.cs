@@ -118,6 +118,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(m.AdviceSummary)) details.Add(m.AdviceSummary);
         if (m.GoodFor is { Count: > 0 }) details.Add(_s.Format("Vm_GoodFor", string.Join(", ", m.GoodFor)));
         if (m.Caveats is { Count: > 0 }) details.Add(_s.Format("Vm_Caveats", string.Join(", ", m.Caveats)));
+        if (!string.IsNullOrWhiteSpace(m.AdviceHardware)) details.Add(m.AdviceHardware);
         UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
         if (!m.Missing && !string.IsNullOrEmpty(UnsupportedTooltip)) details.Add(UnsupportedTooltip);
         AdviceText = string.Join("\n", details);

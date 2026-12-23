@@ -241,6 +241,7 @@ public sealed record GenerationLaunch
     public long Seed { get; init; }
     public double CfgScale { get; init; } = 7;
     public string? Sampler { get; init; }
+    public string? Scheduler { get; init; }
     public double? FlowShift { get; init; }
     public int Frames { get; init; } = 1;
     public int Fps { get; init; } = 16;
@@ -272,6 +273,25 @@ public sealed record GenerationLaunch
 
     /// <summary>Cap on the memory the engine process may commit (Windows job object), or null for none.</summary>
     public long? MemoryLimitBytes { get; init; }
+}
+
+/// <summary>Per-family default parameters shared between job planning and catalogue fit checks.</summary>
+public static class GenerationDefaults
+{
+    public static (int Width, int Height, int Steps, double CfgScale, string Sampler, double? FlowShift, int Frames, int Fps) ForFamily(string family) =>
+        family switch
+        {
+            GenerationFamilies.Sdxl => (1024, 1024, 25, 7, "euler_a", null, 1, 16),
+            GenerationFamilies.Sd3 => (1024, 1024, 28, 4.5, "euler", null, 1, 16),
+            GenerationFamilies.Flux => (1024, 1024, 20, 1, "euler", null, 1, 16),
+            GenerationFamilies.Flux2 => (1024, 1024, 4, 1, "euler", null, 1, 16),
+            GenerationFamilies.ZImage => (1024, 1024, 9, 1, "euler", null, 1, 16),
+            GenerationFamilies.Wan => (832, 480, 20, 6, "euler", 3.0, 33, 16),
+            GenerationFamilies.Wan22_5B => (1280, 704, 20, 5, "euler", 5.0, 49, 24),
+            GenerationFamilies.Ltx => (768, 512, 20, 3, "euler", null, 49, 24),
+            GenerationFamilies.Sd2 => (768, 768, 20, 7, "euler_a", null, 1, 16),
+            _ => (512, 512, 20, 7, "euler_a", null, 1, 16),
+        };
 }
 
 /// <summary>Progress of one run. <see cref="Fraction"/> runs from 0 to 1 over the whole run.</summary>

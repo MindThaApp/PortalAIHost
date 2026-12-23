@@ -200,7 +200,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e))
                     || (!imageVideoEngine && e.Engine == EngineKinds.StableDiffusionCpp),
                 MinVramGb = e.MinVramGb, RecommendedVramGb = e.RecommendedVramGb,
-                Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? true, Reason = c.Candidate?.Reason,
+                Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? (fit.Level != FitLevels.No), Reason = c.Candidate?.Reason,
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },
                 DownloadState = installed ? null : DownloadStateFor(e.Id, s),
                 QueuePosition = installed ? null : QueuePositionFor(e.Id),
@@ -214,7 +214,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 AdviceSummary = e.Advice?.Summary,
                 GoodFor = e.Advice is { GoodFor.Count: > 0 } a1 ? a1.GoodFor : null,
                 Caveats = e.Advice is { Caveats.Count: > 0 } a2 ? a2.Caveats : null,
-                MemoryNeededBytes = c.Candidate is { } cand ? cand.Plan.GpuBytes + cand.Plan.CpuBytes : 0,
+                AdviceHardware = e.Advice?.Hardware,
+                MemoryNeededBytes = c.Candidate is { } cand
+                    ? (cand.Plan.GpuBytes + cand.Plan.CpuBytes > 0 ? cand.Plan.GpuBytes + cand.Plan.CpuBytes : cand.NeededBytes)
+                    : 0,
                 LicenceName = string.IsNullOrEmpty(e.Licence?.Spdx) ? null : e.Licence.Spdx,
                 LicenceUrl = string.IsNullOrEmpty(e.Licence?.Url) ? null : e.Licence.Url,
                 SourceApp = s?.SourceApp,
@@ -501,7 +504,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             FreeBytes(),
             Settings: PerformanceModel.PlannerFor(s, hw));
         var mem = _hardware.GetMemory();
-        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding, ModelKinds.Video })
+        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding, ModelKinds.Image, ModelKinds.Video })
         {
             var rec = Recommender.Recommend(_catalogue, kind, hw, mem, ctx);
             foreach (var c in rec.Candidates)

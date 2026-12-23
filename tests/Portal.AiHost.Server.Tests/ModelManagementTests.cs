@@ -766,4 +766,52 @@ public sealed partial class ModelManagementTests
         Assert.True((await client.ListModelsAsync()).Models.Single().Damaged);
         Assert.True(File.Exists(Path.Combine(shell.Paths().DataRoot, "model-notes.json")));
     }
+
+    private sealed class FixedHardwareProbe(int cardGb, int ramGb) : IHardwareProbe
+    {
+        public Task<HardwareProfile> ProbeAsync(CancellationToken ct) => Task.FromResult(new HardwareProfile(
+            "windows", "x64", 12, ramGb * GiB,
+            [new GpuProfile($"AMD {cardGb} GB", "amd", "0x1", "31.0", cardGb * GiB, cardGb * GiB)],
+            [new DriveProfile("C:\\", "NTFS", 2000 * GiB)], $"gpu-{cardGb}-ram-{ramGb}"));
+
+        public MemorySnapshot GetMemory() => new(ramGb * GiB, (long)(ramGb * 0.75) * GiB, [cardGb * GiB]);
+        public bool IsOnBattery => false;
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task Image_catalogue_listing_uses_GenerationPlanner_and_surfaces_cpu_decode_memory_need()
+    {
+        static CatalogueEntry LoadFluxSchnell()
+        {
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            {
+                var path = Path.Combine(dir.FullName, "catalogue", "catalogue-gen.json");
+                if (File.Exists(Path.Combine(dir.FullName, "PortalAIHost.slnx")) && File.Exists(path))
+                {
+                    return CatalogueValidator.Parse(File.ReadAllBytes(path)).Catalogue!.Models.Single(m => m.Id == "flux1-schnell-q4");
+                }
+            }
+
+            throw new InvalidOperationException("catalogue-gen.json not found");
+        }
+
+        var schnell = LoadFluxSchnell();
+
+        // 12 GB card + 16 GB RAM: T5-XXL on CPU (~10.6 GB) exceeds 16 GB PC's ~8.6 GB budget -> refused, with MemoryNeededBytes reported.
+        var center12x16 = new ModelCenter(null, [schnell], null, new FixedHardwareProbe(12, 16), () => new HostSettings(), _ => null, _ => Task.CompletedTask);
+        var row12x16 = Assert.Single((await center12x16.ListAsync(CancellationToken.None)).Models);
+        Assert.False(row12x16.FitsThisPc);
+        Assert.Equal(FitLevels.No, row12x16.FitsThisPcLevel);
+        Assert.Equal(FitReasons.RamShort, row12x16.FitsThisPcReason);
+        Assert.True(row12x16.MemoryNeededBytes >= 10_000_000_000L, $"Expected MemoryNeededBytes >= 10 GB, got {row12x16.MemoryNeededBytes}");
+
+        // 8 GB card + 64 GB RAM: fits via offload + CPU VAE decode, and MemoryNeededBytes includes the ~7.4 GB decode cost (~25+ GB RAM + VRAM).
+        var center8x64 = new ModelCenter(null, [schnell], null, new FixedHardwareProbe(8, 64), () => new HostSettings(), _ => null, _ => Task.CompletedTask);
+        var row8x64 = Assert.Single((await center8x64.ListAsync(CancellationToken.None)).Models);
+        Assert.True(row8x64.FitsThisPc);
+        Assert.Equal(FitLevels.Tight, row8x64.FitsThisPcLevel);
+        Assert.True(row8x64.MemoryNeededBytes >= 25_000_000_000L, $"Expected MemoryNeededBytes >= 25 GB including CPU decode, got {row8x64.MemoryNeededBytes}");
+        Assert.NotNull(row8x64.Caveats);
+        Assert.Contains(row8x64.Caveats, c => c.Contains("7.4 GB", StringComparison.OrdinalIgnoreCase));
+    }
 }

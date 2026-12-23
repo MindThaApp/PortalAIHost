@@ -975,6 +975,9 @@ public sealed class CatalogueModelSummary
     /// <summary>Short honest limits (model list advice).</summary>
     public List<string>? Caveats { get; init; }
 
+    /// <summary>Rough hardware guidance (model list advice), or null.</summary>
+    public string? AdviceHardware { get; init; }
+
     /// <summary>Memory (RAM plus graphics memory) the model needs on this PC according to the planner, or 0 when unknown.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long MemoryNeededBytes { get; init; }

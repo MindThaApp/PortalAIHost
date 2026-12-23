@@ -1228,7 +1228,7 @@ public sealed partial class GenerationService : IAsyncDisposable
     internal sealed record JobSettings(string Prompt, string? NegativePrompt, int Width, int Height, int Steps, long Seed,
         double CfgScale, string? Sampler, double? FlowShift, int Frames, int Fps, double? Strength, string Container = GenerationContainers.Avi,
         MediaEncodeSettings? Encode = null, string? BaseModelFamily = null, IReadOnlyList<GenerationLora>? Loras = null,
-        bool Draft = false, double? TrimStartSeconds = null);
+        bool Draft = false, double? TrimStartSeconds = null, string? Scheduler = null);
 
     /// <summary>Reads <c>backend</c> of a request: auto (default), local or cloud. Only video jobs take it.</summary>
     private static string ParseBackendChoice(string? backend, bool video)
@@ -1385,6 +1385,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         var steps = r.Steps ?? g?.DefaultSteps ?? d.Steps;
         var cfgScale = r.CfgScale ?? g?.DefaultCfgScale ?? d.CfgScale;
         var sampler = r.Sampler ?? g?.Sampler ?? d.Sampler;
+        var scheduler = g?.Scheduler;
 
         if (string.Equals(r.SpeedPreset, GenerationSpeedPresets.FastLightning, StringComparison.Ordinal))
         {
@@ -1399,6 +1400,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             steps = preset.Steps;
             cfgScale = preset.CfgScale;
             sampler = r.Sampler ?? preset.Sampler;
+            scheduler = preset.Scheduler ?? scheduler;
 
             var alreadyHasLightning = resolvedLoras.Any(l =>
                 l.Path.Contains("lightning", StringComparison.OrdinalIgnoreCase)
@@ -1415,24 +1417,13 @@ public sealed partial class GenerationService : IAsyncDisposable
             cfgScale, sampler, g?.FlowShift ?? d.FlowShift,
             frames, r.Fps ?? g?.Fps ?? d.Fps, r.Strength, r.Container ?? GenerationContainers.Avi,
             BaseModelFamily: baseModelFamily,
-            Loras: resolvedLoras);
+            Loras: resolvedLoras,
+            Scheduler: scheduler);
     }
 
     /// <summary>Defaults per family (kept here so the host does not depend on one engine's adapter for them).</summary>
     private static (int Width, int Height, int Steps, double CfgScale, string Sampler, double? FlowShift, int Frames, int Fps) FamilyDefaults(string family) =>
-        family switch
-        {
-            GenerationFamilies.Sdxl => (1024, 1024, 25, 7, "euler_a", null, 1, 16),
-            GenerationFamilies.Sd3 => (1024, 1024, 28, 4.5, "euler", null, 1, 16),
-            GenerationFamilies.Flux => (1024, 1024, 20, 1, "euler", null, 1, 16),
-            GenerationFamilies.Flux2 => (1024, 1024, 4, 1, "euler", null, 1, 16),
-            GenerationFamilies.ZImage => (1024, 1024, 9, 1, "euler", null, 1, 16),
-            GenerationFamilies.Wan => (832, 480, 20, 6, "euler", 3.0, 33, 16),
-            GenerationFamilies.Wan22_5B => (1280, 704, 20, 5, "euler", 5.0, 49, 24),
-            GenerationFamilies.Ltx => (768, 512, 20, 3, "euler", null, 49, 24),
-            GenerationFamilies.Sd2 => (768, 768, 20, 7, "euler_a", null, 1, 16),
-            _ => (512, 512, 20, 7, "euler_a", null, 1, 16),
-        };
+        GenerationDefaults.ForFamily(family);
 
     private static GenerationNeeds Needs(GenerationModel model, string family, bool video, JobSettings s)
     {
@@ -1703,6 +1694,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                 Seed = s.Seed,
                 CfgScale = s.CfgScale,
                 Sampler = s.Sampler,
+                Scheduler = s.Scheduler,
                 FlowShift = s.FlowShift,
                 Frames = s.Frames,
                 Fps = s.Fps,

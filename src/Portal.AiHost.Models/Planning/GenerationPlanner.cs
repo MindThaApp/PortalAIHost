@@ -1,9 +1,17 @@
+using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Catalogue;
 
 namespace Portal.AiHost.Core.Planning;
 
 /// <summary>Memory one generation run needs, by part. Bytes. Estimates (docs/media-and-agents-plan.md section 6).</summary>
-public sealed record GenerationNeeds(long DiffusionBytes, long EncoderBytes, long VaeBytes, long ComputeBytes, bool Video)
+public sealed record GenerationNeeds(
+    long DiffusionBytes,
+    long EncoderBytes,
+    long VaeBytes,
+    long ComputeBytes,
+    bool Video,
+    long CpuVaeDecodeBytes = 0)
 {
     public long WeightsBytes => DiffusionBytes + EncoderBytes + VaeBytes;
 }
@@ -39,6 +47,12 @@ public static class GenerationPlanner
 
     /// <summary>Pixels above which decoding uses tiles.</summary>
     public const long TilingAbovePixels = 1024L * 1024;
+
+    /// <summary>Baseline pixel count (1024x1024) for <see cref="CpuVaeDecodeBytesAt1024"/>.</summary>
+    public const long DefaultVaeDecodePixels = 1024L * 1024;
+
+    /// <summary>System RAM needed for VAE decoding on the processor at 1024x1024 (~7.4 GB measured on sd.cpp).</summary>
+    public const long CpuVaeDecodeBytesAt1024 = 7_400_000_000L;
 
     /// <summary>
     /// Estimates the needs of one run from the model's files and the requested size. A complete checkpoint (role
@@ -101,7 +115,8 @@ public static class GenerationPlanner
             compute = Math.Max(compute, scaled);
         }
 
-        return new GenerationNeeds(diffusion, encoders, vae, compute, video);
+        var cpuVaeDecode = (long)(CpuVaeDecodeBytesAt1024 * ((double)pixels / DefaultVaeDecodePixels));
+        return new GenerationNeeds(diffusion, encoders, vae, compute, video, cpuVaeDecode);
     }
 
     /// <summary>Share of the catalogue's min_vram_gb a card must have: cards sold as N GB report slightly under N GiB.</summary>
@@ -123,6 +138,11 @@ public static class GenerationPlanner
         var t = needs.EncoderBytes;
         var v = needs.VaeBytes;
         var c = needs.ComputeBytes;
+        var cpuVae = needs.CpuVaeDecodeBytes > 0
+            ? needs.CpuVaeDecodeBytes
+            : pixels > 0
+                ? (long)(CpuVaeDecodeBytesAt1024 * ((double)pixels / DefaultVaeDecodePixels))
+                : 0;
         var tiling = needs.Video || pixels > TilingAbovePixels;
         var wantCpu = string.Equals(backend, "cpu", StringComparison.OrdinalIgnoreCase);
         // A card sold as "8 GB" reports about 7.9 GiB, so the catalogue's minimum is met with a few percent of slack.
@@ -136,9 +156,9 @@ public static class GenerationPlanner
             {
                 (d + t + v + c, ProcessOverheadBytes, new GenerationPlacement { Backend = "vulkan", VaeTiling = tiling }),
                 (d + v + c, t + ProcessOverheadBytes, new GenerationPlacement { Backend = "vulkan", ClipOnCpu = true, VaeTiling = tiling }),
-                (d + c, t + v + ProcessOverheadBytes,
+                (d + c, t + v + ProcessOverheadBytes + cpuVae,
                     new GenerationPlacement { Backend = "vulkan", ClipOnCpu = true, VaeOnCpu = true, VaeTiling = true }),
-                ((long)(d * OffloadResidentFraction) + c, d + t + v + ProcessOverheadBytes,
+                ((long)(d * OffloadResidentFraction) + c, d + t + v + ProcessOverheadBytes + cpuVae,
                     new GenerationPlacement { Backend = "vulkan", ClipOnCpu = true, VaeOnCpu = true, OffloadToCpu = true, VaeTiling = true }),
             };
             foreach (var (gpu, cpu, placement) in options)
@@ -156,7 +176,7 @@ public static class GenerationPlanner
         }
 
         // Processor only: always for "cpu"; for pictures also when the card cannot hold the run.
-        var cpuOnly = d + t + v + c + ProcessOverheadBytes;
+        var cpuOnly = d + t + v + c + ProcessOverheadBytes + cpuVae;
         if ((wantCpu || !needs.Video) && cpuOnly <= ram)
         {
             return new GenerationPlan(true, new GenerationPlacement
@@ -171,5 +191,97 @@ public static class GenerationPlanner
                 ? "Video needs a graphics card with enough free memory."
                 : "The model cannot run in the memory available now.";
         return new GenerationPlan(false, null, reason, 0, 0);
+    }
+
+    /// <summary>Result of planning a catalogue image or video entry on one budget.</summary>
+    public sealed record EntryGenerationPlan(
+        GenerationNeeds Needs,
+        GenerationPlan Plan,
+        string FitReasonCode,
+        long NeededBytes,
+        long AvailableBytes);
+
+    /// <summary>
+    /// Plans one catalogue image or video entry using its default dimensions and component roles so catalogue fit,
+    /// recommendations and job creation use the exact same planner.
+    /// </summary>
+    public static EntryGenerationPlan PlanForEntry(CatalogueEntry entry, MemoryBudget budget, string backend, bool gpuBuild = true)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        ArgumentNullException.ThrowIfNull(budget);
+        var video = entry.Kind == ModelKinds.Video;
+        var family = GenerationFamilies.Normalize(entry.Family, entry.Id + " " + entry.DisplayName)
+            ?? (video ? GenerationFamilies.Wan : GenerationFamilies.Sd15);
+        var defaults = GenerationDefaults.ForFamily(family);
+        var g = entry.Generation;
+        var width = g?.DefaultWidth ?? defaults.Width;
+        var height = g?.DefaultHeight ?? defaults.Height;
+        var frames = video ? g?.DefaultFrames ?? defaults.Frames : 1;
+        var components = entry.Files
+            .Select(f => new GenerationComponent(GenerationFileRoles.FromCatalogue(f.Role, f.Name, entry.Files.Count), f.Name, f.Size))
+            .ToList();
+        var compute = g?.ComputeBytes ?? (entry.Memory.ComputeOverheadBytes is > 0 ? entry.Memory.ComputeOverheadBytes : null);
+        var defaultPixels = (long)width * height;
+        var needs = Estimate(components, family, video, width, height, frames, compute, defaultPixels);
+        var minVramBytes = entry.MinVramGb is { } gb && gb > 0 ? (long)(gb * (1L << 30)) : 0;
+        var plan = Plan(needs, budget, backend, gpuBuild, defaultPixels, minVramBytes);
+
+        if (plan.Fits)
+        {
+            var available = plan.GpuBytes > 0 ? budget.VramBudgetBytes + budget.RamBudgetBytes : budget.RamBudgetBytes;
+            return new EntryGenerationPlan(needs, plan, "", plan.GpuBytes + plan.CpuBytes, available);
+        }
+
+        var d = needs.DiffusionBytes;
+        var t = needs.EncoderBytes;
+        var v = needs.VaeBytes;
+        var c = needs.ComputeBytes;
+        var cpuVae = needs.CpuVaeDecodeBytes;
+        var wantCpu = string.Equals(backend, "cpu", StringComparison.OrdinalIgnoreCase);
+        var cardTooSmall = budget.Gpu is { } card && minVramBytes > 0 && card.EffectiveVramBytes < (long)(minVramBytes * MarketedSizeSlack);
+        var canGpu = !wantCpu && gpuBuild && budget.Gpu is not null && budget.VramBudgetBytes > 0 && !cardTooSmall;
+
+        if (budget.Gpu is null && minVramBytes > 0 && !wantCpu)
+        {
+            return new EntryGenerationPlan(needs, plan, FitReasons.NeedsGpu, needs.WeightsBytes + c, budget.RamBudgetBytes);
+        }
+
+        if (cardTooSmall && !wantCpu)
+        {
+            return new EntryGenerationPlan(needs, plan, FitReasons.VramShort, minVramBytes, budget.Gpu!.EffectiveVramBytes);
+        }
+
+        if (canGpu)
+        {
+            var gpuOptions = new (long Gpu, long Cpu)[]
+            {
+                (d + t + v + c, ProcessOverheadBytes),
+                (d + v + c, t + ProcessOverheadBytes),
+                (d + c, t + v + ProcessOverheadBytes + cpuVae),
+                ((long)(d * OffloadResidentFraction) + c, d + t + v + ProcessOverheadBytes + cpuVae),
+            };
+            var fittingVram = gpuOptions.Where(o => o.Gpu <= budget.VramBudgetBytes).ToList();
+            if (fittingVram.Count > 0)
+            {
+                return new EntryGenerationPlan(needs, plan, FitReasons.RamShort, fittingVram.Min(o => o.Cpu), budget.RamBudgetBytes);
+            }
+
+            if (video)
+            {
+                return new EntryGenerationPlan(needs, plan, FitReasons.VramShort, gpuOptions.Min(o => o.Gpu), budget.VramBudgetBytes);
+            }
+
+            var cpuNeeded = d + t + v + c + ProcessOverheadBytes + cpuVae;
+            return new EntryGenerationPlan(needs, plan, FitReasons.RamShort, cpuNeeded, budget.RamBudgetBytes);
+        }
+
+        if (video && !wantCpu)
+        {
+            return new EntryGenerationPlan(needs, plan, FitReasons.NeedsGpu,
+                minVramBytes > 0 ? minVramBytes : d + c, 0);
+        }
+
+        return new EntryGenerationPlan(needs, plan, FitReasons.RamShort,
+            d + t + v + c + ProcessOverheadBytes + cpuVae, budget.RamBudgetBytes);
     }
 }
