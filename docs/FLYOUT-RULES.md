@@ -71,7 +71,7 @@ All flyout windows and primary/onboarding windows subscribe via `WindowLifecycle
    - Second tray click hides when open and suppresses accidental immediate reopen within `DefaultTrayToggleGraceMs` (400 ms), while allowing reopen after `Esc`, `SecondTrayClick`, `ProgrammaticHide`, or after the grace window expires.
    - `FlyoutInstanceRegistry` enforces a single active flyout at a time.
    - Rapid open/close, `Close` idempotency, and all system lifecycle events (`SessionLock`, `SessionUnlock`, `PowerSuspend`, `PowerResume`, `DisplayChanged`, `DpiChanged` with layout suppression, `ExplorerRestarted`) dismiss cleanly.
-2. **Automated UIA / Win32 top-level window audit test (`tests/PortalAIHost.Flyout.Tests/FlyoutAuditTests.cs`, gated on `owner-away.flag` and serialized with `Global\PortalMarathonUiSmokeLock`):**
+2. **Automated UIA / Win32 top-level window audit test (`tests/PortalAIHost.Flyout.Tests/FlyoutAuditTests.cs`, run only in the test account outside the console session, and serialized with `Global\PortalMarathonUiSmokeLock`):**
    - Launch `PortalAIHost.App.exe` from an isolated temp copy against an isolated temp `--state-dir=` with `--fake=loaded --tray-popup=400,400`.
    - Wait for the `TrayPopupWindow` HWND via Win32 `EnumWindows` + UIA.
    - Verify clicking/invoking an inside button (`TrayUnloadBtn` -> transitions to `TrayLoadBtn`) keeps the flyout open.

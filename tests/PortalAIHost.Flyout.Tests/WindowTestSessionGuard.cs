@@ -1,28 +1,22 @@
 using System;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Runtime.InteropServices;
 
 namespace PortalAIHost.Flyout.Tests;
 
+/// <summary>
+/// Decides from facts only: window tests run in the test account, outside the console session. No file or variable can override it.
+/// </summary>
 internal static class WindowTestSessionGuard
 {
     public const string SkipReason = "opens windows: run in the isolated test session";
     public const string TestAccountName = "SpTest";
-    public const string OwnerAwayFlagFileName = "owner-away.flag";
 
     public static string? SkipReasonIfBlocked(
         int currentSessionId,
         uint activeConsoleSessionId,
-        string? currentUserName,
-        bool ownerAwayFlagExists)
+        string? currentUserName)
     {
-        if (ownerAwayFlagExists)
-        {
-            return null;
-        }
-
         var inConsoleSession = currentSessionId >= 0 && (uint)currentSessionId == activeConsoleSessionId;
         var isTestAccount = string.Equals(
             StripDomain(currentUserName),
@@ -32,13 +26,12 @@ internal static class WindowTestSessionGuard
         return inConsoleSession || !isTestAccount ? SkipReason : null;
     }
 
-    public static string? EvaluateCurrentProcess(string? baseDirectory = null)
+    public static string? EvaluateCurrentProcess()
     {
         var currentSessionId = Process.GetCurrentProcess().SessionId;
         var activeConsoleSessionId = OperatingSystem.IsWindows() ? WTSGetActiveConsoleSessionId() : uint.MaxValue;
         var currentUserName = GetCurrentUserName();
-        var ownerAwayFlagExists = OwnerAwayFlagExists(baseDirectory ?? AppContext.BaseDirectory);
-        return SkipReasonIfBlocked(currentSessionId, activeConsoleSessionId, currentUserName, ownerAwayFlagExists);
+        return SkipReasonIfBlocked(currentSessionId, activeConsoleSessionId, currentUserName);
     }
 
     public static void SkipIfBlocked()
@@ -47,40 +40,6 @@ internal static class WindowTestSessionGuard
         {
             Xunit.Assert.Skip(reason);
         }
-    }
-
-    public static bool OwnerAwayFlagExists(string startDirectory)
-    {
-        if (string.IsNullOrWhiteSpace(startDirectory))
-        {
-            return false;
-        }
-
-        var dir = new DirectoryInfo(startDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs))
-            {
-                try
-                {
-                    if (Directory.EnumerateFiles(docs, OwnerAwayFlagFileName, SearchOption.AllDirectories).Any())
-                    {
-                        return true;
-                    }
-                }
-                catch (IOException)
-                {
-                }
-                catch (UnauthorizedAccessException)
-                {
-                }
-            }
-
-            dir = dir.Parent;
-        }
-
-        return false;
     }
 
     internal static string StripDomain(string? account)

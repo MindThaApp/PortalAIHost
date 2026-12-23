@@ -13,66 +13,30 @@ public sealed class WindowTestSessionGuardTests
     private const string ExpectedReason = "opens windows: run in the isolated test session";
 
     [Theory]
-    [InlineData(1, 1u, "OwnerUser", false, ExpectedReason)]
-    [InlineData(1, 1u, "TEST-PC\\OwnerUser", false, ExpectedReason)]
-    [InlineData(1, 1u, "SpTest", false, ExpectedReason)]
-    [InlineData(1, 1u, "TEST-PC\\SpTest", false, ExpectedReason)]
-    [InlineData(2, 1u, "OwnerUser", false, ExpectedReason)]
-    [InlineData(2, 1u, "TEST-PC\\OwnerUser", false, ExpectedReason)]
-    [InlineData(2, 1u, "", false, ExpectedReason)]
-    [InlineData(2, 1u, null, false, ExpectedReason)]
-    [InlineData(2, 1u, "SpTest2", false, ExpectedReason)]
-    [InlineData(2, 1u, "SpTest", false, null)]
-    [InlineData(2, 1u, "sptest", false, null)]
-    [InlineData(2, 1u, "TEST-PC\\SpTest", false, null)]
-    [InlineData(1, 1u, "OwnerUser", true, null)]
-    [InlineData(1, 1u, "SpTest", true, null)]
-    [InlineData(2, 1u, "OwnerUser", true, null)]
-    [InlineData(2, 1u, "SpTest", true, null)]
-    public void Decision_matches_session_user_and_flag_rules(
+    [InlineData(1, 1u, "OwnerUser", ExpectedReason)]
+    [InlineData(1, 1u, "TEST-PC\\OwnerUser", ExpectedReason)]
+    [InlineData(1, 1u, "SpTest", ExpectedReason)]
+    [InlineData(1, 1u, "TEST-PC\\SpTest", ExpectedReason)]
+    [InlineData(2, 1u, "OwnerUser", ExpectedReason)]
+    [InlineData(2, 1u, "TEST-PC\\OwnerUser", ExpectedReason)]
+    [InlineData(2, 1u, "", ExpectedReason)]
+    [InlineData(2, 1u, null, ExpectedReason)]
+    [InlineData(2, 1u, "SpTest2", ExpectedReason)]
+    [InlineData(2, 1u, "SpTest", null)]
+    [InlineData(2, 1u, "sptest", null)]
+    [InlineData(2, 1u, "TEST-PC\\SpTest", null)]
+    public void Only_the_test_account_outside_the_console_session_may_open_windows(
         int currentSessionId,
         uint activeConsoleSessionId,
         string? currentUserName,
-        bool ownerAwayFlagExists,
         string? expectedReason)
     {
         var actual = WindowTestSessionGuard.SkipReasonIfBlocked(
             currentSessionId,
             activeConsoleSessionId,
-            currentUserName,
-            ownerAwayFlagExists);
+            currentUserName);
 
         Assert.Equal(expectedReason, actual);
-    }
-
-    [Fact]
-    public void OwnerAwayFlagExists_checks_docs_upward_without_environment_override()
-    {
-        var tempRoot = Path.Combine(Path.GetTempPath(), "gd38-flag-test-" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            var binDir = Path.Combine(tempRoot, "tests", "App.Tests", "bin", "Debug");
-            Directory.CreateDirectory(binDir);
-
-            Assert.False(WindowTestSessionGuard.OwnerAwayFlagExists(binDir));
-
-            var flagDir = Path.Combine(tempRoot, "docs", "status");
-            Directory.CreateDirectory(flagDir);
-            var flagFile = Path.Combine(flagDir, WindowTestSessionGuard.OwnerAwayFlagFileName);
-            File.WriteAllText(flagFile, "away");
-
-            Assert.True(WindowTestSessionGuard.OwnerAwayFlagExists(binDir));
-
-            File.Delete(flagFile);
-            Assert.False(WindowTestSessionGuard.OwnerAwayFlagExists(binDir));
-        }
-        finally
-        {
-            if (Directory.Exists(tempRoot))
-            {
-                Directory.Delete(tempRoot, recursive: true);
-            }
-        }
     }
 
     [Fact]
@@ -87,8 +51,9 @@ public sealed class WindowTestSessionGuardTests
         var guardSource = File.ReadAllText(guardPath);
         Assert.Contains("WTSGetActiveConsoleSessionId", guardSource, StringComparison.Ordinal);
         Assert.Contains(ExpectedReason, guardSource, StringComparison.Ordinal);
-        Assert.Contains("owner-away.flag", guardSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("owner-away.flag", guardSource, StringComparison.Ordinal);
         Assert.DoesNotContain("GetEnvironmentVariable", guardSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("File.", guardSource, StringComparison.Ordinal);
 
         var csFiles = Directory.EnumerateFiles(flyoutDir, "*.cs", SearchOption.AllDirectories)
             .Where(p => !p.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
