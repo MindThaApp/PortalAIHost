@@ -103,10 +103,12 @@ public sealed class UpscaleRateStoreTests : IDisposable
         Assert.Equal(5.0, store.Median("balanced", gpu: true));
     }
 
-    [Fact]
-    public void Corrupted_file_falls_back_cleanly_without_throwing()
+    [Theory]
+    [InlineData("{ not valid json")]
+    [InlineData("""{"\uD800":[1.5]}""")]
+    public void Corrupted_file_falls_back_cleanly_without_throwing(string text)
     {
-        File.WriteAllText(Path.Combine(_root, UpscaleRateStore.FileName), "{ not valid json");
+        File.WriteAllText(Path.Combine(_root, UpscaleRateStore.FileName), text);
         var store = new UpscaleRateStore(_root);
         Assert.Null(store.Median("balanced", gpu: true));
 

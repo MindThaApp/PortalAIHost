@@ -130,8 +130,12 @@ public sealed class AddonMusicWorkerTests : IDisposable
         Assert.Null(launch);
         File.WriteAllText(Path.Combine(root, "install.json"), """{ "python": "venv\\Scripts\\python.exe" }""");
         Assert.False(install.Check(out _).Present);
-        File.WriteAllText(Path.Combine(root, "install.json"), "not json");
-        Assert.False(install.Check(out _).Present);
+        foreach (var broken in new[] { "not json", "[]", """{ "python": "\uD800" }""", """{ "python": 1 }""", """{ "python": "a\u0000b" }""" })
+        {
+            File.WriteAllText(Path.Combine(root, "install.json"), broken);
+            Assert.False(install.Check(out _).Present);
+            Assert.False(new Portal.AiHost.Core.Vision.VisionAddonInstall(root, null).Check(out _));
+        }
     }
 
     [Fact]

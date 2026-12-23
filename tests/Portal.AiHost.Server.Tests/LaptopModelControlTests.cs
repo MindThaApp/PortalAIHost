@@ -457,6 +457,48 @@ public sealed class LaptopAppModelTests : IAsyncLifetime
         Assert.Equal("{ not json", File.ReadAllText(path));
     }
 
+    [Theory]
+    [InlineData("""{"app.one":"\uD800"}""")]
+    [InlineData("""{"\uD800":"alpha"}""")]
+    [InlineData("""["app.one"]""")]
+    [InlineData("""{"app.one":5}""")]
+    public void A_file_with_broken_text_reads_as_empty_and_is_kept_when_a_choice_is_saved(string json)
+    {
+        var dir = Path.Combine(_stateRoot, "broken-text");
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, AppModelStore.FileName);
+        File.WriteAllText(path, json);
+        var log = new List<string>();
+
+        var store = new AppModelStore(dir, log.Add);
+
+        Assert.Empty(store.All());
+        Assert.Single(log);
+        Assert.Equal(json, File.ReadAllText(path));
+
+        Assert.True(store.Set("app.two", "beta"));
+        Assert.True(store.Set("app.three", "gamma"));
+        Assert.Equal(json, File.ReadAllText(Assert.Single(Directory.GetFiles(dir, "*.bak"))));
+        Assert.Equal("beta", new AppModelStore(dir).Get("app.two"));
+    }
+
+    [Theory]
+    [InlineData("""{"app.one":"alpha","app.two":"\uD800"}""")]
+    [InlineData("""{"\uD800":"beta","app.one":"alpha"}""")]
+    public void A_choice_with_broken_text_does_not_cost_the_healthy_ones(string json)
+    {
+        var dir = Path.Combine(_stateRoot, "one-broken");
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, AppModelStore.FileName), json);
+
+        var store = new AppModelStore(dir);
+        Assert.Equal("alpha", Assert.Single(store.All()).Value);
+
+        Assert.True(store.Set("app.three", "gamma"));
+        Assert.Equal("alpha", new AppModelStore(dir).Get("app.one"));
+        Assert.Equal(json, File.ReadAllText(Assert.Single(Directory.GetFiles(dir, "*.bak"))));
+    }
+
     [Fact]
     public void WithModel_only_touches_json_objects()
     {

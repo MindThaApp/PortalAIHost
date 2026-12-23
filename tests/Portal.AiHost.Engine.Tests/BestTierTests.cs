@@ -118,6 +118,18 @@ public sealed class BestTierEngineTests : IDisposable
         Assert.Equal(UpscaleEngineStatus.NotInstalled, s.Status);
     }
 
+    [Theory]
+    [InlineData("""{"python":"\uD800"}""")]
+    [InlineData("""{"python":"a\u0000b"}""")]
+    [InlineData("[]")]
+    public void AnUnreadableMarkerReportsBroken(string marker)
+    {
+        var addon = Path.Combine(_root, "unreadable");
+        Directory.CreateDirectory(addon);
+        File.WriteAllText(Path.Combine(addon, BestTierInstall.MarkerFileName), marker);
+        Assert.Equal(UpscaleEngineStatus.Broken, new BestTierInstall(addon).Check(out _).Status);
+    }
+
     [Fact]
     public async Task MarkerWithoutPythonReportsBroken()
     {

@@ -760,7 +760,8 @@ public sealed partial class HostShell : IAsyncDisposable
             PersistPrefs = SaveClientPrefs,
             State = _o.SecretProtector is null ? null : new Portal.AiHost.Core.Remote.Client.ClientStateStore(root, _o.SecretProtector),
             PairingConnector = _o.ClientConnector,
-            AppModels = _o.SecretProtector is null ? null : new Portal.AiHost.Core.Remote.Client.AppModelStore(new Portal.AiHost.Core.Remote.Client.ClientStateStore(root, _o.SecretProtector).Directory),
+            AppModels = _o.SecretProtector is null ? null : new Portal.AiHost.Core.Remote.Client.AppModelStore(new Portal.AiHost.Core.Remote.Client.ClientStateStore(root, _o.SecretProtector).Directory,
+                line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)),
         });
         Runtime.ClientStatus = () => ClientMode.StatusRemote();
         ClientMode.Changed += () => PushRemoteChangedAsync().Observe("pipe.client_changed");

@@ -112,7 +112,7 @@ public sealed partial class VisionAddonInstall(string addonRoot, string? customM
             launch = new VisionAddonLaunch(exe, args, work, device);
             return true;
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
         {
             return false;
         }
@@ -217,7 +217,7 @@ public sealed partial class VisionAddonInstall(string addonRoot, string? customM
             };
             return new VisionAddonModel(info, folder);
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
         {
             return Skip(folder, "model.json could not be read");
         }

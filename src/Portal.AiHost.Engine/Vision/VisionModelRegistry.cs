@@ -431,7 +431,7 @@ public sealed partial class VisionModelRegistry
             List<string>? languages = root.TryGetProperty("languages", out var l2) ? [.. l2.EnumerateArray().Select(x => x.GetString()!)] : null;
             return (new VisionModel(id, version, task!, dim, licence, SourceCustom, full) { Languages = languages, Loader = loader }, "");
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or ArgumentException or NotSupportedException)
         {
             return (null, "the folder could not be read (" + e.GetType().Name + ")");
         }

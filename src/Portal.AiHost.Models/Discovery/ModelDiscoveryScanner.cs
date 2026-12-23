@@ -394,7 +394,7 @@ public static partial class ModelDiscoveryScanner
             AddFolderArray(settings, "previous_store_folders", "PreviousStoreFolders", sourceApp, add);
             AddFolderArray(settings, "watched_model_folders", "WatchedModelFolders", DiscoverySources.Watched, add);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or ArgumentException or NotSupportedException)
         {
         }
     }

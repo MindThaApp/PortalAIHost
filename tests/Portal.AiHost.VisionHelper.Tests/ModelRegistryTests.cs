@@ -77,6 +77,7 @@ public sealed class ModelRegistryTests : IDisposable
     [InlineData("""{"id":"x","version":"1","task":"face","dim":0,"licence_class":"commercial_ok"}""", "dim")]
     [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"free"}""", "licence_class")]
     [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","path":"C:\\x"}""", "unknown key")]
+    [InlineData("""{"id":"\uD800"}""", "could not be read")]
     public void Bad_custom_models_are_refused(string json, string reason)
     {
         var d = Custom("bad", json, "net.onnx");

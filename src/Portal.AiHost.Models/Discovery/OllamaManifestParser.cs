@@ -129,7 +129,7 @@ public static class OllamaManifestParser
             var displayName = FormatModelName(rel);
             return ModelDiscoveryScanner.InspectModelFile(blobPath, blobInfo.Length, DiscoverySources.Ollama, displayNameOverride: displayName);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or ArgumentException)
         {
             return null;
         }

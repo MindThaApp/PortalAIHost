@@ -305,6 +305,37 @@ public sealed class VideoUpscaleJobTests : IAsyncLifetime
         }
     }
 
+    [Theory]
+    [InlineData("""{"version":1,"tier":"\uD800"}""")]
+    [InlineData("""{"version":1,"\uD800":"x"}""")]
+    [InlineData("""{"version":"one"}""")]
+    [InlineData("""{"version":1,"version":1}""")]
+    public async Task ADamagedJobRecordIsSkippedAndDoesNotStopTheStart(string json)
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await VideoJobAsync(_host, token);
+        _upscaler.FailOnceWith = ErrorCodes.EngineError;
+        var (_, job) = await SendAsync(HttpMethod.Post, Routes.VideoUpscales, token, Body(id));
+        var upId = job.GetProperty("id").GetString()!;
+        await WaitAsync(_host, token, upId, GenerationJobStates.Paused);
+        await _service.DisposeAsync();
+        var record = Path.Combine(_jobsFolder, upId, "job.json");
+        await File.WriteAllTextAsync(record, json);
+
+        await using var host2 = await TestHost.StartAsync(withModels: false);
+        var (service2, _) = StartService(host2, new FakeVideoUpscaler());
+        try
+        {
+            var (status, _) = await SendAsync(host2, HttpMethod.Get, $"{Routes.VideoUpscales}/{upId}", await host2.GetTokenAsync());
+            Assert.Equal(HttpStatusCode.NotFound, status);
+            Assert.Equal(json, await File.ReadAllTextAsync(record));
+        }
+        finally
+        {
+            await service2.DisposeAsync();
+        }
+    }
+
     [Fact]
     public async Task APausedJobStaysPausedAfterARestartAndCanBeCancelled()
     {
