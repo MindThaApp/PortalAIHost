@@ -68,9 +68,12 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
         }
 
         // RunPod itself ends a job that nobody is watching any more (a lost answer, a crash, a PC asleep): when the money for it
-        // is used up, after one hour of work at most, two hours in all. RunPod takes no work limit under five seconds.
+        // is used up, after one hour of work at most, two hours in all. The time in all
+        // counts from the moment the job is sent, so it also limits a slow loading. RunPod takes no work limit under five seconds and
+        // no time in all under ten.
         var workMs = Math.Clamp(request.MaxRunSeconds ?? 3600, 5, 3600) * 1000;
-        var body = new JsonObject { ["input"] = input, ["policy"] = new JsonObject { ["executionTimeout"] = workMs, ["ttl"] = 7_200_000 } };
+        var lifeMs = Math.Clamp(request.MaxLifeSeconds ?? 7200, 10, 7200) * 1000;
+        var body = new JsonObject { ["input"] = input, ["policy"] = new JsonObject { ["executionTimeout"] = workMs, ["ttl"] = lifeMs } };
         using var doc = await SendAsync(HttpMethod.Post, "run", body.ToJsonString(), ct).ConfigureAwait(false);
         if (doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("id", out var id) &&
             id.ValueKind == JsonValueKind.String && id.GetString() is { Length: > 0 and <= 128 } remote &&

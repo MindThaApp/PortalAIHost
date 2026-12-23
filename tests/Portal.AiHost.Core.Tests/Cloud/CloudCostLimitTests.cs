@@ -144,6 +144,22 @@ public sealed class CloudCostLimitTests
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
         Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
         Assert.InRange(rig.Time.GetElapsedTime(began).TotalSeconds, 74, 76);
+        Assert.InRange(rig.Spend.SpentToday(), 0.078, 0.10); // the loading may have been billed: counted, not shown as free
+    }
+
+    [Fact]
+    public async Task A_job_put_back_into_the_queue_keeps_the_cost_of_its_first_try()
+    {
+        using var rig = Rig(jobCap: 1);
+        rig.Handler.OutputJson = """{"video":"https://bucket.s3.amazonaws.com/out.mp4"}""";
+        foreach (var state in new[] { "IN_PROGRESS", "IN_PROGRESS", "IN_PROGRESS", "IN_PROGRESS", "IN_QUEUE", "IN_PROGRESS" })
+        {
+            rig.Handler.Statuses.Enqueue(state);
+        }
+
+        await rig.Service.RunAsync(Input(), Ignore, CancellationToken.None);
+
+        Assert.True(rig.Spend.SpentToday() > 0.037, "the provider's last figure (2 s) leaves out the first try");
     }
 
     [Fact]

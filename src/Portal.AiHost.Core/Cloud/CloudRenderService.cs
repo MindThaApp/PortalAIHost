@@ -446,6 +446,7 @@ public sealed class CloudRenderService
         var notWorkingAt = started; // the last look that found the job queued, before it was first seen working
         var worked = false;
         var queued = false;
+        var requeued = false; // the provider lost a worker and began again: its last figure leaves out the first try
         var reportedSeconds = 0.0; // the most work time the provider has named
 
         // Nothing is billed before the job is sent, so this, with the stop, is the most the job can have cost. The caps go by it:
@@ -461,7 +462,7 @@ public sealed class CloudRenderService
         double ClockCost()
         {
             var work = _o.Time.GetElapsedTime(notWorkingAt).TotalSeconds;
-            return Math.Min(limitAtStart, queued ? work * price : WithStartAndIdle(work));
+            return Math.Min(limitAtStart, WithStartAndIdle(work)); // a job that still says queued may have loaded: too much is the safe side
         }
 
         // The cost so far goes into the day ledger (and through it the month) once. It is counted before every cancel, so a
@@ -507,6 +508,12 @@ public sealed class CloudRenderService
 
         async Task<CloudProviderException> StopAtCapAsync(string id)
         {
+            if (queued)
+            {
+                // It never said it worked, but it is stopped because all of this time may have been billed as loading: count it.
+                cost = Math.Max(cost, Math.Min(limitAtStart, (SinceSent() + _o.IdleAllowance.TotalSeconds) * price));
+            }
+
             await CountThenCancelAsync(id).ConfigureAwait(false);
             finished = true;
             return new CloudProviderException(CloudFailureReasons.Cap,
@@ -530,6 +537,8 @@ public sealed class CloudRenderService
             }
 
             maxRunSeconds = (int)Math.Clamp(Math.Floor(headroom / price), 5, 3600);
+            // The provider ends the job by itself, a little after the Host would have: for a PC that sleeps or a Host that crashed.
+            var maxLifeSeconds = (int)Math.Clamp(Math.Floor(limitAtStart / price - _o.IdleAllowance.TotalSeconds), 10, 7200);
 
             // Saved before the request leaves: a power cut during the upload leaves this entry, and the next start holds new jobs.
             var placeholder = "submit in progress " + runId.ToString("N");
@@ -544,7 +553,7 @@ public sealed class CloudRenderService
 
             try
             {
-                remote = await provider.SubmitAsync(input.Request with { MaxRunSeconds = maxRunSeconds }, ct).ConfigureAwait(false);
+                remote = await provider.SubmitAsync(input.Request with { MaxRunSeconds = maxRunSeconds, MaxLifeSeconds = maxLifeSeconds }, ct).ConfigureAwait(false);
                 _spend.MarkPending(remote, jobCap);
                 _spend.ClearPending(placeholder);
             }
@@ -593,6 +602,7 @@ public sealed class CloudRenderService
                 var reported = st.ExecutionSeconds is { } sec && double.IsFinite(sec) && sec > 0 ? sec : (double?)null;
                 reportedSeconds = Math.Max(reportedSeconds, reported ?? 0);
                 queued = st.State == CloudJobState.Queued && !worked; // a job put back into the queue has worked and was billed
+                requeued |= worked && st.State == CloudJobState.Queued;
                 if (queued)
                 {
                     notWorkingAt = now;
@@ -604,7 +614,7 @@ public sealed class CloudRenderService
                 }
                 else
                 {
-                    cost = reported is { } work ? WithStartAndIdle(work) : Math.Max(cost, ClockCost()); // the provider's own figure for an ended job is the better one
+                    cost = reported is { } work && !requeued ? WithStartAndIdle(work) : Math.Max(cost, ClockCost()); // the provider's own figure for an ended job is the better one
                 }
 
                 _spend.Progress(runId, cost);
