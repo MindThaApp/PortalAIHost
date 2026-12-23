@@ -628,7 +628,7 @@ public sealed class OvernightQueueService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // The previous file is intact (AtomicFile); the in-memory queue is saved again at the next change.
+            // AtomicFile keeps the previous or the new version on disk; the in-memory queue is saved again at the next change.
             LastSaveError = ex.GetType().Name;
             _o.Log?.Invoke("overnight: queue could not be saved (" + ex.GetType().Name + ").");
         }

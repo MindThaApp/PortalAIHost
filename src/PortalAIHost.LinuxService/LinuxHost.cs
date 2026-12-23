@@ -94,6 +94,7 @@ public sealed class LinuxHost : IAsyncDisposable
         Directory.CreateDirectory(root);
         Directory.CreateDirectory(_o.Paths.ConfigRoot);
         var log = _o.Log ?? (_ => { });
+        AtomicFile.CopyKept += OnCopyKept;
         _settings = HostSettingsFile.Create(root);
         var settings = _settings.Load();
         Store = ModelStore.OpenOrCreate(Path.Combine(root, "models"));
@@ -255,6 +256,9 @@ public sealed class LinuxHost : IAsyncDisposable
         }
     }
 
+    /// <summary>A failed save left its new version under a temp name: the log says where it is.</summary>
+    private void OnCopyKept(string message) => _o.Log?.Invoke(message);
+
     public async ValueTask DisposeAsync()
     {
         _done.TrySetResult();
@@ -294,6 +298,7 @@ public sealed class LinuxHost : IAsyncDisposable
 
         _registry?.Dispose();
         Store?.Dispose();
+        AtomicFile.CopyKept -= OnCopyKept; // Last: saves made while stopping are logged too.
         _lock?.Dispose();
     }
 }
