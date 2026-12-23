@@ -40,7 +40,21 @@ public sealed class CloudSpendMonthTests : IDisposable
     }
 
     [Theory]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"unresolved_cancels":null}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"unresolved_cancels":[null]}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"pending_jobs":[null]}}""")]
+    public void AJobThatLostItsNameStillHoldsNewCloudJobs(string json)
+    {
+        File.WriteAllText(Path.Combine(_dir, CloudSpendStore.FileName), json);
+        var spend = new CloudSpendStore(_dir, _time);
+        Assert.Single(spend.UnresolvedCancels());
+        spend.Reload();
+        Assert.Single(spend.UnresolvedCancels());
+    }
+
+    [Theory]
     [InlineData("""{"schema_version":1,"settings":{"days":null}}""")]
+    [InlineData("""{"schema_version":1,"settings":{"days":{},"pending_jobs":["job-1"],"pending_estimates":null}}""")]
     [InlineData("""{"schema_version":1,"settings":{"days":{"2026-12-03":9},"days":{"2026-12-03":1}}}""")]
     [InlineData("""{"schema_version":1,"settings":{"days":{"2026-12-03":9,"2026-12-03":1}}}""")]
     public void ARecordThatHidesSpendIsDamagedAndNeverReplaced(string json)

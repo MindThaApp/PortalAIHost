@@ -488,7 +488,7 @@ public sealed partial class GenerationService
                         loaded.Add(job);
                     }
                 }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or FormatException or InvalidCastException)
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or FormatException or InvalidCastException or InvalidOperationException or ArgumentException)
                 {
                     _o.Log?.Invoke("A video upscale record was skipped: " + e.GetType().Name);
                 }

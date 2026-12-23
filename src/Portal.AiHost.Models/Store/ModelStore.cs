@@ -253,7 +253,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                     manifest = JsonSerializer.Deserialize(json, StoreJsonContext.Default.StoreManifest)
                         ?? throw new StoreRefusedException("store.json is empty.");
                 }
-                catch (JsonException ex)
+                catch (Exception ex) when (ex is JsonException or InvalidOperationException or ArgumentException)
                 {
                     // Never repaired or deleted automatically: the inventory is the only proof of what the host created.
                     throw new StoreRefusedException($"store.json in '{root}' is damaged ({ex.Message}); it was left in place.");

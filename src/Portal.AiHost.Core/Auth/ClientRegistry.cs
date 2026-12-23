@@ -164,7 +164,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 }
 
                 // A record from an older key can never match again; it stays listed so the user can remove it.
-                _digests.Add(_keyCreated ? [] : digest);
+                _digests.Add(_keyCreated || client.AppId.Length == 0 || client.DeviceId.Length == 0 ? [] : digest); // a key of no app or no device opens nothing
             }
 
             _toolDigests.Clear();
@@ -198,7 +198,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         foreach (var c in d.Clients)
         {
             c.TokenId ??= "";
-            c.TokenHash = c.AppId is null || c.DeviceId is null ? "" : c.TokenHash ?? ""; // a key of no app or no device opens nothing
+            c.TokenHash ??= "";
             c.AppId ??= "";
             c.AppName ??= "";
             c.DeviceId ??= "";

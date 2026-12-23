@@ -305,6 +305,22 @@ public sealed class VideoUpscaleJobTests : IAsyncLifetime
         }
     }
 
+    [Theory]
+    [InlineData("""{"version":"1"}""")]
+    [InlineData("""{"version":1,"version":1}""")]
+    public async Task ADamagedJobRecordDoesNotStopTheStart(string record)
+    {
+        var dir = Path.Combine(_jobsFolder, "gen_0123456789abcdef");
+        Directory.CreateDirectory(dir);
+        await File.WriteAllTextAsync(Path.Combine(dir, "job.json"), record);
+
+        await using var host2 = await TestHost.StartAsync(withModels: false);
+        var (service2, _) = StartService(host2, new FakeVideoUpscaler());
+        await service2.DisposeAsync();
+
+        Assert.Equal(record, await File.ReadAllTextAsync(Path.Combine(dir, "job.json")));
+    }
+
     [Fact]
     public async Task APausedJobStaysPausedAfterARestartAndCanBeCancelled()
     {

@@ -128,6 +128,7 @@ public sealed class CloudSpendData
 public sealed class CloudSpendStore
 {
     public const string FileName = "cloud-spend.json";
+    private const string LostJobId = "unknown job (its record was damaged)";
     private readonly SettingsStore<CloudSpendData> _file;
     private readonly TimeProvider _time;
     private readonly Lock _gate = new();
@@ -137,7 +138,7 @@ public sealed class CloudSpendStore
     {
         _time = time ?? TimeProvider.System;
         _file = new SettingsStore<CloudSpendData>(Path.Combine(dataDirectory, FileName),
-            CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData(), postLoad: RefuseNullDays);
+            CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData(), postLoad: RefuseLostSpend);
         _data = _file.Load();
         _data.Days ??= new();
         FillNulls(_data);
@@ -246,24 +247,32 @@ public sealed class CloudSpendStore
         }
     }
 
-    /// <summary>Days that are null are not "nothing spent": the record is damaged, and no cloud job may be sent.</summary>
-    private static bool RefuseNullDays(CloudSpendData d, SettingsLoadState state, System.Text.Json.Nodes.JsonObject? raw) =>
-        d.Days is null ? throw new System.Text.Json.JsonException("No days.") : state is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt;
+    /// <summary>Days or estimates that are null are not "nothing spent": the record is damaged, and no cloud job may be sent.</summary>
+    private static bool RefuseLostSpend(CloudSpendData d, SettingsLoadState state, System.Text.Json.Nodes.JsonObject? raw) =>
+        d.Days is null || d.PendingEstimates is null ? throw new System.Text.Json.JsonException("No amounts.") : state is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt;
 
     /// <summary>
     /// A null entry names no job. When a pending job lost its id, or the list is null, every estimate the file still holds counts as pending, so the
-    /// caps are never under-counted.
+    /// caps are never under-counted. A job that is only known to be missing still holds new cloud jobs until the owner has checked
+    /// the provider.
     /// </summary>
     private static void FillNulls(CloudSpendData d)
     {
         var lostList = d.PendingJobs is null;
         d.PendingJobs ??= new();
         d.PendingEstimates ??= new();
+        var lostHold = d.UnresolvedCancels is null;
         d.UnresolvedCancels ??= new();
-        d.UnresolvedCancels.RemoveAll(id => id is null);
+        lostHold |= d.UnresolvedCancels.RemoveAll(id => id is null) > 0;
         if (lostList | d.PendingJobs.RemoveAll(id => id is null) > 0)
         {
             d.PendingJobs = d.PendingJobs.Union(d.PendingEstimates.Keys).ToList();
+            lostHold |= d.PendingJobs.Count == 0;
+        }
+
+        if (lostHold && !d.UnresolvedCancels.Contains(LostJobId))
+        {
+            d.UnresolvedCancels.Add(LostJobId);
         }
     }
 

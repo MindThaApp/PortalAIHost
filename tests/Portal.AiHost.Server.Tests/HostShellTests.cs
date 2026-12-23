@@ -111,6 +111,17 @@ public sealed class SafeModeTests
     }
 
     [Fact]
+    public void Model_notes_with_nulls_read_as_no_notes()
+    {
+        using var root = new TestRoot();
+        var path = Path.Combine(root.Path, "model-notes.json");
+        File.WriteAllText(path, """{"last_used":null,"damaged":null,"LastUsed":null,"Damaged":null}""");
+        var notes = new ModelNotes(path);
+        Assert.Null(notes.LastUsed("m"));
+        Assert.Null(notes.DamagedReason("m"));
+    }
+
+    [Fact]
     public void Clean_end_removes_only_the_marker()
     {
         using var root = new TestRoot();
