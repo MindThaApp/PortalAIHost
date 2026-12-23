@@ -1,10 +1,12 @@
 using System.Net;
 using System.Text.Json;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Backends;
 using Portal.AiHost.Core.Cloud;
 using Portal.AiHost.Core.Generation;
+using Portal.AiHost.Core.Overnight;
 using Portal.AiHost.Core.Remote.Client;
 using Portal.AiHost.FakeEngine;
 
@@ -513,6 +515,40 @@ public sealed class ClientRefTests : IAsyncLifetime
         var job = second.Get(ModelKinds.Video, Owner, made.Id);
         Assert.Equal(GenerationJobStates.Cancelled, job.State);
         Assert.Null(job.Error);
+    }
+
+    [Fact]
+    public async Task An_overnight_item_stopped_during_the_look_up_keeps_its_job_and_sends_no_second_one()
+    {
+        const string prompt = "x [cloud-fail:failed]";
+        var record = await SentThenCrashedAsync(prompt);
+        var asked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _cloud.Fake.BeforeStatus = () =>
+        {
+            asked.TrySetResult();
+            throw new IOException("no network");
+        };
+        var second = Restart(record, "overnight");
+        var executor = new GenerationOvernightExecutor(second, pollInterval: TimeSpan.FromMilliseconds(10));
+        var item = new OvernightQueueItem { Id = "ovn_1", Kind = OvernightJobKinds.VideoRender, ServiceJobId = record.Id };
+        var payload = new OvernightJobPayload { OwnerAppId = Owner.AppId, Generation = Request(prompt) };
+        var fresh = new List<string>();
+        using (var stop = new CancellationTokenSource())
+        {
+            var run = executor.RunAsync(item, payload, fresh.Add, stop.Token);
+            await asked.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            await stop.CancelAsync();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run);
+        }
+
+        Assert.Empty(fresh); // so the queue keeps the id it has
+        var again = executor.RunAsync(item, payload, fresh.Add, CancellationToken.None); // takes the job up while its look-up still runs
+        _cloud.Fake.BeforeStatus = null;
+        var result = await again.WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.Equal(OvernightItemStatuses.Failed, result.Status);
+        Assert.Empty(fresh);
+        Assert.Equal(1, JobsOf(second));
+        Assert.Equal(1, _cloud.Fake.Submitted);
     }
 
     [Fact]

@@ -20,7 +20,7 @@ public interface IOvernightJobExecutor
     bool CanRun(string kind);
 
     /// <summary>
-    /// Runs the item to the end. <paramref name="submitted"/> is called with the service job id as soon as there is one, so a
+    /// Runs the item to the end. <paramref name="submitted"/> is called with the id of a new service job as soon as there is one, so a
     /// crash can be reconciled. Cancelling <paramref name="ct"/> stops the engine run (its partial files are removed by the
     /// service, inside the host's own work folder only) and throws OperationCanceledException.
     /// </summary>
@@ -96,7 +96,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
             jobId = job.Id;
         }
 
-        submitted(jobId);
+        // An earlier job that is taken up again is not reported: when the run is stopped, the item keeps it. A cancel of a job that is
+        // still looked up at the provider ends later, and until then a new one could be paid for twice.
+        if (jobId != item.ServiceJobId)
+        {
+            submitted(jobId);
+        }
+
         while (true)
         {
             var snap = Snapshot(item.Kind, owner, jobId);
