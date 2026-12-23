@@ -246,6 +246,84 @@ public sealed class AddonMusicWorkerTests : IDisposable
         Assert.InRange(MusicAudio.ReadWavInfo(Path.Combine(req.WorkDir, outFile.FileName))!.Value.DurationS, 1.9, 2.1);
         Assert.Equal(srcBytes, File.ReadAllBytes(src));
         Assert.Contains(p.Items, x => x.Stage == "generating");
+
+        // S1: two strengths produce distinct outputs from the same source.
+        var reqLow = new MusicWorkRequest
+        {
+            Op = MusicJobKinds.Remake,
+            JobId = "mus_" + Guid.NewGuid().ToString("N"),
+            WorkDir = _root.Sub("work", Guid.NewGuid().ToString("N")),
+            Model = req.Model,
+            Prompt = "restyle",
+            DurationS = 2,
+            Strength = 0.2,
+            SourcePath = CopyInto(src, _root.Sub("work", "s_low")),
+            Roles = ["mix"],
+            Count = 1,
+            Seed = 9,
+        };
+        File.Copy(src, Path.Combine(reqLow.WorkDir, "source.wav"));
+        reqLow = new MusicWorkRequest
+        {
+            Op = reqLow.Op, JobId = reqLow.JobId, WorkDir = reqLow.WorkDir, Model = reqLow.Model, Prompt = reqLow.Prompt,
+            DurationS = reqLow.DurationS, Strength = reqLow.Strength, SourcePath = Path.Combine(reqLow.WorkDir, "source.wav"),
+            Roles = reqLow.Roles, Count = reqLow.Count, Seed = reqLow.Seed,
+        };
+        var reqHigh = new MusicWorkRequest
+        {
+            Op = MusicJobKinds.Remake,
+            JobId = "mus_" + Guid.NewGuid().ToString("N"),
+            WorkDir = _root.Sub("work", Guid.NewGuid().ToString("N")),
+            Model = req.Model,
+            Prompt = "restyle",
+            DurationS = 2,
+            Strength = 0.85,
+            SourcePath = CopyInto(src, _root.Sub("work", "s_high")),
+            Roles = ["mix"],
+            Count = 1,
+            Seed = 9,
+        };
+        File.Copy(src, Path.Combine(reqHigh.WorkDir, "source.wav"));
+        reqHigh = new MusicWorkRequest
+        {
+            Op = reqHigh.Op, JobId = reqHigh.JobId, WorkDir = reqHigh.WorkDir, Model = reqHigh.Model, Prompt = reqHigh.Prompt,
+            DurationS = reqHigh.DurationS, Strength = reqHigh.Strength, SourcePath = Path.Combine(reqHigh.WorkDir, "source.wav"),
+            Roles = reqHigh.Roles, Count = reqHigh.Count, Seed = reqHigh.Seed,
+        };
+        var lowFile = Assert.Single(await w.RunAsync(reqLow, new Collect(), CancellationToken.None)).FileName;
+        var highFile = Assert.Single(await w.RunAsync(reqHigh, new Collect(), CancellationToken.None)).FileName;
+        Assert.NotEqual(File.ReadAllBytes(Path.Combine(reqLow.WorkDir, lowFile)), File.ReadAllBytes(Path.Combine(reqHigh.WorkDir, highFile)));
+    }
+
+    [Fact]
+    public async Task Older_worker_without_remake_is_refused_with_update_message()
+    {
+        NeedPython();
+        var root = _root.Sub("old-addon");
+        Directory.CreateDirectory(Path.Combine(root, "worker"));
+        File.WriteAllText(Path.Combine(root, "install.json"),
+            $$"""{ "python": {{Json(Python!)}}, "args": ["-u", "-c", "import sys,json; print(json.dumps({'event':'ready','version':1}), flush=True); sys.stdin.readline()"], "worker_dir": {{Json(Path.Combine(root, "worker"))}}, "device": "cpu" }""");
+        MakeModel(Path.Combine(root, "models"), "ace-step-v1", "music", supportsJson: """{ "generate": true, "remake": true }""");
+        await using var w = Worker(root);
+        var model = w.ListModels().Single();
+        var work = _root.Sub("work", Guid.NewGuid().ToString("N"));
+        var src = Path.Combine(work, "source.wav");
+        MusicAudio.WriteFloatWav(src, new float[16000], 8000, 2);
+        var ex = await Assert.ThrowsAsync<MusicWorkerException>(() => w.RunAsync(new MusicWorkRequest
+        {
+            Op = MusicJobKinds.Remake,
+            JobId = "mus_" + Guid.NewGuid().ToString("N"),
+            WorkDir = work,
+            Model = model,
+            Prompt = "calm",
+            DurationS = 1,
+            Strength = 0.5,
+            SourcePath = src,
+            Roles = ["mix"],
+        }, new Collect(), CancellationToken.None));
+        Assert.Equal(ErrorCodes.EngineMissing, ex.Code);
+        Assert.True(ex.ClientMessage);
+        Assert.Contains("update", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     // ---- the real worker process ------------------------------------------------------------------------------

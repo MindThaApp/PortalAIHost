@@ -179,11 +179,12 @@ checks sizes, and hashes each weight file on first use. Anything that fails a ch
 Host log; capabilities then show `no_engine` or `no_model`.
 
 **Protocol.** Requests (one at a time): `{"op":"probe"}`, `{"op":"load","model":...}`,
-`{"op":"generate"|"extend"|"loop"|"separate", "job": "...", "work_dir": "...", ...params}`, `{"op":"cancel"}`,
-`{"op":"unload"}`, `{"op":"quit"}`. Events: `ready`, `probe` (torch and device info, free VRAM), `progress`
+`{"op":"generate"|"extend"|"loop"|"remake"|"separate", "job": "...", "work_dir": "...", ...params}`, `{"op":"cancel"}`,
+`{"op":"unload"}`, `{"op":"quit"}`. Events: `ready` (`version`, `ops`), `probe` (torch and device info, free VRAM), `progress`
 (`stage`, `fraction`), `output` (`role`, a file name inside `work_dir`), `done`, `error` (`code`, `message`). Lines that
 are not JSON are ignored and never logged in full. The worker reads sources only from the copies the Host puts in
-`work_dir`, and writes only 32-bit float WAV files into `work_dir`; the Host does all encoding.
+`work_dir`, and writes only 32-bit float WAV files into `work_dir`; the Host decodes non-WAV uploads to WAV in `work_dir`
+before queuing and does all output encoding.
 
 **Limits and timeouts.**
 - Ready 180 s (first torch import is slow), load 300 s, ping 10 s.

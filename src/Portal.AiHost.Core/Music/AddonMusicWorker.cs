@@ -55,6 +55,7 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
     private readonly Timer _idleTimer;
     private Process? _proc;
     private IDisposable? _containment;
+    private HashSet<string>? _supportedOps;
     private DateTime _lastUse = DateTime.UtcNow;
     private bool _modelLoaded;
     private int _disposed;
@@ -99,6 +100,12 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
             _lastUse = DateTime.UtcNow;
             var seq = Interlocked.Increment(ref _jobSeq);
             var proc = await EnsureStartedAsync(launch, ct).ConfigureAwait(false);
+            if (_supportedOps is not null && !_supportedOps.Contains(request.Op))
+            {
+                throw new MusicWorkerException(ErrorCodes.EngineMissing,
+                    $"The music add-on on this PC needs an update before it can run {request.Op}.", clientMessage: true);
+            }
+
             await SendAsync(proc, BuildCommand(request, model.Folder, _install.AddonRoot), ct).ConfigureAwait(false);
             _modelLoaded = true;
             using var cancelReg = ct.Register(() => RequestCancel(proc, seq));
@@ -343,6 +350,8 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
                 StopWorker();
                 throw new MusicWorkerException(ErrorCodes.EngineMissing, "The music add-on did not start correctly.");
             }
+
+            _supportedOps = ReadSupportedOps(first.Value);
         }
         catch (TimeoutException)
         {
@@ -509,6 +518,7 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
     {
         var p = _proc;
         _proc = null;
+        _supportedOps = null;
         _modelLoaded = false;
         if (p is not null)
         {
@@ -518,6 +528,28 @@ public sealed class AddonMusicWorker : IMusicWorker, IAsyncDisposable, IDisposab
 
         _containment?.Dispose();
         _containment = null;
+    }
+
+    private static HashSet<string>? ReadSupportedOps(JsonElement ready)
+    {
+        if (ready.TryGetProperty("ops", out var ops) && ops.ValueKind == JsonValueKind.Array)
+        {
+            var set = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var item in ops.EnumerateArray())
+            {
+                if (item.ValueKind == JsonValueKind.String && item.GetString() is { Length: > 0 } s)
+                {
+                    set.Add(s);
+                }
+            }
+
+            return set;
+        }
+
+        var version = ready.TryGetProperty("version", out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n)
+            ? n
+            : 1;
+        return version < 2 ? new HashSet<string>(["generate", "extend", "loop", "separate"], StringComparer.Ordinal) : null;
     }
 
     public void Dispose() => DisposeAsync().AsTask().GetAwaiter().GetResult();

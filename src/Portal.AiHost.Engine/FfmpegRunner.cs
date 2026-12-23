@@ -177,6 +177,14 @@ public sealed class FfmpegRunner : IMediaTools
         await RunToFileAsync(FfmpegArgs.EncodeAudio(wavPath, outputPath, format), outputPath, 0, null, _o.ConvertTimeout, ct).ConfigureAwait(false);
     }
 
+    public async Task DecodeAudioToWavAsync(string inputPath, string outputWavPath, double? maxSeconds, CancellationToken ct)
+    {
+        RequireAvailable();
+        RequireNew(outputWavPath);
+        await RunToFileAsync(FfmpegArgs.DecodeAudioToWav(inputPath, outputWavPath, maxSeconds), outputWavPath, 0, null,
+            _o.ConvertTimeout, ct).ConfigureAwait(false);
+    }
+
     private Task<IReadOnlyList<string>>? _audioFormats;
 
     public async Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct)

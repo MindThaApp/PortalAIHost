@@ -20,6 +20,28 @@ internal sealed class FakeMediaTools : IMediaTools
 
     public bool Available => Present;
     public List<string> AudioEncoded { get; } = [];
+    public List<string> AudioDecoded { get; } = [];
+    public bool FailAudioDecode { get; set; }
+    public double DecodedAudioDurationS { get; set; } = 3.0;
+
+    public Task DecodeAudioToWavAsync(string inputPath, string outputWavPath, double? maxSeconds, CancellationToken ct)
+    {
+        if (!Present)
+        {
+            throw new EngineException(ErrorCodes.EngineMissing, "ffmpeg missing");
+        }
+
+        if (FailAudioDecode)
+        {
+            throw new EngineException(ErrorCodes.EngineError, "decode failed");
+        }
+
+        AudioDecoded.Add(inputPath);
+        var duration = maxSeconds is { } m && m > 0 ? Math.Min(DecodedAudioDurationS, m) : DecodedAudioDurationS;
+        var bytes = FakeMusicWorker.Wav(duration, 44100);
+        File.WriteAllBytes(outputWavPath, bytes);
+        return Task.CompletedTask;
+    }
 
     public Task EncodeAudioAsync(string wavPath, string outputPath, string format, CancellationToken ct)
     {

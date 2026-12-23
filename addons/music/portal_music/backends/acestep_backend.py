@@ -13,6 +13,7 @@ from ..protocol import WorkerError
 from . import Result
 
 RATE = 44100
+MAX_REMAKE_STRENGTH = 0.95  # At 60 infer_step, 0.95 leaves 3 refinement steps so the prompt is never skipped.
 
 
 class AceStepBackend:
@@ -68,15 +69,18 @@ class AceStepBackend:
             bars, bpm = int(req.get("bars") or 4), float(req.get("bpm") or 120)
             seconds = bars * 4 * 60.0 / bpm
         elif op == "extend":
-            rate, ch, src = wavio.read_wav(req["source"])
-            src_s = wavio.duration_s(src, rate, ch)
+            src_s = wavio.wav_duration_s(req["source"])
             kwargs = {"task": "extend", "src_audio_path": req["source"], "repaint_start": src_s, "repaint_end": src_s + seconds}
             seconds = src_s + seconds
         elif op == "remake":
-            rate, ch, src = wavio.read_wav(req["source"])
-            seconds = wavio.duration_s(src, rate, ch)
+            seconds = float(req["duration_s"]) if req.get("duration_s") else wavio.wav_duration_s(req["source"])
             strength = 0.5 if req.get("strength") is None else float(req["strength"])
-            kwargs = {"task": "audio2audio", "ref_audio_input": req["source"], "ref_audio_strength": strength}
+            kwargs = {
+                "task": "audio2audio",
+                "audio2audio_enable": True,
+                "ref_audio_input": req["source"],
+                "ref_audio_strength": min(strength, MAX_REMAKE_STRENGTH),
+            }
         job.progress("preparing", 1.0)
         results = []
         roles = req["roles"]

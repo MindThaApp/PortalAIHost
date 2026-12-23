@@ -122,8 +122,8 @@ public sealed partial class MusicService
                 throw InsufficientMemory(job.Prepared.Model);
             }
 
-            job.WorkDir = _o.Output.CreateWorkFolder(job.Id);
-            if (job.Prepared.Source is { } source)
+            job.WorkDir ??= _o.Output.CreateWorkFolder(job.Id);
+            if (job.Prepared.Source is { } source && job.SourceCopy is null)
             {
                 // The worker only ever sees the Host's own copy in the job's work folder; the upload is only read.
                 job.SourceCopy = await CopySourceAsync(source.Path, job.WorkDir, ct).ConfigureAwait(false);
@@ -274,7 +274,7 @@ public sealed partial class MusicService
             RemoveMoved(moved);
             var code = WorkerCode(e.Code);
             _o.Log?.Invoke($"Music job {job.Id} failed: {code} ({Redact(e.Message)})");
-            publish = () => Fail(job, code, WorkerText(code));
+            publish = () => Fail(job, code, e.ClientMessage ? e.Message : WorkerText(code));
         }
         catch (InvalidDataException)
         {

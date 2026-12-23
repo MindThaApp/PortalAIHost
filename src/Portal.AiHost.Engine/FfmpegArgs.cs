@@ -348,4 +348,18 @@ public static partial class FfmpegArgs
         "-vn", "-ac", "1", "-ar", sampleRate.ToString(CultureInfo.InvariantCulture),
         "-c:a", "pcm_s16le", "-f", "wav", "pipe:1",
     ];
+
+    /// <summary>Any audio file into a new 44.1 kHz stereo 32-bit float WAV file. Never overwrites; metadata is not copied.</summary>
+    public static IReadOnlyList<string> DecodeAudioToWav(string input, string output, double? maxSeconds = null)
+    {
+        var a = new List<string>(Quiet) { "-n" };
+        Input(a, input);
+        if (maxSeconds is { } limit && limit > 0)
+        {
+            a.AddRange(["-t", limit.ToString("0.###", CultureInfo.InvariantCulture)]);
+        }
+
+        a.AddRange(["-vn", "-map_metadata", "-1", "-ar", "44100", "-ac", "2", "-c:a", "pcm_f32le", "-f", "wav", Full(output)]);
+        return a;
+    }
 }

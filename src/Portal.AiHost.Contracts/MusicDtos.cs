@@ -86,6 +86,7 @@ public static class MusicLimits
     public const double MinRemakeStrength = 0;
     public const double MaxRemakeStrength = 1;
     public const double DefaultRemakeStrength = 0.5;
+    public const double MinRemakeSourceS = 1;
 
     /// <summary>Longest source of an extend job (and of a loop's source), in seconds.</summary>
     public const double MaxExtendSourceS = 600;
@@ -132,7 +133,10 @@ public sealed class MusicJobRequest
     public double? ExtendS { get; set; }
     public int? Bars { get; set; }
 
-    /// <summary>Remake only (0 to 1, default 0.5): how closely the remake follows the source song.</summary>
+    /// <summary>
+    /// Remake only (0 to 1, default 0.5): how closely the remake follows the source song. 0 starts from noise (only the
+    /// length comes from the source); 1 stays as close to the source as possible while still running refinement steps.
+    /// </summary>
     public double? Strength { get; set; }
 
     public string? Format { get; set; }

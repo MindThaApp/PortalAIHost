@@ -72,9 +72,12 @@ public readonly record struct MusicWorkerProgress(string Stage, double Fraction,
 public sealed record MusicWorkerOutput(string Role, string FileName);
 
 /// <summary>A worker failure with a stable error code (engine_error, engine_restarting, engine_blocked_by_windows...).</summary>
-public sealed class MusicWorkerException(string code, string message) : Exception(message)
+public sealed class MusicWorkerException(string code, string message, bool clientMessage = false) : Exception(message)
 {
     public string Code { get; } = code;
+
+    /// <summary>True when <see cref="Exception.Message"/> is fixed Host text safe to show a client (never worker stderr/stdout).</summary>
+    public bool ClientMessage { get; } = clientMessage;
 }
 
 /// <summary>

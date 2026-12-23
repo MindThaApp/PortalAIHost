@@ -1521,7 +1521,7 @@ capabilities. All routes need a token; a job belongs to the app that made it (an
   sets: keep unknown values as strings and treat an unknown `detail` as "not available, show the Host's Models page"
   (`portal-ai-host:models?category=music` or `category=stems`).
 - `models` lists `{ id, name, kind, licence_class, max_duration_s, supports }` inside each object. `supports` is a
-  dictionary of booleans: music `generate`, `extend`, `loop`, `vocals`, `lyrics`; stems `vocals`, `drums`, `bass`, `other`,
+  dictionary of booleans: music `generate`, `extend`, `loop`, `remake`, `vocals`, `lyrics`; stems `vocals`, `drums`, `bass`, `other`,
   `piano`, `guitar`. `licence_class` is `commercial_ok` or `non_commercial`; a `non_commercial` model only exists in the
   owner's personal build, and the host never refuses a job because of it.
 - `formats` lists the output types this host makes now (`wav`; `flac` and `mp3` once the ffmpeg audio pipeline is in).
@@ -1543,32 +1543,38 @@ capabilities. All routes need a token; a job belongs to the app that made it (an
 | `GET /host/{music,stems}/jobs/{id}/result` | The first output (`out_1`). |
 
 **Music request:**
-`{ kind ("generate" | "extend" | "loop", default generate), prompt, lyrics?, instrumental? (default true), duration_s?
-(5-240, default 30; generate only), bpm? (40-220), key? ("C major", "F# minor"), seed?, count? (1-4, default 1; not
-extend), source? ({ "upload": "upl_..." }: extend needs one, loop may take one, generate takes none), extend_s? (5-240,
-default 30; extend only), bars? (1-32, default 4; loop only), format? ("wav" | "flac" | "mp3", default wav), model? }`.
+`{ kind ("generate" | "extend" | "loop" | "remake", default generate), prompt, lyrics?, instrumental? (default true),
+duration_s? (5-240, default 30; generate only), bpm? (40-220), key? ("C major", "F# minor"), seed?, count? (1-4, default
+1; not extend), source? ({ "upload": "upl_..." }: extend and remake need one, loop may take one, generate takes none),
+extend_s? (5-240, default 30; extend only), bars? (1-32, default 4; loop only), strength? (0-1, default 0.5; remake
+only), format? ("wav" | "flac" | "mp3", default wav), model? }`.
 A loop's length is `bars` x 4 beats at `bpm`; without `bpm` it needs a `source` to take the tempo from. An extend output
-is the source plus its continuation as one file. Sources are your own audio uploads (`POST /host/uploads`); no field
-takes a path.
+is the source plus its continuation as one file. A remake follows the source song for its full length (at least 1 s, up
+to the smaller of 600 s and the model's `max_duration_s`): `strength` 0 starts from noise (keeping only the length), while
+`strength` 1 stays as close to the source as possible while still running refinement steps. Non-WAV audio uploads (`mp3`,
+`flac`, `ogg`, `m4a`, `aac`) are decoded to a temporary WAV in the job's work folder before queuing (requires ffmpeg).
+Sources are your own audio uploads (`POST /host/uploads`); no field takes a path.
 
 **Stems request:** `{ source: { "upload": "upl_..." }, stems? (default ["vocals", "drums", "bass", "other"]; "piano" and
 "guitar" need a 6-stem model, which is then picked by default), format? ("wav" | "flac"), model? }`.
 
 **Checks** (each answers `param`):
-- `400 invalid_request`: an unknown `kind`, `format` or stem name; a missing `prompt` (generate); `duration_s`, `bpm`,
-  `count`, `extend_s` or `bars` out of range; `key` not in the form above; `extend` or a stems job without `source`; a loop
-  without `bpm` or `source`.
-- `400 unsupported_parameter`: `extend_s` on any kind but extend, `bars` on any kind but loop, `duration_s` on extend or
-  loop, `count` over 1 on extend, a `source` on generate; `lyrics` with `instrumental` true (or left out) or on a model
-  that cannot sing; a `format` this host does not make now (`formats`), `mp3` on a stems job; a `model` that cannot do the
-  kind (`param: "model"`), stems the model cannot make (`param: "stems"`).
-- `404 model_not_installed` (`param: "model"`, `details.kind` `music` or `stems`); `400 unsupported_media` (a picture or
-  video upload as `source`); `404 not_found` (an unknown or another app's upload); `400 audio_too_long` (`details.max_s`,
-  `details.source_s`; 600 s for extend and loop sources, 1200 s for stems); `429 queue_full` (8 open music and stems jobs
-  per app, with `retry_after_ms`); `507 insufficient_storage` (free disk below the space this job needs - source copy, work
-  files and outputs, with headroom - plus what the other open music and stems jobs on this PC need, plus 1 GB; checked
-  again when the job starts, which then fails with the same code);
-  `503 engine_missing` (no music engine on this PC, `details.kind`); `503 host_stopping`.
+- `400 invalid_request`: an unknown `kind`, `format` or stem name; a missing `prompt` (generate or remake); `duration_s`,
+  `bpm`, `count`, `extend_s`, `bars` or `strength` out of range; `key` not in the form above; `extend`, `remake` or a
+  stems job without `source`; a `remake` source shorter than 1 s; a loop without `bpm` or `source`.
+- `400 unsupported_parameter`: `extend_s` on any kind but extend, `bars` on any kind but loop, `strength` on any kind
+  but remake, `duration_s` on extend, loop or remake, `count` over 1 on extend, a `source` on generate; `lyrics` with
+  `instrumental` true (or left out) or on a model that cannot sing; a `format` this host does not make now (`formats`),
+  `mp3` on a stems job; a `model` that cannot do the kind (`param: "model"`), stems the model cannot make (`param: "stems"`).
+- `404 model_not_installed` (`param: "model"`, `details.kind` `music` or `stems`, including when no installed model
+  supports `remake`); `400 unsupported_media` (a picture or video upload as `source`, an unreadable non-WAV source, or a
+  non-WAV source when ffmpeg is unavailable); `404 not_found` (an unknown or another app's upload); `400 audio_too_long`
+  (`details.max_s`, `details.source_s`; 600 s for extend and loop sources, the smaller of 600 s and `model.max_duration_s`
+  for remake, 1200 s for stems); `429 queue_full` (8 open music and stems jobs per app, with `retry_after_ms`); `507
+  insufficient_storage` (free disk below the space this job needs - source copy, work files and outputs, with headroom -
+  plus what the other open music and stems jobs on this PC need, plus 1 GB; checked again when the job starts, which then
+  fails with the same code);
+  `503 engine_missing` (no music engine on this PC, or the add-on needs an update for `remake`, `details.kind`); `503 host_stopping`.
 
 **Job:**
 ```json
@@ -1589,10 +1595,10 @@ takes a path.
   used, so a variation can be repeated) and on each output `file_name` and `path` (the host's own file, for reading on
   this PC; copy it into your own library before relying on it). `plan` (`{ backend, gpu_bytes, cpu_bytes, on_cpu }`)
   comes with the real engine.
-- Roles: generate and loop give `mix` for the first output and `variation_2` to `variation_4` for the rest; extend gives
-  `mix`; stems give one output per stem asked for, in that order. Outputs are 24-bit WAV with the peak held at -1 dBFS (no
-  loudness change); `duration_s` and `bytes` are measured from the written file. Results get new unique file names and
-  never replace a file.
+- Roles: generate, extend and remake give `mix` for the first output and `variation_2` to `variation_4` for the rest
+  (extend gives `mix` only); loop gives `mix` and `variation_2`..`variation_4`; stems give one output per stem asked
+  for, in that order. Outputs are 24-bit WAV with the peak held at -1 dBFS (no loudness change); `duration_s` and `bytes`
+  are measured from the written file. Results get new unique file names and never replace a file.
 - A failed job carries `error: { code, message, type }`: `engine_error` (retry once), `engine_restarting` (retry),
   `engine_blocked_by_windows`, `model_not_installed`, `app_paused`. A job the host cancels because it is quitting reads
   `cancelled` with `error.code` `host_stopping`. The host remembers the last 200 finished jobs until it quits.

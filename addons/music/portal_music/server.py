@@ -124,7 +124,7 @@ def unload() -> None:
 
 
 def serve() -> int:
-    emit({"event": "ready", "version": 1})
+    emit({"event": "ready", "version": 2, "ops": list(JOB_OPS)})
     jobs: "queue.Queue" = queue.Queue()
     busy = threading.Event()
 
