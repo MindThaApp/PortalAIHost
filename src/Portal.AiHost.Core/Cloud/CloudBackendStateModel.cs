@@ -145,14 +145,14 @@ public static class CloudBackendStateModel
         if (f.SpentTodayUsd >= f.MaxDayUsd)
         {
             return View(CloudBackendState.CapReached,
-                $"Today's cloud video cap of {Usd(f.MaxDayUsd)} is used up ({Usd(f.SpentTodayUsd)} spent today on cloud video). Cloud jobs resume tomorrow, or raise the cap.",
+                $"Today's cloud video cap of {Usd(f.MaxDayUsd)} is used up (about {Usd(f.SpentTodayUsd)} spent today on cloud video, estimated). Cloud jobs resume tomorrow, or raise the cap.",
                 CloudPrimaryAction.RaiseCap, "Raise cap", false, "cap", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
         }
 
         if (f.MaxMonthUsd > 0 && f.SpentMonthUsd >= f.MaxMonthUsd)
         {
             return View(CloudBackendState.CapReached,
-                $"This month's cloud cap of {Usd(f.MaxMonthUsd)} is used up ({Usd(f.SpentMonthUsd)} spent this month across chat, images and video, all cloud features together). Cloud jobs resume next month, or raise the monthly cap.",
+                $"This month's cloud cap of {Usd(f.MaxMonthUsd)} is used up (about {Usd(f.SpentMonthUsd)} spent this month, estimated, across chat, images and video, all cloud features together). Cloud jobs resume next month, or raise the monthly cap.",
                 CloudPrimaryAction.RaiseMonthlyCap, "Raise monthly cap", false, "cap", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
         }
 
@@ -165,7 +165,7 @@ public static class CloudBackendStateModel
         }
 
         var name = f.UsesFake ? "The test provider is ready. It costs nothing and makes short test clips." : "Cloud rendering is ready.";
-        return View(CloudBackendState.Ready, $"{name} {Usd(Math.Max(0, f.MaxDayUsd - f.SpentTodayUsd))} left of today's cap.",
+        return View(CloudBackendState.Ready, $"{name} About {Usd(Math.Max(0, f.MaxDayUsd - f.SpentTodayUsd))} left of today's cap (estimated).",
             CloudPrimaryAction.TestConnection, "Test connection", true, null, CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
     }
 

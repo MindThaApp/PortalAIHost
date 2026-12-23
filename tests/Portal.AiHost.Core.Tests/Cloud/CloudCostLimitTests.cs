@@ -148,6 +148,24 @@ public sealed class CloudCostLimitTests
     }
 
     [Fact]
+    public async Task A_job_stopped_by_the_idle_time_counts_loading_and_idle_time_not_the_whole_wait()
+    {
+        using var rig = Rig(jobCap: 5);
+        rig.Handler.FinalStatus = "IN_QUEUE";
+        var began = rig.Time.GetTimestamp();
+        var last = 0.0;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), u => last = u.CostSoFarUsd, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.TimedOut, ex.Reason);
+        Assert.True(rig.Time.GetElapsedTime(began).TotalSeconds > 100, "it waited much longer than what is counted");
+        Assert.InRange(rig.Spend.SpentToday(), 0.0349, 0.037);
+        Assert.Equal(rig.Spend.SpentToday(), last, 6);
+        Assert.Contains("No GPU became free", ex.Message);
+        Assert.Contains("(estimated)", ex.Message);
+    }
+
+    [Fact]
     public async Task A_job_put_back_into_the_queue_keeps_the_cost_of_its_first_try()
     {
         using var rig = Rig(jobCap: 1);

@@ -381,8 +381,11 @@ public sealed class GenerationJob
     /// <summary>Cloud jobs: the provider's own state word (IN_QUEUE, IN_PROGRESS, COMPLETED ...).</summary>
     public string? CloudState { get; set; }
 
-    /// <summary>Cloud jobs: what the job has cost so far, in US dollars.</summary>
+    /// <summary>Cloud jobs: about what the job has cost so far, in US dollars. An estimate of this Host, not the provider's bill.</summary>
     public double? CostSoFarUsd { get; set; }
+
+    /// <summary>True with <see cref="CostSoFarUsd"/>: show the amount as an estimate.</summary>
+    public bool? CostIsEstimate { get; set; }
 
     /// <summary>Cloud jobs: the price shown to the owner before the job is sent, in US dollars (the same figure the confirmation carries).</summary>
     public double? EstimateUsd { get; set; }

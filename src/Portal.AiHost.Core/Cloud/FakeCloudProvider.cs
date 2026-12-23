@@ -56,6 +56,11 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
     internal Action? BeforeStatus { get; set; }
     internal Action? BeforeCancel { get; set; }
 
+    /// <summary>Tests: the clip to give back, so none has to be made, and how often it was fetched.</summary>
+    internal byte[]? Clip { get; set; }
+    internal int Fetched => Volatile.Read(ref _fetched);
+    private int _fetched;
+
     public int Submitted => Volatile.Read(ref _next);
 
     public Task<string> SubmitAsync(CloudRenderRequest request, CancellationToken ct)
@@ -110,7 +115,7 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
                 return new CloudRenderStatus(CloudJobState.Failed, "COMPLETED", seconds, null, "The provider finished but sent no video.");
         }
 
-        job.Bytes ??= await MakeClipAsync(job.Request, ct).ConfigureAwait(false);
+        job.Bytes ??= Clip ?? await MakeClipAsync(job.Request, ct).ConfigureAwait(false);
         return new CloudRenderStatus(CloudJobState.Completed, "COMPLETED", seconds, new CloudOutput(job.Bytes, null, ".mp4"), null);
     }
 
@@ -125,8 +130,11 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
         return Task.CompletedTask;
     }
 
-    public Task<ComfyUiOutputFile> FetchOutputAsync(CloudOutput output, CancellationToken ct) =>
-        Task.FromResult(new ComfyUiOutputFile(output.Bytes ?? [], output.Extension, "video/mp4"));
+    public Task<ComfyUiOutputFile> FetchOutputAsync(CloudOutput output, CancellationToken ct)
+    {
+        Interlocked.Increment(ref _fetched);
+        return Task.FromResult(new ComfyUiOutputFile(output.Bytes ?? [], output.Extension, "video/mp4"));
+    }
 
     private static string? FailureIn(string prompt)
     {

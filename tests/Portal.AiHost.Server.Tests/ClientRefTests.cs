@@ -33,14 +33,15 @@ public sealed class ClientRefTests : IAsyncLifetime
         var data = Path.Combine(_host.RootPath, "cloud-data");
         Directory.CreateDirectory(data);
         _cloud = new CloudRenderService(new CloudRenderStore(data), new CloudSpendStore(data), new BackendStore(data, new PlainProtector()),
-            new HttpClient(), FindFfmpeg, new CloudRenderOptions
+            new HttpClient(), () => null, new CloudRenderOptions
             {
                 PersonalBuild = () => true,
                 FakeFromEnvironment = () => true,
                 PollInterval = TimeSpan.FromMilliseconds(20),
                 Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromMilliseconds(20), RunDelay = TimeSpan.FromMilliseconds(40) },
             });
-        _store = new GenerationJobStore(StorePath("first"));
+        _cloud.Fake.Clip = [0, 0, 0, 24, .. "ftypisom"u8, 1, 2, 3, 4];
+        _store = new GenerationJobStore(StorePath("first")) { MaxRefsPerApp = 3 };
         _service = Start(_store);
         _service.MapRoutes(_host.Runtime.Pipeline);
     }
@@ -62,13 +63,9 @@ public sealed class ClientRefTests : IAsyncLifetime
         public byte[] Unprotect(byte[] protectedData) => [.. protectedData];
     }
 
-    private static string? FindFfmpeg() => (Environment.GetEnvironmentVariable("PATH") ?? "")
-        .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-        .Select(d => Path.Combine(d.Trim('"'), "ffmpeg.exe")).FirstOrDefault(File.Exists);
-
     private string StorePath(string name) => Path.Combine(_host.RootPath, "jobs-" + name, GenerationJobStore.FileName);
 
-    private GenerationService Start(GenerationJobStore? store)
+    private GenerationService Start(GenerationJobStore? store, string output = "generated")
     {
         var service = new GenerationService(new GenerationServiceOptions
         {
@@ -76,7 +73,7 @@ public sealed class ClientRefTests : IAsyncLifetime
             Scheduler = _host.Scheduler,
             Engine = new FakeGenerationEngine(),
             Models = new FakeGenerationModels(Path.Combine(_host.RootPath, "models")),
-            Output = new GenerationOutputFolder(Path.Combine(_host.RootPath, "generated")),
+            Output = new GenerationOutputFolder(Path.Combine(_host.RootPath, output)),
             Cloud = _cloud,
             CancelWait = TimeSpan.FromSeconds(5),
             JobStore = store,
@@ -144,11 +141,11 @@ public sealed class ClientRefTests : IAsyncLifetime
         return record;
     }
 
-    private GenerationService Restart(StoredJob record, string name)
+    private GenerationService Restart(StoredJob record, string name, string output = "generated")
     {
         var store = new GenerationJobStore(StorePath(name));
         Assert.True(store.Put(record));
-        return Start(new GenerationJobStore(StorePath(name)));
+        return Start(new GenerationJobStore(StorePath(name)), output);
     }
 
     [Fact]
@@ -272,6 +269,7 @@ public sealed class ClientRefTests : IAsyncLifetime
         var failed = await WaitAsync(_service, job.Id, j => GenerationJobStates.IsFinal(j.State));
         Assert.Equal(GenerationJobStates.Failed, failed.State);
         Assert.Equal(CloudFailureReasons.LedgerUnavailable, failed.Reason);
+        Assert.True(failed.CostIsEstimate);
         Assert.Equal(0, _cloud.Fake.Submitted);
     }
 
@@ -295,9 +293,75 @@ public sealed class ClientRefTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_new_ref_above_the_limit_is_refused_and_a_known_one_still_answers()
+    {
+        var token = await _host.GetTokenAsync();
+        var first = await PostAsync(token, Body(clientRef: Ref + "1"));
+        Assert.Equal(HttpStatusCode.Accepted, first.Status);
+        Assert.Equal(HttpStatusCode.Accepted, (await PostAsync(token, Body(clientRef: Ref + "2"))).Status);
+        Assert.Equal(HttpStatusCode.Accepted, (await PostAsync(token, Body(clientRef: Ref + "3"))).Status);
+
+        var (status, body) = await PostAsync(token, Body(clientRef: Ref + "4"));
+        Assert.Equal(HttpStatusCode.Conflict, status);
+        Assert.Equal(ErrorCodes.ClientRefLimit, CodeOf(body));
+        Assert.Equal(3, JobsOf(_service));
+
+        var (again, known) = await PostAsync(token, Body(clientRef: Ref + "1"));
+        Assert.Equal(HttpStatusCode.OK, again);
+        Assert.Equal(IdOf(first.Body), IdOf(known));
+        await _service.CreateAsync(ModelKinds.Video, ("com.test.other", Owner.DeviceId), Request(), default); // another app has its own limit
+    }
+
+    [Fact]
+    public async Task A_result_that_cannot_be_saved_is_kept_and_saved_later_without_a_second_download()
+    {
+        var record = await SentThenCrashedAsync("a small clip");
+        var fetched = _cloud.Fake.Fetched;
+        var root = Path.Combine(_host.RootPath, "generated-2");
+        Directory.CreateDirectory(root);
+        var inTheWay = Path.Combine(root, "videos");
+        await File.WriteAllTextAsync(inTheWay, "a file where the folder should be");
+        var second = Restart(record, "unsaved", "generated-2");
+        for (var i = 0; i < 400 && _cloud.Fake.Fetched == fetched; i++)
+        {
+            await Task.Delay(5);
+        }
+
+        await Task.Delay(50); // a few more tries that fail
+        Assert.Equal(GenerationJobStates.Running, second.Get(ModelKinds.Video, Owner, record.Id).State);
+        File.Move(inTheWay, inTheWay + "-moved");
+        await second.LookUpCompletion;
+
+        var job = second.Get(ModelKinds.Video, Owner, record.Id);
+        Assert.Equal(GenerationJobStates.Succeeded, job.State);
+        Assert.Equal(_cloud.Fake.Clip!.Length, job.Result!.Bytes);
+        Assert.True(File.Exists(Path.Combine(root, "videos", job.Result.FileName)));
+        Assert.Equal(fetched + 1, _cloud.Fake.Fetched);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_result_that_can_never_be_saved_ends_with_the_true_cause_and_is_not_sent_again()
+    {
+        var record = await SentThenCrashedAsync("a small clip");
+        var fetched = _cloud.Fake.Fetched;
+        var root = Path.Combine(_host.RootPath, "generated-3");
+        Directory.CreateDirectory(root);
+        await File.WriteAllTextAsync(Path.Combine(root, "videos"), "a file where the folder should be");
+        var second = Restart(record, "never", "generated-3");
+        await second.LookUpCompletion;
+
+        var (job, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request(), default);
+        Assert.True(existing);
+        Assert.Equal(ErrorCodes.CloudJobUnknown, job.Error!.Code);
+        Assert.Contains("could not be fetched or saved", job.Error.Message);
+        Assert.Equal(fetched + 1, _cloud.Fake.Fetched);
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
     public async Task A_job_that_finished_at_the_provider_after_the_crash_gives_its_result()
     {
-        Assert.SkipWhen(FindFfmpeg() is null, "The test provider makes its clip with ffmpeg.");
         var record = await SentThenCrashedAsync("a small clip");
         var second = Restart(record, "done");
         await second.LookUpCompletion;

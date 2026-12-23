@@ -530,7 +530,7 @@ public sealed class CloudRenderService
             await CountThenCancelAsync(id).ConfigureAwait(false);
             finished = true;
             return new CloudProviderException(CloudFailureReasons.Cap,
-                $"The job was stopped so that it does not pass a spend cap. It cost about {CloudBackendStateModel.Usd(cost)}.");
+                $"The job was stopped so that it does not pass a spend cap. It cost about {CloudBackendStateModel.Usd(cost)} (estimated).");
         }
 
         try
@@ -679,7 +679,7 @@ public sealed class CloudRenderService
                     await CountThenCancelAsync(remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut,
-                        $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled.");
+                        $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled. It is counted with about {CloudBackendStateModel.Usd(cost)} (estimated).");
                 }
             }
         }

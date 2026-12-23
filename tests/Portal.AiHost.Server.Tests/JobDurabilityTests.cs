@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Generation;
+using Portal.AiHost.Core.Overnight;
 using Portal.AiHost.FakeEngine;
 
 namespace Portal.AiHost.Server.Tests;
@@ -316,6 +317,72 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         await WaitAsync(() => service.Get(ModelKinds.Image, Owner, Id(8)), GenerationJobStates.Succeeded);
         Assert.Single(_engine.Launches, l => l.Prompt == "the new one");
         Assert.Single(_engine.Launches, l => l.Prompt == "the old one");
+    }
+
+    private static OvernightJobPayload OvernightPayload() => new()
+    {
+        OwnerAppId = Owner.AppId,
+        Generation = new GenerationJobRequest { Prompt = "the overnight one", Width = 64, Height = 64, Steps = 2, Seed = 7, ClientRef = "ref-0123456789abcdef" },
+    };
+
+    [Fact]
+    public async Task AnOvernightJobThatStartsOverRunsAlthoughItsRequestHasAClientRef()
+    {
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var service = Start();
+        var executor = new GenerationOvernightExecutor(service, pollInterval: TimeSpan.FromMilliseconds(20));
+        var item = new OvernightQueueItem { Id = "ovn_1", Kind = OvernightJobKinds.ImageRender };
+        var ids = new List<string>();
+        using (var preempt = new CancellationTokenSource())
+        {
+            var first = executor.RunAsync(item, OvernightPayload(), ids.Add, preempt.Token);
+            for (var i = 0; i < 400 && _engine.Launches.IsEmpty; i++)
+            {
+                await Task.Delay(25);
+            }
+
+            Assert.Single(_engine.Launches);
+            await preempt.CancelAsync();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+        }
+
+        _engine.Gate = null;
+        var result = await executor.RunAsync(item, OvernightPayload(), ids.Add, CancellationToken.None);
+        Assert.Equal(OvernightItemStatuses.Completed, result.Status);
+        Assert.Equal(2, ids.Distinct().Count());
+        Assert.Equal(2, _engine.Launches.Count);
+    }
+
+    [Fact]
+    public async Task AnOvernightJobIsNotQueuedTwiceWhenTheStoreIsReadLate()
+    {
+        WriteStore(Record(Id(9), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the overnight one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var queue = new OvernightQueueService(new OvernightQueueOptions { Path = Path.Combine(_host.RootPath, OvernightQueueOptions.FileName) });
+        var queued = queue.Enqueue(new OvernightEnqueueCommand { Kind = OvernightJobKinds.ImageRender, Title = "Render #1", Payload = OvernightPayload() });
+        queue.MarkRunning(queued.Id);
+        queue.SetServiceJobId(queued.Id, Id(9));
+
+        GenerationOvernightExecutor executor;
+        Task<IReadOnlyList<OvernightQueueItem>> recovery;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            executor = new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20));
+            recovery = queue.RecoverAfterCrashAsync([], i => executor.ProbeAsync(i, Owner.AppId, CancellationToken.None));
+            await Task.Delay(200);
+            Assert.False(recovery.IsCompleted); // the job is not known to be lost
+        }
+
+        await recovery.WaitAsync(TimeSpan.FromSeconds(10));
+        var again = queue.Find(queued.Id)!;
+        Assert.Equal(OvernightItemStatuses.Queued, again.Status);
+        Assert.Equal(Id(9), again.ServiceJobId); // taken up again, not started a second time
+
+        _engine.Gate.TrySetResult();
+        var result = await executor.RunAsync(again, queue.PayloadOf(queued.Id)!, _ => { }, CancellationToken.None);
+        Assert.Equal(OvernightItemStatuses.Completed, result.Status);
+        Assert.Single(_engine.Launches);
     }
 
     [Fact]

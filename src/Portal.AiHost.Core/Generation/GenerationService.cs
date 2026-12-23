@@ -2254,6 +2254,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                     Backend = Kind == ModelKinds.Video ? CloudBackend ?? Portal.AiHost.Core.Cloud.CloudBackendIds.Local : null,
                     CloudState = CloudBackend is null ? null : CloudState,
                     CostSoFarUsd = CloudBackend is null ? null : CostSoFarUsd ?? 0,
+                    CostIsEstimate = CloudBackend is null ? null : true,
                     EstimateUsd = CloudBackend is null ? null : EstimateUsd,
                     ConfirmExpiresAt = CloudBackend is null ? null : ConfirmExpiresAt,
                     Reason = CloudBackend is null ? null : CloudReason,
