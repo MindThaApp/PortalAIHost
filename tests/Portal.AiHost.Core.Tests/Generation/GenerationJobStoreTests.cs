@@ -154,6 +154,26 @@ public sealed class GenerationJobStoreTests : IDisposable
     }
 
     [Fact]
+    public void ARefFromAFileThatIsReadLateStaysWithItsFirstJob()
+    {
+        var first = Named("gen_1", GenerationJobStates.Succeeded);
+        Store().Put(first);
+        var store = Store();
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.Delete))
+        {
+            Assert.Null(store.FindClientRef("com.test.app", "local", first.ClientRef!));
+            Assert.False(store.IsLoaded);
+        }
+
+        var second = Job("gen_2", GenerationJobStates.Queued);
+        (second.ClientRef, second.ClientRefHash) = (first.ClientRef, "HASH");
+        Assert.False(store.Put(second));
+        Assert.True(store.IsLoaded);
+        Assert.Null(store.Get("gen_2"));
+        Assert.Equal("gen_1", store.FindClientRef("com.test.app", "local", first.ClientRef!)!.JobId);
+    }
+
+    [Fact]
     public void AFullListTakesNoNewRefAndForgetsNone()
     {
         var store = new GenerationJobStore(StorePath) { Time = _time, MaxRefsPerApp = 1 };

@@ -54,6 +54,7 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
 
     /// <summary>Tests: called before each status answer; it may throw like a broken connection.</summary>
     internal Action? BeforeStatus { get; set; }
+    internal Action? BeforeCancel { get; set; }
 
     public int Submitted => Volatile.Read(ref _next);
 
@@ -115,6 +116,7 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
 
     public Task CancelAsync(string remoteId, CancellationToken ct)
     {
+        BeforeCancel?.Invoke();
         if (_jobs.TryGetValue(remoteId, out var job))
         {
             job.Cancelled = true;

@@ -798,6 +798,16 @@ public sealed class CloudRenderService
         UnresolvedJobsChecked?.Invoke(checkedIds);
     }
 
+    /// <summary>The end of this job stays unknown: the owner is asked to check it before another cloud job runs. Without an id: one whose submit was not answered.</summary>
+    public void HoldForCheck(string? remoteId)
+    {
+        var id = remoteId ?? UnknownSubmitId;
+        if (!_spend.UnresolvedCancels().Contains(id))
+        {
+            _spend.AddUnresolvedCancel(id, 0, 0);
+        }
+    }
+
     /// <summary>The owner has checked these job ids at the provider.</summary>
     public event Action<IReadOnlyCollection<string>>? UnresolvedJobsChecked;
 

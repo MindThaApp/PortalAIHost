@@ -25,13 +25,45 @@ public sealed partial class GenerationService
 
     private const string InterruptedMessage = "Portal AI Host stopped before the job finished. Start it again.";
 
-    private void RestoreJobs()
+    private readonly Lock _restoreLock = new();
+    private volatile bool _restoreDone;
+
+    /// <summary>Takes over the jobs of the last run, once. False while the job store cannot be read; it is tried again then.</summary>
+    private bool RestoreJobs()
     {
-        if (_o.JobStore is not { } store)
+        if (_o.JobStore is not { } store || _restoreDone)
         {
-            return;
+            return true;
         }
 
+        lock (_restoreLock)
+        {
+            if (!_restoreDone)
+            {
+                RestoreJobsLocked(store);
+            }
+
+            return _restoreDone;
+        }
+    }
+
+    private async Task RestoreLaterAsync(CancellationToken stop)
+    {
+        try
+        {
+            while (!RestoreJobs())
+            {
+                await Task.Delay(_o.LostJobPoll, _o.Time, stop).ConfigureAwait(false);
+            }
+        }
+        catch (Exception e) when (e is OperationCanceledException or ObjectDisposedException)
+        {
+            // The Host is quitting.
+        }
+    }
+
+    private void RestoreJobsLocked(GenerationJobStore store)
+    {
         List<StoredJob> loaded;
         try
         {
@@ -42,6 +74,14 @@ public sealed partial class GenerationService
             _o.Log?.Invoke("Job store skipped at start: " + e.GetType().Name);
             return;
         }
+
+        if (!store.IsLoaded)
+        {
+            return;
+        }
+
+        // Read late, the store also holds jobs of this run: they are not left over.
+        loaded.RemoveAll(r => _trackedState.ContainsKey(r.Id) || _jobs.ContainsKey(r.Id) || _upscales.ContainsKey(r.Id));
 
         var now = _o.Time.GetUtcNow();
         var requeue = new List<StoredJob>();
@@ -87,6 +127,7 @@ public sealed partial class GenerationService
         }
 
         lost.ForEach(StartLookUp);
+        _restoreDone = true;
     }
 
     private static void MarkInterrupted(StoredJob r, DateTimeOffset now)
@@ -280,13 +321,20 @@ public sealed partial class GenerationService
     /// <summary>Cancel of a job from before the restart: a queued one (not yet queued again) is cancelled; others are shown as they are.</summary>
     private GenerationJob CancelRestored(StoredJob r)
     {
-        if (r.Cloud is not null && !GenerationJobStates.IsFinal(r.State))
+        lock (_lookUpLock)
         {
-            _lostToCancel[r.Id] = 0; // the look-up that runs passes it on to the provider
-        }
-        else if (r.ErrorCode == ErrorCodes.CloudJobUnknown && !r.Settled)
-        {
-            r = Settle(r);
+            r = _restored.GetValueOrDefault(r.Id) ?? r;
+            if (r.Cloud is not null && !GenerationJobStates.IsFinal(r.State))
+            {
+                r = r.Clone();
+                r.Cloud!["cancel_asked"] = true; // the look-up that runs passes it on to the provider, also after a restart
+                _restored[r.Id] = r;
+                Persist(r);
+            }
+            else if (r.ErrorCode == ErrorCodes.CloudJobUnknown && !r.Settled)
+            {
+                r = Settle(r);
+            }
         }
 
         if (r.State == GenerationJobStates.Queued)

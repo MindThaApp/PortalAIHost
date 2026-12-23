@@ -78,6 +78,7 @@ public sealed class GenerationJobStore
     private readonly Dictionary<(string AppId, string DeviceId, string Ref), UsedClientRef> _refs = [];
     private bool _loaded;
     private bool _triedToLoad;
+    private string? _lastLoadProblem;
     private bool _writeFailureLogged;
 
     public GenerationJobStore(string path)
@@ -128,6 +129,28 @@ public sealed class GenerationJobStore
         }
     }
 
+    /// <summary>False while the file on disk could not be read: what it holds is not known, and nothing is written.</summary>
+    public bool IsLoaded
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return _loaded;
+            }
+        }
+    }
+
+    // It is tried again and again: each problem is logged once.
+    private void LogLoadProblem(string text)
+    {
+        if (_lastLoadProblem != text)
+        {
+            _lastLoadProblem = text;
+            Log?.Invoke(text);
+        }
+    }
+
     // A write never starts from an unread file: the records already on disk are kept. A file another program holds is tried
     // again at the next call; until it was read, nothing is written.
     private void EnsureLoadedLocked()
@@ -161,7 +184,7 @@ public sealed class GenerationJobStore
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Log?.Invoke("Job store not readable: " + e.GetType().Name);
+            LogLoadProblem("Job store not readable: " + e.GetType().Name);
             return false; // Left in place: it may be readable next time, and it is never written over while unread.
         }
 
@@ -187,6 +210,14 @@ public sealed class GenerationJobStore
             // What was kept in memory while the file could not be read is newer.
             read.ForEach(job => _records.TryAdd(job.Id, job));
             refs.ForEach(used => _refs.TryAdd((used.AppId, used.DeviceId, used.Ref), used));
+            foreach (var job in read)
+            {
+                if (job is { ClientRef: { } own, ClientRefHash: { } hash })
+                {
+                    _refs.TryAdd((job.AppId, job.DeviceId, own), new UsedClientRef(own, job.AppId, job.DeviceId, job.Id, hash, job.UpdatedAt));
+                }
+            }
+
             return true;
         }
         catch (Exception e) when (e is JsonException or FormatException or InvalidOperationException or InvalidCastException or ArgumentException)
@@ -223,7 +254,7 @@ public sealed class GenerationJobStore
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Log?.Invoke("Job store set aside failed: " + e.GetType().Name);
+            LogLoadProblem("Job store set aside failed: " + e.GetType().Name);
             return false;
         }
     }
@@ -289,6 +320,11 @@ public sealed class GenerationJobStore
             else if (copy.Rerun is { } rerun && Encoding.UTF8.GetByteCount(rerun.ToJsonString()) > MaxRerunBytes)
             {
                 copy.Rerun = null;
+            }
+
+            if (copy.ClientRef is { } taken && _refs.TryGetValue((copy.AppId, copy.DeviceId, taken), out var other) && other.JobId != copy.Id)
+            {
+                return false; // the file was only read now, and it holds an earlier job with this ref: that one stays
             }
 
             _records[copy.Id] = copy;

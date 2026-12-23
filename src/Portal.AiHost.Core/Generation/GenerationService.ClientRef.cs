@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -26,11 +25,8 @@ public sealed partial class GenerationService
     // One creation at a time per ref. Refs share a few gates: two different refs may wait for each other, never the same one pass twice.
     private readonly SemaphoreSlim[] _refGates = [.. Enumerable.Range(0, 16).Select(_ => new SemaphoreSlim(1, 1))];
 
+    /// <summary>Held for each change of a lost job's record, so the look-up, the owner and the app never undo each other.</summary>
     private readonly Lock _lookUpLock = new();
-
-    /// <summary>Lost jobs the app wants cancelled, and those the owner has already checked at the provider.</summary>
-    private readonly ConcurrentDictionary<string, byte> _lostToCancel = new(StringComparer.Ordinal);
-    private readonly ConcurrentDictionary<string, byte> _lostChecked = new(StringComparer.Ordinal);
 
     /// <summary>Done once the provider was asked about every cloud job a crash left behind (tests and the quit wait on it).</summary>
     internal Task LookUpCompletion { get; private set; } = Task.CompletedTask;
@@ -63,6 +59,11 @@ public sealed partial class GenerationService
         }
 
         var hash = HashOf(kind, request); // before the checks change the request
+        if (!RestoreJobs())
+        {
+            throw new ApiException(ErrorCodes.JobNotSaved, "The list of earlier jobs cannot be read on this PC now, so the job was not started. Send it again with the same client_ref.");
+        }
+
         await RestoreCompletion.WaitAsync(ct).ConfigureAwait(false); // a job that is just being queued again is in neither list for a moment
         var gate = _refGates[(uint)clientRef.GetHashCode(StringComparison.Ordinal) % (uint)_refGates.Length];
         await gate.WaitAsync(ct).ConfigureAwait(false);
@@ -75,7 +76,7 @@ public sealed partial class GenerationService
                     throw new ApiException(ErrorCodes.ClientRefConflict, "This client_ref already belongs to a different job. Nothing was started.", "client_ref");
                 }
 
-                return store.Get(used.JobId) is { Settled: false } known
+                return store.Get(used.JobId) is { } known && !(known.Settled && known.ErrorCode == ErrorCodes.CloudJobUnknown)
                     ? (KnownJob(known), true)
                     : throw new ApiException(ErrorCodes.ClientRefExpired, "This client_ref was used for an earlier job. Nothing was started.", "client_ref")
                     {
@@ -85,7 +86,7 @@ public sealed partial class GenerationService
 
             if (!store.HasRoomForClientRef(owner.AppId, owner.DeviceId))
             {
-                throw new ApiException(ErrorCodes.JobNotSaved, "This PC cannot remember another client_ref now, so the job was not started.");
+                throw new ApiException(ErrorCodes.ClientRefLimit, "This PC cannot remember another client_ref of this app, so the job was not started.", "client_ref");
             }
 
             return (await CreateCoreAsync(kind, owner, request, ct, null, null, refHash: hash).ConfigureAwait(false), false);
@@ -112,22 +113,6 @@ public sealed partial class GenerationService
         if (_restored.TryGetValue(known.Id, out var old))
         {
             return SnapshotOf(old);
-        }
-
-        if (!GenerationJobStates.IsFinal(known.State))
-        {
-            // Its file could not be read when the Host started, so nothing runs this job: it ended with the last run.
-            if (known.Cloud is null)
-            {
-                FailRestored(known, ErrorCodes.InterruptedByRestart, InterruptedMessage);
-            }
-            else
-            {
-                MarkLost(known);
-                _restored[known.Id] = known;
-                StartLookUp(known);
-                return SnapshotOf(known);
-            }
         }
 
         _restored[known.Id] = known; // readable by its id as well
@@ -165,21 +150,21 @@ public sealed partial class GenerationService
     /// <summary>The owner has checked these jobs at the provider (the cloud card in the Host window).</summary>
     private void OnCloudJobsChecked(IReadOnlyCollection<string> ids)
     {
-        foreach (var r in _restored.Values.Where(r => r.Cloud is not null && !r.Settled))
+        lock (_lookUpLock)
         {
-            // Without the provider's id the owner was shown a stand-in for it. Cloud jobs run one at a time, so it is this one.
-            if ((string?)r.Cloud!["remote_id"] is { } remote && !ids.Contains(remote))
+            foreach (var r in _restored.Values.Where(r => r.Cloud is not null && !r.Settled).ToList())
             {
-                continue;
-            }
+                // Without the provider's id the owner was shown a stand-in for it. Cloud jobs run one at a time, so it is this one.
+                if ((string?)r.Cloud!["remote_id"] is { } remote && !ids.Contains(remote))
+                {
+                    continue;
+                }
 
-            if (r.ErrorCode == ErrorCodes.CloudJobUnknown)
-            {
-                Settle(r);
-            }
-            else if (!GenerationJobStates.IsFinal(r.State))
-            {
-                _lostChecked[r.Id] = 0;
+                // One that is still being looked up keeps the mark for the case that its end stays unknown.
+                if (r.ErrorCode == ErrorCodes.CloudJobUnknown || !GenerationJobStates.IsFinal(r.State))
+                {
+                    Settle(r);
+                }
             }
         }
     }
@@ -213,21 +198,25 @@ public sealed partial class GenerationService
             var backend = (string?)lost.Cloud?["backend"];
             var began = _o.Time.GetTimestamp(); // not the clock on the wall: that one can jump
             var cancelSent = false;
+            Backends.ComfyUi.ComfyUiOutputFile? file = null; // kept when only the saving failed: it is not fetched again
             for (var misses = 0; !string.IsNullOrEmpty(remote) && _o.Cloud?.ProviderForLookUp(backend) is { } provider;)
             {
                 CloudRenderStatus? st = null;
                 try
                 {
-                    if (!cancelSent && _lostToCancel.ContainsKey(lost.Id))
+                    if (file is null)
                     {
-                        await provider.CancelAsync(remote, stop).ConfigureAwait(false);
-                        cancelSent = true;
+                        cancelSent = cancelSent || await CancelLostAtProviderAsync(provider, lost.Id, remote, stop).ConfigureAwait(false);
+                        st = await provider.GetStatusAsync(remote, stop).ConfigureAwait(false);
+                        if (st is { State: CloudJobState.Completed, Output: { } output })
+                        {
+                            file = await provider.FetchOutputAsync(output, stop).ConfigureAwait(false);
+                        }
                     }
 
-                    st = await provider.GetStatusAsync(remote, stop).ConfigureAwait(false);
-                    if (st is { State: CloudJobState.Completed, Output: { } output })
+                    if (file is not null)
                     {
-                        PublishLost(lost.Clone(), await provider.FetchOutputAsync(output, stop).ConfigureAwait(false));
+                        PublishLost(lost.Clone(), file);
                         return;
                     }
 
@@ -235,7 +224,7 @@ public sealed partial class GenerationService
                 }
                 catch (Exception e) when (e is not OutOfMemoryException && !stop.IsCancellationRequested)
                 {
-                    if (st is { State: CloudJobState.Completed })
+                    if (file is not null || st is { State: CloudJobState.Completed })
                     {
                         message = "The provider finished this job, but its result could not be fetched or saved on this PC. It was probably charged.";
                     }
@@ -269,9 +258,12 @@ public sealed partial class GenerationService
 
                 if (st is not null)
                 {
-                    lost = lost.Clone(); // a reader may hold the old one
-                    lost.Snapshot!["cloud_state"] = st.RawState;
-                    _restored[lost.Id] = lost;
+                    lock (_lookUpLock)
+                    {
+                        lost = (_restored.GetValueOrDefault(lost.Id) ?? lost).Clone(); // a reader may hold the old one
+                        lost.Snapshot!["cloud_state"] = st.RawState;
+                        _restored[lost.Id] = lost;
+                    }
                 }
 
                 await Task.Delay(_o.LostJobPoll, _o.Time, stop).ConfigureAwait(false);
@@ -286,9 +278,36 @@ public sealed partial class GenerationService
             _o.Log?.Invoke("A lost cloud job could not be looked up: " + e.GetType().Name);
         }
 
-        var ended = lost.Clone();
-        ended.Settled = code == ErrorCodes.CloudJobUnknown && _lostChecked.ContainsKey(lost.Id);
-        FailRestored(ended, code, message, reason);
+        lock (_lookUpLock)
+        {
+            var ended = (_restored.GetValueOrDefault(lost.Id) ?? lost).Clone();
+            ended.Settled &= code == ErrorCodes.CloudJobUnknown;
+            FailRestored(ended, code, message, reason);
+            if (code == ErrorCodes.CloudJobUnknown && !ended.Settled)
+            {
+                _o.Cloud?.HoldForCheck((string?)ended.Cloud?["remote_id"]); // the owner is asked to check it, whatever the spend record knew
+            }
+        }
+    }
+
+    /// <summary>Passes the app's delete on. A provider that refuses it (the job may have ended) does not stop the look-up.</summary>
+    private async Task<bool> CancelLostAtProviderAsync(ICloudRenderProvider provider, string id, string remote, CancellationToken stop)
+    {
+        if (_restored.GetValueOrDefault(id)?.Cloud?["cancel_asked"] is null)
+        {
+            return false;
+        }
+
+        try
+        {
+            await provider.CancelAsync(remote, stop).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception e) when (e is not OutOfMemoryException && !stop.IsCancellationRequested)
+        {
+            _o.Log?.Invoke("A lost cloud job could not be cancelled yet: " + e.GetType().Name);
+            return false;
+        }
     }
 
     private void CancelLost(StoredJob r)
@@ -298,8 +317,11 @@ public sealed partial class GenerationService
         r.Snapshot!["state"] = r.State = GenerationJobStates.Cancelled;
         r.Snapshot["reason"] = CloudFailureReasons.Cancelled;
         r.Snapshot.Remove("error");
-        _restored[r.Id] = r;
-        Persist(r);
+        lock (_lookUpLock)
+        {
+            _restored[r.Id] = r;
+            Persist(r);
+        }
     }
 
     private void PublishLost(StoredJob r, Backends.ComfyUi.ComfyUiOutputFile file)
@@ -338,7 +360,10 @@ public sealed partial class GenerationService
             Frames = (int?)r.Cloud["frames"],
             Seed = (long?)r.Cloud["seed"] ?? 0,
         }, AiHostJsonContext.Default.GenerationResultInfo);
-        _restored[r.Id] = r;
-        Persist(r);
+        lock (_lookUpLock)
+        {
+            _restored[r.Id] = r;
+            Persist(r);
+        }
     }
 }

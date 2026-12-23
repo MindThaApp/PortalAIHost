@@ -271,6 +271,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 409 | `job_not_awaiting_confirmation` | `conflict_error` | no | The job is not waiting for the owner's confirmation (already confirmed, declined, expired or finished). |
 | 409 | `client_ref_conflict` | `conflict_error` | no | The `client_ref` already belongs to a job of your app on this device with different content. Nothing was started. |
 | 409 | `client_ref_expired` | `conflict_error` | no | The `client_ref` was used for an earlier job (`details.job_id`) whose details are gone, or whose unknown end was settled. Nothing was started. |
+| 409 | `client_ref_limit` | `conflict_error` | no | The host remembers no further `client_ref` of your app until old ones run out. Nothing was started; sending it again does not help. |
 | 503 | `job_not_saved` | `unavailable` | yes | A job with a `client_ref` could not be saved on this PC, so it was not started. Send it again with the **same** ref. |
 | 500 | `cloud_job_unknown` | `server_error` | no | Only in a job's `error`: the host stopped while the job was at the cloud provider and could not learn how it ended. It may have been charged; the owner checks the provider. The host never starts it again by itself. |
 
@@ -1013,7 +1014,9 @@ the engine's defaults for the model family.
   - The job's details stay for `generation.client_ref_hours` (24) after it ended (with a very large number of jobs, less). The
     ref stays known for `generation.client_ref_days` (30) after the job last changed: then the same ref is refused with
     `409 client_ref_expired`, never started. After that the host no longer knows it, so never keep a ref for longer.
-  - The host remembers up to 2,000 refs of your app on one device. Above that a new job with a ref is `503 job_not_saved`.
+  - The host remembers up to 2,000 refs of your app on one device. Above that a new job with a ref is `409 client_ref_limit`.
+    A ref is forgotten early only when the host's job record is damaged, was rewritten by an older version of the host, or the
+    clock of the PC jumped far ahead. The owner still confirms every cloud job before it is sent.
   - A cloud job that was at the provider when the host crashed is never sent again. It stays `running` with `reason`
     `unknown_at_provider` while the host asks the provider about it. Then it is `succeeded` with its result, `failed` with the
     provider's reason, or, when the provider cannot tell, `failed` with `cloud_job_unknown`. Do not make a new ref for it

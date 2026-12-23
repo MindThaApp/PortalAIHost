@@ -351,6 +351,7 @@ public sealed class ClientRefTests : IAsyncLifetime
         var second = Restart(record, "settled");
         await second.LookUpCompletion;
 
+        Assert.Contains("fake-999", _cloud.UnresolvedCancelIds()); // the owner is asked to check it
         _cloud.AcknowledgeCancelFailures(["another-job"]); // not this one
         Assert.Equal(record.Id, (await second.CreateAsync(ModelKinds.Video, Owner, Request(prompt), default)).Id);
 
@@ -416,8 +417,16 @@ public sealed class ClientRefTests : IAsyncLifetime
         using (new FileStream(StorePath("locked"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
             second = Start(new GenerationJobStore(StorePath("locked")));
+            Assert.Equal(ErrorCodes.JobNotSaved, (await RefusedAsync(second, prompt)).Code);
         }
 
+        // Nobody has to ask for the job: the record is read as soon as the file is free.
+        for (var i = 0; i < 400 && JobsOf(second) == 0; i++)
+        {
+            await Task.Delay(25);
+        }
+
+        Assert.Equal(1, JobsOf(second));
         var (job, existing) = await second.CreateOrFindAsync(ModelKinds.Video, Owner, Request(prompt), default);
         Assert.True(existing);
         Assert.Equal(record.Id, job.Id);
@@ -440,6 +449,53 @@ public sealed class ClientRefTests : IAsyncLifetime
         var job = second.Get(ModelKinds.Video, Owner, made.Id);
         Assert.Equal(GenerationJobStates.Cancelled, job.State);
         Assert.Null(job.Error);
+    }
+
+    [Fact]
+    public async Task A_check_by_the_owner_during_the_look_up_is_kept_across_a_restart()
+    {
+        const string prompt = "x [cloud-fail:failed]";
+        var record = await SentThenCrashedAsync(prompt);
+        _cloud.Fake.BeforeStatus = () => throw new IOException("no network");
+        var second = Restart(record, "checked");
+        _cloud.AcknowledgeCancelFailures([(string)record.Cloud!["remote_id"]!]);
+        await second.DisposeAsync();
+
+        var third = Start(new GenerationJobStore(StorePath("checked")));
+        await third.LookUpCompletion;
+        Assert.Equal(ErrorCodes.CloudJobUnknown, third.Get(ModelKinds.Video, Owner, record.Id).Error!.Code);
+        Assert.Equal(ErrorCodes.ClientRefExpired, (await RefusedAsync(third, prompt)).Code);
+    }
+
+    [Fact]
+    public async Task A_refused_cancel_does_not_hide_how_the_job_ended()
+    {
+        var record = await SentThenCrashedAsync("x [cloud-fail:failed]");
+        var open = false;
+        _cloud.Fake.BeforeStatus = () =>
+        {
+            if (!Volatile.Read(ref open))
+            {
+                throw new IOException("no network");
+            }
+        };
+        var cancels = 0;
+        _cloud.Fake.BeforeCancel = () =>
+        {
+            Interlocked.Increment(ref cancels);
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The job has ended.");
+        };
+        var second = Restart(record, "refused");
+        await second.CancelAsync(ModelKinds.Video, Owner, record.Id);
+        for (var i = 0; i < 100 && Volatile.Read(ref cancels) == 0; i++)
+        {
+            await Task.Delay(5);
+        }
+
+        Volatile.Write(ref open, true);
+        await second.LookUpCompletion;
+        Assert.True(cancels > 0);
+        Assert.Equal(CloudFailureReasons.ProviderFailed, second.Get(ModelKinds.Video, Owner, record.Id).Reason);
     }
 
     [Fact]

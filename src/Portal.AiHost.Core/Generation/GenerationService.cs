@@ -180,7 +180,12 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         _ = RefreshAvailabilityAsync();
-        RestoreJobs();
+        if (!RestoreJobs())
+        {
+            var stop = _lifetime.Token;
+            _ = Task.Run(() => RestoreLaterAsync(stop), CancellationToken.None);
+        }
+
         if (_o.Cloud is { } cloud)
         {
             cloud.UnresolvedJobsChecked += OnCloudJobsChecked;
