@@ -74,7 +74,9 @@ public class CatalogueCategoryTests
     public void Video_and_image_entries_are_available_pinned_and_kept_to_the_generation_engine()
     {
         var media = Gen().Models.Where(m => m.Kind is "video" or "image").ToList();
-        Assert.Equal(["sd-1.5", "wan2.1-flf2v-14b-q4", "wan2.1-t2v-1.3b", "wan2.1-vace-1.3b-q8", "wan2.2-ti2v-5b-q4", "wan2.2-ti2v-5b-q8"], media.Select(m => m.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(
+            ["flux1-schnell-q4", "flux2-klein-4b-q4", "sd-1.5", "sdxl-lightning-4step", "wan2.1-flf2v-14b-q4", "wan2.1-t2v-1.3b", "wan2.1-vace-1.3b-q8", "wan2.2-ti2v-5b-q4", "wan2.2-ti2v-5b-q8", "z-image-turbo-q4"],
+            media.Select(m => m.Id).Order(StringComparer.Ordinal));
         Assert.All(media, m =>
         {
             Assert.True(m.Available, m.Id);
