@@ -1,5 +1,6 @@
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -222,6 +223,43 @@ class ModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 models.load_model_json(t)
 
+    def test_read_wav_info_limits_data_size_to_remaining_file_bytes(self):
+        with tempfile.TemporaryDirectory() as t:
+            # 1. Open-ended pipe WAV (data size = 0xFFFFFFFF): 2.5 s at 8000 Hz stereo float32.
+            open_ended = os.path.join(t, "pipe.wav")
+            wavio.write_wav(open_ended, wavio.array("f", [0.1] * 40000), 8000, 2)
+            with open(open_ended, "r+b") as f:
+                f.seek(40)
+                f.write(struct.pack("<I", 0xFFFFFFFF))
+            self.assertEqual(wavio.read_wav_info(open_ended), (8000, 2, 20000))
+            self.assertAlmostEqual(wavio.wav_duration_s(open_ended), 2.5, places=4)
+
+            # 2. Zero data size returns 0 frames even if bytes follow.
+            zero = os.path.join(t, "zero.wav")
+            wavio.write_wav(zero, wavio.array("f", [0.1] * 1600), 8000, 2)
+            with open(zero, "r+b") as f:
+                f.seek(40)
+                f.write(struct.pack("<I", 0))
+            self.assertEqual(wavio.read_wav_info(zero), (8000, 2, 0))
+
+            # 3. Too-large data size (truncated WAV) clamps to remaining file bytes.
+            too_large = os.path.join(t, "truncated.wav")
+            wavio.write_wav(too_large, wavio.array("f", [0.1] * 400), 8000, 2)  # 200 frames = 1600 bytes
+            with open(too_large, "r+b") as f:
+                f.seek(40)
+                f.write(struct.pack("<I", 1_000_000))
+            self.assertEqual(wavio.read_wav_info(too_large), (8000, 2, 200))
+
+            # 4. Odd data chunk size and odd preceding chunk size.
+            odd = os.path.join(t, "odd.wav")
+            fmt = struct.pack("<HHIIHH", wavio.PCM_FORMAT, 1, 8000, 16000, 2, 16)
+            junk = b"JUNK" + struct.pack("<I", 3) + b"abc\x00"  # 3-byte chunk + 1 pad byte
+            data = b"data" + struct.pack("<I", 5) + b"\x00" * 5
+            with open(odd, "wb") as f:
+                f.write(b"RIFF" + struct.pack("<I", 4 + 8 + len(fmt) + len(junk) + len(data)) + b"WAVE")
+                f.write(b"fmt " + struct.pack("<I", len(fmt)) + fmt + junk + data)
+            self.assertEqual(wavio.read_wav_info(odd), (8000, 1, 2))
+
 
 class _StubAceStepPipeline:
     calls = []
@@ -357,6 +395,41 @@ class AceStepBackendTests(unittest.TestCase):
             c = _StubAceStepPipeline.calls[0]
             self.assertIs(c["audio2audio_enable"], True)
             check(c["ref_audio_strength"])
+
+    def test_extend_uses_real_file_duration_when_data_size_is_open_ended(self):
+        src = os.path.join(self.work, "pipe_source.wav")
+        wavio.write_wav(src, wavio.array("f", [0.1] * 40000), 8000, 2)  # 2.5 s
+        with open(src, "r+b") as f:
+            f.seek(40)
+            f.write(struct.pack("<I", 0xFFFFFFFF))
+        read_paths = []
+        orig_read_wav = wavio.read_wav
+
+        def spy_read_wav(path):
+            read_paths.append(path)
+            return orig_read_wav(path)
+
+        req = {
+            "op": "extend",
+            "work_dir": self.work,
+            "source": src,
+            "duration_s": 5.0,
+            "prompt": "ambient",
+            "seed": 7,
+            "roles": ["mix"],
+        }
+        with mock.patch("portal_music.wavio.read_wav", side_effect=spy_read_wav):
+            results = self._run_backend(req)
+
+        self.assertEqual([r.role for r in results], ["mix"])
+        c = _StubAceStepPipeline.calls[0]
+        self.assertEqual(c["task"], "extend")
+        self.assertIs(c["audio2audio_enable"], False)
+        self.assertEqual(c["src_audio_path"], src)
+        self.assertAlmostEqual(c["repaint_start"], 2.5, places=4)
+        self.assertAlmostEqual(c["repaint_end"], 7.5, places=4)
+        self.assertAlmostEqual(c["audio_duration"], 7.5, places=4)
+        self.assertNotIn(src, read_paths)
 
 
 if __name__ == "__main__":

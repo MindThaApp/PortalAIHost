@@ -27,7 +27,10 @@ def read_wav_info(path: str) -> tuple[int, int, int]:
             if cid == b"fmt ":
                 fmt = f.read(size)
             elif cid == b"data":
-                data_size = size
+                start = f.tell()
+                f.seek(0, os.SEEK_END)
+                remaining = max(0, f.tell() - start)
+                data_size = min(size, remaining)
                 break
             else:
                 f.seek(size, os.SEEK_CUR)

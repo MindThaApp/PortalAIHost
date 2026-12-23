@@ -462,4 +462,31 @@ public sealed class FfmpegAudioArgsTests
         Assert.Equal("241", args[args.ToList().IndexOf("-t") + 1]);
         Assert.Equal(dst, args[^1]);
     }
+
+    [Fact]
+    public async Task DecodeAudioToWavAsync_tags_start_failure_details()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "portalaihost-ffmpeg-start-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var exe = Path.Combine(dir, "ffmpeg.exe");
+        var probe = Path.Combine(dir, "ffprobe.exe");
+        try
+        {
+            await File.WriteAllTextAsync(exe, "not an exe");
+            await File.WriteAllTextAsync(probe, "not an exe");
+            var runner = new FfmpegRunner(new FfmpegRunnerOptions { ExePath = exe, ProbePath = probe });
+            var ex = await Assert.ThrowsAsync<EngineException>(() =>
+                runner.DecodeAudioToWavAsync(Path.Combine(dir, "in.mp3"), Path.Combine(dir, "out.wav"), 10,
+                    TestContext.Current.CancellationToken));
+            Assert.Equal(ErrorCodes.EngineError, ex.ErrorCode);
+            Assert.Equal("start_failed", ex.Details);
+        }
+        finally
+        {
+            if (Directory.Exists(dir))
+            {
+                Directory.Delete(dir, recursive: true);
+            }
+        }
+    }
 }

@@ -330,6 +330,12 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
+            if (SmartAppControlPolicy.IsBlockedByPolicyExitCode(code))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("ffmpeg", hasFallback: false));
+            }
+
             throw FfmpegFailure.ToException(tail, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
         }
     }
@@ -366,6 +372,12 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0 || !info.Exists || info.Length == 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
+            if (code != 0 && SmartAppControlPolicy.IsBlockedByPolicyExitCode(code))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("ffmpeg", hasFallback: false));
+            }
+
             throw FfmpegFailure.ToException(tail, code == 0
                 ? "ffmpeg wrote no output."
                 : $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
