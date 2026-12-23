@@ -584,8 +584,8 @@ está muy por debajo de esos límites.
 - **Sin analíticas ni seguimiento de uso.** Solo un informe de errores puede salir de tu PC, y solo si lo dejas activado.
 - **Tu texto se queda en tus equipos.** Las preguntas y las respuestas nunca se guardan ni se registran en el host. Los registros
   solo guardan recuentos, tiempos y estados.
-- **Los informes de errores están activados de forma predeterminada y puedes desactivarlos.** Si la ventana o el host en segundo
-  plano se bloquea, un informe breve nos ayuda a arreglarlo. Desactívalo cuando quieras en **Configuración > Privacidad >
+- **Los informes de errores están activados de forma predeterminada y puedes desactivarlos.** Si la ventana de la app
+  se bloquea, un informe breve nos ayuda a arreglarlo. Desactívalo cuando quieras en **Configuración > Privacidad >
   Enviar informes de errores**; se detiene al instante. La ventana de bienvenida ofrece la misma opción, marcada de forma
   predeterminada, antes de que se envíe nada.
   - **Se envía:** el tipo de error y dónde se produjo (nombres de funciones y de módulos), las versiones de la app y de Windows,

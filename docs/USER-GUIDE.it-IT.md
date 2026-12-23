@@ -572,7 +572,7 @@ casa.**
 - **Nessuna analisi e nessun tracciamento dell'uso.** Solo un report di arresto anomalo può lasciare il tuo PC, e solo se lo lasci attivo.
 - **Il tuo testo resta sui tuoi dispositivi.** Le domande e le risposte non vengono mai salvate né registrate dall'host. Nei log ci sono solo conteggi,
   tempi e stati.
-- **I report di arresto anomalo sono attivi per impostazione predefinita e puoi disattivarli.** Se la finestra o l'host in background si blocca, un breve report
+- **I report di arresto anomalo sono attivi per impostazione predefinita e puoi disattivarli.** Se la finestra dell'app si blocca, un breve report
   ci aiuta a risolvere il problema. Puoi disattivarlo in qualsiasi momento in **Impostazioni > Privacy > Invia report di arresto anomalo**; l'effetto è immediato. La
   finestra di benvenuto ha la stessa opzione, attiva per impostazione predefinita, prima che venga inviato qualsiasi cosa.
   - **Inviato:** il tipo di errore e dove si è verificato (nomi di funzioni e moduli), le versioni dell'app e di Windows, se si tratta

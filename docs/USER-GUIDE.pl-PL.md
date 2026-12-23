@@ -597,7 +597,7 @@ poniżej tych limitów.
   gdy go włączysz.
 - **Twój tekst zostaje na Twoich maszynach.** Prompty i odpowiedzi nigdy nie są zapisywane ani logowane przez hosta.
   Logi zawierają tylko liczby, czasy trwania i stany.
-- **Raporty o awariach są włączone domyślnie i możesz je wyłączyć.** Jeśli okno albo host w tle ulegnie awarii, krótki
+- **Raporty o awariach są włączone domyślnie i możesz je wyłączyć.** Jeśli okno aplikacji ulegnie awarii, krótki
   raport pomoże nam to naprawić. Wyłączysz to w dowolnym momencie w **Ustawienia > Prywatność > Wysyłaj raporty o
   awariach**; działa się to od razu. Okno powitalne ma tę samą opcję, zaznaczoną domyślnie, zanim cokolwiek zostanie
   wysłane.

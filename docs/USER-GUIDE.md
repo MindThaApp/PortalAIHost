@@ -590,7 +590,7 @@ is far below these limits.
 - **No analytics or usage tracking.** Only a crash report can leave your PC, and only if you leave it on.
 - **Your text stays on your machines.** Prompts and answers are never saved or logged by the host. Logs hold only counts,
   timings and states.
-- **Crash reports are on by default and you can turn them off.** If the window or the background host crashes, a short report
+- **Crash reports are on by default and you can turn them off.** If the app window crashes, a short report
   helps us fix it. Turn it off at any time in **Settings > Privacy > Send crash reports**; it stops straight away. The
   welcome window has the same choice, ticked by default, before anything is sent.
   - **Sent:** the error type and where it happened (function and module names), the app and Windows versions, whether it is

@@ -608,7 +608,7 @@ membanjiri layanan. Penggunaan normal jauh di bawah batas ini.
 - **Tidak ada analitik atau pelacakan penggunaan.** Hanya laporan crash yang bisa keluar dari PC Anda, dan itu pun hanya jika Anda membiarkannya aktif.
 - **Teks Anda tetap di perangkat Anda.** Prompt dan jawaban tidak pernah disimpan atau dicatat oleh host. Log hanya berisi jumlah,
   waktu, dan status.
-- **Laporan crash aktif secara default dan bisa Anda matikan.** Jika jendela atau host di latar belakang mengalami crash, laporan singkat
+- **Laporan crash aktif secara default dan bisa Anda matikan.** Jika jendela aplikasi mengalami crash, laporan singkat
   membantu kami memperbaikinya. Matikan kapan saja di **Pengaturan > Privasi > Kirim laporan crash**; perubahannya langsung berlaku.
   Jendela selamat datang juga punya pilihan yang sama, sudah tercentang secara default, sebelum apa pun dikirim.
   - **Yang dikirim:** jenis error dan lokasi kejadiannya (nama fungsi dan modul), versi aplikasi dan Windows, apakah itu

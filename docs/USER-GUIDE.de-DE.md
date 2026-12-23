@@ -578,7 +578,7 @@ Das Relay ermöglicht es einem gekoppelten Gerät, deinen PC von überall aus zu
 - **Keine Analysen und kein Nutzungs-Tracking.** Nur ein Absturzbericht kann deinen PC verlassen, und nur wenn du ihn aktiviert lässt.
 - **Deine Texte bleiben auf deinen Geräten.** Prompts und Antworten werden nie vom Host gespeichert oder protokolliert. In den Logs stehen nur Anzahl,
   Zeitangaben und Zustände.
-- **Absturzberichte sind standardmäßig aktiviert, und du kannst sie ausschalten.** Wenn das Fenster oder der Hintergrund-Host abstürzt, hilft uns ein kurzer
+- **Absturzberichte sind standardmäßig aktiviert, und du kannst sie ausschalten.** Wenn das App-Fenster abstürzt, hilft uns ein kurzer
   Bericht, das zu beheben. Du kannst es jederzeit unter **Einstellungen > Datenschutz > Absturzberichte senden** ausschalten; das stoppt sofort. Das
   Willkommensfenster bietet dieselbe Wahl, standardmäßig aktiviert, bevor überhaupt etwas gesendet wird.
   - **Gesendet:** die Fehlerart und der Ort, an dem sie aufgetreten ist (Funktions- und Modulnamen), die App- und Windows-Versionen, ob es ein Store-Build

@@ -586,7 +586,7 @@ casa.**
 - **Sem análise de dados nem rastreamento de uso.** Só um relatório de falha pode sair do seu PC, e apenas se você deixar ativado.
 - **Seu texto fica nas suas máquinas.** Os prompts e as respostas nunca são salvos nem registrados no host. Os logs guardam apenas
   contagens, tempos e estados.
-- **Os relatórios de falha vêm ativados por padrão, e você pode desativá-los.** Se a janela ou o host em segundo plano travar, um
+- **Os relatórios de falha vêm ativados por padrão, e você pode desativá-los.** Se a janela do app travar, um
   relatório curto ajuda a gente a corrigir. Desative isso quando quiser em **Configurações > Privacidade > Enviar relatórios de falha**;
   a parada é imediata. A janela de boas-vindas tem a mesma opção, marcada por padrão, antes de qualquer coisa ser enviada.
   - **Enviado:** o tipo de erro e onde ele aconteceu (nomes de função e de módulo), as versões do app e do Windows, se é uma versão

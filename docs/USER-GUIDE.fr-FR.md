@@ -571,7 +571,7 @@ Le relais permet à un appareil appairé de joindre votre PC depuis n’importe 
 - **Aucune analyse ni suivi d’utilisation.** Seul un rapport d’incident peut quitter votre PC, et seulement si vous le laissez activé.
 - **Vos textes restent sur vos machines.** Les invites et les réponses ne sont jamais enregistrées ni consignées par l’hôte. Les journaux ne contiennent que des compteurs,
   des durées et des états.
-- **Les rapports d’incident sont activés par défaut, et vous pouvez les désactiver.** Si la fenêtre ou l’hôte en arrière-plan plante, un bref rapport
+- **Les rapports d’incident sont activés par défaut, et vous pouvez les désactiver.** Si la fenêtre de l’application plante, un bref rapport
   nous aide à corriger le problème. Désactivez-les à tout moment dans **Paramètres > Confidentialité > Envoyer les rapports d’incident** ; l’envoi cesse immédiatement. La
   fenêtre de bienvenue propose le même choix, coché par défaut, avant que quoi que ce soit ne soit envoyé.
   - **Envoyés :** le type d’erreur et son origine (noms des fonctions et des modules), les versions de l’application et de Windows, s’il s’agit

@@ -592,7 +592,7 @@ Vanlig användning ligger långt under dessa gränser.
 - **Ingen analys eller spårning av användning.** Endast en kraschrapport kan lämna din PC, och bara om du lämnar den på.
 - **Din text stannar på dina maskiner.** Frågor och svar sparas eller loggas aldrig av hosten. Loggarna innehåller bara antal,
   tidsåtgång och tillstånd.
-- **Kraschrapporter är på som standard och du kan stänga av dem.** Om fönstret eller hosten i bakgrunden kraschar hjälper en kort rapport
+- **Kraschrapporter är på som standard och du kan stänga av dem.** Om appfönstret kraschar hjälper en kort rapport
   oss att rätta felet. Stäng av den när som helst i **Inställningar > Integritet > Skicka kraschrapporter**; då stoppar den direkt.
   Välkomstfönstret har samma val, markerat som standard, innan något skickas.
   - **Skickas:** typen av felet och var det inträffade (funktion- och modulnamn), app- och Windows-versioner, om det är en version

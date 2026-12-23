@@ -556,7 +556,7 @@ Relay giúp một thiết bị đã ghép nối truy cập được PC của b�
 - **Không có phân tích hay theo dõi mức sử dụng.** Chỉ có báo cáo lỗi mới rời khỏi PC của bạn, và chỉ khi bạn bật nó lên.
 - **Văn bản của bạn vẫn ở trên máy của bạn.** Các câu hỏi và câu trả lời không bao giờ được host lưu lại hay ghi log. Log chỉ chứa số lượng,
   thời gian và trạng thái.
-- **Báo cáo lỗi được bật theo mặc định và bạn có thể tắt đi.** Nếu cửa sổ hoặc host chạy nền bị lỗi, một báo cáo ngắn
+- **Báo cáo lỗi được bật theo mặc định và bạn có thể tắt đi.** Nếu cửa sổ ứng dụng bị lỗi, một báo cáo ngắn
   sẽ giúp chúng tôi khắc phục. Bạn có thể tắt bất cứ lúc nào trong **Cài đặt > Quyền riêng tư > Gửi báo cáo lỗi**; nó tắt ngay lập tức.
   Cửa sổ chào mừng cũng có lựa chọn này, được tích sẵn theo mặc định, trước khi bất cứ thứ gì được gửi đi.
   - **Được gửi:** loại lỗi và nơi xảy ra lỗi (tên hàm và tên module), phiên bản ứng dụng và Windows, đó có phải là bản build

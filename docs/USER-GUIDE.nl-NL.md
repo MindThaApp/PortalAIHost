@@ -594,7 +594,7 @@ ver onder deze limieten.
 - **Geen analytics of gebruiksregistratie.** Alleen een crashrapport kan je pc verlaten, en alleen als je dat zelf aanzet.
 - **Je tekst blijft op je machines.** Prompts en antwoorden worden nooit opgeslagen of gelogd door de host. Logs bevatten alleen aantallen,
   timing en statussen.
-- **Crashrapporten staan standaard aan en je kunt ze uitzetten.** Als het venster of de host op de achtergrond crasht, helpt een kort rapport
+- **Crashrapporten staan standaard aan en je kunt ze uitzetten.** Als het appvenster crasht, helpt een kort rapport
   ons om het op te lossen. Zet het op elk moment uit via **Instellingen > Privacy > Crashrapporten versturen**; dan stopt het meteen. Het
   welkomstvenster heeft dezelfde keuze, standaard aangevinkt, voordat er iets wordt verstuurd.
   - **Verstuurd:** het type fout en waar het gebeurde (functie- en modulenames), de app- en Windows-versies, of het een Store-build is, en of het

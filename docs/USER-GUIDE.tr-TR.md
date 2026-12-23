@@ -560,7 +560,7 @@ servisi boğamaz. Normal kullanım bu sınırların çok altında kalır.
   bırakırsanız.
 - **Yazdıklarınız makinelerinizde kalır.** İstemler ve yanıtlar sunucu tarafından asla kaydedilmez veya günlüğe yazılmaz. Günlüklerde
   yalnızca sayılar, zamanlamalar ve durumlar tutulur.
-- **Çökme raporları varsayılan olarak açıktır ve kapatabilirsiniz.** Pencere ya da arka plan sunucusu çökerse, kısa bir rapor
+- **Çökme raporları varsayılan olarak açıktır ve kapatabilirsiniz.** Uygulama penceresi çökerse, kısa bir rapor
   bunu düzeltmemize yardımcı olur. İstediğiniz zaman **Ayarlar > Gizlilik > Çökme raporları gönder** bölümünden kapatabilirsiniz;
   hemen durur. Karşılama penceresinde de, bir şey gönderilmeden önce, varsayılan olarak işaretli olan aynı seçenek var.
   - **Gönderilenler:** hata türü ve nerede olduğu (işlev ve modül adları), uygulama ve Windows sürümleri, Store derlemesi olup
