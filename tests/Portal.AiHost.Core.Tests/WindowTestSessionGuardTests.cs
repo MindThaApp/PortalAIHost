@@ -107,6 +107,39 @@ public sealed class WindowTestSessionGuardTests
         Assert.True(testMethodCount > 0, "Expected at least one test method in PortalAIHost.Flyout.Tests.");
     }
 
+    [Fact]
+    public void Window_check_scripts_all_assert_the_test_session_before_starting_anything()
+    {
+        var tools = Path.Combine(FindRepoRoot(), "src", "PortalAIHost.App", "tools");
+        var guardPath = Path.Combine(tools, "window-test-guard.ps1");
+        var guard = File.ReadAllText(guardPath);
+        Assert.Contains("WTSGetActiveConsoleSessionId", guard, StringComparison.Ordinal);
+        Assert.Contains(ExpectedReason, guard, StringComparison.Ordinal);
+        Assert.DoesNotContain("$env:", guard, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Test-Path", guard, StringComparison.OrdinalIgnoreCase);
+
+        var checkedScripts = 0;
+        foreach (var file in Directory.EnumerateFiles(tools, "*.ps1").Where(f => !string.Equals(f, guardPath, StringComparison.OrdinalIgnoreCase)))
+        {
+            var text = File.ReadAllText(file);
+            var name = Path.GetFileName(file);
+            Assert.DoesNotContain("OwnerAwayFlag", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("[switch]$Force", text, StringComparison.OrdinalIgnoreCase);
+
+            var start = text.IndexOf("Start-Process", StringComparison.OrdinalIgnoreCase);
+            if (start < 0)
+            {
+                continue;
+            }
+
+            checkedScripts++;
+            var assert = Regex.Match(text, @"^Assert-WindowTestSession\s*$", RegexOptions.Multiline);
+            Assert.True(assert.Success && assert.Index < start, $"{name}: Assert-WindowTestSession must run before the first Start-Process.");
+        }
+
+        Assert.True(checkedScripts > 0, "Expected at least one window check script.");
+    }
+
     private static string FindRepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

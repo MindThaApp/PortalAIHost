@@ -6,6 +6,8 @@ param(
     [Parameter(Mandatory)][string]$OutDir
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'window-test-guard.ps1')
+Assert-WindowTestSession
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
 Add-Type -TypeDefinition @"
 using System;

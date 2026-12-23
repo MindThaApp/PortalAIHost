@@ -1,11 +1,9 @@
 # Verifies split-GGUF broken store.json detection and "Fix: group into one model" banner via UI Automation
 # against the real host Service + App inside an isolated PORTALAIHOST_TEST_DATA_ROOT folder.
-# Guards live UIA execution with Global\PortalMarathonUiSmokeLock when owner-away.flag is active.
+# Guards live UIA execution with Global\PortalMarathonUiSmokeLock and runs only in the isolated test session.
 param(
     [string]$AppBuildDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'bin\Release\net10.0-windows10.0.26100.0\win-x64'),
-    [string]$ServiceBuildDir = '',
-    [string]$OwnerAwayFlag = $env:PORTAL_OWNER_AWAY_FLAG,
-    [switch]$Force
+    [string]$ServiceBuildDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,10 +11,8 @@ if ([string]::IsNullOrWhiteSpace($ServiceBuildDir)) {
     $ServiceBuildDir = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'PortalAIHost.Service\bin\Release\net10.0-windows'
 }
 
-if (-not $Force -and ([string]::IsNullOrWhiteSpace($OwnerAwayFlag) -or -not (Test-Path -LiteralPath $OwnerAwayFlag))) {
-    Write-Output "SKIPPED: owner-away flag not active ($OwnerAwayFlag)"
-    exit 0
-}
+. (Join-Path $PSScriptRoot 'window-test-guard.ps1')
+Assert-WindowTestSession
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 

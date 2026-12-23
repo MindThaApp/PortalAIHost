@@ -1,16 +1,12 @@
 ﻿# Verifies Portal Suite App Discovery via UI Automation against the fake host in an isolated temp directory.
-# Guards shared UI automation runs with Global\PortalMarathonUiSmokeLock when owner-away.flag is present.
+# Guards shared UI automation runs with Global\PortalMarathonUiSmokeLock and runs only in the isolated test session.
 param(
-    [string]$BuildDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64'),
-    [string]$OwnerAwayFlag = $env:PORTAL_OWNER_AWAY_FLAG,
-    [switch]$Force
+    [string]$BuildDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64')
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $Force -and ([string]::IsNullOrWhiteSpace($OwnerAwayFlag) -or -not (Test-Path -LiteralPath $OwnerAwayFlag))) {
-    Write-Output "SKIPPED: owner-away flag not active ($OwnerAwayFlag)"
-    exit 0
-}
+. (Join-Path $PSScriptRoot 'window-test-guard.ps1')
+Assert-WindowTestSession
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
