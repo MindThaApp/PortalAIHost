@@ -1,3 +1,5 @@
+using System.Buffers;
+using System.Globalization;
 using System.Text;
 using CrashPrivacy;
 using Sentry;
@@ -15,7 +17,15 @@ internal static class CrashSentryScrubber
     // Stands for the name of a tag, an extra or a breadcrumb value when the name itself held something personal.
     private const string RemovedKey = "removed";
 
+    /// <summary>Tag with the number of times the same fault was held back since the last report of it.</summary>
+    internal const string RepeatsTag = "repeats_skipped";
+
+    // Where the SDK puts the error code of an exception.
+    private const string ErrorCodeKey = "HResult";
+
     private static readonly string[] KeptContexts = ["os", "runtime"];
+
+    private static readonly SearchValues<char> HexDigits = SearchValues.Create("0123456789abcdefABCDEF");
 
     internal static void ConfigureOptions(
         SentryOptions options,
@@ -60,7 +70,8 @@ internal static class CrashSentryScrubber
         SentryEvent evt,
         SentryHint hint,
         bool enabled,
-        CrashReportRedactor redactor)
+        CrashReportRedactor redactor,
+        CrashRepeatLimiter? limiter = null)
     {
         if (!enabled)
         {
@@ -81,6 +92,19 @@ internal static class CrashSentryScrubber
             }
 
             Scrub(evt, redactor);
+            if (limiter is not null)
+            {
+                if (!limiter.TryAcquire(FaultKey(evt), out var skipped))
+                {
+                    return null;
+                }
+
+                if (skipped > 0)
+                {
+                    evt.SetTag(RepeatsTag, skipped.ToString(CultureInfo.InvariantCulture));
+                }
+            }
+
             return evt;
         }
         catch (Exception)
@@ -89,6 +113,44 @@ internal static class CrashSentryScrubber
             return null;
         }
     }
+
+    /// <summary>
+    /// What makes two reports the same fault: types, error codes and stack. An exception that was never thrown has no stack of its
+    /// own; the SDK then adds the stack of the place that reported it as a thread.
+    /// </summary>
+    internal static string FaultKey(SentryEvent evt)
+    {
+        var key = new StringBuilder();
+        foreach (var exception in evt.SentryExceptions ?? [])
+        {
+            key.Append(exception.Type).Append('|').Append(exception.Value).Append('\n');
+            AppendFrames(exception.Stacktrace);
+        }
+
+        key.Append(evt.Message?.Message ?? evt.Message?.Formatted).Append('\n');
+        foreach (var thread in evt.SentryThreads ?? [])
+        {
+            AppendFrames(thread.Stacktrace);
+        }
+
+        return key.ToString();
+
+        void AppendFrames(SentryStackTrace? stack)
+        {
+            foreach (var frame in stack?.Frames ?? [])
+            {
+                key.Append(frame.Module).Append('.').Append(frame.Function).Append(':').Append(frame.LineNumber)
+                    .Append('@').Append(frame.InstructionAddress).Append('\n');
+            }
+        }
+    }
+
+    // The error code as 0x and eight hex digits, or null. Nothing else in the mechanism's data goes: its keys and values are free text.
+    private static string? ErrorCode(Mechanism? mechanism) =>
+        mechanism is not null && mechanism.Data.TryGetValue(ErrorCodeKey, out var value) && value is string { Length: 10 } code
+        && code.StartsWith("0x", StringComparison.Ordinal) && code.AsSpan(2).IndexOfAnyExcept(HexDigits) < 0
+            ? code
+            : null;
 
     internal static Breadcrumb? ScrubBreadcrumb(Breadcrumb? crumb, CrashReportRedactor redactor)
     {
@@ -221,8 +283,9 @@ internal static class CrashSentryScrubber
         foreach (var exception in evt.SentryExceptions ?? [])
         {
             // Error text can echo a request (prompt, JSON, engine output), so it is never sent. The type, module,
-            // HResult and our own stack frames stay. Inner exceptions are separate entries in this list.
-            exception.Value = CrashReportRedactor.RemovedToken;
+            // error code and our own stack frames stay. Inner exceptions are separate entries in this list.
+            var code = ErrorCode(exception.Mechanism);
+            exception.Value = code is null ? CrashReportRedactor.RemovedToken : $"{code} {CrashReportRedactor.RemovedToken}";
             exception.Type = redactor.RedactIdentifier(exception.Type);
             if (!string.IsNullOrEmpty(exception.Module))
             {
@@ -237,6 +300,10 @@ internal static class CrashSentryScrubber
                 mechanism.HelpLink = redactor.Redact(mechanism.HelpLink);
                 mechanism.Meta.Clear();
                 mechanism.Data.Clear();
+                if (code is not null)
+                {
+                    mechanism.Data[ErrorCodeKey] = code;
+                }
             }
 
             RedactFrames(exception.Stacktrace);
