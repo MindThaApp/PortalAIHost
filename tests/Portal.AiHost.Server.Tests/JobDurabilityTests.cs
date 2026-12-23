@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Generation;
+using Portal.AiHost.Core.Overnight;
 using Portal.AiHost.FakeEngine;
 
 namespace Portal.AiHost.Server.Tests;
@@ -62,6 +63,7 @@ public sealed class JobDurabilityTests : IAsyncLifetime
             UpscaleRate = (_, _) => 1,
             CancelWait = TimeSpan.FromSeconds(5),
             JobStore = new GenerationJobStore(StorePath),
+            LostJobPoll = TimeSpan.FromMilliseconds(20),
         });
         if (mapRoutes)
         {
@@ -287,6 +289,122 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         Assert.Equal(ErrorCodes.InterruptedByRestart, job.Error!.Code);
         var kept = Path.Combine(_host.RootPath, "generated", GenerationOutputFolder.RecoveredFolderName, created.Id + ".png");
         Assert.Equal(partial, File.ReadAllBytes(kept)); // Moved to recovered by the start sweep, never deleted.
+    }
+
+    [Fact]
+    public async Task AStoreThatIsReadLateBringsTheOldJobBackAndLeavesTheNewOneAlone()
+    {
+        WriteStore(Record(Id(8), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the old one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        GenerationService service;
+        GenerationJob live;
+        Task restored;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            service = Start();
+            restored = service.WhenRestoredAsync();
+            live = await service.CreateAsync(ModelKinds.Image, Owner,
+                new GenerationJobRequest { Prompt = "the new one", Width = 64, Height = 64, Steps = 2 }, CancellationToken.None);
+            await WaitAsync(() => service.Get(ModelKinds.Image, Owner, live.Id), GenerationJobStates.Running);
+            Assert.False(restored.IsCompleted);
+        }
+
+        await restored.WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitStoredAsync(live.Id, GenerationJobStates.Running); // not marked as interrupted
+        Assert.Equal(GenerationJobStates.Running, service.Get(ModelKinds.Image, Owner, live.Id).State);
+        _engine.Gate.TrySetResult();
+        await WaitAsync(() => service.Get(ModelKinds.Image, Owner, live.Id), GenerationJobStates.Succeeded);
+        await WaitAsync(() => service.Get(ModelKinds.Image, Owner, Id(8)), GenerationJobStates.Succeeded);
+        Assert.Single(_engine.Launches, l => l.Prompt == "the new one");
+        Assert.Single(_engine.Launches, l => l.Prompt == "the old one");
+    }
+
+    private static OvernightJobPayload OvernightPayload() => new()
+    {
+        OwnerAppId = Owner.AppId,
+        Generation = new GenerationJobRequest { Prompt = "the overnight one", Width = 64, Height = 64, Steps = 2, Seed = 7, ClientRef = "ref-0123456789abcdef" },
+    };
+
+    [Fact]
+    public async Task AnOvernightJobThatStartsOverRunsAlthoughItsRequestHasAClientRef()
+    {
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var service = Start();
+        var executor = new GenerationOvernightExecutor(service, pollInterval: TimeSpan.FromMilliseconds(20));
+        var item = new OvernightQueueItem { Id = "ovn_1", Kind = OvernightJobKinds.ImageRender };
+        var ids = new List<string>();
+        using (var preempt = new CancellationTokenSource())
+        {
+            var first = executor.RunAsync(item, OvernightPayload(), ids.Add, preempt.Token);
+            for (var i = 0; i < 400 && _engine.Launches.IsEmpty; i++)
+            {
+                await Task.Delay(25);
+            }
+
+            Assert.Single(_engine.Launches);
+            await preempt.CancelAsync();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+        }
+
+        _engine.Gate = null;
+        var result = await executor.RunAsync(item, OvernightPayload(), ids.Add, CancellationToken.None);
+        Assert.Equal(OvernightItemStatuses.Completed, result.Status);
+        Assert.Equal(2, ids.Distinct().Count());
+        Assert.Equal(2, _engine.Launches.Count);
+    }
+
+    [Fact]
+    public async Task AnOvernightJobIsNotQueuedTwiceWhenTheStoreIsReadLate()
+    {
+        WriteStore(Record(Id(9), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the overnight one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        _engine.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var queue = new OvernightQueueService(new OvernightQueueOptions { Path = Path.Combine(_host.RootPath, OvernightQueueOptions.FileName) });
+        var queued = queue.Enqueue(new OvernightEnqueueCommand { Kind = OvernightJobKinds.ImageRender, Title = "Render #1", Payload = OvernightPayload() });
+        queue.MarkRunning(queued.Id);
+        queue.SetServiceJobId(queued.Id, Id(9));
+
+        GenerationOvernightExecutor executor;
+        Task<IReadOnlyList<OvernightQueueItem>> recovery;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            executor = new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20));
+            recovery = queue.RecoverAfterCrashAsync([], i => executor.ProbeAsync(i, Owner.AppId, CancellationToken.None));
+            await Task.Delay(200);
+            Assert.False(recovery.IsCompleted); // the job is not known to be lost
+        }
+
+        await recovery.WaitAsync(TimeSpan.FromSeconds(10));
+        var again = queue.Find(queued.Id)!;
+        Assert.Equal(OvernightItemStatuses.Queued, again.Status);
+        Assert.Equal(Id(9), again.ServiceJobId); // taken up again, not started a second time
+
+        _engine.Gate.TrySetResult();
+        var result = await executor.RunAsync(again, queue.PayloadOf(queued.Id)!, _ => { }, CancellationToken.None);
+        Assert.Equal(OvernightItemStatuses.Completed, result.Status);
+        Assert.Single(_engine.Launches);
+    }
+
+    [Fact]
+    public async Task AnOvernightJobThatWaitsWithAnEarlierJobIsNotStartedBeforeTheStoreIsRead()
+    {
+        WriteStore(Record(Id(10), GenerationJobStore.KindImage, GenerationJobStates.Queued,
+            JsonNode.Parse("""{ "prompt": "the overnight one", "width": 64, "height": 64, "steps": 2, "seed": 7 }""")));
+        var item = new OvernightQueueItem { Id = "ovn_2", Kind = OvernightJobKinds.ImageRender, ServiceJobId = Id(10) };
+        var ids = new List<string>();
+        Task<OvernightJobResult> run;
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            run = new GenerationOvernightExecutor(Start(), pollInterval: TimeSpan.FromMilliseconds(20))
+                .RunAsync(item, OvernightPayload(), ids.Add, CancellationToken.None);
+            await Task.Delay(200);
+            Assert.Empty(_engine.Launches);
+        }
+
+        Assert.Equal(OvernightItemStatuses.Completed, (await run.WaitAsync(TimeSpan.FromSeconds(20))).Status);
+        Assert.DoesNotContain(ids, id => id != Id(10));
+        Assert.Single(_engine.Launches);
     }
 
     [Fact]

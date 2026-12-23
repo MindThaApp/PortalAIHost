@@ -40,7 +40,14 @@ public sealed record CloudRenderRequest(
     int Height,
     int Frames,
     int Fps,
-    int Steps);
+    int Steps)
+{
+    /// <summary>The longest the provider itself may let the job work, so a job nobody watches ends too. Null: the provider's usual limit.</summary>
+    public int? MaxRunSeconds { get; init; }
+
+    /// <summary>The longest the provider may keep the job at all, from the moment it is sent, with queue and loading. Null: the provider's usual limit.</summary>
+    public int? MaxLifeSeconds { get; init; }
+}
 
 /// <summary>A finished output: inline bytes or an https address to read them from.</summary>
 public sealed record CloudOutput(byte[]? Bytes, string? Url, string Extension);

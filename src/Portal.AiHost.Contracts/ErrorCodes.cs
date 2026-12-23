@@ -115,6 +115,21 @@ public static class ErrorCodes
 
     /// <summary>The job is not waiting for a confirmation (already sent, finished or expired).</summary>
     public const string JobNotAwaitingConfirmation = "job_not_awaiting_confirmation";
+
+    /// <summary>The <c>client_ref</c> already belongs to a job of this app and device with different content. Nothing was started.</summary>
+    public const string ClientRefConflict = "client_ref_conflict";
+
+    /// <summary>The <c>client_ref</c> was used for a job whose details are gone or whose unknown end was settled. Nothing was started.</summary>
+    public const string ClientRefExpired = "client_ref_expired";
+
+    /// <summary>The Host remembers no further <c>client_ref</c> of this app until old ones run out. Nothing was started; sending it again does not help.</summary>
+    public const string ClientRefLimit = "client_ref_limit";
+
+    /// <summary>A job with a <c>client_ref</c> could not be saved on this PC, so it was not started. Send it again with the same ref.</summary>
+    public const string JobNotSaved = "job_not_saved";
+
+    /// <summary>A job's error only: the Host stopped while the job was at the cloud provider and does not know how it ended. It never starts again by itself.</summary>
+    public const string CloudJobUnknown = "cloud_job_unknown";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -202,6 +217,11 @@ public static class ErrorCatalog
         [ErrorCodes.ConfirmationRequiredInHost] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.PriceChanged] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.JobNotAwaitingConfirmation] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.ClientRefConflict] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.ClientRefExpired] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.ClientRefLimit] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.JobNotSaved] = new(503, ErrorTypes.Unavailable, true),
+        [ErrorCodes.CloudJobUnknown] = new(500, ErrorTypes.Server, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

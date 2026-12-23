@@ -269,6 +269,11 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 403 | `confirmation_required_in_host` | `permission_error` | no | `POST /host/video/jobs/{id}/confirm` over HTTP: a cloud job is confirmed by the owner in the Host window only, never by an API caller. |
 | 409 | `price_changed` | `conflict_error` | no | A cloud job's price changed between what the owner was shown and what the Host would charge: nothing was sent; the owner sees the new price and confirms again in the Host window. |
 | 409 | `job_not_awaiting_confirmation` | `conflict_error` | no | The job is not waiting for the owner's confirmation (already confirmed, declined, expired or finished). |
+| 409 | `client_ref_conflict` | `conflict_error` | no | The `client_ref` already belongs to a job of your app on this device with different content. Nothing was started. |
+| 409 | `client_ref_expired` | `conflict_error` | no | The `client_ref` was used for an earlier job (`details.job_id`) whose details are gone, or whose unknown end was settled. Nothing was started. |
+| 409 | `client_ref_limit` | `conflict_error` | no | The host remembers no further `client_ref` of your app until old ones run out. Nothing was started; sending it again does not help. |
+| 503 | `job_not_saved` | `unavailable` | yes | A job with a `client_ref` could not be saved on this PC, so it was not started. Send it again with the **same** ref. |
+| 500 | `cloud_job_unknown` | `server_error` | no | Only in a job's `error`: the host stopped while the job was at the cloud provider and could not learn how it ended. It may have been charged; the owner checks the provider. The host never starts it again by itself. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -990,11 +995,35 @@ the engine's defaults for the model family.
 - **Jobs across a restart.** Image, video and image upscale jobs are recorded in the host's data folder at each state
   change. After the host restarts (or crashes), `GET` of a job from before still answers for 24 hours after it ended:
   a finished job keeps its state and result; a job that was **running** is `failed` with `error.code`
-  `interrupted_by_restart` (its partial output is kept in `generated\recovered`, never deleted); a job that was
+  `interrupted_by_restart` (its partial output is kept in `generated\recovered`, never deleted), except a cloud job that was sent (see
+  `client_ref` below; it applies to every cloud job); a job that was
   **queued** is queued again under the same id (also after a quit from the tray), or `failed` with the reason when
   it cannot be (for example `model_not_installed`, or `interrupted_by_restart` when its request held an inline picture
   too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales resume
   from their last finished segment (see "Video upscales").
+- **`client_ref`: no second job after a lost answer.** Additive; only when `generation.client_ref` in `/host/capabilities` is
+  true. **If the capability is missing, false or cannot be read, your app must assume that there is no protection:** an older
+  host ignores the field and **would** start a second job, so do not repeat a paid job by yourself. Send `client_ref` with
+  `POST /host/{image|video}/jobs`: a random id your app makes for this one job (16 to 64 characters: letters, digits, `-`,
+  `_`; no user data), and keep it until you have the answer. The host saves it before the job starts.
+  - The same ref with the same body answers `200` with the job it already made (a new job answers `202`) and starts nothing,
+    also when both arrive at the same time, after a restart, and when the job has failed. For a new try after a failed job,
+    use a new ref.
+  - The same ref with a different body is `409 client_ref_conflict`. `503 job_not_saved`: nothing was started.
+  - A ref belongs to your app on one device. The job shows it as `client_ref` to that app and device only.
+  - The job's details stay for `generation.client_ref_hours` (24) after it ended (with a very large number of jobs, less). The
+    ref stays known for `generation.client_ref_days` (30) after the job last changed: then the same ref is refused with
+    `409 client_ref_expired`, never started. After that the host no longer knows it, so never keep a ref for longer.
+  - The host remembers up to 2,000 refs of your app on one device. Above that a new job with a ref is `409 client_ref_limit`.
+    A ref is forgotten early only when the host's job record is damaged, was rewritten by an older version of the host, or the
+    clock of the PC jumped far ahead. The owner still confirms every cloud job before it is sent.
+  - A cloud job that was at the provider when the host crashed is never sent again. It stays `running` with `reason`
+    `unknown_at_provider` while the host asks the provider about it. Then it is `succeeded` with its result, `failed` with the
+    provider's reason, or, when the provider cannot tell, `failed` with `cloud_job_unknown`. Do not make a new ref for it
+    without asking the user. `DELETE` while it is `running` asks the provider to cancel it; the job shows `cancelled` a little later.
+  - A job with `cloud_job_unknown` and its ref are kept without a time limit until it is settled: the owner confirms in the
+    Host window that they checked the provider, or your app sends `DELETE` for it. Send that only when the user has checked
+    the provider or removes the job. From then on its ref is `client_ref_expired`.
 
 ### Video backends: this PC or a cloud GPU (personal build)
 
@@ -1003,8 +1032,8 @@ Additive. The Store build never lists or accepts a cloud backend; every request 
 - `GET /host/capabilities` has `video.backends`: a list of `{ id, available, reason, price_per_gpu_second_usd, max_frames, max_side }`. `id` is `local`, `cloud:runpod` or `cloud:fake` (the in-process test provider, switched on with `PORTALAIHOST_FAKE_CLOUD=1` or in Settings; it costs nothing and returns a short test clip). `reason` is null while available, else a stable word: `no_model`, `disabled`, `no_key`, `no_endpoint`, `cap`, `provider_failing`.
 - `POST /host/video/jobs` takes `backend` (`auto`, the default, `local` or `cloud`) and `max_cost_usd`. `auto` uses this PC when the job can run there and the cloud when it cannot and the cloud is ready. `local` never leaves the PC. `cloud` needs the cloud to be ready, else the answer names the cause (`feature_disabled`, `backend_unavailable` or `cloud_cap_reached`, each with `details.reason`). A cloud job takes at most `max_frames` frames and `max_side` pixels.
 - `?dry_run=true` adds `backend` (the id that would run the job), `estimated_cost_usd` and `cost_basis` (`built_in_rate`: a conservative guess, not a quote). Local estimates carry no cost.
-- A job that would pass the per-job cap, the request's `max_cost_usd` or today's cap is refused at submit with `cloud_cap_reached`. A running job that reaches a cap, or waits for a GPU longer than the idle time, is cancelled at the provider.
-- A job shows `backend`, `cloud_state` (the provider's own state word), `cost_so_far_usd` and, when it failed or was stopped, `reason`: `no_key`, `no_endpoint`, `cap`, `provider_failed`, `timed_out`, `cancelled`, `confirmation_expired`, `no_workflow` or `disabled`.
+- A job that would pass the per-job cap, the request's `max_cost_usd` or today's cap is refused at submit with `cloud_cap_reached`. A running job is cancelled at the provider **before** it can reach a cap: the time since it was sent counts, with its queue and loading time and the time a stop takes. A job that waits for a GPU longer than the idle time is cancelled too. `cost_so_far_usd` is **always an estimate** (`cost_is_estimate` is true with it) and the provider's bill can differ, so show it as "about". It includes up to 30 seconds for loading and 5 seconds of idle time, which the provider bills but does not report. **A job that is stopped while it still waits in the queue** (by the idle time, by the user or by a quit) is counted with at most about 35 seconds, plus the time since the last status check: waiting for a GPU is normally not billed, but a longer model load can cost more than is counted here, and the day and month caps then do not see the difference. A job stopped because of a cap counts all of its time.
+- A job shows `backend`, `cloud_state` (the provider's own state word), `cost_so_far_usd` and, when it failed or was stopped, `reason`: `no_key`, `no_endpoint`, `cap`, `provider_failed`, `timed_out`, `cancelled`, `confirmation_expired`, `no_workflow`, `ledger_unavailable`, `unknown_at_provider` (see `client_ref`) or `disabled`.
 - **The owner confirms every cloud job.** A cloud job is created in state `awaiting_confirmation`: nothing has been sent to the provider and nothing is charged. The job shows `estimate_usd` (the price shown to the owner, in US dollars) and `confirm_expires_at` (15 minutes after it was created). The Host window asks the owner to confirm that price; only then does the job go to the provider (state `queued`, then `running`). An app cannot confirm: `POST /host/video/jobs/{id}/confirm` always answers `403` with `error.code` `confirmation_required_in_host`, whatever the token, and the job keeps waiting. If the owner does not confirm in time the job fails with `reason` `confirmation_expired` and costs nothing. `DELETE` on a waiting job cancels it. `backend=auto` may choose the cloud but never skips the confirmation; no setting does. If the provider's price changed after it was shown, the Host window gets `price_changed` with the new figure and the job keeps waiting. The caps (per job, per day, `max_cost_usd`) are checked again at the moment of confirmation. A job still waiting when the Host restarts ends as `interrupted_by_restart` and nothing is sent.
 - Poll `GET /host/video/jobs/{id}` and show the state to the user as "waiting for approval on the PC": the wait is the owner's, not a fault.
 - The provider key is stored only in its DPAPI-protected form and is never returned, logged or put in an error. Cloud addresses must be https and may only reach the provider's own host; result downloads must be public https addresses. The result is saved in the Host's own output folder under a unique name.

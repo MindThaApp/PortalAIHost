@@ -61,7 +61,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         var owner = (payload.OwnerAppId ?? OwnerAppId, ClientPrincipal.LocalDevice);
         string? jobId = null;
 
-        // Re-attach to a job the service kept across a restart instead of running it twice.
+        // Re-attach to a job the service kept across a restart instead of running it twice. It is only known to be gone once the
+        // service has read its job store.
+        if (item.ServiceJobId is { Length: > 0 })
+        {
+            await generation.WhenRestoredAsync().WaitAsync(ct).ConfigureAwait(false);
+        }
+
         if (item.ServiceJobId is { Length: > 0 } earlier && Snapshot(item.Kind, owner, earlier) is { } kept)
         {
             if (kept.State == GenerationJobStates.Succeeded)
@@ -79,9 +85,9 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         {
             var job = item.Kind switch
             {
-                OvernightJobKinds.ImageRender => await generation.CreateAsync(ModelKinds.Image, owner, Required(payload.Generation), ct)
+                OvernightJobKinds.ImageRender => await generation.CreateAsync(ModelKinds.Image, owner, WithoutRef(Required(payload.Generation)), ct)
                     .ConfigureAwait(false),
-                OvernightJobKinds.VideoRender => await generation.CreateAsync(ModelKinds.Video, owner, Required(payload.Generation), ct)
+                OvernightJobKinds.VideoRender => await generation.CreateAsync(ModelKinds.Video, owner, WithoutRef(Required(payload.Generation)), ct)
                     .ConfigureAwait(false),
                 OvernightJobKinds.ImageUpscale => generation.CreateUpscale(owner, Required(payload.Upscale)),
                 _ => await generation.CreateVideoUpscaleAsync(owner, Required(payload.VideoUpscale), ct).ConfigureAwait(false),
@@ -118,13 +124,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
     public Task<OvernightJobProbe?> ProbeAsync(OvernightQueueItem item, string? ownerAppId, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(item);
-        return ProbeCoreAsync(item, ownerAppId);
+        return ProbeCoreAsync(item, ownerAppId, ct);
     }
 
-    private async Task<OvernightJobProbe?> ProbeCoreAsync(OvernightQueueItem item, string? ownerAppId)
+    private async Task<OvernightJobProbe?> ProbeCoreAsync(OvernightQueueItem item, string? ownerAppId, CancellationToken ct)
     {
         // Jobs from before the restart are back once the service has read its job store.
-        await generation.RestoreCompletion.ConfigureAwait(false);
+        await generation.WhenRestoredAsync().WaitAsync(ct).ConfigureAwait(false);
         if (item.ServiceJobId is not { Length: > 0 } id)
         {
             return null;
@@ -189,6 +195,13 @@ public sealed class GenerationOvernightExecutor(GenerationService generation, Ti
         {
             // Already gone or the host is stopping (which ends every job anyway).
         }
+    }
+
+    // The queue has its own way to find a job again. A ref would give a run that starts over its old, cancelled job back.
+    private static GenerationJobRequest WithoutRef(GenerationJobRequest request)
+    {
+        request.ClientRef = null;
+        return request;
     }
 
     private static T Required<T>(T? value) where T : class =>

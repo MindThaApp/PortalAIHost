@@ -116,6 +116,128 @@ public sealed class GenerationJobStoreTests : IDisposable
     }
 
     [Fact]
+    public void ARefIsFoundAfterARestartForItsOwnAppAndDeviceOnly()
+    {
+        var job = Job("gen_1", GenerationJobStates.Running);
+        (job.ClientRef, job.ClientRefHash, job.Cloud) = ("ref-0123456789abc", "HASH", new JsonObject { ["remote_id"] = "r1" });
+        Assert.True(Store().Put(job));
+
+        var store = Store();
+        var found = store.FindClientRef("com.test.app", "local", "ref-0123456789abc")!;
+        Assert.Equal(("gen_1", "HASH"), (found.JobId, found.Hash));
+        Assert.Equal("r1", (string?)store.Get("gen_1")!.Cloud!["remote_id"]);
+        Assert.Null(store.FindClientRef("com.test.other", "local", "ref-0123456789abc"));
+        Assert.Null(store.FindClientRef("com.test.app", "dev_2", "ref-0123456789abc"));
+        Assert.Null(store.FindClientRef("com.test.app", "local", "REF-0123456789ABC"));
+    }
+
+    private StoredJob Named(string id, string state)
+    {
+        var job = Job(id, state);
+        (job.ClientRef, job.ClientRefHash) = ("ref-0123456789-" + id, "HASH");
+        return job;
+    }
+
+    [Fact]
+    public void ARefIsKnownForThirtyDaysAlsoWhenItsJobIsGone()
+    {
+        Store().Put(Named("gen_1", GenerationJobStates.Succeeded));
+        _time.Advance(TimeSpan.FromDays(29));
+        var store = Store();
+        store.Put(Job("gen_other", GenerationJobStates.Succeeded));
+        Assert.Null(store.Get("gen_1"));
+        Assert.Equal("gen_1", Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1")!.JobId);
+
+        _time.Advance(TimeSpan.FromDays(2));
+        store.Put(Job("gen_last", GenerationJobStates.Succeeded));
+        Assert.Null(Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+    }
+
+    [Fact]
+    public void ARefFromAFileThatIsReadLateStaysWithItsFirstJob()
+    {
+        var first = Named("gen_1", GenerationJobStates.Succeeded);
+        Store().Put(first);
+        var store = Store();
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.Delete))
+        {
+            Assert.Null(store.FindClientRef("com.test.app", "local", first.ClientRef!));
+            Assert.False(store.IsLoaded);
+        }
+
+        var second = Job("gen_2", GenerationJobStates.Queued);
+        (second.ClientRef, second.ClientRefHash) = (first.ClientRef, "HASH");
+        Assert.False(store.Put(second));
+        Assert.True(store.IsLoaded);
+        Assert.Null(store.Get("gen_2"));
+        Assert.Equal("gen_1", store.FindClientRef("com.test.app", "local", first.ClientRef!)!.JobId);
+    }
+
+    [Fact]
+    public void AFullListTakesNoNewRefAndForgetsNone()
+    {
+        var store = new GenerationJobStore(StorePath) { Time = _time, MaxRefsPerApp = 1 };
+        Assert.True(store.HasRoomForClientRef("com.test.app", "local"));
+        store.Put(Named("gen_1", GenerationJobStates.Succeeded));
+        Assert.False(store.HasRoomForClientRef("com.test.app", "local"));
+        Assert.True(store.HasRoomForClientRef("com.test.other", "local"));
+        Assert.NotNull(store.FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+    }
+
+    [Fact]
+    public void AJobWithAnUnknownEndStaysUntilItIsSettled()
+    {
+        var store = Store(maxRecords: 1);
+        var job = Named("gen_1", GenerationJobStates.Failed);
+        job.ErrorCode = ErrorCodes.CloudJobUnknown;
+        store.Put(job);
+        _time.Advance(TimeSpan.FromDays(60));
+        store.Put(Job("gen_2", GenerationJobStates.Succeeded));
+        Assert.NotNull(Store().Load().SingleOrDefault(j => j.Id == "gen_1"));
+        Assert.NotNull(store.FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+
+        job.Settled = true;
+        job.UpdatedAt = _time.GetUtcNow();
+        store.Put(job);
+        _time.Advance(TimeSpan.FromDays(2));
+        store.Put(Job("gen_3", GenerationJobStates.Succeeded));
+        Assert.Null(store.Get("gen_1"));
+        Assert.NotNull(Store().FindClientRef("com.test.app", "local", "ref-0123456789-gen_1"));
+    }
+
+    [Fact]
+    public void AFileInUseIsNeverReplacedByAStoreThatCouldNotReadIt()
+    {
+        Store().Put(Job("gen_old", GenerationJobStates.Succeeded));
+        var store = Store();
+        using (new FileStream(StorePath, FileMode.Open, FileAccess.Read, FileShare.Delete))
+        {
+            Assert.Empty(store.Load());
+            Assert.False(store.Put(Job("gen_new", GenerationJobStates.Queued)));
+        }
+
+        Assert.Equal("gen_old", Assert.Single(Store().Load()).Id);
+        Assert.True(store.Put(Job("gen_newer", GenerationJobStates.Queued)));
+        Assert.Equal(["gen_new", "gen_newer", "gen_old"], Store().Load().Select(j => j.Id).Order());
+    }
+
+    [Fact]
+    public void JobsWithARefAreDroppedLastWhenTheStoreIsFull()
+    {
+        var store = Store(maxRecords: 2);
+        var named = Job("gen_ref", GenerationJobStates.Succeeded);
+        named.ClientRef = "ref-0123456789abc";
+        store.Put(named);
+        for (var i = 0; i < 3; i++)
+        {
+            _time.Advance(TimeSpan.FromMinutes(1));
+            store.Put(Job("gen_f" + i, GenerationJobStates.Succeeded));
+        }
+
+        Assert.Equal(["gen_f2", "gen_ref"], Store().Load().Select(j => j.Id).Order());
+    }
+
+    [Fact]
     public void FinishedRecordsAreForgottenAfterTheRetentionButOpenOnesStay()
     {
         var store = Store();

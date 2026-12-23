@@ -36,7 +36,7 @@ public sealed class CloudMoneyPathTests
     [Fact]
     public async Task A_cap_cancel_has_the_cost_so_far_on_disk_before_the_cancel_is_sent()
     {
-        // The job passes its own ceiling between two polls: the cost so far is above the ceiling a restart would count.
+        // The job uses up its ceiling: the cost so far must be on disk when the cancel goes out.
         using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.01; });
         rig.Handler.FinalStatus = "IN_PROGRESS";
         var lastCost = 0.0;
@@ -46,7 +46,7 @@ public sealed class CloudMoneyPathTests
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), u => lastCost = u.CostSoFarUsd, CancellationToken.None));
 
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
-        Assert.True(lastCost > 0.01);
+        Assert.Equal(0.01, lastCost, 6);
         Assert.True(atCancel >= lastCost - 1e-9, $"a kill during the cancel would count {atCancel}, less than the {lastCost} already spent");
         Assert.Equal(lastCost, rig.Spend.SpentToday(), 6); // the cancel worked: counted once
         Assert.Empty(rig.Spend.UnresolvedCancels());
@@ -184,8 +184,8 @@ public sealed class CloudMoneyPathTests
         Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
         Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
         Assert.Empty(rig.Spend.UnresolvedCancels()); // the cancel worked: no false "check the provider" card
-        Assert.Equal(0.02, rig.Spend.SpentToday(), 6);
-        Assert.Equal(0.02, rig.Spend.OwedToMonth(), 6); // still owed, passed on later
+        Assert.Equal(0.01, rig.Spend.SpentToday(), 6);
+        Assert.Equal(0.01, rig.Spend.OwedToMonth(), 6); // still owed, passed on later
     }
 
     /// <summary>A clock the test moves by hand.</summary>

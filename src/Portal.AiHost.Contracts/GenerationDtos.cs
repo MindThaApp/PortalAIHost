@@ -233,6 +233,13 @@ public sealed class GenerationJobRequest
 
     /// <summary>Video, cloud backend: refuse the job at submit when its estimated cost is above this many US dollars.</summary>
     public double? MaxCostUsd { get; set; }
+
+    /// <summary>
+    /// Optional: a random id the app makes for this job and keeps until it has the answer (16 to 64 characters: letters, digits,
+    /// - and _, no user data). Sent again by the same app and device, it returns the job it already made and starts nothing. Only
+    /// when <see cref="GenerationAvailability.ClientRef"/> is true; an older Host ignores it.
+    /// </summary>
+    public string? ClientRef { get; set; }
 }
 
 /// <summary>Values of <see cref="GenerationJobRequest.Priority"/> and the caps a draft applies to values the request sets.</summary>
@@ -374,8 +381,11 @@ public sealed class GenerationJob
     /// <summary>Cloud jobs: the provider's own state word (IN_QUEUE, IN_PROGRESS, COMPLETED ...).</summary>
     public string? CloudState { get; set; }
 
-    /// <summary>Cloud jobs: what the job has cost so far, in US dollars.</summary>
+    /// <summary>Cloud jobs: about what the job has cost so far, in US dollars. An estimate of this Host, not the provider's bill.</summary>
     public double? CostSoFarUsd { get; set; }
+
+    /// <summary>True with <see cref="CostSoFarUsd"/>: show the amount as an estimate.</summary>
+    public bool? CostIsEstimate { get; set; }
 
     /// <summary>Cloud jobs: the price shown to the owner before the job is sent, in US dollars (the same figure the confirmation carries).</summary>
     public double? EstimateUsd { get; set; }
@@ -391,6 +401,9 @@ public sealed class GenerationJob
 
     /// <summary>Short stable reason why a fallback occurred (for example <c>backend_unavailable</c> or <c>insufficient_memory</c>).</summary>
     public string? FallbackReason { get; set; }
+
+    /// <summary>The <c>client_ref</c> the job was made with, else null. Only the app and device that sent it ever see it.</summary>
+    public string? ClientRef { get; set; }
 }
 
 /// <summary>The <c>generation</c> section of /host/status and /host/capabilities.</summary>
@@ -431,6 +444,15 @@ public sealed class GenerationAvailability
 
     /// <summary>True when <c>inpaint_mode: "fill"</c> is accepted. Always false for now: only <c>original</c> works (additive).</summary>
     public bool InpaintFill { get; init; }
+
+    /// <summary>True when image and video jobs take <c>client_ref</c> (additive; older hosts leave it out and would start a second job).</summary>
+    public bool ClientRef { get; init; }
+
+    /// <summary>With <see cref="ClientRef"/>: for how many hours after a job ended its ref still returns it.</summary>
+    public int? ClientRefHours { get; init; }
+
+    /// <summary>With <see cref="ClientRef"/>: for how many days a used ref is known. After <see cref="ClientRefHours"/> it is refused, never started again.</summary>
+    public int? ClientRefDays { get; init; }
 
     /// <summary>True when GET /host/media/encoders and the <c>encode</c> object are available (ffmpeg is installed).</summary>
     public bool MediaEncoders { get; init; }
@@ -701,6 +723,9 @@ public static class CloudFailureReasons
 
     /// <summary>The cancel call to the provider failed: the remote job may still run and bill. The owner must check the provider.</summary>
     public const string CancelFailed = "cancel_failed";
+
+    /// <summary>The Host stopped while the job was at the provider and could not learn how it ended: it may have run and been charged. The owner checks the provider.</summary>
+    public const string UnknownAtProvider = "unknown_at_provider";
 
     /// <summary>The spend record could not be read or saved, so the caps cannot be enforced and nothing was sent.</summary>
     public const string LedgerUnavailable = "ledger_unavailable";
